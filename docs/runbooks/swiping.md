@@ -42,7 +42,13 @@ You don't see what your cofounder chose on a card until you've swiped it yoursel
 
 ## Changing a swipe later
 
-There's no re-swipe screen. Open the card from **Matches**, **Opportunities**, or the Disagreements list to see both answers and notes. To change your answer, the only route today is the undo button while the card is still on top. Otherwise ask the laptop owner; it's a one-line database change. This is a known gap.
+Open the card from **Matches**, **Opportunities**, or the Disagreements list. The detail view shows both answers and notes and has a **Change my answer** button (or **Answer this card** if you never swiped it). Pick No, Super yes, or Yes, with an optional note, and the change applies immediately: matches are recomputed, and the Activity feed tells your cofounder if the change completes a match.
+
+Flipping an industry or sub-sector from yes to no hides everything under it (decks, opportunity cards, ideas) until it matches again. Nothing is deleted.
+
+## Adding a card that's missing
+
+If an industry or sub-sector you care about isn't in the deck, add it. **Add industry** is at the top of the Industries section on the Swipe tab; **Add sub-sector** is on each unlocked industry's card there and in the Matches tree. Give it a name, one sentence, optionally examples and a why-now line. It goes into both founders' decks at once, with a "custom" tag. If you'd both finished that deck it reopens with just the new card, and the Generate decks button waits until you've both answered it. A new industry gets the eight customer-type cards automatically. Customer types can't be added; the eight are fixed.
 
 ## Silent behaviours
 

@@ -295,13 +295,25 @@ stages; three utility pages sit behind the avatar menu on a phone and at the bot
 | **Opportunities** | 3 | Every generated card grouped industry → path, filters by industry, customer type and "matched only", per-path progress, "Swipe the rest" links, pending-job indicator |
 | **Ideas** | 4 | Every idea with status filters, author dot, and the latest report's seven scores and verdict inline |
 | **Shortlist** | 5 | Every analysed idea ranked; sort by blend, Claude average, either founder's discretionary, or any single dimension; verdict per row |
+| Activity | — | Everything to catch up on: matches, decks ready, reports ready or failed, new ideas, scores, cards added. Bell with unread count on every page; opening the page marks it read |
 | Profile | 0 | Both founder profiles side by side, own editable |
 | How it works | — | The runbooks in `docs/runbooks`, rendered in-app |
 | Harness | — | Queue depth, last runs, deck jobs, failed ideas with errors |
 
 **Card detail** opens from any card anywhere (Matches, Opportunities, Disagreements, an idea's
 breadcrumb): the full card text, both founders' answers and notes (the other's hidden until you've
-swiped), and for opportunity cards the ideas on it plus the "+ Idea" button when matched.
+swiped), a **Change my answer** control that re-swipes the card with an optional note, and for
+opportunity cards the ideas on it plus the "+ Idea" button when matched.
+
+**Custom cards.** Either founder can add an industry (Swipe tab, "Add industry") or a sub-sector
+inside an industry (its deck card or the Matches tree, "Add sub-sector"). It becomes a normal node
+with `created_by` set, appears in both decks, reopens a finished deck, and a custom industry gets the
+eight customer-type cards automatically. Customer types themselves are a fixed set.
+
+**Activity** is a per-founder `notifications` table written at the event points: a swipe that
+completes a match (to the other founder), an idea created or scored (to the other), and deck or
+report completion or failure from the harness routes (to both). No push, no email; the bell polls
+the unread count once a minute.
 
 **Patterns used everywhere**: two founder dots (blue you, amber them; ring = super yes, hollow = no,
 outline = not yet) with a legend on every page that uses them; three level colours (black, cobalt,
@@ -341,7 +353,21 @@ Still by hand: Cloudflare Access app + secrets, harness `.env`, launchd install 
 
 ## 9. Ideas for later
 
-- Portfolio job: weekly comparison across analysed ideas (ranking, clusters, "these are the same idea").
+- **Portfolio job.** Once there are ten or more reports, a weekly harness job that reads every report
+  together and writes one comparison: which ideas overlap or are the same idea in different words,
+  which score well on the same dimensions, and which two are the cheapest to validate first. Output
+  would be one markdown page under a "Portfolio" tab. Not started; revisit when the shortlist has
+  enough on it to compare.
 - More structured sources in the harness: YC directory, Product Hunt, Reddit, job postings.
-- Custom industry cards added from the UI (the data model already allows `created_by`).
-- Push notification when a match happens or a report lands.
+- Regenerating an existing opportunity deck from the UI.
+- Moving the harness to a small always-on box when the laptop schedule gets in the way.
+
+## 10. Sharing and backups
+
+- **Link previews.** The app is behind Access, so a shared `letsgo.example.com` previews as the
+  Cloudflare login page. `letsgo.example.com/share` is a public static page (Access Bypass on that
+  path) carrying the Open Graph tags and a 1200×630 image; it forwards humans to the app. Share that
+  URL when a preview matters.
+- **Backups.** `harness/backup.sh` exports the production D1 database with `wrangler d1 export` to
+  `harness/backups/`, gzipped, keeping the last twelve. The launchd installer schedules it for
+  Sundays 09:00 alongside the hourly harness. Free: it reads each row once a week.

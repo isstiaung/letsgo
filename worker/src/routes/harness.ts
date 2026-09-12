@@ -4,6 +4,7 @@ import { DeckComplete, FailInput, ReportSubmit, MAX_IDEAS_PER_RUN, LOCK_STALE_MI
 import type { Env } from "../env";
 import { makeDb, schema, j, uid, nowIso } from "../db";
 import { custNodeId, industrySlug, loadSwipes } from "../lib/funnel";
+import { allUserIds, notify } from "../lib/notify";
 
 export const harness = new Hono<{ Bindings: Env }>();
 
@@ -147,6 +148,8 @@ harness.post("/jobs/:id/complete", async (c) => {
     .update(schema.jobs)
     .set({ status: "done", finished_at: nowIso(), result: JSON.stringify({ inserted, skipped, model: body.data.model, artifact_key: body.data.artifact_key ?? null }) })
     .where(eq(schema.jobs.id, job.id));
+  const indRow = await db.select({ label: schema.nodes.label }).from(schema.nodes).where(eq(schema.nodes.id, payload.industry_id)).get();
+  await notify(db, await allUserIds(db), { kind: "deck_ready", title: `Opportunity decks are ready for ${indRow?.label ?? "an industry"}`, body: `${inserted} cards across ${body.data.output.paths.length - skipped} paths. Swipe them.`, link: "/opportunities" });
   return c.json({ ok: true, inserted, skipped });
 });
 
@@ -161,6 +164,7 @@ harness.post("/jobs/:id/fail", async (c) => {
   await db.delete(schema.nodes).where(and(eq(schema.nodes.job_id, c.req.param("id")), eq(schema.nodes.kind, "opportunity")));
   await db.delete(schema.nodes).where(and(eq(schema.nodes.job_id, c.req.param("id")), eq(schema.nodes.kind, "path")));
   await db.update(schema.jobs).set({ status: "failed", error: body.data.error.slice(0, 4000), finished_at: nowIso() }).where(and(eq(schema.jobs.id, c.req.param("id")), eq(schema.jobs.status, "running")));
+  await notify(db, await allUserIds(db), { kind: "deck_failed", title: "A deck generation failed", body: "The Generate decks button is back; press it again. Details on the Harness page.", link: "/health" });
   return c.json({ ok: true });
 });
 
@@ -245,6 +249,7 @@ harness.post("/ideas/:id/report", async (c) => {
     artifact_key: body.data.artifact_key ?? null,
   });
   await db.update(schema.ideas).set({ status: "analysed", locked_at: null, error: null, updated_at: nowIso() }).where(eq(schema.ideas.id, id));
+  await notify(db, await allUserIds(db), { kind: "report_ready", title: `Report ready: ${idea.title}`, body: body.data.verdict ?? `Version ${version}. Read it and score it.`, link: `/ideas/${id}` });
   return c.json({ ok: true, version });
 });
 
@@ -257,6 +262,8 @@ harness.post("/ideas/:id/fail", async (c) => {
   // Only an idea still being analysed by this run can be failed; a re-analyse request in the meantime wins.
   if (idea.status !== "analysing") return c.json({ ok: true, ignored: `idea is ${idea.status}` });
   await db.update(schema.ideas).set({ status: "failed", locked_at: null, error: body.data.error.slice(0, 4000), updated_at: nowIso() }).where(and(eq(schema.ideas.id, c.req.param("id")), eq(schema.ideas.status, "analysing")));
+  const failedIdea = await db.select({ title: schema.ideas.title }).from(schema.ideas).where(eq(schema.ideas.id, c.req.param("id"))).get();
+  await notify(db, await allUserIds(db), { kind: "report_failed", title: `Analysis failed: ${failedIdea?.title ?? "an idea"}`, body: "Open it and press Re-analyse. The error is on the idea page.", link: `/ideas/${c.req.param("id")}` });
   return c.json({ ok: true });
 });
 

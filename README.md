@@ -11,19 +11,27 @@ Live at `letsgo.example.com`, behind Cloudflare Access.
 
 ## Screenshots
 
-| Overview | Swipe an industry | Swipe an opportunity card |
+| Swipe (home) | Swipe an industry | Swipe an opportunity card |
 |---|---|---|
 | ![Overview](docs/screenshots/overview.png) | ![Industries deck](docs/screenshots/swipe-industries.png) | ![Opportunity deck](docs/screenshots/swipe-opportunities.png) |
 
-| Matches | Idea and report | Scorecard |
+| Matches | Opportunities | Card detail, change an answer |
 |---|---|---|
-| ![Matches](docs/screenshots/matches.png) | ![Idea report](docs/screenshots/idea-report.png) | ![Scorecard](docs/screenshots/idea-scorecard.png) |
+| ![Matches](docs/screenshots/matches.png) | ![Opportunities](docs/screenshots/opportunities.png) | ![Card detail](docs/screenshots/card-detail.png) |
 
-| Shortlist | Founder profile | Dark mode |
+| Ideas with report scores | Report | Scorecard |
 |---|---|---|
-| ![Shortlist](docs/screenshots/shortlist.png) | ![Profile](docs/screenshots/profile.png) | ![Dark](docs/screenshots/swipe-dark.png) |
+| ![Ideas](docs/screenshots/ideas.png) | ![Idea report](docs/screenshots/idea-report.png) | ![Scorecard](docs/screenshots/idea-scorecard.png) |
 
-Desktop: [matches](docs/screenshots/desktop-matches.png), [idea with report](docs/screenshots/desktop-idea.png).
+| Shortlist | Activity | Add a card |
+|---|---|---|
+| ![Shortlist](docs/screenshots/shortlist.png) | ![Activity](docs/screenshots/activity.png) | ![Add a card](docs/screenshots/add-card.png) |
+
+| Founder profile | How it works | Dark mode |
+|---|---|---|
+| ![Profile](docs/screenshots/profile.png) | ![Help](docs/screenshots/help.png) | ![Dark](docs/screenshots/swipe-dark.png) |
+
+Desktop: [matches](docs/screenshots/desktop-matches.png), [opportunities](docs/screenshots/desktop-opportunities.png), [idea with report](docs/screenshots/desktop-idea.png).
 
 The report shown is a real run against a test idea on the local database.
 

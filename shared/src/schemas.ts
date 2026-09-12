@@ -47,6 +47,15 @@ export const IdeaScoreInput = z.object({
   comment: z.string().max(2000).optional().nullable(),
 });
 
+export const CustomCardInput = z.object({
+  kind: z.enum(["industry", "subsector"]),
+  industry_id: z.string().optional(),
+  label: z.string().min(2).max(80),
+  description: z.string().min(1).max(500),
+  examples: z.array(z.string().max(160)).max(5).optional(),
+  tailwinds: z.array(z.string().max(240)).max(3).optional(),
+});
+
 /* ---------- harness: deck generation output ---------- */
 export const GeneratedCard = z.object({
   title: z.string().min(1).max(120),

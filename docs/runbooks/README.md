@@ -11,8 +11,9 @@ Task guides for the two people using letsgo. One flow per file, in the order a n
 | 5 | [opportunity-decks.md](opportunity-decks.md) | founder, laptop-owner |
 | 6 | [ideas-and-analysis.md](ideas-and-analysis.md) | founder, laptop-owner |
 | 7 | [scoring-and-shortlist.md](scoring-and-shortlist.md) | founder |
-| 8 | [running-the-harness.md](running-the-harness.md) | laptop-owner |
-| 9 | [troubleshooting.md](troubleshooting.md) | founder, laptop-owner |
+| 8 | [activity.md](activity.md) | founder |
+| 9 | [running-the-harness.md](running-the-harness.md) | laptop-owner |
+| 10 | [troubleshooting.md](troubleshooting.md) | founder, laptop-owner |
 
 ## Frontmatter contract
 

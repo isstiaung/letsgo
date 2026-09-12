@@ -26,7 +26,7 @@ The app mirrors the funnel, top to bottom. The five tabs at the bottom (left sid
 | **Ideas** | Every idea either of you wrote, with its report's scores and verdict inline. |
 | **Shortlist** | Every analysed idea, ranked. |
 
-Three more pages live behind the round avatar button at the top right on a phone, or at the bottom of the sidebar on desktop: **Profile**, **How it works** (these pages), and **Harness** (the status of the hourly job).
+The bell next to the avatar is **Activity**: everything the other founder or the hourly job did that you haven't seen, with an unread count. Three more pages live behind the round avatar button at the top right on a phone, or at the bottom of the sidebar on desktop: **Profile**, **How it works** (these pages), and **Harness** (the status of the hourly job).
 
 ## The dots
 
@@ -52,6 +52,8 @@ Both founders have identical permissions. The only per-person rules, enforced by
 | See the other founder's swipe on a card | Only after you've swiped it yourself. |
 | See the other founder's scores on an idea | Only after you've scored it yourself. |
 | Press "Generate decks" | Either founder, once both have finished that industry's deck. |
+| Add an industry or sub-sector card | Either founder. It goes into both decks. |
+| Change an earlier swipe | Your own only, from the card's detail view. |
 
 ## First thing to do
 

@@ -14,6 +14,7 @@ import { Profile } from "./pages/Profile";
 import { Health } from "./pages/Health";
 import { Opportunities } from "./pages/Opportunities";
 import { Help } from "./pages/Help";
+import { Activity } from "./pages/Activity";
 
 const qc = new QueryClient({ defaultOptions: { queries: { staleTime: 10_000, retry: 1 } } });
 const router = createBrowserRouter([
@@ -24,6 +25,7 @@ const router = createBrowserRouter([
       { path: "/swipe/:deckId", element: <Swipe /> },
       { path: "/matches", element: <Matches /> },
       { path: "/opportunities", element: <Opportunities /> },
+      { path: "/activity", element: <Activity /> },
       { path: "/help", element: <Help /> },
       { path: "/help/:slug", element: <Help /> },
       { path: "/ideas", element: <Ideas /> },

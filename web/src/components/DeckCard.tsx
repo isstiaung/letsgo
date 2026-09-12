@@ -3,6 +3,7 @@ import { ChevronRight, Sparkles, Loader2 } from "lucide-react";
 import type { DeckSummary } from "@letsgo/shared";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { AddCardDialog } from "@/components/AddCardDialog";
 
 export function DeckCard({ d, onGenerate, generating }: { d: DeckSummary; onGenerate?: (industryId: string) => void; generating?: boolean }) {
   const mineDone = d.total > 0 && d.mine_done >= d.total;
@@ -25,18 +26,21 @@ export function DeckCard({ d, onGenerate, generating }: { d: DeckSummary; onGene
         {!mineDone && <ChevronRight className="text-ink-3 shrink-0" size={18} />}
       </Link>
       {d.level === 2 && g && (
-        <div className="mt-3 pt-3 border-t border-line flex items-center justify-between gap-3 text-xs text-ink-2">
+        <div className="mt-3 pt-3 border-t border-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-ink-2">
           <span>
             {g.pending_job ? "Opportunity decks are being generated. Next harness run." :
              !g.both_finished ? "Opportunity decks unlock when you both finish this deck." :
              g.new_pairs > 0 ? `${g.new_pairs} new matched path${g.new_pairs === 1 ? "" : "s"} ready for opportunity cards.` :
              g.generated_pairs > 0 ? `${g.generated_pairs} path${g.generated_pairs === 1 ? "" : "s"} generated.` : "No matched paths yet."}
           </span>
-          {showButton && (
-            <Button size="sm" className="btn-gloss shrink-0" onClick={() => onGenerate?.(d.industry_id!)} disabled={generating}>
-              {generating ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />} Generate decks
-            </Button>
-          )}
+          <span className="flex items-center gap-2 shrink-0 flex-wrap">
+            <AddCardDialog kind="subsector" industryId={d.industry_id!} industryLabel={d.title} />
+            {showButton && (
+              <Button size="sm" className="btn-gloss" onClick={() => onGenerate?.(d.industry_id!)} disabled={generating}>
+                {generating ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : <Sparkles size={14} aria-hidden="true" />} Generate decks
+              </Button>
+            )}
+          </span>
         </div>
       )}
     </div>

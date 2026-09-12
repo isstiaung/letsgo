@@ -7,8 +7,9 @@
     "once": "tsx src/run.ts",
     "dry": "tsx src/run.ts --dry",
     "typecheck": "tsc --noEmit",
+    "backup": "bash backup.sh",
     "install:launchd": "bash launchd/install.sh",
-    "uninstall:launchd": "launchctl bootout gui/$(id -u)/app.letsgo.harness 2>/dev/null; rm -f ~/Library/LaunchAgents/app.letsgo.harness.plist; echo removed"
+    "uninstall:launchd": "for l in app.letsgo.harness app.letsgo.backup; do launchctl bootout gui/$(id -u)/$l 2>/dev/null; rm -f ~/Library/LaunchAgents/$l.plist; done; echo removed"
   },
   "dependencies": {
     "@letsgo/shared": "*",

@@ -2,7 +2,7 @@
 title: Running the harness
 description: The hourly job on the laptop that generates decks and writes reports.
 audience: [laptop-owner]
-order: 8
+order: 9
 ---
 # Running the harness
 
@@ -31,7 +31,8 @@ npm -w harness run install:launchd  # hourly, runs once immediately, runs on wak
 - **Run now**: `npm run harness` from the repo root.
 - **Preview what would be sent** without spending anything: `npm -w harness run dry`.
 - **Logs**: `harness/out/launchd.log` for the schedule, `harness/out/logs/` for one JSON transcript per Claude call. The same transcript is uploaded to R2 and linked as "raw transcript" on the idea page.
-- **Stop the schedule**: `npm -w harness run uninstall:launchd`.
+- **Stop the schedule**: `npm -w harness run uninstall:launchd` (removes the backup schedule too).
+- **Backups**: the installer also schedules `harness/backup.sh` for Sundays 09:00, which exports the whole production database to `harness/backups/` gzipped and keeps the last twelve. `npm -w harness run backup` runs it now. Restore into an empty database with `npx wrangler d1 execute letsgo-db --remote --file <unzipped file>`.
 
 ## Reading the Harness page
 

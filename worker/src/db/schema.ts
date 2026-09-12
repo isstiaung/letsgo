@@ -112,3 +112,18 @@ export const runs = sqliteTable("runs", {
   finished_at: text("finished_at"),
   summary: text("summary"),
 });
+
+export const notifications = sqliteTable(
+  "notifications",
+  {
+    id: text("id").primaryKey(),
+    user_id: text("user_id").notNull(),
+    kind: text("kind").notNull(),
+    title: text("title").notNull(),
+    body: text("body").notNull().default(""),
+    link: text("link"),
+    created_at: text("created_at").notNull().default(now),
+    read_at: text("read_at"),
+  },
+  (t) => ({ user: index("notifications_user").on(t.user_id, t.read_at, t.created_at) }),
+);

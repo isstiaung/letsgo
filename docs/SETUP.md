@@ -36,6 +36,14 @@ wrangler secret put HARNESS_SERVICE_TOKEN_ID  # the service token's Client ID
 
 Login method: Access's default is a one-time PIN by email, which needs no identity provider. Add Google or GitHub under Settings → Authentication if you'd rather.
 
+## Share page (once, by hand)
+
+`/share` must be reachable without login so WhatsApp and friends can build a preview. Add a second
+Access application: Zero Trust → Access controls → Applications → Add → Self-hosted, name
+`letsgo-share`, domain `letsgo.example.com`, path `share`, one policy with action **Bypass** and
+rule **Everyone**. Access picks the most specific path, so this covers `/share` and `/share/*`
+only. The Worker serves just the static share files on that path; the app itself stays protected.
+
 ## Deploy (day to day)
 
 ```
@@ -49,8 +57,13 @@ cd harness
 cp .env.example .env    # fill in CF_ACCESS_CLIENT_ID and CF_ACCESS_CLIENT_SECRET from step 4
 npm run dry             # prints what would be sent to claude, sends nothing
 npm run once            # one real run now
-npm run install:launchd # hourly from now on, runs once immediately, survives sleep
+npm run install:launchd # hourly harness plus a Sunday 09:00 database backup; both run once immediately
 ```
+
+The backup is `harness/backup.sh`: `wrangler d1 export` of the production database to
+`harness/backups/letsgo-YYYY-MM-DD.sql.gz`, last twelve kept. Run it by hand with
+`npm -w harness run backup`. Restore into an empty database with
+`npx wrangler d1 execute letsgo-db --remote --file <unzipped file>`.
 
 launchd rather than cron: launchd runs a missed job when the laptop wakes; cron silently skips it. Logs land in `harness/out/launchd.log`, every `claude -p` transcript in `harness/out/logs/`, and the same transcript goes to R2 under `runs/<run id>/`.
 

@@ -7,3 +7,4 @@ harness/.env
 harness/out
 .DS_Store
 .seed
+harness/backups

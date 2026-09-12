@@ -12,6 +12,8 @@ export const useShortlist = () => useQuery({ queryKey: ["shortlist"], queryFn: (
 export const useProfile = () => useQuery({ queryKey: ["profile"], queryFn: () => api<{ mine: Record<string, any>; theirs: Record<string, any> | null }>("/profile") });
 export const useOpportunities = () => useQuery({ queryKey: ["opportunities"], queryFn: () => api<any>("/opportunities") });
 export const useNode = (id: string | null) => useQuery({ queryKey: ["node", id], queryFn: () => api<any>(`/nodes/${encodeURIComponent(id!)}`), enabled: !!id });
+export const useNotifications = () => useQuery({ queryKey: ["notifications"], queryFn: () => api<{ items: any[]; unread: number }>("/notifications") });
+export const useUnread = () => useQuery({ queryKey: ["unread"], queryFn: () => api<{ unread: number }>("/notifications/unread"), refetchInterval: 60_000 });
 export const useHealth = () => useQuery({ queryKey: ["health"], queryFn: () => api<any>("/health"), refetchInterval: 30_000 });
 
 export function useSwipe() {

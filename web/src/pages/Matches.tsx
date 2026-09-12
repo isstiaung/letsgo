@@ -9,6 +9,7 @@ import { useMatches, useMe } from "@/lib/hooks";
 import { NewIdeaDialog } from "@/pages/Ideas";
 import { DotsLegend } from "@/components/Legend";
 import { useCardDetail } from "@/components/CardDetail";
+import { AddCardDialog } from "@/components/AddCardDialog";
 import { createContext, useContext } from "react";
 
 const DetailCtx = createContext<(id: string) => void>(() => {});
@@ -79,6 +80,7 @@ function IndustryBlock({ n }: { n: MatchNode }) {
           <div className="mt-4 md:mt-0">
             <div className="text-xs text-ink-3 mb-1">Customer types you both liked</div>
             {custs.length === 0 ? <p className="text-xs text-ink-3">None yet.</p> : <div className="flex flex-wrap gap-1.5">{custs.map((c) => <span key={c.id} className="rounded-full border border-line bg-paper px-2 py-0.5 text-xs">{c.label}</span>)}</div>}
+            <div className="mt-3"><AddCardDialog kind="subsector" industryId={n.id} industryLabel={n.label} /></div>
           </div>
         </div>
       )}
@@ -92,7 +94,7 @@ function SubsectorRow({ s }: { s: MatchNode }) {
   useEffect(() => { if (paths.length > 0) setOpen(true); }, [paths.length]);
   return (
     <div className="rounded-xl border border-line bg-paper/60 p-3">
-      <button className="flex items-center gap-2 w-full text-left" aria-expanded={open} onClick={() => setOpen((v) => !v)} disabled={paths.length === 0}>
+      <button className="flex items-center gap-2 w-full text-left min-h-[40px]" aria-expanded={open} onClick={() => setOpen((v) => !v)} disabled={paths.length === 0}>
         {paths.length > 0 ? (open ? <ChevronDown size={14} className="text-ink-3" /> : <ChevronRight size={14} className="text-ink-3" />) : <span className="w-3.5" />}
         <span className="h-2 w-2 rounded-full bg-l2" />
         <span className="font-medium text-sm">{s.label}</span>
@@ -131,7 +133,7 @@ function OpportunityRow({ o }: { o: MatchNode }) {
         <FounderDots mine={o.mine} theirs={o.theirs} />
         {(o.mine_note || o.theirs_note) && <span className="text-[11px] text-ink-3 truncate">{[o.mine_note, o.theirs_note].filter(Boolean).join(" · ")}</span>}
         <span className="ml-auto flex items-center gap-2">
-          {o.idea_count > 0 && <Link to={`/ideas?node=${encodeURIComponent(o.id)}`} className="text-xs text-me flex items-center gap-1 whitespace-nowrap"><Lightbulb size={12} /> {o.idea_count} idea{o.idea_count === 1 ? "" : "s"}</Link>}
+          {o.idea_count > 0 && <Link to={`/ideas?node=${encodeURIComponent(o.id)}`} className="text-xs text-me flex items-center gap-1 whitespace-nowrap tap"><Lightbulb size={12} /> {o.idea_count} idea{o.idea_count === 1 ? "" : "s"}</Link>}
           <NewIdeaDialog nodeId={o.id} nodeLabel={o.label} />
         </span>
       </div>

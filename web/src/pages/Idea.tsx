@@ -44,7 +44,7 @@ export function Idea() {
       <Link to="/ideas" className="inline-flex items-center gap-1 text-sm text-ink-3 hover:text-ink mb-3"><ArrowLeft size={16} /> Ideas</Link>
       <div className="text-xs text-ink-3 mb-1">
         {idea.path.map((p: any, i: number) => <span key={p.id}>{i > 0 && " › "}{p.kind === "path" ? CUSTOMER_TYPE_LABEL[p.label] ?? p.label : p.label}</span>)}
-        {idea.node && <> › <button className="text-me underline" onClick={() => detail.open(idea.node.id)}>{idea.node.label}</button></>}
+        {idea.node && <> › <button className="text-me underline tap" onClick={() => detail.open(idea.node.id)}>{idea.node.label}</button></>}
       </div>
       <div className="flex items-start gap-3 mb-4">
         {editing ? <Input value={title} onChange={(e) => setTitle(e.target.value)} className="text-xl font-semibold display" /> : <h1 className="display text-2xl md:text-3xl font-semibold leading-tight flex-1">{idea.title}</h1>}
@@ -86,18 +86,18 @@ export function Idea() {
           <section className="surface p-4 md:p-6 mb-4">
             {current.verdict && <p className="display text-lg font-medium leading-snug mb-3">{current.verdict}</p>}
             <div className="flex items-center gap-2 mb-3 text-xs text-ink-3">
-              <span>Report v{current.version} · {current.model} · {fmtDate(current.created_at)}{current.artifact_key && <> · <a className="underline" href={`/api/artifacts/${current.artifact_key}`} target="_blank" rel="noreferrer">raw transcript</a></>}</span>
+              <span>Report v{current.version} · {current.model} · {fmtDate(current.created_at)}{current.artifact_key && <> · <a className="underline tap" href={`/api/artifacts/${current.artifact_key}`} target="_blank" rel="noreferrer">raw transcript</a></>}</span>
               {reports.length > 1 && (
                 <select className="ml-auto field px-2 py-1 text-xs" value={current.version} onChange={(e) => setVersion(Number(e.target.value))}>
                   {reports.map((r) => <option key={r.version} value={r.version}>v{r.version}</option>)}
                 </select>
               )}
             </div>
-            <div className="prose-report text-sm"><ReactMarkdown remarkPlugins={[remarkGfm]}>{current.markdown}</ReactMarkdown></div>
+            <div className="prose-report text-sm"><ReactMarkdown remarkPlugins={[remarkGfm]} components={{ table: ({ node, ...props }) => <div className="table-wrap"><table {...props} /></div> }}>{current.markdown}</ReactMarkdown></div>
             {current.sources?.length > 0 && (
               <div className="mt-5 pt-4 border-t border-line">
                 <div className="text-xs text-ink-3 mb-2">Sources</div>
-                <ul className="space-y-1 text-xs [overflow-wrap:anywhere]">{current.sources.map((s: any, i: number) => <li key={i}><a className="text-me underline" href={s.url} target="_blank" rel="noreferrer">{s.title || s.url}</a>{s.note && <span className="text-ink-3"> · {s.note}</span>}</li>)}</ul>
+                <ul className="space-y-2 text-xs [overflow-wrap:anywhere]">{current.sources.map((s: any, i: number) => <li key={i}><a className="text-me underline tap" href={s.url} target="_blank" rel="noreferrer">{s.title || s.url}</a>{s.note && <span className="text-ink-3"> · {s.note}</span>}</li>)}</ul>
               </div>
             )}
           </section>

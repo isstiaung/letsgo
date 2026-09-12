@@ -65,7 +65,7 @@ export function Opportunities() {
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm mb-2">
                         <span className="font-medium flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-l2" aria-hidden="true" />{p.subsector_label} × {p.customer_label}</span>
                         <span className="text-xs text-ink-2">{p.matched} matched · you {p.mine_done}/{p.total} · they {p.theirs_done}/{p.total}</span>
-                        {p.unlocked && p.mine_done < p.total && <Link to={`/swipe/${encodeURIComponent(p.deck_id)}`} className="text-xs text-me underline">Swipe the rest</Link>}
+                        {p.unlocked && p.mine_done < p.total && <Link to={`/swipe/${encodeURIComponent(p.deck_id)}`} className="text-xs text-me underline tap">Swipe the rest</Link>}
                         {!p.unlocked && <span className="text-xs text-ink-3">no longer unlocked, a swipe above changed</span>}
                       </div>
                       <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">

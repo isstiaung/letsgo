@@ -7,6 +7,7 @@ import { api } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { DotsLegend } from "@/components/Legend";
+import { AddCardDialog } from "@/components/AddCardDialog";
 
 export function Overview() {
   const me = useMe();
@@ -40,7 +41,7 @@ export function Overview() {
       {gen.isError && <p className="text-sm text-no mb-3" role="alert">{(gen.error as Error).message}</p>}
       <DotsLegend levels />
 
-      <Section title="Industries">{l1 && <DeckCard d={l1} />}</Section>
+      <Section title="Industries" action={<AddCardDialog kind="industry" />}>{l1 && <DeckCard d={l1} />}</Section>
       <Section title="Inside the industries you both liked" empty={l2.length === 0 ? "Nothing yet. Every industry you both say yes to opens a deck here." : undefined}>
         {l2.map((d) => <DeckCard key={d.id} d={d} onGenerate={(id) => gen.mutate(id)} generating={gen.isPending} />)}
       </Section>
@@ -60,10 +61,10 @@ export function Overview() {
     </Page>
   );
 }
-function Section({ title, children, empty }: { title: string; children: React.ReactNode; empty?: string }) {
+function Section({ title, children, empty, action }: { title: string; children: React.ReactNode; empty?: string; action?: React.ReactNode }) {
   return (
     <section className="mb-6">
-      <h2 className="display text-base font-semibold mb-2">{title}</h2>
+      <div className="flex items-center justify-between mb-2"><h2 className="display text-base font-semibold">{title}</h2>{action}</div>
       <div className="space-y-3">{empty ? <p className="text-sm text-ink-3 px-1">{empty}</p> : children}</div>
     </section>
   );

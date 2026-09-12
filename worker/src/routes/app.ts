@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
-import { IdeaInput, IdeaScoreInput, IdeaUpdate, ProfileInput, SwipeInput, CLAUDE_SCORE_DIMENSIONS } from "@letsgo/shared";
+import { IdeaInput, IdeaScoreInput, IdeaUpdate, ProfileInput, SwipeInput, CustomCardInput, CLAUDE_SCORE_DIMENSIONS, CUSTOMER_TYPES } from "@letsgo/shared";
+import { markRead, notify, othersThan } from "../lib/notify";
 import type { Env } from "../env";
 import { makeDb, schema, j, uid, nowIso } from "../db";
 import { DeckLocked, deckCards, gateFor, listDecks, loadStructure, loadSwipes, matchTree, matched, nodeDetail, opportunityCounts, opportunityIndex, pendingJobIndustries } from "../lib/funnel";
@@ -59,7 +60,13 @@ app.post("/swipes", async (c) => {
   // Report whether this swipe completed a mutual match (for the "it's a match" moment).
   const other = c.get("other");
   const sw = await loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[]);
-  return c.json({ ok: true, matched: matched(sw, body.data.node_id, me.id, other?.id) });
+  const isMatch = matched(sw, body.data.node_id, me.id, other?.id);
+  if (isMatch && other) {
+    const n = await db.select({ label: schema.nodes.label, kind: schema.nodes.kind }).from(schema.nodes).where(eq(schema.nodes.id, body.data.node_id)).get();
+    const link = n?.kind === "opportunity" ? "/opportunities" : "/matches";
+    await notify(db, [other.id], { kind: "match", title: `You both said yes to ${n?.label ?? "a card"}`, body: n?.kind === "industry" ? "Its sub-sector deck is open." : n?.kind === "opportunity" ? "Either of you can write an idea on it." : "", link });
+  }
+  return c.json({ ok: true, matched: isMatch });
 });
 app.delete("/swipes/:nodeId", async (c) => {
   const db = makeDb(c.env.DB);
@@ -178,6 +185,7 @@ app.post("/ideas", async (c) => {
   if (!matched(sw, node.id, me.id, other?.id)) return c.json({ error: "both founders must say yes to this card first" }, 409);
   const id = uid();
   await db.insert(schema.ideas).values({ id, node_id: node.id, title: body.data.title, body: body.data.body, author_id: me.id, status: "draft" });
+  await notify(db, await othersThan(db, me.id), { kind: "idea_new", title: `${me.name} wrote an idea: ${body.data.title}`, body: `On ${node.label}.`, link: `/ideas/${id}` });
   return c.json(await ideaView(db, id, me.id));
 });
 app.get("/ideas/:id", async (c) => {
@@ -214,6 +222,10 @@ app.put("/ideas/:id/score", async (c) => {
     .insert(schema.ideaScores)
     .values({ idea_id: c.req.param("id"), user_id: me.id, ...set })
     .onConflictDoUpdate({ target: [schema.ideaScores.idea_id, schema.ideaScores.user_id], set });
+  if (body.data.discretionary != null) {
+    const idea = await db.select({ title: schema.ideas.title }).from(schema.ideas).where(eq(schema.ideas.id, c.req.param("id"))).get();
+    await notify(db, await othersThan(db, me.id), { kind: "scored", title: `${me.name} scored ${idea?.title ?? "an idea"}`, body: "Their numbers show once you've given a discretionary score.", link: `/ideas/${c.req.param("id")}` });
+  }
   return c.json(await ideaView(db, c.req.param("id"), me.id));
 });
 app.delete("/ideas/:id", async (c) => {
@@ -265,6 +277,63 @@ app.get("/shortlist", async (c) => {
       };
     }),
   );
+});
+
+/* ---------- custom cards ---------- */
+const slugify = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "card";
+
+/** Either founder can add an industry or a sub-sector. It appears in the other founder's deck like any seeded card. */
+app.post("/nodes", async (c) => {
+  const body = CustomCardInput.safeParse(await c.req.json());
+  if (!body.success) return c.json({ error: body.error.flatten() }, 400);
+  const db = makeDb(c.env.DB);
+  const me = c.get("user");
+  const d = body.data;
+  const meta = JSON.stringify({ examples: d.examples ?? [], tailwinds: d.tailwinds ?? [], tags: ["custom"] });
+  if (d.kind === "industry") {
+    const slug = `custom-${slugify(d.label)}`;
+    const id = `ind:${slug}`;
+    if (await db.select({ id: schema.nodes.id }).from(schema.nodes).where(eq(schema.nodes.id, id)).get()) return c.json({ error: "an industry with that name already exists" }, 409);
+    const writes: any[] = [db.insert(schema.nodes).values({ id, level: 1, kind: "industry", parent_id: null, industry_id: id, label: d.label, description: d.description, meta, sort: 1000, created_by: me.id })];
+    let i = 100;
+    for (const ct of CUSTOMER_TYPES) {
+      writes.push(db.insert(schema.nodes).values({ id: `cust:${slug}/${ct.id}`, level: 2, kind: "customer", parent_id: id, industry_id: id, label: ct.label, description: `${ct.label} buyers in ${d.label}.`, meta: JSON.stringify({ customer_type: ct.id }), sort: i++, created_by: me.id }));
+    }
+    await db.batch(writes as [any, ...any[]]);
+    await notify(db, await othersThan(db, me.id), { kind: "card_added", title: `${me.name} added an industry: ${d.label}`, body: "It's in your Industries deck now.", link: "/swipe/l1" });
+    return c.json({ ok: true, id });
+  }
+  const ind = await db.select().from(schema.nodes).where(and(eq(schema.nodes.id, d.industry_id ?? ""), eq(schema.nodes.kind, "industry"))).get();
+  if (!ind) return c.json({ error: "no such industry" }, 404);
+  const id = `sub:${ind.id.replace(/^ind:/, "")}/custom-${slugify(d.label)}`;
+  if (await db.select({ id: schema.nodes.id }).from(schema.nodes).where(eq(schema.nodes.id, id)).get()) return c.json({ error: "a sub-sector with that name already exists here" }, 409);
+  await db.insert(schema.nodes).values({ id, level: 2, kind: "subsector", parent_id: ind.id, industry_id: ind.id, label: d.label, description: d.description, meta, sort: 99, created_by: me.id });
+  await notify(db, await othersThan(db, me.id), { kind: "card_added", title: `${me.name} added a sub-sector to ${ind.label}: ${d.label}`, body: "It's in that industry's deck now.", link: `/swipe/${encodeURIComponent(`l2:${ind.id}`)}` });
+  return c.json({ ok: true, id });
+});
+
+/* ---------- activity ---------- */
+app.get("/notifications", async (c) => {
+  const db = makeDb(c.env.DB);
+  const me = c.get("user");
+  const rows = await db.select().from(schema.notifications).where(eq(schema.notifications.user_id, me.id)).orderBy(desc(schema.notifications.created_at)).limit(100);
+  return c.json({ items: rows, unread: rows.filter((r) => !r.read_at).length });
+});
+app.get("/notifications/unread", async (c) => {
+  const db = makeDb(c.env.DB);
+  const r = await db.select({ n: sql<number>`count(*)` }).from(schema.notifications).where(and(eq(schema.notifications.user_id, c.get("user").id), sql`${schema.notifications.read_at} IS NULL`)).get();
+  return c.json({ unread: Number(r?.n ?? 0) });
+});
+app.post("/notifications/read", async (c) => {
+  const db = makeDb(c.env.DB);
+  const body = await c.req.json().catch(() => ({}));
+  const me = c.get("user");
+  if (body.all) await markRead(db, me.id, "all");
+  else if (Array.isArray(body.ids)) {
+    const mine = await db.select({ id: schema.notifications.id }).from(schema.notifications).where(and(eq(schema.notifications.user_id, me.id), inArray(schema.notifications.id, body.ids.map(String))));
+    await markRead(db, me.id, mine.map((r) => r.id));
+  }
+  return c.json({ ok: true });
 });
 
 app.get("/health", async (c) => {

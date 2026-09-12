@@ -2,7 +2,7 @@
 title: Troubleshooting
 description: Things that look wrong, in the order they usually turn out to be.
 audience: [founder, laptop-owner]
-order: 9
+order: 10
 ---
 # Troubleshooting
 
