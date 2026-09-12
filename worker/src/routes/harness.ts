@@ -228,6 +228,7 @@ harness.post("/ideas/:id/report", async (c) => {
     markdown: body.data.markdown,
     scores: JSON.stringify(body.data.scores),
     sources: JSON.stringify(body.data.sources),
+    verdict: body.data.verdict ?? null,
     model: body.data.model,
     run_id: body.data.run_id ?? null,
     artifact_key: body.data.artifact_key ?? null,

@@ -254,3 +254,87 @@ export async function matchTree(db: Db, me: U, other: U | null): Promise<{ tree:
     .map(toMatch);
   return { tree, disagreements };
 }
+
+
+/** Level 3 home: every generated opportunity card, grouped industry → path, with both founders' swipes. */
+export async function opportunityIndex(db: Db, me: U, other: U | null) {
+  const [structure, sw, pending, opp, ic] = await Promise.all([
+    loadStructure(db),
+    loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[]),
+    pendingJobIndustries(db),
+    db.select().from(schema.nodes).where(and(eq(schema.nodes.kind, "opportunity"), eq(schema.nodes.hidden, 0))).orderBy(schema.nodes.sort),
+    db.select({ node_id: schema.ideas.node_id, n: sql<number>`count(*)` }).from(schema.ideas).groupBy(schema.ideas.node_id),
+  ]);
+  const byId = new Map(structure.map((n) => [n.id, n]));
+  const ideaCounts = new Map(ic.map((r) => [r.node_id, Number(r.n)]));
+  const swipeOf = (nodeId: string, uid?: string) => (uid ? sw.get(nodeId)?.get(uid) : undefined);
+  const cardsByPath = new Map<string, NodeRow[]>();
+  for (const r of opp) {
+    const n = rowToNode(r);
+    if (!cardsByPath.has(n.parent_id!)) cardsByPath.set(n.parent_id!, []);
+    cardsByPath.get(n.parent_id!)!.push(n);
+  }
+  const industries = structure
+    .filter((n) => n.kind === "industry")
+    .map((ind) => {
+      const paths = structure
+        .filter((p) => p.kind === "path" && p.industry_id === ind.id && cardsByPath.has(p.id))
+        .map((p) => {
+          const sub = byId.get(p.parent_id!);
+          const custId = custNodeId(p.industry_id, p.meta.customer_type);
+          const unlocked = !!sub && matched(sw, sub.id, me.id, other?.id) && matched(sw, custId, me.id, other?.id);
+          const cards = (cardsByPath.get(p.id) ?? []).map((c) => ({
+            ...c,
+            mine: swipeOf(c.id, me.id)?.direction ?? null,
+            theirs: swipeOf(c.id, other?.id)?.direction ?? null,
+            mine_note: swipeOf(c.id, me.id)?.note ?? null,
+            theirs_note: swipeOf(c.id, other?.id)?.note ?? null,
+            matched: matched(sw, c.id, me.id, other?.id),
+            idea_count: ideaCounts.get(c.id) ?? 0,
+          }));
+          return {
+            id: p.id,
+            deck_id: `l3:${p.id}`,
+            subsector_id: sub?.id ?? null,
+            subsector_label: sub?.label ?? "",
+            customer_type: String(p.meta.customer_type ?? ""),
+            customer_label: CUSTOMER_TYPE_LABEL[String(p.meta.customer_type)] ?? String(p.meta.customer_type ?? ""),
+            unlocked,
+            total: cards.length,
+            mine_done: cards.filter((c) => c.mine).length,
+            theirs_done: cards.filter((c) => c.theirs).length,
+            matched: cards.filter((c) => c.matched).length,
+            cards,
+          };
+        });
+      return { id: ind.id, label: ind.label, pending_job: pending.has(ind.id), paths };
+    })
+    .filter((i) => i.paths.length > 0 || i.pending_job);
+  return { industries };
+}
+
+/** One card with its ancestry, both founders' swipes, and the ideas on it. */
+export async function nodeDetail(db: Db, nodeId: string, me: U, other: U | null) {
+  const row = await db.select().from(schema.nodes).where(eq(schema.nodes.id, nodeId)).get();
+  if (!row) return null;
+  const node = rowToNode(row);
+  const [structure, sw] = await Promise.all([loadStructure(db), loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[])]);
+  const byId = new Map(structure.map((n) => [n.id, n]));
+  const path: { id: string; kind: string; label: string }[] = [];
+  let cur = node.parent_id ? byId.get(node.parent_id) : undefined;
+  while (cur) {
+    path.unshift({ id: cur.id, kind: cur.kind, label: cur.kind === "path" ? (CUSTOMER_TYPE_LABEL[String(cur.meta.customer_type)] ?? cur.label) : cur.label });
+    cur = cur.parent_id ? byId.get(cur.parent_id) : undefined;
+  }
+  const ideas = node.kind === "opportunity"
+    ? await db.select({ id: schema.ideas.id, title: schema.ideas.title, status: schema.ideas.status, author_id: schema.ideas.author_id }).from(schema.ideas).where(eq(schema.ideas.node_id, nodeId))
+    : [];
+  return {
+    ...node,
+    path,
+    mine: sw.get(node.id)?.get(me.id) ?? null,
+    theirs: other ? (sw.get(node.id)?.get(other.id) ?? null) : null,
+    matched: matched(sw, node.id, me.id, other?.id),
+    ideas,
+  };
+}

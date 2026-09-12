@@ -3,7 +3,7 @@ import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { IdeaInput, IdeaScoreInput, IdeaUpdate, ProfileInput, SwipeInput, CLAUDE_SCORE_DIMENSIONS } from "@letsgo/shared";
 import type { Env } from "../env";
 import { makeDb, schema, j, uid, nowIso } from "../db";
-import { DeckLocked, deckCards, gateFor, listDecks, loadStructure, loadSwipes, matchTree, matched, opportunityCounts, pendingJobIndustries } from "../lib/funnel";
+import { DeckLocked, deckCards, gateFor, listDecks, loadStructure, loadSwipes, matchTree, matched, nodeDetail, opportunityCounts, opportunityIndex, pendingJobIndustries } from "../lib/funnel";
 
 type Vars = { user: { id: string; email: string; name: string }; other: { id: string; email: string; name: string } | null };
 export const app = new Hono<{ Bindings: Env; Variables: Vars }>();
@@ -68,6 +68,11 @@ app.delete("/swipes/:nodeId", async (c) => {
 });
 
 app.get("/matches", async (c) => c.json(await matchTree(makeDb(c.env.DB), c.get("user"), c.get("other"))));
+app.get("/opportunities", async (c) => c.json(await opportunityIndex(makeDb(c.env.DB), c.get("user"), c.get("other"))));
+app.get("/nodes/:id", async (c) => {
+  const d = await nodeDetail(makeDb(c.env.DB), c.req.param("id"), c.get("user"), c.get("other"));
+  return d ? c.json(d) : c.json({ error: "not found" }, 404);
+});
 
 /** Press the button: queue a generate_deck job for an industry whose L2 both have finished. */
 app.post("/industries/:id/generate", async (c) => {
@@ -101,10 +106,11 @@ function blind<T extends { user_id: string; discretionary: number | null; excite
 async function ideaView(db: ReturnType<typeof makeDb>, id: string, meId: string) {
   const idea = await db.select().from(schema.ideas).where(eq(schema.ideas.id, id)).get();
   if (!idea) return null;
-  const [node, reps, scores] = await Promise.all([
+  const [node, reps, scores, author] = await Promise.all([
     db.select().from(schema.nodes).where(eq(schema.nodes.id, idea.node_id)).get(),
     db.select().from(schema.reports).where(eq(schema.reports.idea_id, id)).orderBy(desc(schema.reports.version)),
     db.select().from(schema.ideaScores).where(eq(schema.ideaScores.idea_id, id)),
+    db.select({ name: schema.users.name }).from(schema.users).where(eq(schema.users.id, idea.author_id)).get(),
   ]);
   // breadcrumbs
   const path: { id: string; kind: string; label: string }[] = [];
@@ -117,6 +123,7 @@ async function ideaView(db: ReturnType<typeof makeDb>, id: string, meId: string)
   }
   return {
     ...idea,
+    author_name: author?.name ?? "",
     node: node ? { id: node.id, label: node.label, description: node.description, meta: j(node.meta, {}), kind: node.kind } : null,
     path,
     reports: reps.map((r) => ({ ...r, scores: j(r.scores, {}), sources: j(r.sources, []) })),
@@ -131,9 +138,32 @@ app.get("/ideas", async (c) => {
     ? await db.select().from(schema.ideas).where(eq(schema.ideas.node_id, nodeId)).orderBy(desc(schema.ideas.updated_at))
     : await db.select().from(schema.ideas).orderBy(desc(schema.ideas.updated_at));
   const nodeIds = [...new Set(rows.map((r) => r.node_id))];
-  const nodes = nodeIds.length ? await db.select().from(schema.nodes).where(inArray(schema.nodes.id, nodeIds)) : [];
+  const [nodes, users, reps] = await Promise.all([
+    nodeIds.length ? db.select().from(schema.nodes).where(inArray(schema.nodes.id, nodeIds)) : [],
+    db.select().from(schema.users),
+    rows.length ? db.select().from(schema.reports).where(inArray(schema.reports.idea_id, rows.map((r) => r.id))).orderBy(desc(schema.reports.version)) : [],
+  ]);
+  const indIds = [...new Set(nodes.map((n) => n.industry_id).filter(Boolean))] as string[];
+  const inds = indIds.length ? await db.select({ id: schema.nodes.id, label: schema.nodes.label }).from(schema.nodes).where(inArray(schema.nodes.id, indIds)) : [];
+  const imap = new Map(inds.map((i) => [i.id, i.label]));
   const nmap = new Map(nodes.map((n) => [n.id, n]));
-  return c.json(rows.map((r) => ({ ...r, node_label: nmap.get(r.node_id)?.label ?? "", industry_id: nmap.get(r.node_id)?.industry_id ?? null })));
+  const umap = new Map(users.map((u) => [u.id, u.name]));
+  const latest = new Map<string, (typeof reps)[number]>();
+  for (const r of reps) if (!latest.has(r.idea_id)) latest.set(r.idea_id, r);
+  return c.json(
+    rows.map((r) => {
+      const rep = latest.get(r.id);
+      const sc = rep ? j<Record<string, { score: number }>>(rep.scores, {}) : {};
+      return {
+        ...r,
+        author_name: umap.get(r.author_id) ?? "",
+        node_label: nmap.get(r.node_id)?.label ?? "",
+        industry_id: nmap.get(r.node_id)?.industry_id ?? null,
+        industry_label: imap.get(nmap.get(r.node_id)?.industry_id ?? "") ?? "",
+        latest_report: rep ? { version: rep.version, verdict: rep.verdict, created_at: rep.created_at, scores: Object.fromEntries(Object.entries(sc).map(([k, v]) => [k, v?.score ?? null])) } : null,
+      };
+    }),
+  );
 });
 app.post("/ideas", async (c) => {
   const body = IdeaInput.safeParse(await c.req.json());
@@ -224,6 +254,7 @@ app.get("/shortlist", async (c) => {
         node_label: nmap.get(i.node_id)?.label ?? "",
         industry_id: nmap.get(i.node_id)?.industry_id ?? null,
         version: r?.version ?? 0,
+        verdict: r?.verdict ?? null,
         claude: sc,
         claude_avg: vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null,
         mine: human.find((s) => s.user_id === me.id) ?? null,

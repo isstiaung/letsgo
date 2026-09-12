@@ -7,6 +7,11 @@ import { Page } from "@/components/Layout";
 import { FounderDots } from "@/components/FounderDots";
 import { useMatches, useMe } from "@/lib/hooks";
 import { NewIdeaDialog } from "@/pages/Ideas";
+import { DotsLegend } from "@/components/Legend";
+import { useCardDetail } from "@/components/CardDetail";
+import { createContext, useContext } from "react";
+
+const DetailCtx = createContext<(id: string) => void>(() => {});
 
 export function Matches() {
   const q = useMatches();
@@ -14,8 +19,11 @@ export function Matches() {
   const [tab, setTab] = useState<"matches" | "disagreements">("matches");
   const tree = q.data?.tree ?? [];
   const dis = q.data?.disagreements ?? [];
+  const detail = useCardDetail();
   return (
-    <Page title="Matches" subtitle="Everything you both said yes to, top to bottom." wide>
+    <DetailCtx.Provider value={detail.open}>
+    <Page title="Matches" subtitle="Everything you both said yes to, top to bottom. Tap any card for its full text and both your notes." wide>
+      <DotsLegend levels />
       <div className="flex gap-2 mb-4">
         <button className="chip" data-on={tab === "matches"} aria-pressed={tab === "matches"} onClick={() => setTab("matches")}>Matches</button>
         <button className="chip" data-on={tab === "disagreements"} aria-pressed={tab === "disagreements"} onClick={() => setTab("disagreements")}>Disagreements {dis.length > 0 && `· ${dis.length}`}</button>
@@ -27,7 +35,7 @@ export function Matches() {
           <div className="space-y-2">
             <p className="text-xs text-ink-3 mb-2">One of you said yes, the other no. Worth a conversation.</p>
             {dis.map((n) => (
-              <div key={n.id} className="surface p-3 flex items-start gap-3">
+              <button key={n.id} onClick={() => detail.open(n.id)} className="surface p-3 flex items-start gap-3 w-full text-left hover:border-ink-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me">
                 <FounderDots mine={n.mine} theirs={n.theirs} className="mt-1.5" />
                 <div className="min-w-0">
                   <div className="font-medium">{n.label}</div>
@@ -39,12 +47,14 @@ export function Matches() {
                     </div>
                   )}
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         )
       )}
+      {detail.dialog}
     </Page>
+    </DetailCtx.Provider>
   );
 }
 
@@ -56,7 +66,7 @@ function IndustryBlock({ n }: { n: MatchNode }) {
     <div className="surface p-4">
       <button className="flex items-center gap-2 w-full text-left" onClick={() => setOpen((v) => !v)}>
         {open ? <ChevronDown size={16} className="text-ink-3" /> : <ChevronRight size={16} className="text-ink-3" />}
-        <span className="h-2.5 w-2.5 rounded-full bg-l1" />
+        <span className="h-2.5 w-2.5 rounded-full bg-l1" aria-hidden="true" />
         <span className="display text-lg font-semibold">{n.label}</span>
         <FounderDots mine={n.mine} theirs={n.theirs} className="ml-auto" />
       </button>
@@ -107,15 +117,16 @@ function SubsectorRow({ s }: { s: MatchNode }) {
 }
 
 function OpportunityRow({ o }: { o: MatchNode }) {
+  const open = useContext(DetailCtx);
   return (
     <div className="rounded-lg bg-card border border-line px-3 py-2">
-      <div className="flex items-start gap-2">
-        <span className="h-2 w-2 rounded-full bg-l3 shrink-0 mt-1.5" />
+      <button onClick={() => open(o.id)} className="flex items-start gap-2 w-full text-left rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me" aria-label={`${o.label}. Open details`}>
+        <span className="h-2 w-2 rounded-full bg-l3 shrink-0 mt-1.5" aria-hidden="true" />
         <div className="min-w-0 flex-1">
           <div className="text-sm font-medium leading-snug">{o.label}</div>
           <div className="text-xs text-ink-3 line-clamp-2">{String(o.meta.who ?? "")}</div>
         </div>
-      </div>
+      </button>
       <div className="flex items-center gap-2 mt-2 pl-4">
         <FounderDots mine={o.mine} theirs={o.theirs} />
         {(o.mine_note || o.theirs_note) && <span className="text-[11px] text-ink-3 truncate">{[o.mine_note, o.theirs_note].filter(Boolean).join(" · ")}</span>}

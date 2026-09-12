@@ -1,0 +1,58 @@
+---
+title: Getting started
+description: Signing in, what the five tabs are, and how to read the dots.
+audience: [founder]
+order: 1
+---
+# Getting started
+
+## Signing in
+
+1. Open `https://letsgo.example.com` on your phone. Add it to your home screen; it behaves like an app.
+2. The Cloudflare Access page asks for an email. Enter the address that was allowed for you. Only two addresses work.
+3. Enter the six-digit code from the email. You stay signed in for a month.
+
+There is no password and no account to create. If the page shows "That account does not have access", the address you typed is not one of the two allowed ones.
+
+## What you see
+
+The app mirrors the funnel, top to bottom. The five tabs at the bottom (left sidebar on desktop) are the five stages:
+
+| Tab | What it is |
+|---|---|
+| **Swipe** | Home. Every deck you can swipe, with both founders' progress, and the button that generates opportunity decks. |
+| **Matches** | Everything you both said yes to, as a tree from industry down to opportunity card. Also the Disagreements list. |
+| **Opportunities** | Every generated problem card, grouped by industry and path, with filters. The home of level 3. |
+| **Ideas** | Every idea either of you wrote, with its report's scores and verdict inline. |
+| **Shortlist** | Every analysed idea, ranked. |
+
+Three more pages live behind the round avatar button at the top right on a phone, or at the bottom of the sidebar on desktop: **Profile**, **How it works** (these pages), and **Harness** (the status of the hourly job).
+
+## The dots
+
+Two dots appear next to almost everything. Blue is you. Amber is your cofounder. The legend at the top of each page spells it out:
+
+- filled dot: said yes
+- filled dot with a ring: said super yes
+- hollow faded dot: said no
+- empty outline: not swiped yet
+
+When both dots are filled, it's a match and the next level opens for that branch.
+
+## Who can do what
+
+Both founders have identical permissions. The only per-person rules, enforced by the server, are:
+
+| Action | Rule |
+|---|---|
+| Edit a founder profile | Your own only. The other one is read-only. |
+| Swipe, score | Recorded under your identity, taken from your sign-in, never from what the page sends. |
+| Write or edit an idea | Either founder, any idea. |
+| Delete an idea | Its author only. |
+| See the other founder's swipe on a card | Only after you've swiped it yourself. |
+| See the other founder's scores on an idea | Only after you've scored it yourself. |
+| Press "Generate decks" | Either founder, once both have finished that industry's deck. |
+
+## First thing to do
+
+Fill in your profile. See [Founder profile](./founder-profile.md). The Swipe tab shows a reminder until you do.

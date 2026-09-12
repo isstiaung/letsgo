@@ -97,6 +97,7 @@ export const reports = sqliteTable(
     markdown: text("markdown").notNull(),
     scores: text("scores").notNull().default("{}"),
     sources: text("sources").notNull().default("[]"),
+    verdict: text("verdict"),
     model: text("model").notNull(),
     run_id: text("run_id"),
     artifact_key: text("artifact_key"),

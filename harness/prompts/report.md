@@ -46,6 +46,8 @@ Then produce the scorecard. Every dimension is 1–5 with a one-paragraph commen
 - founder_fit: grounded in the profiles and swipe notes.
 - risk_level: 5 = low risk. The comment must name the dominant risk type: regulatory, technical, distribution, platform dependence, or capital.
 
+Also produce `verdict`: one sentence, under 200 characters, your bottom line on whether the founders should spend the next two weeks validating this. It is shown in lists next to the title, so make it specific ("Worth two weeks: the pain is real and the wedge is cheap to test, but confirm TPA portal access first"), not a summary.
+
 Do NOT produce a discretionary score or an excitement score. Those belong to the founders.
 
 Tone: direct, specific, no filler, no hedging beyond what the evidence requires. Numbers over adjectives. If a previous version of this report is supplied, update it rather than starting over, and note what changed at the top of section 1.

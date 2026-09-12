@@ -6,6 +6,7 @@ import { useDecks, useIdeas, useInvalidate, useMe } from "@/lib/hooks";
 import { api } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { DotsLegend } from "@/components/Legend";
 
 export function Overview() {
   const me = useMe();
@@ -36,7 +37,8 @@ export function Overview() {
           <div className="text-sm opacity-80 mt-1">{next.total - next.mine_done} cards left for you</div>
         </Link>
       )}
-      {gen.isError && <p className="text-sm text-no mb-3">{(gen.error as Error).message}</p>}
+      {gen.isError && <p className="text-sm text-no mb-3" role="alert">{(gen.error as Error).message}</p>}
+      <DotsLegend levels />
 
       <Section title="Industries">{l1 && <DeckCard d={l1} />}</Section>
       <Section title="Inside the industries you both liked" empty={l2.length === 0 ? "Nothing yet. Every industry you both say yes to opens a deck here." : undefined}>
@@ -54,6 +56,7 @@ export function Overview() {
           <Link to="/ideas" className="ml-auto text-me text-sm">All ideas</Link>
         </div>
       </Section>
+      <p className="text-xs text-ink-3">New here? <Link to="/help" className="text-me underline">How it works</Link> walks through every step.</p>
     </Page>
   );
 }

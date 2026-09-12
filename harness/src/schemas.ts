@@ -44,9 +44,10 @@ const score = { type: "object", additionalProperties: false, required: ["score",
 export const reportSchema = {
   type: "object",
   additionalProperties: false,
-  required: ["markdown", "scores", "sources"],
+  required: ["markdown", "scores", "sources", "verdict"],
   properties: {
     markdown: { type: "string", description: "The full report in markdown with the 11 numbered sections." },
+    verdict: { type: "string", description: "One sentence, under 200 characters: the analyst's bottom line on whether to validate this idea next." },
     scores: {
       type: "object",
       additionalProperties: false,

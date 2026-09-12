@@ -11,7 +11,8 @@ import { Input, Textarea } from "@/components/ui/input";
 import { useIdea, useInvalidate, useMe } from "@/lib/hooks";
 import { api } from "@/lib/api";
 import { cn, fmtDate } from "@/lib/utils";
-import { statusTone } from "./Ideas";
+import { statusHelp, statusTone } from "./Ideas";
+import { useCardDetail } from "@/components/CardDetail";
 
 export function Idea() {
   const { id = "" } = useParams();
@@ -19,6 +20,7 @@ export function Idea() {
   const me = useMe();
   const inv = useInvalidate();
   const nav = useNavigate();
+  const detail = useCardDetail();
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [editing, setEditing] = useState(false);
@@ -42,12 +44,13 @@ export function Idea() {
       <Link to="/ideas" className="inline-flex items-center gap-1 text-sm text-ink-3 hover:text-ink mb-3"><ArrowLeft size={16} /> Ideas</Link>
       <div className="text-xs text-ink-3 mb-1">
         {idea.path.map((p: any, i: number) => <span key={p.id}>{i > 0 && " › "}{p.kind === "path" ? CUSTOMER_TYPE_LABEL[p.label] ?? p.label : p.label}</span>)}
-        {idea.node && <> › {idea.node.label}</>}
+        {idea.node && <> › <button className="text-me underline" onClick={() => detail.open(idea.node.id)}>{idea.node.label}</button></>}
       </div>
       <div className="flex items-start gap-3 mb-4">
         {editing ? <Input value={title} onChange={(e) => setTitle(e.target.value)} className="text-xl font-semibold display" /> : <h1 className="display text-2xl md:text-3xl font-semibold leading-tight flex-1">{idea.title}</h1>}
-        <Badge tone={statusTone[idea.status]} className="mt-2 shrink-0">{idea.status}</Badge>
+        <Badge tone={statusTone[idea.status]} className="mt-2 shrink-0" title={statusHelp[idea.status]}>{idea.status}</Badge>
       </div>
+      <p className="text-xs text-ink-3 -mt-2 mb-4 flex items-center gap-1.5"><span className={cn("h-2 w-2 rounded-full", idea.author_id === me.data?.me.id ? "bg-me" : "bg-them")} aria-hidden="true" />Written by {idea.author_name} · {statusHelp[idea.status]}</p>
 
       <section className="surface p-4 mb-4">
         {editing ? (
@@ -81,8 +84,9 @@ export function Idea() {
         <>
           <Scorecard idea={idea} report={current} />
           <section className="surface p-4 md:p-6 mb-4">
+            {current.verdict && <p className="display text-lg font-medium leading-snug mb-3">{current.verdict}</p>}
             <div className="flex items-center gap-2 mb-3 text-xs text-ink-3">
-              <span>Report v{current.version} · {current.model} · {fmtDate(current.created_at)}</span>
+              <span>Report v{current.version} · {current.model} · {fmtDate(current.created_at)}{current.artifact_key && <> · <a className="underline" href={`/api/artifacts/${current.artifact_key}`} target="_blank" rel="noreferrer">raw transcript</a></>}</span>
               {reports.length > 1 && (
                 <select className="ml-auto field px-2 py-1 text-xs" value={current.version} onChange={(e) => setVersion(Number(e.target.value))}>
                   {reports.map((r) => <option key={r.version} value={r.version}>v{r.version}</option>)}
@@ -100,6 +104,7 @@ export function Idea() {
         </>
       )}
       {reports.length === 0 && idea.status === "analysed" && <p className="text-sm text-ink-3">Analysed but no report stored. Re-analyse.</p>}
+      {detail.dialog}
     </div>
   );
 }

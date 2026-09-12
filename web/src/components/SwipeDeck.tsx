@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useTransform, type PanInfo } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform, type PanInfo } from "framer-motion";
 import { Check, X, Star, MessageSquarePlus, Undo2 } from "lucide-react";
 import type { CardView, SwipeDirection } from "@letsgo/shared";
 import { CUSTOMER_TYPE_LABEL } from "@letsgo/shared";
@@ -61,6 +61,7 @@ const SWIPE_X = 110, SWIPE_Y = 120;
 const exitFor = (d: SwipeDirection | null) => (d === "yes" ? { x: 600, rotate: 15, opacity: 0 } : d === "no" ? { x: -600, rotate: -15, opacity: 0 } : d === "super" ? { y: -700, opacity: 0 } : { opacity: 0 });
 
 function TopCard({ card, onSwipe }: { card: CardView; onSwipe: (d: SwipeDirection) => void }) {
+  const reduce = useReducedMotion();
   const x = useMotionValue(0), y = useMotionValue(0);
   const rotate = useTransform(x, [-250, 250], [-12, 12]);
   const yesO = useTransform(x, [30, SWIPE_X], [0, 1]);
@@ -85,7 +86,7 @@ function TopCard({ card, onSwipe }: { card: CardView; onSwipe: (d: SwipeDirectio
       initial={{ scale: 0.96, opacity: 0.6 }}
       animate={{ scale: 1, opacity: 1 }}
       exit={exitFor as any}
-      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+      transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 30 }}
       whileTap={{ scale: 1.01 }}
     >
       <motion.div style={{ opacity: yesO }} className="absolute top-5 left-5 rotate-[-12deg] rounded-lg border-4 border-yes px-3 py-1 text-yes display text-2xl font-bold">YES</motion.div>
@@ -130,7 +131,7 @@ export function SwipeDeck({ cards, total, onSwipe, onUndo, canUndo }: {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between text-xs text-ink-2">
+      <div className="flex items-center justify-between text-xs text-ink-2" role="status" aria-live="polite">
         <span>{done} of {total}</span>
         <div className="h-1.5 flex-1 mx-3 rounded-full bg-line overflow-hidden"><div className="h-full bg-ink transition-all" style={{ width: `${total ? (done / total) * 100 : 0}%` }} /></div>
         <span>{cards.length} left</span>

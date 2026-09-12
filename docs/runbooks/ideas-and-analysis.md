@@ -1,0 +1,63 @@
+---
+title: Ideas and analysis
+description: Writing an idea on a matched card, sending it for analysis, and reading the report.
+audience: [founder, laptop-owner]
+order: 6
+---
+# Ideas and analysis
+
+## Preconditions
+
+An opportunity card with both dots filled. Ideas cannot be written anywhere else; the **+ Idea** button only appears on matched cards, and the server refuses ideas on anything else ("both founders must say yes to this card first").
+
+## Writing an idea
+
+1. Find the card on **Matches** or **Opportunities** and press **+ Idea**, or open the card's detail view and press **+ Idea** there.
+2. Fill in **Title** and **The idea**. The analysis works only from this text plus the card and your profiles, so say what you'd build, for whom, why they'd pay, and how you'd reach them.
+3. Press **Save draft**.
+
+Saving makes a **draft**. Nothing is analysed until you press Analyse. Either founder can edit any idea afterwards with **Edit** on the idea page; only the author sees the delete button.
+
+## Sending it for analysis
+
+On the idea page press **Analyse**. The status goes to **queued** with "Queued for the next hourly run." The harness on the laptop claims it within the hour, the status shows **analysing** ("Being analysed now."), and about eight minutes later the report appears and the status becomes **analysed**.
+
+An idea with an empty body can't be analysed ("write the idea before analysing").
+
+## Status meanings
+
+| Status | Means |
+|---|---|
+| draft | Written, not yet sent. |
+| queued | Waiting for the next hourly run. |
+| analysing | Being written now. Usually under 10 minutes. |
+| analysed | Report ready. |
+| failed | The run hit an error; the message is on the idea page and the Harness page. Press **Re-analyse** to retry. |
+
+The **Ideas** tab filters on these, and shows each analysed idea's seven scores and one-line verdict inline so you can skim without opening.
+
+## Reading the report
+
+Every report has the same eleven sections in the same order: the idea restated, customer and pain, market, competitors, business model, go-to-market wedge, risks and kill criteria, founder fit, relation to sibling ideas, next validation step, sources. Above it is the one-line verdict and the **Scorecard**. Tap a score row to read the paragraph that justifies it.
+
+"raw transcript" next to the version line opens the full Claude session that produced the report, including every page it fetched. It's large.
+
+## Versions and re-analysis
+
+- **Re-analyse** on an analysed or failed idea queues a new version. The previous report is kept; a version picker appears when there are two or more.
+- Editing the text does not re-analyse automatically. Press **Re-analyse** after editing if you want the report to reflect it.
+- The new version is told about the old one and asked to update it, noting what changed at the top of section 1.
+
+## Sibling ideas
+
+Ideas on the same card are siblings. A report is given the siblings' latest reports (first part of each) and must say how this idea differs and whether they should merge. Ideas on other cards in the same path are mentioned by title only.
+
+## Deleting
+
+The trash icon on the idea page, author only, after a confirmation "Delete this idea and its reports?". It removes the idea, every report version, and both founders' scores. This cannot be undone.
+
+## What does not exist
+
+- No comments or chat on an idea. Use the score comment box; the other founder sees it once they've scored.
+- No attachments or links stored with the idea beyond what's in the text.
+- No notification when a report lands. Check the Ideas tab.

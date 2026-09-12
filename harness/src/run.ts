@@ -177,7 +177,7 @@ async function ideaJobs(runId: string) {
       for (let attempt = 1; attempt <= 2 && !submit; attempt++) {
         const r = await runClaude({ prompt: attempt === 1 ? user : `${user}\n\nYour previous output was invalid: ${lastErr}. Output valid JSON matching the schema.`, system: prompt("report"), schema: reportSchema, label: `report-${idea.id.slice(0, 8)}` });
         const s: any = r.structured ?? {};
-        const parsed = ReportSubmit.safeParse({ markdown: s.markdown, scores: s.scores, sources: s.sources ?? [], model: cfg.model, run_id: runId });
+        const parsed = ReportSubmit.safeParse({ markdown: s.markdown, scores: s.scores, sources: s.sources ?? [], verdict: s.verdict ?? null, model: cfg.model, run_id: runId });
         if (parsed.success) {
           submit = parsed.data;
           const key = `runs/${runId}/report-${idea.id}.json`;

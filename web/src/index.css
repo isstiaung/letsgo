@@ -6,7 +6,7 @@
 
   --color-ink: #14151F;
   --color-ink-2: #4A4C5C;
-  --color-ink-3: #8B8D9C;
+  --color-ink-3: #6B6E7E;
   --color-paper: #EEF0F4;
   --color-card: #FFFFFF;
   --color-line: #D9DCE4;
@@ -24,7 +24,7 @@
   :root {
     --color-ink: #F2F2F5;
     --color-ink-2: #B9BBC7;
-    --color-ink-3: #7C7E8C;
+    --color-ink-3: #8F92A3;
     --color-paper: #14151F;
     --color-card: #1E1F2B;
     --color-line: #31334A;
@@ -39,6 +39,7 @@ h1, h2, h3, .display { font-family: var(--font-display); letter-spacing: -0.01em
 .no-scrollbar { scrollbar-width: none; }
 .prose-report h1, .prose-report h2, .prose-report h3 { font-family: var(--font-display); margin-top: 1.5em; margin-bottom: 0.5em; line-height: 1.2; }
 .prose-report h2 { font-size: 1.15rem; font-weight: 600; }
+.prose-report > :first-child { margin-top: 0; }
 .prose-report h3 { font-size: 1rem; font-weight: 600; }
 .prose-report p, .prose-report li { line-height: 1.6; margin-bottom: 0.6em; max-width: 68ch; }
 .prose-report ul { padding-left: 1.2em; list-style: disc; }
@@ -81,3 +82,6 @@ h1, h2, h3, .display { font-family: var(--font-display); letter-spacing: -0.01em
 .card-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 1.25rem;
   -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 1.5rem), transparent 100%); mask-image: linear-gradient(to bottom, black calc(100% - 1.5rem), transparent 100%); }
 .card-scroll::-webkit-scrollbar { display: none; }
+
+.skip-link { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--color-ink); color: var(--color-paper); padding: 0.5rem 0.75rem; border-radius: 0 0 0.5rem 0; }
+.skip-link:focus { left: 0; }

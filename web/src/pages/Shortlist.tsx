@@ -41,6 +41,7 @@ export function Shortlist() {
             <div className="min-w-0 flex-1">
               <div className="flex items-start gap-2"><span className="font-medium leading-snug line-clamp-2">{r.title}</span><Badge tone={statusTone[r.status]} className="shrink-0 mt-0.5">{r.status}</Badge></div>
               <div className="text-xs text-ink-3 truncate">{r.node_label}</div>
+              {r.verdict && <p className="text-xs text-ink-2 mt-1 line-clamp-2">{r.verdict}</p>}
               <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-ink-2">
                 {CLAUDE_SCORE_DIMENSIONS.map((d) => <span key={d.id} className={cn(sort === d.id && "text-ink font-medium")}>{d.label} {r.claude?.[d.id]?.score ?? "–"}</span>)}
               </div>

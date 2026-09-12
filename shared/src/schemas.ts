@@ -78,6 +78,7 @@ export const ReportSubmit = z.object({
   markdown: z.string().min(1),
   scores: ReportScores,
   sources: z.array(ReportSource).default([]),
+  verdict: z.string().max(400).optional().nullable(),
   model: z.string(),
   run_id: z.string().optional().nullable(),
   artifact_key: z.string().optional().nullable(),

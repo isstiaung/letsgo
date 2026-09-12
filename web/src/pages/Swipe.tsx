@@ -65,7 +65,7 @@ export function Swipe() {
       <AnimatePresence>
         {toast && (
           <motion.div initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }} className="fixed bottom-24 md:bottom-8 inset-x-0 flex justify-center z-40 pointer-events-none">
-            <div className="rounded-full bg-ink text-paper px-4 py-2 text-sm shadow-lg flex items-center gap-2">
+            <div role="status" aria-live="polite" className="rounded-full bg-ink text-paper px-4 py-2 text-sm shadow-lg flex items-center gap-2">
               <span className="inline-flex"><span className="h-2.5 w-2.5 rounded-full bg-me" /><span className="h-2.5 w-2.5 rounded-full bg-them -ml-1" /></span>{toast}
             </div>
           </motion.div>

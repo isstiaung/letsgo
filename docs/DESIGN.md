@@ -285,17 +285,28 @@ flags "these three are the same idea", and suggests which two to validate next.
 
 ## 6. Dashboard views
 
-1. **Overview** (home) — keep-swiping prompt, every deck with both founders' progress bars, the
-   generate button per industry, idea counts by status
-2. **Swipe** — one deck at a time: drag or buttons, optional note, undo, keyboard arrows on desktop
-3. **Matches** — the tree of mutual matches down to opportunity cards, with idea counts and the
-   "write an idea" button on each matched card; a Disagreements tab for one-sided swipes with notes
-4. **Ideas** and **Idea page** — text, edit, Analyse / Re-analyse, status, scorecard with Claude's
-   seven dimensions and both founders' two, report with version picker and sources
-5. **Shortlist** — every analysed idea ranked; sort by blend, Claude average, either founder's
-   discretionary, or any single Claude dimension
-6. **Profile** — both founder profiles side by side
-7. **Harness** — queue depth, last runs, deck jobs, failed ideas with errors
+Navigation mirrors the funnel. Five tabs (bottom bar on a phone, sidebar on desktop) are the five
+stages; three utility pages sit behind the avatar menu on a phone and at the bottom of the sidebar.
+
+| Tab | Level | What it shows |
+|---|---|---|
+| **Swipe** (home) | 1–3 | Keep-swiping prompt, every unlocked deck with both founders' progress bars, the generate button per industry with its gate message, idea counts by status, legend |
+| **Matches** | 1–3 | The tree of mutual matches down to opportunity cards, idea counts, "+ Idea" on matched cards; Disagreements tab for one-sided swipes with notes |
+| **Opportunities** | 3 | Every generated card grouped industry → path, filters by industry, customer type and "matched only", per-path progress, "Swipe the rest" links, pending-job indicator |
+| **Ideas** | 4 | Every idea with status filters, author dot, and the latest report's seven scores and verdict inline |
+| **Shortlist** | 5 | Every analysed idea ranked; sort by blend, Claude average, either founder's discretionary, or any single dimension; verdict per row |
+| Profile | 0 | Both founder profiles side by side, own editable |
+| How it works | — | The runbooks in `docs/runbooks`, rendered in-app |
+| Harness | — | Queue depth, last runs, deck jobs, failed ideas with errors |
+
+**Card detail** opens from any card anywhere (Matches, Opportunities, Disagreements, an idea's
+breadcrumb): the full card text, both founders' answers and notes (the other's hidden until you've
+swiped), and for opportunity cards the ideas on it plus the "+ Idea" button when matched.
+
+**Patterns used everywhere**: two founder dots (blue you, amber them; ring = super yes, hollow = no,
+outline = not yet) with a legend on every page that uses them; three level colours (black, cobalt,
+green) for industry / sub-sector-and-customer / opportunity; status badges on ideas with the same
+five words as the runbooks; chips for filters and sorts with `aria-pressed`.
 
 ## 7. Decisions made
 

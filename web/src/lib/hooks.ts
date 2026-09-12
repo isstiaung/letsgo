@@ -10,13 +10,15 @@ export const useIdeas = (nodeId?: string) => useQuery({ queryKey: ["ideas", node
 export const useIdea = (id: string) => useQuery({ queryKey: ["idea", id], queryFn: () => api<any>(`/ideas/${id}`) });
 export const useShortlist = () => useQuery({ queryKey: ["shortlist"], queryFn: () => api<any[]>("/shortlist") });
 export const useProfile = () => useQuery({ queryKey: ["profile"], queryFn: () => api<{ mine: Record<string, any>; theirs: Record<string, any> | null }>("/profile") });
+export const useOpportunities = () => useQuery({ queryKey: ["opportunities"], queryFn: () => api<any>("/opportunities") });
+export const useNode = (id: string | null) => useQuery({ queryKey: ["node", id], queryFn: () => api<any>(`/nodes/${encodeURIComponent(id!)}`), enabled: !!id });
 export const useHealth = () => useQuery({ queryKey: ["health"], queryFn: () => api<any>("/health"), refetchInterval: 30_000 });
 
 export function useSwipe() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (v: { node_id: string; direction: SwipeDirection; note?: string | null }) => api<{ ok: true; matched: boolean }>("/swipes", { method: "POST", json: v }),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["decks"] }); qc.invalidateQueries({ queryKey: ["matches"] }); },
+    onSuccess: () => { for (const k of ["decks", "matches", "opportunities", "node"]) qc.invalidateQueries({ queryKey: [k] }); },
   });
 }
 export function useInvalidate() {

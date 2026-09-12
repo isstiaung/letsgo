@@ -31,7 +31,8 @@ The report shown is a real run against a test idea on the local database.
 
 - [docs/DESIGN.md](docs/DESIGN.md) — the funnel, swipe rules, data model, hosting, harness, scorecard, decisions.
 - [docs/userflow.md](docs/userflow.md) — mermaid diagrams of the funnel, lifecycles, architecture, and one harness run.
-- [docs/SETUP.md](docs/SETUP.md) — Cloudflare, Access, D1, R2, launchd. Written as each piece lands.
+- [docs/SETUP.md](docs/SETUP.md) — Cloudflare, Access, D1, R2, launchd.
+- [docs/runbooks/](docs/runbooks/README.md) — how to use it, one flow per file. Rendered in-app under "How it works".
 
 ## Layout
 

@@ -68,6 +68,7 @@ export interface ReportRow {
   markdown: string;
   scores: Record<string, { score: number; comment: string }>;
   sources: { title: string; url: string; note?: string }[];
+  verdict: string | null;
   model: string;
   run_id: string | null;
   artifact_key: string | null;
