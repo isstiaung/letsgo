@@ -1,0 +1,171 @@
+{
+  "id": "cybersecurity",
+  "label": "Cybersecurity",
+  "description": "Products and services that protect identities, devices, networks, cloud workloads, applications and data from attack, and that detect and respond when protection fails.",
+  "examples": [
+    "CrowdStrike — cloud-delivered endpoint detection and response",
+    "Wiz — agentless cloud security platform being acquired by Google for USD 32 billion",
+    "CloudSEK — digital risk monitoring and attack surface intelligence from Bangalore"
+  ],
+  "tailwinds": [
+    "The SEC's four-business-day breach disclosure rule, India's CERT-In six-hour incident reporting mandate and the EU's NIS2 and DORA regimes have made detection and reporting speed a legal requirement.",
+    "AI agents holding credentials and calling tools created a new class of non-human identities that existing IAM and DLP products were not designed to govern.",
+    "Google's agreement to buy Wiz and Palo Alto's serial acquisitions show platform vendors paying large multiples to fill gaps, giving focused startups a clear exit path."
+  ],
+  "tags": ["regulated", "fast-moving", "long-sales-cycle", "global"],
+  "subsectors": [
+    {
+      "id": "identity-access-management",
+      "label": "Identity & access management",
+      "description": "Single sign-on, MFA, privileged access, identity governance and non-human identity control for employees, customers and machines.",
+      "examples": [
+        "Okta — workforce and customer identity cloud",
+        "CyberArk — privileged access and machine identity security",
+        "Saviynt — identity governance and administration with a large India engineering base"
+      ],
+      "tailwinds": ["Service accounts, API keys and AI agent credentials now outnumber human users by an order of magnitude at most enterprises and mostly lack owners or rotation."]
+    },
+    {
+      "id": "endpoint-detection-response",
+      "label": "Endpoint detection & response",
+      "description": "Agents on laptops, servers and mobile devices that block malware and detect intrusions, a consolidated market led by a few platform vendors.",
+      "examples": [
+        "CrowdStrike — Falcon endpoint and cloud security platform",
+        "SentinelOne — autonomous endpoint protection",
+        "Microsoft Defender — endpoint security bundled with Microsoft 365 E5"
+      ],
+      "tailwinds": ["The July 2024 CrowdStrike outage that grounded airlines pushed large buyers toward dual-vendor and kernel-safe architectures."]
+    },
+    {
+      "id": "cloud-security-cnapp",
+      "label": "Cloud security & CNAPP",
+      "description": "Posture management, workload protection, container and Kubernetes security and infrastructure-as-code scanning across AWS, Azure and GCP.",
+      "examples": [
+        "Wiz — agentless cloud security posture and vulnerability graph",
+        "Orca Security — agentless cloud security platform",
+        "Palo Alto Networks — Prisma Cloud CNAPP"
+      ],
+      "tailwinds": ["Misconfigured cloud storage and over-privileged roles are the leading cause of large breaches, and AI workloads add GPU clusters and model artefacts to the attack surface."]
+    },
+    {
+      "id": "network-security-sase",
+      "label": "Network security & SASE",
+      "description": "Firewalls, secure web gateways, zero-trust network access and SD-WAN, delivered increasingly as cloud services.",
+      "examples": [
+        "Zscaler — cloud-delivered zero-trust access and secure web gateway",
+        "Cloudflare — network security, DDoS protection and zero trust",
+        "Fortinet — firewalls and SASE appliances"
+      ],
+      "tailwinds": ["VPN appliances from Ivanti, Fortinet and Palo Alto were the entry point in a run of 2024-2025 mass exploits, accelerating replacement with zero-trust access."]
+    },
+    {
+      "id": "application-supply-chain-security",
+      "label": "Application & supply chain security",
+      "description": "Static and dynamic code scanning, dependency and container scanning, secrets detection and software bill of materials.",
+      "examples": [
+        "Snyk — developer-first vulnerability scanning for code and dependencies",
+        "Semgrep — lightweight static analysis with custom rules",
+        "Chainguard — hardened, minimal container images with SBOMs"
+      ],
+      "tailwinds": ["Agent-written code and the xz-utils and npm supply-chain attacks made vulnerability volume explode, and US federal buyers now require SBOMs from suppliers."]
+    },
+    {
+      "id": "security-operations-siem-soar",
+      "label": "Security operations, SIEM & SOAR",
+      "description": "Log aggregation, detection rules, alert triage and automated response used by security operations centres.",
+      "examples": [
+        "Splunk — SIEM and security analytics, now part of Cisco",
+        "Panther — cloud-native SIEM built on a data lake",
+        "Tines — no-code security workflow automation"
+      ],
+      "tailwinds": ["SOC analysts face thousands of alerts a day, and AI SOC agents that triage and investigate are the first products to reduce headcount rather than add dashboards."]
+    },
+    {
+      "id": "vulnerability-attack-surface-management",
+      "label": "Vulnerability & attack surface management",
+      "description": "Scanning, prioritisation and external attack surface discovery across on-premise, cloud and third-party assets.",
+      "examples": [
+        "Tenable — vulnerability management and exposure analytics",
+        "Qualys — cloud-based vulnerability and compliance scanning",
+        "CloudSEK — external attack surface and dark web monitoring"
+      ],
+      "tailwinds": ["Over 40,000 CVEs were published in 2024, and CISA's Known Exploited Vulnerabilities catalogue forces prioritisation by actual exploitation rather than CVSS score."]
+    },
+    {
+      "id": "email-phishing-human-risk",
+      "label": "Email, phishing & human risk",
+      "description": "Email security, phishing simulation, security awareness training and behavioural risk scoring for employees.",
+      "examples": [
+        "Proofpoint — email security and security awareness training",
+        "Abnormal Security — AI-based email attack detection",
+        "KnowBe4 — phishing simulation and awareness training"
+      ],
+      "tailwinds": ["LLM-written phishing and deepfake voice calls removed the spelling-mistake tells that training relied on, and business email compromise remains the top loss category in FBI data."]
+    },
+    {
+      "id": "data-security-privacy",
+      "label": "Data security & DLP",
+      "description": "Discovery and classification of sensitive data, loss prevention, encryption and access monitoring across SaaS, cloud and endpoints.",
+      "examples": [
+        "Varonis — data access governance and threat detection",
+        "Cyera — AI-driven data security posture management",
+        "BigID — data discovery for privacy and security"
+      ],
+      "tailwinds": ["Employees pasting data into ChatGPT and copilots reading every SharePoint file made data classification a prerequisite for enterprise AI rollouts."]
+    },
+    {
+      "id": "managed-security-services",
+      "label": "Managed security services & MDR",
+      "description": "Outsourced 24x7 monitoring, detection and response for organisations that cannot staff their own SOC, a labour-heavy business.",
+      "examples": [
+        "Arctic Wolf — managed detection and response",
+        "Huntress — managed security for small and mid-size businesses via MSPs",
+        "Sequretek — managed security and MDR provider from Mumbai"
+      ],
+      "tailwinds": ["Cyber insurers now require MDR or EDR coverage for policies, and the global shortage of several million security professionals keeps mid-market firms outsourcing."]
+    },
+    {
+      "id": "ot-iot-industrial-security",
+      "label": "OT, IoT & industrial security",
+      "description": "Asset discovery, network monitoring and segmentation for factories, utilities, hospitals and connected devices.",
+      "examples": [
+        "Claroty — industrial and healthcare device security",
+        "Dragos — OT threat detection and intelligence for utilities and manufacturing",
+        "Armis — agentless asset visibility for IoT, OT and medical devices"
+      ],
+      "tailwinds": ["Volt Typhoon-style pre-positioning in US water and power utilities and India's CEA cyber rules for the grid moved OT security from optional to regulated."]
+    },
+    {
+      "id": "fraud-bot-abuse-prevention",
+      "label": "Fraud, bot & abuse prevention",
+      "description": "Bot detection, account takeover prevention, payment fraud and device intelligence for consumer-facing apps and fintechs.",
+      "examples": [
+        "Arkose Labs — bot and account takeover defence",
+        "HUMAN Security — bot mitigation and ad fraud detection",
+        "Bureau — identity and fraud decisioning for Indian fintechs and marketplaces"
+      ],
+      "tailwinds": ["AI agents and scrapers now generate a majority of web traffic at many sites, and India's UPI fraud volumes have pushed the RBI to mandate stronger transaction monitoring."]
+    },
+    {
+      "id": "backup-ransomware-resilience",
+      "label": "Backup & ransomware resilience",
+      "description": "Immutable backups, recovery orchestration and cyber-recovery vaults sold as the last line against ransomware.",
+      "examples": [
+        "Rubrik — zero-trust data security and backup",
+        "Veeam — backup and recovery for virtual, cloud and SaaS workloads",
+        "Druva — SaaS data protection founded in Pune"
+      ],
+      "tailwinds": ["Ransomware payments exceeded USD 1 billion in 2023 and insurers and regulators now audit recovery time, turning backup from an IT chore into a security purchase."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "CISOs at banks, insurers, telcos, hospitals and Fortune 1000 companies with dedicated SOCs, buying platforms through 6-12 month proof-of-concept and procurement cycles.",
+    "b2b-mid-market": "Security teams of 2-10 people at companies with 500-5000 staff who buy MDR, EDR and email security bundles, often via a reseller or MSSP.",
+    "b2b-smb": "Businesses with no security staff that get protection through MSPs, cyber insurers or bundled Microsoft licences rather than direct purchases.",
+    "b2c": "Consumers buying antivirus, password managers, VPNs and identity theft protection, a mature market led by Norton, McAfee and 1Password.",
+    "b2b2c": "Banks, telcos and insurers bundling fraud protection, device security or identity monitoring for their customers.",
+    "prosumer": "Security researchers, bug bounty hunters and freelance pentesters paying for scanning tools, labs and threat intelligence feeds.",
+    "government": "Defence, intelligence and civilian agencies buying through FedRAMP, CERT-In empanelment and classified contracts, often preferring domestic vendors.",
+    "marketplace": "Bug bounty and pentest marketplaces like HackerOne and Bugcrowd, plus reseller and MSSP channels that distribute most mid-market security spend."
+  }
+}

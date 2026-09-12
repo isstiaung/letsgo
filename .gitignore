@@ -6,3 +6,4 @@ dist
 harness/.env
 harness/out
 .DS_Store
+.seed

@@ -1,0 +1,160 @@
+{
+  "id": "govtech-civic",
+  "label": "Government & civic tech",
+  "description": "Software, data and services sold to or built for national, state and local governments and the public infrastructure that citizens and businesses interact with.",
+  "examples": [
+    "Tyler Technologies — ERP, courts, permitting and payments software for US state and local governments",
+    "Palantir — data integration and analytics platforms for defence and civilian agencies",
+    "eGov Foundation — open-source DIGIT stack for Indian municipal services like property tax and complaints"
+  ],
+  "tailwinds": [
+    "India Stack (Aadhaar, UPI, DigiLocker, ONDC, Account Aggregator) gives startups public APIs that most other countries' governments never built, and states are now procuring on top of them.",
+    "US state and local governments still run unemployment, DMV and tax systems on COBOL mainframes that failed publicly during 2020, and a large share of the staff who maintain them retire this decade.",
+    "The US FedRAMP 20x reform announced in 2025 aims to cut cloud authorisation from 18 months to weeks, lowering the barrier for small vendors to sell to federal agencies."
+  ],
+  "tags": ["regulated", "long-sales-cycle", "fragmented", "services-heavy"],
+  "subsectors": [
+    {
+      "id": "permitting-licensing-inspections",
+      "label": "Permitting, licensing & inspections",
+      "description": "Building permits, business licences, code enforcement and inspection scheduling for cities and counties, currently split between legacy on-premise vendors and cloud challengers.",
+      "examples": [
+        "OpenGov — cloud permitting, budgeting and procurement for local governments",
+        "Accela — permitting and licensing platform used by large US cities",
+        "Clariti — configurable permitting and licensing on Salesforce"
+      ],
+      "tailwinds": ["Housing-supply politics has made permit turnaround time a mayoral campaign metric in US cities, funding replacements of decades-old systems."]
+    },
+    {
+      "id": "public-procurement-grants",
+      "label": "Public procurement & grants",
+      "description": "Tendering, supplier registration, bid evaluation, contract management and grant application and tracking on both the government and vendor side.",
+      "examples": [
+        "GeM — India's Government e-Marketplace for public purchasing",
+        "Euna Solutions — procurement, grants and budgeting software for US public agencies",
+        "GovTribe — federal contract and grant opportunity intelligence for vendors"
+      ],
+      "tailwinds": ["Indian central and state agencies are mandated to buy through GeM, which crossed several lakh crore rupees of annual gross merchandise value and exposes structured data on every tender."]
+    },
+    {
+      "id": "tax-revenue-payments",
+      "label": "Tax, revenue & payments",
+      "description": "Tax filing and collection systems, citizen payment portals, fines and fee processing and revenue reconciliation for treasuries and municipalities.",
+      "examples": [
+        "Fast Enterprises — GenTax integrated tax system used by most US state revenue departments",
+        "PayIt — digital payments and citizen wallet for state and local governments",
+        "Infosys — builder and operator of India's GST Network filing platform"
+      ],
+      "tailwinds": ["UPI made near-free instant payment rails available to every Indian municipality, and US agencies are under pressure to accept digital payment for fines, fees and utilities without card surcharges."]
+    },
+    {
+      "id": "courts-justice-corrections",
+      "label": "Courts, justice & corrections",
+      "description": "Case management, e-filing, jury systems, prosecutor and public defender tools, jail management and probation monitoring.",
+      "examples": [
+        "Tyler Technologies — Odyssey court case management and e-filing",
+        "Journal Technologies — eCourt case management for courts and prosecutors",
+        "Axon — body cameras, digital evidence management and records for police and prosecutors"
+      ],
+      "tailwinds": ["India's eCourts Phase III allocated over 7,000 crore rupees to digitise court records and hearings, and video evidence volumes make manual evidence handling untenable."]
+    },
+    {
+      "id": "public-safety-emergency-response",
+      "label": "Public safety & emergency response",
+      "description": "911 and 112 call handling, computer-aided dispatch, police records, fire and EMS management and disaster alerting.",
+      "examples": [
+        "RapidSOS — device location and data pipeline into emergency call centres",
+        "Mark43 — cloud records management and dispatch for police departments",
+        "Carbyne — cloud-native 911 call handling platform"
+      ],
+      "tailwinds": ["The US Next Generation 911 transition to IP-based call handling is funded state by state and replaces analog equipment installed in the 1990s."]
+    },
+    {
+      "id": "digital-identity-public-infrastructure",
+      "label": "Digital identity & public infrastructure",
+      "description": "National ID, login and document wallets, verifiable credentials and the open-source stacks governments adopt to run them.",
+      "examples": [
+        "MOSIP — open-source modular national ID platform from IIIT Bangalore used by several countries",
+        "ID.me — identity verification for US federal and state benefits logins",
+        "DigiLocker — India's government document wallet"
+      ],
+      "tailwinds": ["The EU Digital Identity Wallet must be offered by every member state by 2026, and Aadhaar-style ID rollouts in the Philippines, Ethiopia and Morocco run on MOSIP."]
+    },
+    {
+      "id": "civic-engagement-communications",
+      "label": "Civic engagement & communications",
+      "description": "Government websites, meeting agendas, public notices, resident surveys, 311 complaint systems and mass notification.",
+      "examples": [
+        "Granicus — government websites, meeting management and citizen communications",
+        "CivicPlus — websites and 311 for small and mid-size US municipalities",
+        "Zencity — resident sentiment analytics and surveys for city governments"
+      ],
+      "tailwinds": ["Accessibility rules under the US ADA Title II web regulation require state and local sites to meet WCAG 2.1 by 2026-2027, forcing site rebuilds nationwide."]
+    },
+    {
+      "id": "government-erp-hr-finance",
+      "label": "Government ERP, HR & finance",
+      "description": "Budgeting, general ledger, payroll, pensions and asset management for public bodies, a slow-moving market of large legacy vendors.",
+      "examples": [
+        "Tyler Technologies — Munis ERP for cities, counties and school districts",
+        "Workday — HR and finance cloud used by US states and universities",
+        "Infor — public sector ERP and asset management"
+      ],
+      "tailwinds": ["Oracle and SAP on-premise public sector installs are reaching end of support, forcing tens of thousands of agencies into cloud migrations funded through multi-year capital budgets."]
+    },
+    {
+      "id": "benefits-social-services-delivery",
+      "label": "Benefits & social services delivery",
+      "description": "Eligibility, enrolment and case management for welfare, food, health and unemployment programmes, including the consumer-facing tools that help people claim them.",
+      "examples": [
+        "Nava PBC — builds and modernises benefits systems for US federal and state agencies",
+        "Propel — app that lets US SNAP recipients check balances and manage benefits",
+        "Haqdarshak — helps Indian citizens discover and apply for government schemes for a fee"
+      ],
+      "tailwinds": ["India moves over 6 lakh crore rupees a year through Aadhaar-linked direct benefit transfer, and US states are replacing 1980s-era eligibility systems using federal modernisation match funding."]
+    },
+    {
+      "id": "defence-national-security",
+      "label": "Defence & national security",
+      "description": "Software, drones, sensors and autonomy sold to militaries and intelligence agencies, plus the dual-use startups feeding them.",
+      "examples": [
+        "Anduril — autonomous systems and the Lattice command-and-control software for militaries",
+        "Shield AI — autonomy software and drones for defence",
+        "ideaForge — Indian drone maker supplying the armed forces"
+      ],
+      "tailwinds": ["Ukraine demonstrated that cheap drones and software-defined systems beat legacy platforms, and India's defence indigenisation lists and iDEX programme now favour domestic startups."]
+    },
+    {
+      "id": "elections-voting-tech",
+      "label": "Elections & voting tech",
+      "description": "Voting machines, voter registration, election night reporting and voter information tools, a small, heavily scrutinised market.",
+      "examples": [
+        "Election Systems & Software — voting machines and tabulators for US jurisdictions",
+        "Democracy Works — TurboVote voter registration and election reminders",
+        "Scytl — election management and results reporting software"
+      ],
+      "tailwinds": ["Post-2020 litigation and CISA guidance pushed US counties toward paper-trail systems and audit software, replacing equipment bought before 2010."]
+    },
+    {
+      "id": "transit-mobility-smart-city",
+      "label": "Transit, mobility & smart city",
+      "description": "Bus and metro operations, fare collection, traffic management, parking and on-demand public transport.",
+      "examples": [
+        "Chalo — bus tracking and digital ticketing for Indian city bus operators",
+        "Optibus — AI scheduling and planning software for transit agencies",
+        "Via — on-demand and paratransit operations software for cities"
+      ],
+      "tailwinds": ["India's PM e-Bus Sewa scheme is procuring 10,000 electric buses for cities that lack any scheduling, ticketing or fleet software."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Systems integrators like Deloitte, Accenture, TCS and Infosys that prime large government contracts and subcontract or resell point solutions.",
+    "b2b-mid-market": "Mid-size defence and government contractors, engineering consultancies and utilities that need compliance, bidding and reporting tools to serve public clients.",
+    "b2b-smb": "Small vendors chasing tenders on GeM or SAM.gov and local contractors who need permit tracking and prevailing-wage compliance.",
+    "b2c": "Citizens paying fees, filing taxes, applying for schemes or contesting fines, usually reached through the government's own channels rather than direct marketing.",
+    "b2b2c": "Governments and integrators deploying citizen-facing apps, wallets and payment portals that the vendor builds but the agency brands.",
+    "prosumer": "Rare here: individual planners, journalists and policy analysts paying for public-data dashboards and records-request tools.",
+    "government": "The core buyer: municipalities, state departments, central ministries, courts and agencies buying through RFPs, GeM or cooperative purchasing contracts with 12-36 month cycles.",
+    "marketplace": "Procurement marketplaces like GeM and cooperative contract vehicles, plus platforms matching agencies with vetted vendors or contract staff."
+  }
+}

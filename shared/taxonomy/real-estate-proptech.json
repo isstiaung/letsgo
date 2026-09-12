@@ -1,0 +1,112 @@
+{
+  "id": "real-estate-proptech",
+  "label": "Real estate & proptech",
+  "description": "Buying, selling, renting, financing, managing and operating residential and commercial property, and the data, marketplaces and software that serve owners, tenants, agents and lenders.",
+  "examples": [
+    "Zillow — largest US home search portal with mortgage and agent lead businesses",
+    "NoBroker — Indian brokerage-free rental and sale platform with society management and home services",
+    "AppFolio — property management and accounting software for US landlords"
+  ],
+  "tailwinds": [
+    "The 2024 NAR commission settlement decoupled buyer-agent fees from listings, reopening the US brokerage model for the first time in decades.",
+    "India's RERA (2016) and digitised land records under DILRMP have made project and title data queryable, and Indian housing sales hit a decade high in 2023-24.",
+    "US mortgage rates near 7% froze existing-home sales at 30-year lows, pushing activity toward rentals, new builds and refinancing tools that will be needed when rates fall."
+  ],
+  "tags": ["capital-intensive", "fragmented", "services-heavy", "regulated"],
+  "subsectors": [
+    {
+      "id": "residential-brokerage-portals",
+      "label": "Residential brokerage & listing portals",
+      "description": "Home search sites, agent brokerages and lead-generation for buying and selling homes; portals monetise agents while brokerages take commission.",
+      "examples": ["Redfin — tech-enabled brokerage acquired by Rocket in 2025", "MagicBricks — Indian property portal owned by Times Internet", "Compass — largest US brokerage by volume with in-house agent software"],
+      "tailwinds": ["The NAR settlement makes buyer commissions negotiable, so flat-fee and salaried-agent models can finally compete on price."]
+    },
+    {
+      "id": "rentals-tenant-services",
+      "label": "Rentals, tenant screening & leasing",
+      "description": "Rental listings, applications, background checks, deposits and rent payments for tenants and small landlords.",
+      "examples": ["Zumper — US rental marketplace with applications and payments", "Housing.com — Indian rental and sale listings, part of REA India", "Avail — landlord tools for listings, screening and rent collection, owned by Realtor.com"],
+      "tailwinds": ["More than 40% of urban Indian households and 35% of US households rent, and rent-reporting to credit bureaus became a regulated product in both markets."]
+    },
+    {
+      "id": "property-management-software",
+      "label": "Property management software",
+      "description": "Accounting, maintenance, leasing and resident portals for multifamily, single-family and commercial landlords; a mature SaaS category with entrenched incumbents.",
+      "examples": ["Yardi — property management and accounting for large owners", "Buildium — property management for small and mid-size landlords", "Entrata — multifamily operating platform"],
+      "tailwinds": ["Institutional single-family rental portfolios and build-to-rent projects need scattered-site operations tooling that multifamily systems were not built for."]
+    },
+    {
+      "id": "commercial-real-estate-data-leasing",
+      "label": "Commercial real estate data & leasing",
+      "description": "Office, retail, industrial and multifamily data, listing, leasing workflow and tenant experience tools for brokers, owners and occupiers.",
+      "examples": ["CoStar — dominant commercial property data provider, owner of LoopNet", "VTS — leasing and asset management platform for office landlords", "Propstack — Indian commercial real estate data and analytics"],
+      "tailwinds": ["US office vacancy passed 20% and $1 trillion of CRE loans mature by 2026, forcing repricing, conversions and distressed sales that need data."]
+    },
+    {
+      "id": "mortgage-lending-origination",
+      "label": "Mortgage lending & origination",
+      "description": "Home loans, loan origination systems, digital mortgage brokers and servicing; heavily regulated and rate-cycle dependent.",
+      "examples": ["Rocket Mortgage — largest US mortgage lender", "Blend — digital origination software for banks and lenders", "Basic Home Loan — Indian home-loan distribution through neighbourhood agents"],
+      "tailwinds": ["India's home-loan book grows ~15% a year with mortgage-to-GDP at 11% versus 50%+ in developed markets, and US lenders cut costs after volumes fell 60% from 2021."]
+    },
+    {
+      "id": "title-escrow-closing",
+      "label": "Title, escrow & closing",
+      "description": "Title search, title insurance, escrow, notarisation and registration; slow, paper-based and state-by-state in the US, and registry-driven in India.",
+      "examples": ["First American — major US title insurer", "Qualia — closing and escrow software connecting lenders, agents and title companies", "Landeed — Indian app for fetching land records and title documents"],
+      "tailwinds": ["Fannie Mae and FHFA pilots on title-insurance waivers and remote online notarisation laws in 40+ states are cutting the cost and time of closings."]
+    },
+    {
+      "id": "coliving-flex-office-operators",
+      "label": "Co-living, student housing & flex office",
+      "description": "Operators that lease or own buildings and rent them as managed rooms, student beds or flexible workspace.",
+      "examples": ["Stanza Living — Indian managed student and young-professional housing", "Awfis — listed Indian flexible workspace operator", "Industrious — US flex office operator acquired by CBRE"],
+      "tailwinds": ["Indian flex office absorbed a record 20%+ of leasing in 2024 as enterprises moved to managed space, and co-living demand follows 10M+ students migrating for college."]
+    },
+    {
+      "id": "fractional-investing-ibuying",
+      "label": "Fractional investing & iBuying",
+      "description": "Platforms that let individuals invest in property in small tickets, and instant-offer companies that buy and resell homes.",
+      "examples": ["Opendoor — US iBuyer making instant cash offers on homes", "Arrived — fractional ownership of US rental homes", "Property Share — Indian fractional commercial real estate, first SEBI-registered SM REIT"],
+      "tailwinds": ["SEBI's 2024 Small and Medium REIT regulations legalised fractional ownership of Indian commercial property above 50 crore rupees."]
+    },
+    {
+      "id": "smart-buildings-facilities",
+      "label": "Smart buildings & facilities management",
+      "description": "Building automation, access control, energy management, tenant apps and facilities operations for commercial and residential portfolios.",
+      "examples": ["SmartRent — smart-home hardware and software for multifamily", "Facilio — property operations platform founded in Chennai", "Building Engines — building operations software owned by JLL"],
+      "tailwinds": ["New York's Local Law 97 and similar building-emissions laws fine owners from 2024, making energy monitoring a compliance purchase."]
+    },
+    {
+      "id": "community-hoa-society-management",
+      "label": "Community, HOA & society management",
+      "description": "Gated-community security, visitor management, dues collection and resident communication for apartment associations and HOAs.",
+      "examples": ["MyGate — Indian gated-community app used in 25,000+ societies", "NoBrokerHood — society management app from NoBroker", "TownSq — HOA management app in the US"],
+      "tailwinds": ["Indian apartment associations are professionalising accounting and compliance under state cooperative laws, and gate apps are now the default in metro societies."]
+    },
+    {
+      "id": "short-term-rentals-hospitality",
+      "label": "Short-term rentals & vacation homes",
+      "description": "Marketplaces, property managers and software for nightly and monthly rentals, including the hosts and management companies operating them.",
+      "examples": ["Airbnb — global short-term rental marketplace", "Guesty — property management software for professional short-term rental hosts", "Vacasa — US vacation rental management company"],
+      "tailwinds": ["Cities like New York and Barcelona are restricting short-term rentals, pushing hosts to mid-term corporate stays and to markets like India where regulation is light."]
+    },
+    {
+      "id": "developers-homebuilders",
+      "label": "Developers & homebuilders",
+      "description": "Companies that acquire land, get approvals, build and sell residential and commercial projects; the capital-heavy core of the industry.",
+      "examples": ["Lennar — one of the largest US homebuilders", "DLF — India's largest listed real estate developer", "Lodha (Macrotech) — Mumbai-focused residential developer"],
+      "tailwinds": ["The US is short an estimated 4M homes and Indian developers are consolidating after RERA, with the top 10 taking a rising share of launches."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Large developers, REITs, institutional owners, national brokerages and top mortgage lenders.",
+    "b2b-mid-market": "Regional developers, property managers with 1,000-20,000 units, mid-size brokerages and title companies.",
+    "b2b-smb": "Independent agents, small landlords with a handful of units, local builders and single-office brokerages.",
+    "b2c": "Home buyers, sellers, renters and small investors searching, financing and managing property.",
+    "b2b2c": "Developers, employers, banks and societies distributing housing, loans, moving or home services to their residents or customers.",
+    "prosumer": "Individual agents and small landlords buying their own CRM, listing and rent-collection tools.",
+    "government": "Land registries, urban development authorities, housing finance agencies and public housing programs like PMAY.",
+    "marketplace": "Listing portals, rental platforms, fractional-investing sites and agent or contractor matching platforms."
+  }
+}

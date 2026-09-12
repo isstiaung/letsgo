@@ -1,0 +1,160 @@
+{
+  "id": "nonprofit-social-impact",
+  "label": "Non-profit & social impact",
+  "description": "Tools, platforms and services for charities, foundations, NGOs, social enterprises and the donors, volunteers and corporates that fund them.",
+  "examples": [
+    "Blackbaud — fundraising, financial and grant management software for nonprofits and foundations",
+    "GiveDirectly — delivers unconditional cash transfers to people living in poverty",
+    "GiveIndia — online donation platform and payroll giving for Indian nonprofits"
+  ],
+  "tailwinds": [
+    "The dismantling of USAID in 2025 removed roughly USD 40 billion a year from the global NGO funding pool, forcing thousands of organisations to diversify funders and cut overhead fast.",
+    "India's Companies Act Section 135 mandates 2 percent of profits to CSR, generating around 30,000 crore rupees a year that must be tracked, reported and audited by both companies and implementing NGOs.",
+    "Donor-advised funds in the US hold over USD 250 billion and grant out more than USD 50 billion a year, moving giving onto platforms with APIs rather than cheques."
+  ],
+  "tags": ["fragmented", "services-heavy", "long-sales-cycle", "global"],
+  "subsectors": [
+    {
+      "id": "fundraising-donor-crm",
+      "label": "Fundraising & donor CRM",
+      "description": "Donor databases, campaign management, pledges and stewardship for development teams, from small charities to universities and hospitals.",
+      "examples": [
+        "Blackbaud — Raiser's Edge NXT donor management for large nonprofits",
+        "Bloomerang — donor CRM for small and mid-size nonprofits",
+        "Virtuous — responsive fundraising CRM and marketing automation"
+      ],
+      "tailwinds": ["Blackbaud's 2020 breach and legacy pricing have pushed a wave of mid-size nonprofits to re-evaluate their CRM for the first time in twenty years."]
+    },
+    {
+      "id": "online-giving-crowdfunding",
+      "label": "Online giving & crowdfunding",
+      "description": "Donation pages, peer-to-peer campaigns, medical crowdfunding and recurring giving, monetised by platform fees and tips.",
+      "examples": [
+        "GoFundMe — personal and charitable crowdfunding platform",
+        "Ketto — medical and social crowdfunding in India",
+        "Every.org — zero-fee donation platform and API for US nonprofits"
+      ],
+      "tailwinds": ["UPI and low-cost card rails cut the cost of a small donation to near zero, making recurring micro-giving viable in India for the first time."]
+    },
+    {
+      "id": "grant-management",
+      "label": "Grant management",
+      "description": "Application portals, review workflows and reporting for foundations that give grants and the discovery and tracking tools for nonprofits that seek them.",
+      "examples": [
+        "Fluxx — grants management for foundations and grantees",
+        "Instrumentl — grant discovery and tracking for nonprofits",
+        "Submittable — application and review platform for grants and awards"
+      ],
+      "tailwinds": ["Trust-based philanthropy and the collapse of USAID pipelines have foundations rewriting application processes, and LLMs now draft most of a first-pass grant proposal."]
+    },
+    {
+      "id": "corporate-csr-volunteering",
+      "label": "Corporate CSR & employee giving",
+      "description": "Employee donation matching, volunteering programmes, CSR project selection and impact reporting for companies.",
+      "examples": [
+        "Benevity — corporate giving, matching and volunteering platform",
+        "Goodera — employee volunteering and CSR programmes for global companies from India",
+        "Deed — workplace giving and volunteering software"
+      ],
+      "tailwinds": ["Indian CSR spend must be reported project by project to the MCA, and multinationals are consolidating fragmented country programmes onto single platforms."]
+    },
+    {
+      "id": "nonprofit-finance-accounting",
+      "label": "Nonprofit finance & accounting",
+      "description": "Fund accounting, restricted grant tracking, audits and Form 990 or FCRA filings, an unglamorous but mandatory layer for every registered organisation.",
+      "examples": [
+        "Sage Intacct — cloud fund accounting for mid-size and large nonprofits",
+        "Aplos — fund accounting for small nonprofits and churches",
+        "Blackbaud Financial Edge NXT — accounting for nonprofits and schools"
+      ],
+      "tailwinds": ["Funders increasingly require grant-level financial reporting and single audits, which spreadsheet-based bookkeeping at small nonprofits cannot produce."]
+    },
+    {
+      "id": "impact-measurement-reporting",
+      "label": "Impact measurement & reporting",
+      "description": "Outcome tracking, beneficiary surveys and standardised impact reports for NGOs, impact investors and foundations.",
+      "examples": [
+        "Sopact — impact data collection and reporting platform",
+        "60 Decibels — phone-survey based customer and beneficiary impact measurement",
+        "Vera Solutions — Amp Impact for impact management on Salesforce"
+      ],
+      "tailwinds": ["Impact investors now manage over USD 1 trillion and require IRIS+ style metrics, and LLMs can turn field notes and survey responses into structured indicators."]
+    },
+    {
+      "id": "program-case-management",
+      "label": "Programme & case management",
+      "description": "Beneficiary records, intake, service delivery tracking and field data collection for human services and health NGOs.",
+      "examples": [
+        "Bonterra — Apricot case management for human services nonprofits",
+        "Dimagi — CommCare mobile data collection used by frontline health workers",
+        "KoboToolbox — open-source survey and field data collection for humanitarian work"
+      ],
+      "tailwinds": ["Smartphone penetration among frontline workers in India and Africa is near universal, replacing paper registers that were the norm five years ago."]
+    },
+    {
+      "id": "volunteer-management",
+      "label": "Volunteer management",
+      "description": "Recruiting, scheduling, background checks and hour tracking for volunteers at nonprofits, hospitals, disaster response and events.",
+      "examples": [
+        "VolunteerMatch — volunteer opportunity matching marketplace",
+        "Golden — volunteer management and corporate volunteering platform",
+        "Galaxy Digital — volunteer management software for nonprofits and volunteer centres"
+      ],
+      "tailwinds": ["Corporate paid volunteering days and skills-based volunteering mandates require nonprofits to track hours and impact per corporate partner."]
+    },
+    {
+      "id": "cash-transfers-humanitarian-aid",
+      "label": "Cash transfers & humanitarian aid",
+      "description": "Direct cash and voucher delivery, refugee and disaster response logistics and the payment and identity rails that make them work.",
+      "examples": [
+        "GiveDirectly — direct cash transfers with randomised evaluation of outcomes",
+        "World Food Programme — Building Blocks blockchain cash assistance for refugees",
+        "Taptap Send — low-cost remittances to emerging markets"
+      ],
+      "tailwinds": ["Mobile money coverage across Africa and South Asia lets aid agencies deliver cash to a phone in hours instead of food shipments in weeks, and evidence favours cash over in-kind aid."]
+    },
+    {
+      "id": "philanthropy-advisory-dafs",
+      "label": "Philanthropy advisory & DAFs",
+      "description": "Donor-advised funds, giving circles, wealth-manager philanthropy tools and advisory firms that help large donors deploy capital.",
+      "examples": [
+        "Daffy — low-cost donor-advised fund app",
+        "Charityvest — donor-advised funds for individuals and workplaces",
+        "Dasra — strategic philanthropy advisory and collaborative funds in India"
+      ],
+      "tailwinds": ["A multi-trillion dollar generational wealth transfer is underway in the US and India's number of ultra-high-net-worth families is growing double digits a year, both with weak advisory infrastructure."]
+    },
+    {
+      "id": "social-enterprise-microfinance",
+      "label": "Social enterprise & microfinance",
+      "description": "Lending, crowdfunding and business tooling for microenterprises and self-help groups, run by MFIs, cooperatives and P2P platforms.",
+      "examples": [
+        "Kiva — crowdfunded microloans through field partners",
+        "Rang De — peer-to-peer social lending platform in India",
+        "CreditAccess Grameen — large Indian microfinance lender"
+      ],
+      "tailwinds": ["India's self-help group network exceeds 10 crore women and is being digitised through the NRLM, creating credit histories where none existed."]
+    },
+    {
+      "id": "nonprofit-compliance-transparency",
+      "label": "Nonprofit compliance & transparency",
+      "description": "Charity registration, FCRA and 80G filings, state fundraising licences, ratings and due-diligence data that funders use to vet organisations.",
+      "examples": [
+        "Candid — GuideStar nonprofit profiles and Foundation Directory data",
+        "Charity Navigator — nonprofit ratings used by US donors",
+        "Harbor Compliance — charitable registration and licensing services"
+      ],
+      "tailwinds": ["India tightened FCRA rules and cancelled thousands of foreign-funding licences since 2020, making compliance a survival issue for NGOs and a data need for funders."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Large foundations, INGOs like Oxfam or BRAC, universities, hospital systems and corporate CSR departments with dedicated IT and multi-year software budgets.",
+    "b2b-mid-market": "National nonprofits and foundations with 20-200 staff that buy CRM, grants and accounting software on annual contracts, often via discounted nonprofit pricing.",
+    "b2b-smb": "Small charities, trusts and community organisations with fewer than 20 staff, run on free tiers, TechSoup discounts and volunteer IT.",
+    "b2c": "Individual donors, volunteers and crowdfunding campaigners, typically acquired through social sharing and giving-season moments rather than paid marketing.",
+    "b2b2c": "Corporates, payroll providers, banks and fintech apps embedding giving, rounding-up or volunteering for their employees and customers.",
+    "prosumer": "Fundraising consultants, grant writers and independent evaluators paying for donor data, proposal tools and survey platforms.",
+    "government": "Aid agencies, multilaterals like UNICEF and WFP, and ministries running welfare schemes that fund or procure delivery, data and cash transfer infrastructure.",
+    "marketplace": "Platforms matching donors with causes, volunteers with organisations, or foundations with grantees, monetised through fees or tips."
+  }
+}

@@ -1,1 +1,41 @@
-startup idea matching
+# letsgo
+
+A two-founder tool for narrowing from "what are we interested in" to "which idea do we validate next".
+
+- Swipe Tinder-style on industries, then on sub-sectors and customer types inside every industry you both liked, then on generated opportunity cards inside every path you both liked.
+- Write ideas only against opportunity cards you both said yes to.
+- An hourly job on a laptop analyses queued ideas with `claude -p`, writes a fixed-format report with a stable scorecard, and posts it back.
+- Both founders score each idea blind on discretionary and excitement. A shortlist ranks everything.
+
+Live at `letsgo.example.com`, behind Cloudflare Access.
+
+## Docs
+
+- [docs/DESIGN.md](docs/DESIGN.md) — the funnel, swipe rules, data model, hosting, harness, scorecard, decisions.
+- [docs/userflow.md](docs/userflow.md) — mermaid diagrams of the funnel, lifecycles, architecture, and one harness run.
+- [docs/SETUP.md](docs/SETUP.md) — Cloudflare, Access, D1, R2, launchd. Written as each piece lands.
+
+## Layout
+
+```
+shared/    zod schemas, shared types, founder-profile questions, taxonomy JSON (seed content)
+worker/    Cloudflare Worker: Hono API, D1 via Drizzle, R2, Access JWT verification, serves web/dist
+web/       React + Vite + Tailwind + shadcn + framer-motion PWA
+harness/   laptop job: claims work from the Worker, runs claude -p, posts results; launchd plist
+docs/      design and setup
+```
+
+## Commands
+
+```
+npm install
+npm run dev            # web on :5173 proxied to worker on :8787, local D1
+npm run seed:local     # load shared/taxonomy into local D1
+npm run deploy         # build web, deploy worker
+npm run seed:remote    # load taxonomy into production D1
+npm run harness        # one harness run against production (needs harness/.env)
+```
+
+## Status
+
+Greenfield. Design settled; build in progress. See the commit log.

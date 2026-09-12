@@ -1,0 +1,112 @@
+{
+  "id": "construction-built-environment",
+  "label": "Construction & built environment",
+  "description": "Designing, estimating, financing, building, equipping and maintaining buildings and infrastructure, from general contractors and trades to materials supply, equipment, safety and site software.",
+  "examples": [
+    "Larsen & Toubro — India's largest engineering and construction company",
+    "Procore — construction project management software for contractors and owners",
+    "United Rentals — largest equipment rental company in North America"
+  ],
+  "tailwinds": [
+    "India's central infrastructure capex crossed 11 lakh crore rupees in FY25, and the US IIJA and CHIPS Act put over $1 trillion into roads, transit, grids and fabs through 2030.",
+    "US construction faces a shortfall of roughly 500,000 workers, and Indian sites depend on migrant labour with no digital records, making productivity and labour tools urgent.",
+    "Construction is the least digitised major industry after agriculture, with typical projects running 20% over budget and schedule."
+  ],
+  "tags": ["capital-intensive", "fragmented", "services-heavy", "hardware"],
+  "subsectors": [
+    {
+      "id": "general-contractors-epc",
+      "label": "General contractors & EPC firms",
+      "description": "Firms that take overall responsibility for delivering buildings, plants and infrastructure, subcontracting most trades.",
+      "examples": ["Turner Construction — largest US general building contractor", "Shapoorji Pallonji — Indian construction group with 150+ years of history", "Bechtel — privately held US engineering and construction firm"],
+      "tailwinds": ["Data-centre and fab construction is running at record volumes and demands tighter scheduling and quality than commercial buildings."]
+    },
+    {
+      "id": "preconstruction-estimating-bidding",
+      "label": "Preconstruction, estimating & bidding",
+      "description": "Takeoffs, cost estimates, bid management and subcontractor sourcing before a project starts; still done in spreadsheets and PDFs at most firms.",
+      "examples": ["BuildingConnected — bid management network owned by Autodesk", "Togal.AI — AI-based takeoff from drawings", "PlanHub — bidding platform connecting GCs and subcontractors"],
+      "tailwinds": ["Vision models can now read plan sets and count quantities, cutting takeoff from days to minutes for a task that every bid requires."]
+    },
+    {
+      "id": "project-management-field-software",
+      "label": "Project & field management software",
+      "description": "Daily logs, RFIs, drawings, punch lists, scheduling and site communication for contractors and site engineers.",
+      "examples": ["Autodesk Construction Cloud — design-to-build platform from Autodesk", "Fieldwire — mobile task and plan management for field crews", "Powerplay — Indian construction project management app for contractors"],
+      "tailwinds": ["Smartphone penetration among Indian site supervisors and WhatsApp-native workflows make lightweight mobile-first tools adoptable where desktop software failed."]
+    },
+    {
+      "id": "design-bim-architecture-engineering",
+      "label": "Design, BIM & AEC engineering",
+      "description": "Architecture, structural and MEP design, building information modelling and generative design tools used by design firms and engineers.",
+      "examples": ["Autodesk Revit — dominant BIM authoring tool", "TestFit — generative site planning and feasibility for developers", "Trimble — surveying, modelling and construction technology"],
+      "tailwinds": ["India's National BIM mandate for central projects and ISO 19650 adoption by major clients are forcing design firms off 2D CAD."]
+    },
+    {
+      "id": "building-materials-procurement",
+      "label": "Building materials & procurement",
+      "description": "Sourcing and distributing cement, steel, aggregates, tiles and fittings; a huge, cash-driven, distributor-heavy market with thin digital penetration.",
+      "examples": ["Infra.Market — Indian B2B materials platform with own manufacturing", "OfBusiness — Indian raw-material procurement and credit for SMEs", "Kojo — materials procurement software for US trade contractors"],
+      "tailwinds": ["GST and e-invoicing formalised Indian materials trade, and materials are 40-60% of project cost, so procurement financing has clear demand."]
+    },
+    {
+      "id": "equipment-rental-telematics",
+      "label": "Equipment rental & telematics",
+      "description": "Renting excavators, cranes, lifts and generators, and the fleet tracking, utilisation and maintenance tools around them.",
+      "examples": ["EquipmentShare — US rental company with a telematics-first fleet platform", "Trackunit — telematics and fleet software for construction equipment", "Sanghvi Movers — India's largest crane rental company"],
+      "tailwinds": ["Rental penetration in India is under 10% of equipment versus 50%+ in the US, and OEMs now ship machines with telematics by default."]
+    },
+    {
+      "id": "workforce-labor-subcontractors",
+      "label": "Workforce, labour & subcontractor management",
+      "description": "Crew scheduling, time tracking, skilled-labour staffing and subcontractor compliance for a workforce that is mostly hourly and transient.",
+      "examples": ["Bridgit — workforce planning for general contractors", "Workrise — staffing and workforce management for skilled trades and energy", "Raken — daily reporting and timecards for field crews"],
+      "tailwinds": ["The US Davis-Bacon updates and Indian labour codes tighten wage and worker-record requirements, and skilled trades face retirement-driven shortages."]
+    },
+    {
+      "id": "offsite-modular-prefab",
+      "label": "Offsite, modular & 3D-printed construction",
+      "description": "Factory-built modules, panels and printed structures assembled on site to cut labour and time.",
+      "examples": ["ICON — 3D-printed homes in the US", "Boxabl — factory-built foldable housing units", "Sekisui House — Japanese homebuilder with industrialised production"],
+      "tailwinds": ["Labour scarcity and housing shortages are reviving factory-built housing after the Katerra collapse, this time with narrower product scopes."]
+    },
+    {
+      "id": "construction-fintech-payments-liens",
+      "label": "Construction finance, payments & lien management",
+      "description": "Draw management, pay applications, lien waivers, retainage and construction loans; payments in construction take 80+ days on average.",
+      "examples": ["Built Technologies — construction loan administration and draw management", "Levelset — lien rights and payment management, owned by Procore", "Siteline — pay-app and billing software for subcontractors"],
+      "tailwinds": ["Subcontractors carry the industry's working capital, and lenders need real-time draw and progress data to underwrite construction loans."]
+    },
+    {
+      "id": "safety-compliance-site-capture",
+      "label": "Safety, compliance & site capture",
+      "description": "Safety inspections, incident reporting, permits, 360-degree site capture and drone surveys used to document progress and reduce liability.",
+      "examples": ["OpenSpace — 360-degree camera site capture with AI progress tracking", "SafetyCulture — inspection and checklist app used across construction", "DroneDeploy — drone mapping and site reality capture"],
+      "tailwinds": ["Construction has the highest workplace fatality count of any US industry, and owners increasingly require documented site capture for claims and disputes."]
+    },
+    {
+      "id": "mep-trades-building-services",
+      "label": "MEP, HVAC & trade contractors",
+      "description": "Electrical, plumbing, HVAC and fire-safety contractors and the field-service and job-costing software they run on.",
+      "examples": ["ServiceTitan — operating software for HVAC, plumbing and electrical contractors", "Johnson Controls — building systems, HVAC and fire equipment", "Blue Star — Indian air-conditioning and MEP contracting company"],
+      "tailwinds": ["Heat pumps, EV chargers and rooftop solar are creating new electrical and HVAC work, and the US 25C and 45L incentives subsidise retrofits."]
+    },
+    {
+      "id": "home-improvement-renovation",
+      "label": "Home improvement, interiors & renovation",
+      "description": "Remodelling, interior design, modular kitchens and contractor matching for homeowners; a large, local, trust-driven market.",
+      "examples": ["Livspace — Indian home interiors platform with design and execution", "Angi — US marketplace for home services and contractors", "HomeLane — Indian interior design and fit-out company"],
+      "tailwinds": ["Indian household spending on interiors is rising with a 4M+ unit annual housing pipeline, and US homeowners locked into low mortgages are renovating rather than moving."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "National GCs and EPC firms, large developers, infrastructure owners and global materials or equipment makers.",
+    "b2b-mid-market": "Regional contractors, specialty subcontractors with 50-500 staff, engineering consultancies and equipment rental firms.",
+    "b2b-smb": "Local builders, small trade contractors, architects and interior firms with fewer than 20 people, mostly on WhatsApp and Excel.",
+    "b2c": "Homeowners commissioning renovations, interiors, repairs and self-builds.",
+    "b2b2c": "Developers, home-loan lenders and material brands bundling design, interiors or contractor services for buyers.",
+    "prosumer": "Independent site engineers, estimators and designers buying takeoff, BIM or field apps for their own use.",
+    "government": "Public works departments, NHAI, municipal bodies and transit authorities that award and inspect infrastructure projects.",
+    "marketplace": "Platforms matching contractors to labour, materials, equipment or bids, and homeowners to vetted contractors."
+  }
+}

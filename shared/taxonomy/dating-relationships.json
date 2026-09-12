@@ -1,0 +1,171 @@
+{
+  "id": "dating-relationships",
+  "label": "Dating & relationships",
+  "description": "Products that help people meet romantic partners, get married, stay together, make friends or handle breakups, including matchmaking, in-person singles events, safety checks and relationship coaching.",
+  "examples": [
+    "Hinge — Match Group's relationship-intent dating app, its fastest-growing brand",
+    "Shaadi.com — Indian matrimony site used by families and singles to find marriage matches",
+    "Thursday — dating app that opens one day a week and runs in-person singles events"
+  ],
+  "tailwinds": [
+    "Tinder's paying users declined for nine straight quarters through 2025 and Bumble cut 30% of staff in 2025, so the incumbents are shrinking while Gen Z reports app fatigue in every survey.",
+    "In-person formats are back: Thursday, Timeleft, Pear and run-club dating drew waitlists in 2024-25 and Hinge is funding IRL meetups through its One More Hour program.",
+    "Age and identity verification became mandatory in the UK (Online Safety Act, July 2025) and is spreading via US state laws, giving verified-only apps a regulatory moat."
+  ],
+  "tags": ["consumer-scale", "winner-take-most", "global", "india-strong"],
+  "subsectors": [
+    {
+      "id": "mainstream-swipe-apps",
+      "label": "Mainstream swipe apps",
+      "description": "Mass-market dating apps monetized by subscriptions and boosts. Match Group (Tinder, Hinge, OkCupid, Match) and Bumble hold most of the Western market; Grindr dominates gay dating.",
+      "examples": [
+        "Tinder — largest dating app with 50M+ monthly users, $1.9B revenue in 2024",
+        "Bumble — women-message-first app, public since 2021",
+        "Grindr — gay and queer dating app with 14M monthly users, profitable and public"
+      ],
+      "tailwinds": [
+        "Match Group replaced its CEO in 2025 and is testing AI matchmaking and double-dating modes in Tinder, an admission that the swipe format alone has stopped growing."
+      ]
+    },
+    {
+      "id": "matrimony-marriage-matching",
+      "label": "Matrimony and marriage matching",
+      "description": "Family-involved, marriage-intent matching, huge in India and among diaspora communities. Profiles list caste, religion, income and horoscope; revenue from premium memberships and assisted matchmaking.",
+      "examples": [
+        "Matrimony.com — runs BharatMatrimony and 300+ community sites, public in India since 2017",
+        "Jeevansathi — Info Edge's matrimony platform",
+        "Muzz — Muslim marriage app with 12M+ users and chaperone features"
+      ],
+      "tailwinds": [
+        "India holds 10M+ weddings a year, and roughly 90% remain arranged or family-mediated, which keeps matrimony a distinct category from dating with different unit economics."
+      ]
+    },
+    {
+      "id": "niche-community-dating",
+      "label": "Niche and community dating",
+      "description": "Apps for a specific religion, ethnicity, orientation, lifestyle or profession. Smaller pools but higher intent and willingness to pay.",
+      "examples": [
+        "Feeld — app for non-monogamous, kink and queer users, profitable with 1M+ subscribers",
+        "Aisle — Indian app for serious relationships with vernacular spin-offs like Arike and Anbe",
+        "The League — Match-owned app for career-focused users with waitlists and video events"
+      ],
+      "tailwinds": [
+        "Feeld tripled revenue between 2022 and 2024 without ad spend, showing that niche apps can grow on word of mouth while Tinder pays $300M+ a year on marketing."
+      ]
+    },
+    {
+      "id": "irl-events-singles-experiences",
+      "label": "In-person events and singles experiences",
+      "description": "Organized dinners, run clubs, speed dating, mixers and group trips for singles. Operators combine an app for booking with venue partnerships.",
+      "examples": [
+        "Timeleft — books strangers into dinners for six in 300+ cities",
+        "Thursday — dating app that expires each week and hosts singles nights in bars",
+        "Pear — ring-based IRL dating brand where wearers signal they are single"
+      ],
+      "tailwinds": [
+        "Eventbrite reported 2x growth in dating and singles events from 2023 to 2024, and bars and restaurants are actively paying for weekday singles nights to fill slow evenings."
+      ]
+    },
+    {
+      "id": "premium-matchmaking-concierge",
+      "label": "Premium matchmaking and concierge",
+      "description": "Human matchmakers charging $5,000 to $100,000+ for curated introductions, plus assisted matchmaking tiers inside matrimony sites. Labor-intensive, high-margin per client.",
+      "examples": [
+        "Tawkify — US matchmaking service with human matchmakers and a $10k+ package",
+        "Three Day Rule — matchmaking company in 12 US cities with in-house dating coaches",
+        "BharatMatrimony Assisted Service — dedicated relationship manager tier for Indian families"
+      ],
+      "tailwinds": [
+        "The share of US adults 25-54 who are unpartnered passed 40% in 2023, and high-earner frustration with apps created demand for outsourced search at law-firm-like prices."
+      ]
+    },
+    {
+      "id": "safety-verification-background-checks",
+      "label": "Safety, verification and background checks",
+      "description": "Identity and age verification, photo verification, criminal-record checks and in-date safety features. Mostly sold to dating platforms rather than users directly.",
+      "examples": [
+        "Persona — identity verification API used by dating and marketplace apps",
+        "Yoti — age-estimation technology deployed on Instagram, OnlyFans and dating platforms",
+        "Garbo — nonprofit background-check tool that integrated with Match Group apps before closing in 2023"
+      ],
+      "tailwinds": [
+        "Tinder rolled out government-ID verification to all US users in 2024 and the UK's Online Safety Act made age assurance compulsory in July 2025, so verification is now a line item for every dating app."
+      ]
+    },
+    {
+      "id": "relationship-coaching-couples-apps",
+      "label": "Relationship coaching and couples apps",
+      "description": "Apps and services for people already in relationships: daily questions, therapist-designed courses, couples counseling and marriage prep.",
+      "examples": [
+        "Paired — couples app with daily questions and therapist-written content, 1M+ subscribers",
+        "Lasting — Talkspace-owned marriage counseling app",
+        "Ours — online premarital counseling and couples therapy"
+      ],
+      "tailwinds": [
+        "US couples therapy demand grew as more insurers covered telehealth family therapy after 2020, and Talkspace, Headway and Alma now credential couples therapists at scale."
+      ]
+    },
+    {
+      "id": "ai-dating-assistants-companions",
+      "label": "AI dating assistants and companions",
+      "description": "AI that writes openers, coaches conversations and screens matches, and AI companions that replace human dating entirely. Fast-growing, ethically contested.",
+      "examples": [
+        "Rizz — AI keyboard that drafts dating-app replies, 10M+ downloads",
+        "Replika — AI companion app with romantic relationship modes and 30M+ users",
+        "Character.AI — chatbot platform where romance personas are among the most used"
+      ],
+      "tailwinds": [
+        "Character.AI users average two hours a day and Replika reports most paying users choose a romantic relationship status, so AI companionship is already a bigger daily time sink than most dating apps."
+      ]
+    },
+    {
+      "id": "friendship-platonic-connection",
+      "label": "Friendship and platonic connection",
+      "description": "Apps and event series for making friends as an adult, moving cities or finding activity partners. Monetization is weaker than dating but retention can be higher.",
+      "examples": [
+        "Bumble For Friends — Bumble's standalone friendship app launched in 2023",
+        "Pie — friend-making app running curated group outings in US cities",
+        "222 — algorithmically matched dinner and event groups for strangers"
+      ],
+      "tailwinds": [
+        "The US Surgeon General declared loneliness an epidemic in 2023 and the share of Americans with no close friends quadrupled since 1990, giving the category a public-health framing."
+      ]
+    },
+    {
+      "id": "sexual-wellness-intimacy",
+      "label": "Sexual wellness and intimacy",
+      "description": "Sexual health products, intimacy education apps and pleasure brands that sit adjacent to dating. Distribution is constrained by app store and ad rules.",
+      "examples": [
+        "Maude — sexual wellness DTC brand sold in Sephora and Target",
+        "Dame — women-founded pleasure-products brand that sued the MTA over ad rejections",
+        "Bold Care — Indian men's sexual health brand backed by Ranveer Singh"
+      ],
+      "tailwinds": [
+        "Target, Walmart and Sephora added sexual wellness aisles between 2021 and 2024, giving the category mainstream retail distribution that Meta and Google ads still deny it."
+      ]
+    },
+    {
+      "id": "breakups-divorce-transitions",
+      "label": "Breakups, divorce and relationship transitions",
+      "description": "Services for ending relationships: online divorce filing, mediation, co-parenting logistics and breakup recovery content. Unglamorous, but high urgency and willingness to pay.",
+      "examples": [
+        "Hello Divorce — online divorce platform with flat-fee legal and financial help",
+        "OurFamilyWizard — court-recognized co-parenting communication and expense app",
+        "Mend — breakup recovery app with guided audio programs"
+      ],
+      "tailwinds": [
+        "Most US states now allow fully online uncontested divorce filings, and California's 2024 e-filing expansion removed the last in-person step for the largest state."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Match Group, Bumble, Grindr and Matrimony.com buying verification, moderation, payments and AI infrastructure at platform scale.",
+    "b2b-mid-market": "Independent dating apps, matchmaking agencies and event operators buying identity checks, CRM and ticketing tools.",
+    "b2b-smb": "Individual matchmakers, dating coaches, couples therapists and singles-event hosts running small practices on scheduling and payment software.",
+    "b2c": "Singles paying subscriptions, boosts and event tickets, families paying for matrimony memberships, and couples paying for coaching apps.",
+    "b2b2c": "Employers and universities sponsoring social events, and venues partnering with apps to host singles nights that bring in customers.",
+    "prosumer": "Rare here: dating coaches and full-time matchmakers who buy tools, and heavy users paying for top-tier plans like Tinder Select at $500 a month.",
+    "government": "Not a buyer; a rule-setter through age-verification and online safety laws and family-court requirements for co-parenting apps.",
+    "marketplace": "The whole category is a two-sided market, and matchmaking marketplaces explicitly match paying clients with independent matchmakers or event hosts."
+  }
+}

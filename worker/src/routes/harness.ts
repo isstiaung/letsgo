@@ -1,0 +1,233 @@
+import { Hono } from "hono";
+import { and, desc, eq, inArray, lt, sql } from "drizzle-orm";
+import { DeckComplete, FailInput, ReportSubmit, MAX_IDEAS_PER_RUN, LOCK_STALE_MINUTES, CUSTOMER_TYPE_LABEL } from "@letsgo/shared";
+import type { Env } from "../env";
+import { makeDb, schema, j, uid, nowIso } from "../db";
+import { loadSwipes } from "../lib/funnel";
+
+export const harness = new Hono<{ Bindings: Env }>();
+
+const staleCutoff = () => new Date(Date.now() - LOCK_STALE_MINUTES * 60_000).toISOString().replace("T", " ").slice(0, 19);
+
+async function founders(db: ReturnType<typeof makeDb>) {
+  const [users, profs] = await Promise.all([db.select().from(schema.users), db.select().from(schema.profiles)]);
+  return users.map((u) => ({ id: u.id, name: u.name, email: u.email, profile: j(profs.find((p) => p.user_id === u.id)?.answers, {}) }));
+}
+function nodeLite(n: typeof schema.nodes.$inferSelect | undefined) {
+  return n ? { id: n.id, kind: n.kind, label: n.label, description: n.description, meta: j(n.meta, {}) } : null;
+}
+
+/* ---------- runs ---------- */
+harness.post("/runs", async (c) => {
+  const db = makeDb(c.env.DB);
+  const id = uid();
+  await db.insert(schema.runs).values({ id });
+  return c.json({ id });
+});
+harness.patch("/runs/:id", async (c) => {
+  const db = makeDb(c.env.DB);
+  const body = await c.req.json().catch(() => ({}));
+  await db.update(schema.runs).set({ finished_at: nowIso(), summary: JSON.stringify(body.summary ?? body) }).where(eq(schema.runs.id, c.req.param("id")));
+  return c.json({ ok: true });
+});
+
+/* ---------- deck jobs ---------- */
+harness.post("/jobs/claim", async (c) => {
+  const db = makeDb(c.env.DB);
+  const max = Number((await c.req.json().catch(() => ({}))).max ?? 3);
+  const candidates = await db
+    .select()
+    .from(schema.jobs)
+    .where(and(eq(schema.jobs.kind, "generate_deck"), sql`(${schema.jobs.status} = 'queued' OR (${schema.jobs.status} = 'running' AND ${schema.jobs.locked_at} < ${staleCutoff()}))`))
+    .orderBy(schema.jobs.created_at)
+    .limit(max);
+  const fs = await founders(db);
+  const out = [];
+  for (const job of candidates) {
+    await db.update(schema.jobs).set({ status: "running", locked_at: nowIso() }).where(eq(schema.jobs.id, job.id));
+    const payload = j<{ industry_id: string; pairs: { subsector_id: string; customer_type: string }[] }>(job.payload, { industry_id: "", pairs: [] });
+    const ind = await db.select().from(schema.nodes).where(eq(schema.nodes.id, payload.industry_id)).get();
+    const subIds = [...new Set(payload.pairs.map((p) => p.subsector_id))];
+    const custIds = [...new Set(payload.pairs.map((p) => `cust:${payload.industry_id}/${p.customer_type}`))];
+    const [subs, custs, sw] = await Promise.all([
+      subIds.length ? db.select().from(schema.nodes).where(inArray(schema.nodes.id, subIds)) : [],
+      custIds.length ? db.select().from(schema.nodes).where(inArray(schema.nodes.id, custIds)) : [],
+      loadSwipes(db, fs.map((f) => f.id)),
+    ]);
+    const notes = (nodeId: string) => fs.map((f) => ({ founder: f.name, direction: sw.get(nodeId)?.get(f.id)?.direction ?? null, note: sw.get(nodeId)?.get(f.id)?.note ?? null })).filter((n) => n.direction);
+    out.push({
+      id: job.id,
+      industry: { ...nodeLite(ind), notes: notes(payload.industry_id) },
+      pairs: payload.pairs.map((p) => {
+        const s = subs.find((x) => x.id === p.subsector_id);
+        const cu = custs.find((x) => x.id === `cust:${payload.industry_id}/${p.customer_type}`);
+        return {
+          subsector_id: p.subsector_id,
+          customer_type: p.customer_type,
+          customer_label: CUSTOMER_TYPE_LABEL[p.customer_type] ?? p.customer_type,
+          subsector: { ...nodeLite(s), notes: notes(p.subsector_id) },
+          customer: { ...nodeLite(cu), notes: cu ? notes(cu.id) : [] },
+        };
+      }),
+      founders: fs.map((f) => ({ name: f.name, profile: f.profile })),
+    });
+  }
+  return c.json(out);
+});
+
+harness.post("/jobs/:id/complete", async (c) => {
+  const body = DeckComplete.safeParse(await c.req.json());
+  if (!body.success) return c.json({ error: body.error.flatten() }, 400);
+  const db = makeDb(c.env.DB);
+  const job = await db.select().from(schema.jobs).where(eq(schema.jobs.id, c.req.param("id"))).get();
+  if (!job) return c.json({ error: "not found" }, 404);
+  const payload = j<{ industry_id: string; pairs: { subsector_id: string; customer_type: string }[] }>(job.payload, { industry_id: "", pairs: [] });
+  const allowed = new Set(payload.pairs.map((p) => `${p.subsector_id}|${p.customer_type}`));
+  let inserted = 0;
+  for (const p of body.data.output.paths) {
+    if (!allowed.has(`${p.subsector_id}|${p.customer_type}`)) continue;
+    const subShort = p.subsector_id.replace(/^sub:[^/]+\//, "");
+    const pathId = `path:${payload.industry_id}/${subShort}/${p.customer_type}`;
+    const sub = await db.select().from(schema.nodes).where(eq(schema.nodes.id, p.subsector_id)).get();
+    await db
+      .insert(schema.nodes)
+      .values({
+        id: pathId,
+        level: 2,
+        kind: "path",
+        parent_id: p.subsector_id,
+        industry_id: payload.industry_id,
+        label: `${sub?.label ?? subShort} × ${CUSTOMER_TYPE_LABEL[p.customer_type] ?? p.customer_type}`,
+        description: "",
+        meta: JSON.stringify({ customer_type: p.customer_type }),
+        generated: 1,
+        job_id: job.id,
+      })
+      .onConflictDoNothing();
+    let i = 0;
+    for (const card of p.cards) {
+      await db.insert(schema.nodes).values({
+        id: `opp:${uid()}`,
+        level: 3,
+        kind: "opportunity",
+        parent_id: pathId,
+        industry_id: payload.industry_id,
+        label: card.title,
+        description: card.who,
+        meta: JSON.stringify({ who: card.who, today: card.today, changed: card.changed, adjacent: card.adjacent, tags: card.tags, customer_type: p.customer_type }),
+        sort: i++,
+        generated: 1,
+        job_id: job.id,
+      });
+      inserted++;
+    }
+  }
+  await db
+    .update(schema.jobs)
+    .set({ status: "done", finished_at: nowIso(), result: JSON.stringify({ inserted, model: body.data.model, artifact_key: body.data.artifact_key ?? null }) })
+    .where(eq(schema.jobs.id, job.id));
+  return c.json({ ok: true, inserted });
+});
+
+harness.post("/jobs/:id/fail", async (c) => {
+  const body = FailInput.safeParse(await c.req.json());
+  if (!body.success) return c.json({ error: body.error.flatten() }, 400);
+  const db = makeDb(c.env.DB);
+  await db.update(schema.jobs).set({ status: "failed", error: body.data.error.slice(0, 4000), finished_at: nowIso() }).where(eq(schema.jobs.id, c.req.param("id")));
+  return c.json({ ok: true });
+});
+
+/* ---------- ideas ---------- */
+harness.post("/ideas/claim", async (c) => {
+  const db = makeDb(c.env.DB);
+  const max = Math.min(Number((await c.req.json().catch(() => ({}))).max ?? MAX_IDEAS_PER_RUN), MAX_IDEAS_PER_RUN);
+  const candidates = await db
+    .select()
+    .from(schema.ideas)
+    .where(sql`(${schema.ideas.status} = 'queued' OR (${schema.ideas.status} = 'analysing' AND ${schema.ideas.locked_at} < ${staleCutoff()}))`)
+    .orderBy(schema.ideas.updated_at)
+    .limit(max);
+  const fs = await founders(db);
+  const sw = await loadSwipes(db, fs.map((f) => f.id));
+  const notes = (nodeId: string) => fs.map((f) => ({ founder: f.name, direction: sw.get(nodeId)?.get(f.id)?.direction ?? null, note: sw.get(nodeId)?.get(f.id)?.note ?? null })).filter((n) => n.direction);
+  const out = [];
+  for (const idea of candidates) {
+    await db.update(schema.ideas).set({ status: "analysing", locked_at: nowIso() }).where(eq(schema.ideas.id, idea.id));
+    const opp = await db.select().from(schema.nodes).where(eq(schema.nodes.id, idea.node_id)).get();
+    const path = opp?.parent_id ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, opp.parent_id)).get() : undefined;
+    const sub = path?.parent_id ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, path.parent_id)).get() : undefined;
+    const ind = sub?.industry_id ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, sub.industry_id)).get() : undefined;
+    const ct = String(j<any>(path?.meta, {}).customer_type ?? "");
+    const cust = ind ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, `cust:${ind.id}/${ct}`)).get() : undefined;
+
+    const siblingsRows = await db.select().from(schema.ideas).where(and(eq(schema.ideas.node_id, idea.node_id), sql`${schema.ideas.id} != ${idea.id}`));
+    const siblings = [];
+    for (const s of siblingsRows) {
+      const rep = await db.select().from(schema.reports).where(eq(schema.reports.idea_id, s.id)).orderBy(desc(schema.reports.version)).get();
+      siblings.push({ title: s.title, body: s.body, latest_report: rep?.markdown ?? null });
+    }
+    const cousinCards = path ? await db.select({ id: schema.nodes.id }).from(schema.nodes).where(and(eq(schema.nodes.parent_id, path.id), sql`${schema.nodes.id} != ${idea.node_id}`)) : [];
+    const cousins = cousinCards.length
+      ? await db.select({ title: schema.ideas.title, node_id: schema.ideas.node_id }).from(schema.ideas).where(inArray(schema.ideas.node_id, cousinCards.map((x) => x.id)))
+      : [];
+    const prev = await db.select().from(schema.reports).where(eq(schema.reports.idea_id, idea.id)).orderBy(desc(schema.reports.version)).get();
+    const author = fs.find((f) => f.id === idea.author_id);
+
+    out.push({
+      id: idea.id,
+      title: idea.title,
+      body: idea.body,
+      author: author?.name ?? "",
+      opportunity: { ...nodeLite(opp), notes: opp ? notes(opp.id) : [] },
+      path: {
+        industry: ind ? { ...nodeLite(ind), notes: notes(ind.id) } : null,
+        subsector: sub ? { ...nodeLite(sub), notes: notes(sub.id) } : null,
+        customer: cust ? { ...nodeLite(cust), notes: notes(cust.id), type: ct, label: CUSTOMER_TYPE_LABEL[ct] ?? ct } : null,
+      },
+      founders: fs.map((f) => ({ name: f.name, profile: f.profile })),
+      siblings,
+      cousins: cousins.map((x) => x.title),
+      previous_report: prev ? { version: prev.version, markdown: prev.markdown } : null,
+    });
+  }
+  return c.json(out);
+});
+
+harness.post("/ideas/:id/report", async (c) => {
+  const body = ReportSubmit.safeParse(await c.req.json());
+  if (!body.success) return c.json({ error: body.error.flatten() }, 400);
+  const db = makeDb(c.env.DB);
+  const id = c.req.param("id");
+  const idea = await db.select().from(schema.ideas).where(eq(schema.ideas.id, id)).get();
+  if (!idea) return c.json({ error: "not found" }, 404);
+  const prev = await db.select({ v: sql<number>`coalesce(max(${schema.reports.version}), 0)` }).from(schema.reports).where(eq(schema.reports.idea_id, id)).get();
+  const version = Number(prev?.v ?? 0) + 1;
+  await db.insert(schema.reports).values({
+    id: uid(),
+    idea_id: id,
+    version,
+    markdown: body.data.markdown,
+    scores: JSON.stringify(body.data.scores),
+    sources: JSON.stringify(body.data.sources),
+    model: body.data.model,
+    run_id: body.data.run_id ?? null,
+    artifact_key: body.data.artifact_key ?? null,
+  });
+  await db.update(schema.ideas).set({ status: "analysed", locked_at: null, error: null, updated_at: nowIso() }).where(eq(schema.ideas.id, id));
+  return c.json({ ok: true, version });
+});
+
+harness.post("/ideas/:id/fail", async (c) => {
+  const body = FailInput.safeParse(await c.req.json());
+  if (!body.success) return c.json({ error: body.error.flatten() }, 400);
+  const db = makeDb(c.env.DB);
+  await db.update(schema.ideas).set({ status: "failed", locked_at: null, error: body.data.error.slice(0, 4000), updated_at: nowIso() }).where(eq(schema.ideas.id, c.req.param("id")));
+  return c.json({ ok: true });
+});
+
+/* ---------- artifacts (R2) ---------- */
+harness.put("/artifacts/:key{.+}", async (c) => {
+  const key = c.req.param("key");
+  await c.env.ARTIFACTS.put(key, await c.req.arrayBuffer(), { httpMetadata: { contentType: c.req.header("content-type") ?? "application/octet-stream" } });
+  return c.json({ ok: true, key });
+});

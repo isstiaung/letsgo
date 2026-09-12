@@ -1,0 +1,160 @@
+{
+  "id": "devtools-infra",
+  "label": "Developer tools & infrastructure",
+  "description": "The tools engineers use to write, build, test, ship, run and observe software, plus the cloud and database infrastructure underneath.",
+  "examples": [
+    "GitHub — code hosting, pull requests, CI and Copilot",
+    "Datadog — observability platform for infrastructure, applications and logs",
+    "Postman — API development and testing platform founded in Bangalore"
+  ],
+  "tailwinds": [
+    "AI coding agents now generate a large share of new code at many companies, shifting the engineering bottleneck to code review, testing, CI minutes and production debugging.",
+    "Seat-based pricing is breaking as agents replace human seats, forcing every dev tool to reprice around usage, compute or outcomes.",
+    "Public cloud bills are the second-largest cost line at most software companies, and high-profile repatriations like 37signals leaving AWS made cost engineering a board topic."
+  ],
+  "tags": ["fast-moving", "winner-take-most", "global", "india-strong"],
+  "subsectors": [
+    {
+      "id": "source-control-code-review",
+      "label": "Source control & code review",
+      "description": "Git hosting, pull request workflow, merge queues and code review tooling, dominated by GitHub with GitLab in the enterprise.",
+      "examples": [
+        "GitHub — code hosting and pull requests for most open source and many enterprises",
+        "GitLab — self-hostable DevOps platform popular with regulated enterprises",
+        "Graphite — stacked pull requests and AI code review on top of GitHub"
+      ],
+      "tailwinds": ["Review, not authoring, is now the constraint as agent-written pull requests multiply, and GitHub's own review UI has changed little in a decade."]
+    },
+    {
+      "id": "ai-coding-assistants-agents",
+      "label": "AI coding assistants & agents",
+      "description": "IDE copilots, terminal agents and autonomous coding agents that write, refactor and fix code, sold per seat or per token to developers and engineering orgs.",
+      "examples": [
+        "Cursor — AI-native code editor forked from VS Code",
+        "GitHub Copilot — AI pair programmer inside editors and GitHub",
+        "Claude Code — terminal-based agentic coding tool from Anthropic"
+      ],
+      "tailwinds": ["Cursor reached hundreds of millions in ARR within two years, proving developers will pay for tools that resolve tasks rather than autocomplete lines."]
+    },
+    {
+      "id": "ci-cd-build-systems",
+      "label": "CI/CD & build systems",
+      "description": "Pipelines, build caching, artifact management and deployment automation, sold on compute minutes or per-seat.",
+      "examples": [
+        "CircleCI — hosted continuous integration",
+        "Harness — CI/CD, feature flags and cloud cost management with a large Bangalore engineering base",
+        "Depot — remote container builds and faster GitHub Actions runners"
+      ],
+      "tailwinds": ["Agent-generated commits have multiplied CI runs per engineer, making pipeline speed and cost a direct budget line that teams now shop around."]
+    },
+    {
+      "id": "observability-monitoring",
+      "label": "Observability & monitoring",
+      "description": "Metrics, logs, traces, error tracking and profiling for production systems, a consolidated market with high data-volume pricing.",
+      "examples": [
+        "Datadog — SaaS observability with per-host and per-GB pricing",
+        "Grafana Labs — open-source dashboards plus hosted metrics, logs and traces",
+        "SigNoz — open-source OpenTelemetry-native observability from India"
+      ],
+      "tailwinds": ["OpenTelemetry became the default instrumentation standard, making telemetry portable and letting cheaper backends compete with Datadog on cost."]
+    },
+    {
+      "id": "testing-qa-automation",
+      "label": "Testing & QA automation",
+      "description": "Unit, end-to-end, cross-browser, mobile and visual testing frameworks and device clouds, plus AI test generation.",
+      "examples": [
+        "BrowserStack — cloud device and browser testing from Mumbai",
+        "LambdaTest — cross-browser and mobile testing cloud from Noida",
+        "Playwright — Microsoft's open-source browser automation framework"
+      ],
+      "tailwinds": ["LLMs can write and repair end-to-end tests from a product spec, removing the maintenance burden that killed most test-automation adoption."]
+    },
+    {
+      "id": "api-tooling-gateways",
+      "label": "API tooling & gateways",
+      "description": "API design, documentation, testing, SDK generation and runtime gateways for rate limiting and auth.",
+      "examples": [
+        "Postman — API client, collections and collaboration",
+        "Kong — API gateway and service mesh",
+        "Speakeasy — generates SDKs and Terraform providers from OpenAPI specs"
+      ],
+      "tailwinds": ["Every SaaS product now needs an API and MCP server so agents can call it, expanding the population of API producers well beyond platform teams."]
+    },
+    {
+      "id": "cloud-platforms-paas",
+      "label": "Cloud platforms & PaaS",
+      "description": "Managed hosting and deploy platforms that abstract Kubernetes and cloud primitives for application developers.",
+      "examples": [
+        "Vercel — frontend cloud and hosting for Next.js applications",
+        "Render — managed hosting for web services, databases and workers",
+        "Fly.io — runs containers close to users in global regions"
+      ],
+      "tailwinds": ["AI app builders and agents ship many small services fast, and want deploy-by-git with no infrastructure decisions."]
+    },
+    {
+      "id": "infra-as-code-platform-engineering",
+      "label": "Infra as code & platform engineering",
+      "description": "Terraform-style provisioning, internal developer portals and golden-path tooling built by platform teams for their own engineers.",
+      "examples": [
+        "HashiCorp — Terraform, Vault and Consul, now part of IBM",
+        "Pulumi — infrastructure as code in general-purpose languages",
+        "Port — internal developer portal for platform teams"
+      ],
+      "tailwinds": ["HashiCorp's licence change and IBM acquisition spawned OpenTofu and made large Terraform users re-evaluate their provisioning stack."]
+    },
+    {
+      "id": "databases-storage",
+      "label": "Databases & storage",
+      "description": "Managed relational, document, analytical and vector databases plus object storage and caching, sold by usage.",
+      "examples": [
+        "Supabase — hosted Postgres with auth, storage and edge functions",
+        "MongoDB — document database with Atlas managed cloud",
+        "ClickHouse — column-oriented database for analytics at scale"
+      ],
+      "tailwinds": ["Serverless Postgres with branching and scale-to-zero (Neon, now Databricks) fits agent workflows that spin up many short-lived databases."]
+    },
+    {
+      "id": "feature-flags-release-management",
+      "label": "Feature flags & release management",
+      "description": "Progressive rollouts, kill switches, experimentation and release orchestration between deploy and customer exposure.",
+      "examples": [
+        "LaunchDarkly — feature management and experimentation",
+        "Statsig — feature flags and product experimentation",
+        "Unleash — open-source feature management"
+      ],
+      "tailwinds": ["Continuous deployment of agent-written code makes rollback and staged exposure a safety requirement rather than a nice-to-have."]
+    },
+    {
+      "id": "incident-response-oncall",
+      "label": "Incident response & on-call",
+      "description": "Paging, on-call scheduling, incident coordination, status pages and postmortems for SRE and engineering teams.",
+      "examples": [
+        "PagerDuty — on-call scheduling and incident alerting",
+        "incident.io — Slack-native incident management and on-call",
+        "Zenduty — incident management and on-call platform from Bangalore"
+      ],
+      "tailwinds": ["AI SRE agents that triage alerts and propose fixes are moving incident tooling from paging humans to orchestrating automated responders."]
+    },
+    {
+      "id": "engineering-analytics-finops",
+      "label": "Engineering analytics & cloud FinOps",
+      "description": "Developer productivity metrics, DORA reporting, cloud cost allocation and spend optimisation for engineering and finance leaders.",
+      "examples": [
+        "Jellyfish — engineering management and resource allocation analytics",
+        "Vantage — cloud cost visibility and optimisation across providers",
+        "Kubecost — Kubernetes cost monitoring, now part of IBM"
+      ],
+      "tailwinds": ["CFOs are asking for cost per feature and per AI token as cloud and inference bills grow faster than revenue at many software companies."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Platform and DevOps teams at banks, telcos and large tech companies buying self-hosted or single-tenant deployments with SSO, audit logs and procurement reviews.",
+    "b2b-mid-market": "Engineering orgs of 50-500 developers at growth-stage software companies that standardise on tools through an engineering manager or head of platform.",
+    "b2b-smb": "Startups and small dev shops that adopt on free tiers and pay by card once a team of 5-20 depends on the tool.",
+    "b2c": "Rare here: hobbyist developers and students using free tiers; paying consumers are effectively prosumers.",
+    "b2b2c": "Cloud marketplaces and PaaS vendors that bundle databases, monitoring or CI into their own platform for their developer customers.",
+    "prosumer": "Individual developers and indie hackers paying USD 10-50 a month for editors, AI assistants and hosting out of pocket.",
+    "government": "Rare here: defence and civilian agencies buying FedRAMP or on-premise versions of GitLab, observability and CI through integrators.",
+    "marketplace": "Cloud provider marketplaces and open-source sponsorship platforms where tools are discovered, transacted against committed spend, or funded."
+  }
+}

@@ -1,0 +1,25 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { api } from "./api";
+import type { DeckSummary, CardView, MatchNode, SwipeDirection } from "@letsgo/shared";
+
+export const useMe = () => useQuery({ queryKey: ["me"], queryFn: () => api<{ me: { id: string; name: string; email: string }; other: { id: string; name: string; email: string } | null; profile_complete: { mine: boolean; theirs: boolean } }>("/me") });
+export const useDecks = () => useQuery({ queryKey: ["decks"], queryFn: () => api<DeckSummary[]>("/decks") });
+export const useDeckCards = (id: string) => useQuery({ queryKey: ["deck", id], queryFn: () => api<{ cards: CardView[]; total: number; title: string }>(`/decks/${encodeURIComponent(id)}/cards`) });
+export const useMatches = () => useQuery({ queryKey: ["matches"], queryFn: () => api<{ tree: MatchNode[]; disagreements: MatchNode[] }>("/matches") });
+export const useIdeas = (nodeId?: string) => useQuery({ queryKey: ["ideas", nodeId ?? "all"], queryFn: () => api<any[]>(`/ideas${nodeId ? `?node_id=${encodeURIComponent(nodeId)}` : ""}`) });
+export const useIdea = (id: string) => useQuery({ queryKey: ["idea", id], queryFn: () => api<any>(`/ideas/${id}`) });
+export const useShortlist = () => useQuery({ queryKey: ["shortlist"], queryFn: () => api<any[]>("/shortlist") });
+export const useProfile = () => useQuery({ queryKey: ["profile"], queryFn: () => api<{ mine: Record<string, any>; theirs: Record<string, any> | null }>("/profile") });
+export const useHealth = () => useQuery({ queryKey: ["health"], queryFn: () => api<any>("/health"), refetchInterval: 30_000 });
+
+export function useSwipe() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (v: { node_id: string; direction: SwipeDirection; note?: string | null }) => api<{ ok: true; matched: boolean }>("/swipes", { method: "POST", json: v }),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["decks"] }); qc.invalidateQueries({ queryKey: ["matches"] }); },
+  });
+}
+export function useInvalidate() {
+  const qc = useQueryClient();
+  return (...keys: string[]) => keys.forEach((k) => qc.invalidateQueries({ queryKey: [k] }));
+}

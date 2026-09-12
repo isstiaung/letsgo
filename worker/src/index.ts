@@ -1,0 +1,35 @@
+import { Hono } from "hono";
+import { sql } from "drizzle-orm";
+import type { Env } from "./env";
+import { authMiddleware, requireHarness, requireUser } from "./lib/auth";
+import { app as appRoutes } from "./routes/app";
+import { harness as harnessRoutes } from "./routes/harness";
+import { makeDb, schema } from "./db";
+import { LOCK_STALE_MINUTES } from "@letsgo/shared";
+
+const api = new Hono<{ Bindings: Env; Variables: any }>();
+api.use("*", authMiddleware);
+api.route("/harness", new Hono<{ Bindings: Env; Variables: any }>().use("*", requireHarness).route("/", harnessRoutes));
+api.route("/", new Hono<{ Bindings: Env; Variables: any }>().use("*", requireUser).route("/", appRoutes));
+
+const root = new Hono<{ Bindings: Env }>();
+root.route("/api", api);
+root.get("/api/*", (c) => c.json({ error: "not found" }, 404));
+// Artifacts served by [assets] for everything else; user-facing R2 artifact reads go through here.
+root.get("/artifacts/:key{.+}", async (c) => {
+  // Access protects this path too; the Worker still verifies for safety.
+  const obj = await c.env.ARTIFACTS.get(c.req.param("key"));
+  if (!obj) return c.text("not found", 404);
+  return new Response(obj.body, { headers: { "content-type": obj.httpMetadata?.contentType ?? "application/octet-stream" } });
+});
+
+export default {
+  fetch: root.fetch,
+  /** Housekeeping: reclaim locks older than LOCK_STALE_MINUTES so a crashed laptop run never wedges the queue. */
+  async scheduled(_ctrl: ScheduledController, env: Env) {
+    const db = makeDb(env.DB);
+    const cutoff = new Date(Date.now() - LOCK_STALE_MINUTES * 60_000).toISOString().replace("T", " ").slice(0, 19);
+    await db.run(sql`UPDATE ideas SET status='queued', locked_at=NULL WHERE status='analysing' AND locked_at < ${cutoff}`);
+    await db.run(sql`UPDATE jobs SET status='queued', locked_at=NULL WHERE status='running' AND locked_at < ${cutoff}`);
+  },
+} satisfies ExportedHandler<Env>;

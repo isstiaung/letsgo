@@ -1,0 +1,160 @@
+{
+  "id": "ai-infra-tooling",
+  "label": "AI infrastructure & tooling",
+  "description": "The compute, models, data, frameworks and operational tooling needed to train, serve, evaluate and secure machine learning and LLM applications.",
+  "examples": [
+    "Hugging Face — hub for open models and datasets plus hosted inference",
+    "Scale AI — data labeling and evaluation for model builders and enterprises",
+    "Sarvam AI — Indian-language foundation models and voice agents"
+  ],
+  "tailwinds": [
+    "The price of a fixed level of LLM capability has fallen roughly tenfold per year since 2022, making previously uneconomic applications viable each quarter.",
+    "Open-weight models from Meta, DeepSeek, Qwen and Mistral now sit within months of frontier quality, so enterprises can self-host and need the tooling to do it.",
+    "Hyperscaler capital expenditure on AI data centres exceeded USD 300 billion in 2025, and India's IndiaAI Mission is subsidising access to tens of thousands of GPUs for domestic teams."
+  ],
+  "tags": ["fast-moving", "capital-intensive", "winner-take-most", "ai-native"],
+  "subsectors": [
+    {
+      "id": "gpu-cloud-compute",
+      "label": "GPU cloud & compute",
+      "description": "Renting accelerators by the hour, reserved clusters and bare-metal GPU providers, a capital-intensive layer competing with hyperscalers on price and availability.",
+      "examples": [
+        "CoreWeave — GPU cloud built for AI training and inference",
+        "Lambda — GPU cloud and on-premise servers for ML teams",
+        "Yotta — Indian data centre operator offering NVIDIA GPU cloud under the IndiaAI Mission"
+      ],
+      "tailwinds": ["Sovereign AI policies in India, the EU and the Gulf require in-country GPU capacity, and export controls fragment the global market by geography."]
+    },
+    {
+      "id": "model-training-finetuning",
+      "label": "Model training & fine-tuning",
+      "description": "Experiment tracking, distributed training frameworks, fine-tuning services and post-training tooling for teams that customise models.",
+      "examples": [
+        "Weights & Biases — experiment tracking and model registry, now owned by CoreWeave",
+        "Unsloth — fast, memory-efficient open-source fine-tuning library",
+        "Predibase — fine-tuning and serving of small open models"
+      ],
+      "tailwinds": ["Reinforcement learning post-training on verifiable tasks is now reproducible outside frontier labs, letting companies specialise small models for their own workflows."]
+    },
+    {
+      "id": "inference-serving-optimization",
+      "label": "Inference serving & optimisation",
+      "description": "Serving engines, hosted inference APIs, quantisation and compilation tools that drive down cost per token and latency.",
+      "examples": [
+        "vLLM — open-source high-throughput LLM serving engine",
+        "Baseten — inference platform for deploying custom models",
+        "Fireworks AI — fast inference API for open models"
+      ],
+      "tailwinds": ["Inference now consumes more compute than training for most deployed applications, so every percentage of throughput saved is direct margin."]
+    },
+    {
+      "id": "vector-databases-retrieval",
+      "label": "Vector databases & retrieval",
+      "description": "Embedding storage, hybrid search, chunking and reranking used for RAG and semantic search, increasingly built into general databases.",
+      "examples": [
+        "Pinecone — managed vector database",
+        "Qdrant — open-source vector search engine",
+        "LlamaIndex — data framework for connecting LLMs to private documents"
+      ],
+      "tailwinds": ["Postgres pgvector and Elasticsearch shipping native vector search commoditised storage, pushing value toward retrieval quality, reranking and document parsing."]
+    },
+    {
+      "id": "agent-frameworks-orchestration",
+      "label": "Agent frameworks & orchestration",
+      "description": "Libraries and runtimes for building multi-step LLM agents, tool calling, memory and workflow orchestration.",
+      "examples": [
+        "LangChain — framework and LangGraph runtime for LLM applications and agents",
+        "CrewAI — multi-agent orchestration framework",
+        "Composio — tool and integration layer for AI agents founded in Bangalore"
+      ],
+      "tailwinds": ["The Model Context Protocol became a de facto standard for connecting agents to tools in 2025, giving every SaaS product a reason to expose an agent-callable interface."]
+    },
+    {
+      "id": "llm-observability-evals",
+      "label": "LLM observability & evals",
+      "description": "Tracing, prompt versioning, evaluation datasets, regression testing and production monitoring for LLM applications.",
+      "examples": [
+        "LangSmith — tracing and evaluation from LangChain",
+        "Braintrust — evals and prompt playground for AI product teams",
+        "Langfuse — open-source LLM engineering platform"
+      ],
+      "tailwinds": ["Non-deterministic outputs and monthly model deprecations mean teams must rerun evals continuously, a need that did not exist for traditional software."]
+    },
+    {
+      "id": "data-labeling-human-feedback",
+      "label": "Data labeling & human feedback",
+      "description": "Annotation workforces, expert-graded datasets, RLHF pipelines and the tooling to manage them for labs and enterprises.",
+      "examples": [
+        "Scale AI — annotation and RLHF data for frontier labs and enterprises",
+        "Mercor — matches domain experts to AI labs for evaluation and training data",
+        "iMerit — annotation and data services workforce headquartered in Kolkata"
+      ],
+      "tailwinds": ["Frontier labs shifted spend from crowd labeling to PhD-level and professional graders for reasoning models, tripling per-hour rates for expert data."]
+    },
+    {
+      "id": "ai-gateways-model-routing",
+      "label": "AI gateways & model routing",
+      "description": "Proxy layers that route across model providers, cache, enforce budgets and log usage for engineering and finance control.",
+      "examples": [
+        "OpenRouter — unified API and marketplace across hundreds of models",
+        "Portkey — AI gateway with guardrails and observability from Bangalore",
+        "LiteLLM — open-source proxy exposing 100+ LLM APIs in OpenAI format"
+      ],
+      "tailwinds": ["Enterprises run three to five model providers at once to hedge outages and prices, and need one control plane to manage keys, spend and fallback."]
+    },
+    {
+      "id": "ai-security-guardrails",
+      "label": "AI security & guardrails",
+      "description": "Prompt injection defence, output filtering, red teaming, model supply-chain scanning and agent permission controls.",
+      "examples": [
+        "Lakera — runtime protection against prompt injection and data leakage",
+        "Protect AI — ML supply-chain security, acquired by Palo Alto Networks",
+        "Enkrypt AI — red teaming and guardrails for enterprise LLM deployments"
+      ],
+      "tailwinds": ["Agents with browsing and tool access turned prompt injection from a demo into a live exfiltration vector, and the EU AI Act requires documented risk controls for high-risk systems."]
+    },
+    {
+      "id": "foundation-model-labs",
+      "label": "Foundation model labs & APIs",
+      "description": "Companies training general-purpose or domain-specific models and selling them via API, including regional and language-specific labs.",
+      "examples": [
+        "OpenAI — GPT model family and ChatGPT",
+        "Mistral — European open-weight and commercial models",
+        "Sarvam AI — sovereign Indian-language LLMs and voice models"
+      ],
+      "tailwinds": ["Governments now fund sovereign models directly, with the IndiaAI Mission selecting domestic labs and the EU backing Mistral, creating buyers outside the US hyperscaler channel."]
+    },
+    {
+      "id": "synthetic-data-curation",
+      "label": "Synthetic data & data curation",
+      "description": "Generating privacy-safe training data, filtering and deduplicating web-scale corpora and selecting the highest-value examples for training.",
+      "examples": [
+        "Gretel — synthetic data generation, acquired by NVIDIA",
+        "Datology — automated training data curation for model developers",
+        "Tonic.ai — synthetic test data for engineering and ML teams"
+      ],
+      "tailwinds": ["Labs have consumed most of the usable public web text, so data quality and synthetic generation now determine model gains more than raw scale."]
+    },
+    {
+      "id": "voice-multimodal-infra",
+      "label": "Voice & multimodal infrastructure",
+      "description": "Speech-to-text, text-to-speech, real-time audio and video transport and vision APIs that make voice agents and multimodal apps possible.",
+      "examples": [
+        "ElevenLabs — text-to-speech and voice cloning API",
+        "Deepgram — speech recognition and voice agent APIs",
+        "LiveKit — open-source real-time audio and video infrastructure used for voice agents"
+      ],
+      "tailwinds": ["Sub-second speech-to-speech latency became achievable in 2024-2025, making phone-quality voice agents viable for support and sales in India's voice-first market."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "AI platform teams at banks, pharma, telcos and large software companies buying private deployments, VPC inference and governance tooling with long security reviews.",
+    "b2b-mid-market": "Product engineering teams at growth-stage software companies shipping LLM features who buy gateways, evals and vector stores on annual contracts.",
+    "b2b-smb": "AI-native startups and small app builders paying by usage on credit cards, high churn as they move between providers.",
+    "b2c": "Rare here: consumers pay for model apps like ChatGPT, not infrastructure; end users are reached through the applications built on top.",
+    "b2b2c": "Application vendors embedding hosted models, voice or retrieval into their own products for millions of end users.",
+    "prosumer": "Independent developers, researchers and hobbyists renting GPUs, fine-tuning open models and paying for inference credits out of pocket.",
+    "government": "Sovereign AI programmes, defence and public research institutions procuring compute, national-language models and data labeling under schemes like the IndiaAI Mission.",
+    "marketplace": "Model and compute marketplaces like OpenRouter or Hugging Face and labour marketplaces matching expert annotators to labs."
+  }
+}

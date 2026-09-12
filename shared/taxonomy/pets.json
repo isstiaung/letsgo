@@ -1,0 +1,184 @@
+{
+  "id": "pets",
+  "label": "Pets",
+  "description": "Products and services for companion animals and their owners: food, retail, veterinary care and its software, insurance, grooming and boarding, sitters and walkers, wearables, animal pharma and adoption.",
+  "examples": [
+    "Chewy — US online pet retailer with $11B+ revenue and autoship subscriptions",
+    "Zoetis — largest animal health pharma company, spun out of Pfizer",
+    "Supertails — Indian online pet store with in-house vet teleconsults"
+  ],
+  "tailwinds": [
+    "Two-thirds of US households own a pet and owners under 40 spend the most per pet, while India's pet population crossed 30M with pet care growing 15-20% a year.",
+    "Corporate consolidation of vet clinics (Mars owns 3,000+ hospitals, JAB and PE own thousands more) created both a buyer for practice software and a backlash the UK CMA began investigating in 2024.",
+    "The FDA accepted Loyal's dog-lifespan drug for conditional approval review in 2025 and Zoetis's Librela launched in 2023, opening a new class of chronic-care pet drugs."
+  ],
+  "tags": ["consumer-scale", "fragmented", "services-heavy", "us-strong"],
+  "subsectors": [
+    {
+      "id": "pet-food-nutrition",
+      "label": "Pet food and nutrition",
+      "description": "Kibble, fresh and frozen food, treats and prescription diets. The largest pet spending category, dominated by Mars and Nestle Purina, with fresh-food DTC brands taking share.",
+      "examples": [
+        "The Farmer's Dog — fresh dog food subscription with $1B+ annual revenue",
+        "Freshpet — refrigerated pet food sold through grocery coolers, public",
+        "Drools — Indian pet food brand backed by Nestle"
+      ],
+      "tailwinds": [
+        "Fresh pet food went from under 1% to over 5% of US dog food sales between 2019 and 2024, and Freshpet installed 35,000+ branded coolers in grocery stores."
+      ]
+    },
+    {
+      "id": "pet-retail-ecommerce",
+      "label": "Pet retail and e-commerce",
+      "description": "Online and physical retailers for food, supplies and pharmacy. Chewy owns online in the US; Petco and PetSmart run stores plus services; India is moving from local shops to apps.",
+      "examples": [
+        "Petco — 1,500 US stores with in-store vet clinics and grooming",
+        "Heads Up For Tails — Indian pet retailer with 80+ stores and DTC brand",
+        "Zooplus — largest European online pet retailer"
+      ],
+      "tailwinds": [
+        "Chewy opened vet clinics in 2024 and Petco converted stores into service hubs, so retail is becoming a front end for vet, grooming and pharmacy rather than a shelf."
+      ]
+    },
+    {
+      "id": "veterinary-clinics-hospitals",
+      "label": "Veterinary clinics and hospitals",
+      "description": "General practice, emergency and specialty animal hospitals. Roughly half of US practices are corporate-owned; India is almost entirely independent with a rising set of chains.",
+      "examples": [
+        "Banfield Pet Hospital — Mars-owned chain of 1,000+ clinics, many inside PetSmart stores",
+        "Bond Vet — urgent-care-style vet clinics in the northeast US",
+        "Crown Veterinary Services — Mumbai-based multi-specialty vet hospital chain"
+      ],
+      "tailwinds": [
+        "The US faces a shortfall of 15,000 vets by 2030 (Mars Veterinary Health) and appointment waits stretch to weeks, making urgent-care formats and vet-time-saving tools urgent purchases."
+      ]
+    },
+    {
+      "id": "veterinary-practice-software",
+      "label": "Veterinary practice software",
+      "description": "Practice management, records, scheduling, reminders and payments for vet clinics. Legacy vendors (Covetrus, IDEXX) still hold most seats; cloud challengers are winning new clinics.",
+      "examples": [
+        "ezyVet — cloud practice management owned by IDEXX",
+        "Shepherd — cloud veterinary software with integrated billing",
+        "Digitail — vet practice software with AI charting, backed by Atomico"
+      ],
+      "tailwinds": [
+        "Corporate groups buying independent clinics standardize on one system, so each acquisition is a forced software migration, and IDEXX and Covetrus are pushing clinics off decades-old on-premise installs."
+      ]
+    },
+    {
+      "id": "vet-telehealth-triage",
+      "label": "Vet telehealth and triage",
+      "description": "Video and chat consultations, prescription telemedicine where allowed, and triage lines that decide if a pet needs to go in. Constrained by state VCPR rules.",
+      "examples": [
+        "Dutch — subscription vet telehealth that prescribes in states allowing virtual VCPR",
+        "Vetster — marketplace for licensed vet video appointments",
+        "Pawp — 24/7 vet chat sold as an employee benefit"
+      ],
+      "tailwinds": [
+        "Around 10 US states including California (2024) and Florida now allow a vet-client relationship to start over video, unlocking telemedicine prescribing that was illegal almost everywhere before 2020."
+      ]
+    },
+    {
+      "id": "pet-insurance-financing",
+      "label": "Pet insurance and financing",
+      "description": "Accident-and-illness insurance, wellness plans and vet-bill financing. Low penetration in the US (about 4% of pets) versus 25% in the UK and 50%+ in Sweden.",
+      "examples": [
+        "Trupanion — vet-paid-directly pet insurer, public since 2014",
+        "Lemonade Pet — pet insurance from the digital insurer, one of its fastest-growing lines",
+        "Scratch Pay — vet-bill financing at the clinic counter"
+      ],
+      "tailwinds": [
+        "Average US vet visit costs rose 60% from 2014 to 2024 and emergency bills routinely exceed $3,000, which is why pet insurance premiums grew 20%+ a year through 2024."
+      ]
+    },
+    {
+      "id": "pet-sitting-walking-marketplaces",
+      "label": "Pet sitting, walking and daycare marketplaces",
+      "description": "Apps matching owners with sitters, walkers and boarders. Rover dominates in the US; India is still local WhatsApp groups and a few app players.",
+      "examples": [
+        "Rover — pet sitting and walking marketplace, taken private by Blackstone for $2.3B in 2024",
+        "Wag — on-demand dog walking, public via SPAC",
+        "PetBacker — Southeast Asia and India pet sitting marketplace"
+      ],
+      "tailwinds": [
+        "Return-to-office mandates in 2023-25 reversed the pandemic pattern of owners home all day, restoring demand for midday walks and daycare."
+      ]
+    },
+    {
+      "id": "grooming-boarding-daycare-operators",
+      "label": "Grooming, boarding and daycare operators",
+      "description": "Physical service businesses: grooming salons, mobile grooming vans, kennels and dog daycare. Franchised chains plus thousands of independents, run on niche booking software.",
+      "examples": [
+        "Dogtopia — US dog daycare franchise with 250+ locations",
+        "Camp Bow Wow — dog daycare and boarding franchise owned by Propelus",
+        "Gingr — booking and billing software for boarding and daycare facilities"
+      ],
+      "tailwinds": [
+        "Petco and PetSmart grooming capacity is booked weeks out and groomer training takes months, so mobile grooming vans have become one of the fastest-growing small franchise categories."
+      ]
+    },
+    {
+      "id": "pet-tech-wearables-smart-devices",
+      "label": "Pet tech, wearables and smart devices",
+      "description": "GPS collars, activity trackers, smart feeders, automatic litter boxes and pet cameras. Hardware plus subscription; retention depends on the subscription's value.",
+      "examples": [
+        "Fi — GPS and activity smart collar with subscription",
+        "Tractive — Austrian GPS pet tracker with 1M+ active devices",
+        "Whisker — maker of the Litter-Robot self-cleaning litter box"
+      ],
+      "tailwinds": [
+        "Apple opened Find My to third-party accessories in 2021 and cellular module costs fell below $10, making GPS collars cheap enough to sell at $100 with a $10 a month subscription."
+      ]
+    },
+    {
+      "id": "animal-health-pharma-diagnostics",
+      "label": "Animal health pharma and diagnostics",
+      "description": "Vaccines, parasiticides, chronic-disease drugs, biologics and in-clinic diagnostics. Large public companies plus a new wave of biotech targeting longevity and cancer in pets.",
+      "examples": [
+        "Elanco — animal health pharma with Seresto and Credelio franchises",
+        "IDEXX — in-clinic diagnostic analyzers and reference labs for vets",
+        "Loyal — biotech developing FDA-reviewed drugs to extend dog lifespan"
+      ],
+      "tailwinds": [
+        "Zoetis's monoclonal antibodies Librela and Solensia passed $500M in sales within two years of launch, showing owners will pay for monthly injectables for chronic pain."
+      ]
+    },
+    {
+      "id": "adoption-breeding-shelters",
+      "label": "Adoption, breeding and shelter management",
+      "description": "Shelter and rescue software, adoption listing sites, ethical breeder marketplaces and microchip registries. Mostly nonprofit demand with donor and municipal funding.",
+      "examples": [
+        "Petfinder — adoption listings aggregating 11,000+ shelters and rescues, owned by Nestle Purina",
+        "Good Dog — marketplace for screened breeders and shelters",
+        "Shelterluv — shelter management and adoption software"
+      ],
+      "tailwinds": [
+        "US shelter intake outpaced adoptions in 2023 and 2024 (Shelter Animals Count), leaving 250,000+ more animals in shelters than in 2021 and pushing shelters to invest in adoption marketing."
+      ]
+    },
+    {
+      "id": "pet-wellness-supplements-dtc",
+      "label": "Pet supplements and wellness DTC",
+      "description": "Joint, calming, probiotic and skin supplements, CBD products and grooming consumables sold DTC and through Amazon and Chewy. Low barriers, brand-driven.",
+      "examples": [
+        "Zesty Paws — dog supplement brand acquired by H&H Group for $610M in 2021",
+        "Native Pet — natural dog supplement brand sold via Chewy and Amazon",
+        "PetHonesty — dog supplement brand sold through Chewy, Amazon and Petco"
+      ],
+      "tailwinds": [
+        "Pet supplement sales in the US grew roughly 10% a year since 2020, and Chewy and Amazon now give supplements dedicated category placement alongside food."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Mars Petcare, Nestle Purina, Zoetis, Chewy, Petco and corporate vet groups like VCA and NVA buying diagnostics, software, ingredients and distribution.",
+    "b2b-mid-market": "Regional vet hospital groups, boarding franchises, pet retail chains and pet insurers buying practice software, payments and marketing.",
+    "b2b-smb": "Independent vet clinics, groomers, dog daycares, breeders and local pet shops, typically buying booking, billing and inventory tools under $300 a month.",
+    "b2c": "Pet owners buying food, supplies, insurance, sitters, wearables and vet visits, with a heavy skew to millennial and Gen Z first-time owners.",
+    "b2b2c": "Employers offering pet insurance or telehealth as a benefit, and retailers embedding insurance or financing at the checkout.",
+    "prosumer": "Professional dog walkers, home groomers, breeders and pet-content creators who run one-person businesses on marketplaces and social media.",
+    "government": "Municipal animal control and shelters, USDA and state veterinary boards, and India's Animal Welfare Board, mainly as regulators and shelter funders rather than software buyers.",
+    "marketplace": "Rover, Wag, Vetster and Good Dog match owners with sitters, vets and breeders; this is one of the categories where marketplaces have worked."
+  }
+}

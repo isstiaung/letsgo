@@ -1,0 +1,112 @@
+{
+  "id": "healthcare-delivery",
+  "label": "Healthcare delivery & services",
+  "description": "The organisations and tools that diagnose, treat, staff, supply and bill for patient care: hospitals, clinics, labs, pharmacies, home care and the administrative plumbing behind them.",
+  "examples": [
+    "Apollo Hospitals — India's largest private hospital chain with 70+ hospitals, pharmacies and telehealth",
+    "Epic Systems — electronic health record used by most large US health systems",
+    "Teladoc Health — US virtual care platform for primary care, mental health and chronic conditions"
+  ],
+  "tailwinds": [
+    "India's Ayushman Bharat Digital Mission has issued 700M+ ABHA health IDs, creating a national patient-identity and record-exchange layer that did not exist before 2021.",
+    "US CMS price-transparency and No Surprises Act rules force hospitals and payers to publish negotiated rates, exposing billing data that was previously opaque.",
+    "The US faces a projected shortfall of 100,000+ physicians and hundreds of thousands of nurses by 2030, pushing providers to buy anything that saves clinician hours."
+  ],
+  "tags": ["regulated", "services-heavy", "fragmented", "long-sales-cycle"],
+  "subsectors": [
+    {
+      "id": "hospitals-health-systems",
+      "label": "Hospitals & health systems",
+      "description": "Multi-specialty and tertiary hospitals, chains and academic medical centres; run by large corporate groups, trusts and government in India, and by non-profit and for-profit systems in the US.",
+      "examples": ["HCA Healthcare — for-profit US operator of 180+ hospitals", "Narayana Health — Indian chain known for low-cost cardiac surgery at scale", "Max Healthcare — Delhi-NCR focused hospital network"],
+      "tailwinds": ["Indian private hospital chains are adding beds at 10-15% a year on the back of insurance penetration and medical tourism, and are under-invested in operations software."]
+    },
+    {
+      "id": "primary-urgent-care-clinics",
+      "label": "Primary & urgent care clinics",
+      "description": "Family physicians, general practitioners, urgent-care storefronts and membership primary care; dominated by solo and small-group practices, with corporate roll-ups growing.",
+      "examples": ["One Medical — membership-based primary care acquired by Amazon", "Carbon Health — tech-enabled urgent and primary care clinics in the US", "Practo — Indian doctor-discovery and clinic software platform"],
+      "tailwinds": ["Medicare Advantage and value-based contracts now cover half of US seniors, paying primary care for outcomes rather than visits."]
+    },
+    {
+      "id": "specialty-clinics-ambulatory-surgery",
+      "label": "Specialty clinics & ambulatory surgery",
+      "description": "Single-specialty chains such as eye, dental, fertility, dialysis, orthopaedics and day-surgery centres that move procedures out of hospitals.",
+      "examples": ["Dr. Agarwal's Eye Hospital — 200+ eye-care centres across India and Africa", "DaVita — US dialysis centre operator", "Surgery Partners — operator of 180+ ambulatory surgery centres"],
+      "tailwinds": ["US Medicare keeps adding procedures to the ASC-payable list, moving surgeries from hospitals to lower-cost outpatient centres."]
+    },
+    {
+      "id": "telehealth-virtual-care",
+      "label": "Telehealth & virtual care",
+      "description": "Video consults, asynchronous chat, remote patient monitoring and virtual-first clinics; includes both standalone apps and white-label platforms for providers.",
+      "examples": ["Amwell — virtual care platform sold to health systems and payers", "mfine — Indian app for online consults with hospital-affiliated doctors", "Hims & Hers — direct-to-consumer telehealth for prescription categories"],
+      "tailwinds": ["Indian Telemedicine Practice Guidelines (2020) legalised remote consults, and CMS extended Medicare telehealth flexibilities repeatedly through 2025."]
+    },
+    {
+      "id": "diagnostics-labs-imaging",
+      "label": "Diagnostics, pathology labs & imaging",
+      "description": "Blood-test labs, collection centres, radiology and imaging chains, and at-home sample pickup; a mix of national chains and thousands of standalone labs.",
+      "examples": ["Dr Lal PathLabs — Indian pathology chain with 5,000+ collection points", "Quest Diagnostics — largest US clinical lab network", "RadNet — US outpatient imaging centre operator"],
+      "tailwinds": ["Home sample collection went from niche to standard in India after 2020, and lab test prices have compressed enough that volume and logistics now decide margins."]
+    },
+    {
+      "id": "pharmacy-medication-delivery",
+      "label": "Pharmacy & medication delivery",
+      "description": "Retail and online pharmacies, hospital pharmacies, specialty drug dispensing and adherence services.",
+      "examples": ["Tata 1mg — Indian e-pharmacy, lab tests and health content", "CVS Health — US pharmacy chain that also owns Aetna insurance", "Alto Pharmacy — US digital pharmacy with same-day delivery"],
+      "tailwinds": ["India's draft e-pharmacy rules and the Jan Aushadhi generic-store push are reshaping who is allowed to sell what online, creating both risk and openings."]
+    },
+    {
+      "id": "home-health-post-acute",
+      "label": "Home health, elder care & post-acute",
+      "description": "Nursing at home, physiotherapy, post-surgery recovery, hospice and skilled nursing facilities; heavily labour-based and locally run.",
+      "examples": ["Portea Medical — Indian home healthcare services company", "Amedisys — US home health and hospice provider", "Honor — technology platform for in-home senior care agencies"],
+      "tailwinds": ["The US 65+ population grows by ~10,000 people per day and Medicare reimburses hospital-at-home programs, making home the cheapest care setting."]
+    },
+    {
+      "id": "revenue-cycle-billing-claims",
+      "label": "Revenue cycle, billing & claims",
+      "description": "Medical coding, claims submission, denials management, prior authorisation and patient collections; done by in-house teams, outsourcers and a growing set of automation vendors.",
+      "examples": ["R1 RCM — outsourced revenue cycle management for US hospitals", "Waystar — claims and payments software for providers", "Cohere Health — prior-authorisation automation for payers and providers"],
+      "tailwinds": ["Roughly 15% of US claims are initially denied and appeals cost providers ~$20B a year, so any tooling that lifts clean-claim rates has an obvious ROI."]
+    },
+    {
+      "id": "ehr-practice-management",
+      "label": "EHR & practice management software",
+      "description": "Electronic health records, scheduling, e-prescribing and clinic operations software, from enterprise systems for hospitals to lightweight apps for solo doctors.",
+      "examples": ["athenahealth — cloud EHR and billing for US physician practices", "HealthPlix — EHR used by 10,000+ Indian doctors for prescriptions", "eClinicalWorks — ambulatory EHR for US practices"],
+      "tailwinds": ["The US ONC information-blocking rules and FHIR API mandates now require EHRs to expose patient data, lowering the switching and integration moat of incumbents."]
+    },
+    {
+      "id": "clinical-staffing-workforce",
+      "label": "Clinical staffing & workforce",
+      "description": "Nurse and physician staffing agencies, per-diem shift marketplaces, credentialing and scheduling tools.",
+      "examples": ["Clipboard Health — marketplace for per-diem nursing shifts", "AMN Healthcare — largest US healthcare staffing firm", "Incredible Health — permanent nurse hiring marketplace for hospitals"],
+      "tailwinds": ["Hospitals spent tens of billions on travel nurses after 2021 and are now actively looking for cheaper flexible-labour models."]
+    },
+    {
+      "id": "medical-supplies-procurement",
+      "label": "Medical supplies & procurement",
+      "description": "Distribution of consumables, equipment and devices to hospitals and clinics, plus group purchasing and inventory management.",
+      "examples": ["McKesson — largest US pharmaceutical and medical supply distributor", "Medikabazaar — Indian B2B marketplace for medical supplies", "Medline — privately held US medical supplies manufacturer and distributor"],
+      "tailwinds": ["Post-pandemic supply shocks pushed hospitals to diversify vendors and track inventory, and Indian hospital chains are consolidating purchasing across sites."]
+    },
+    {
+      "id": "payer-tpa-utilisation-management",
+      "label": "Payer operations & TPAs",
+      "description": "Third-party administrators, claims adjudication, cashless-hospitalisation networks and utilisation review for insurers and self-funded employers.",
+      "examples": ["Medi Assist — India's largest health-insurance TPA", "Availity — US clearinghouse connecting providers and payers", "Collective Health — TPA platform for self-insured US employers"],
+      "tailwinds": ["India's IRDAI mandated 100% cashless claim settlement and a 3-hour discharge authorisation window in 2024, forcing TPAs to automate."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Hospital chains and health systems (Apollo, HCA), national lab and pharmacy chains, and large insurers buying multi-year system-wide contracts.",
+    "b2b-mid-market": "Regional hospital groups, 5-50 location clinic and diagnostic chains, and mid-size staffing or billing outsourcers.",
+    "b2b-smb": "Independent clinics, solo doctors, pharmacies and diagnostic labs with 1-3 locations that buy monthly and churn fast.",
+    "b2c": "Patients and families paying out of pocket for consults, tests, medicines, home care and elder care.",
+    "b2b2c": "Insurers, employers and hospitals that bundle a digital service (telehealth, pharmacy delivery, care navigation) for their members or patients.",
+    "prosumer": "Individual doctors, nurses and therapists buying their own tools for scheduling, notes, prescriptions and side practices.",
+    "government": "Public health systems, state health departments and schemes such as Ayushman Bharat, NHS and Medicaid that procure at scale but slowly.",
+    "marketplace": "Two-sided platforms matching patients to doctors, labs or pharmacies, or hospitals to nurses and locum doctors."
+  }
+}

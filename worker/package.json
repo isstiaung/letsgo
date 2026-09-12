@@ -1,0 +1,30 @@
+{
+  "name": "@letsgo/worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.scripts.json",
+    "migrate:local": "wrangler d1 migrations apply letsgo-db --local",
+    "migrate:remote": "wrangler d1 migrations apply letsgo-db --remote",
+    "seed:local": "npm run migrate:local && tsx scripts/seed.ts --local",
+    "seed:remote": "npm run migrate:remote && tsx scripts/seed.ts --remote",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "@letsgo/shared": "*",
+    "drizzle-orm": "^0.36.4",
+    "hono": "^4.6.14",
+    "jose": "^5.9.6",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241205.0",
+    "@types/node": "^22.20.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "wrangler": "^4.130.0"
+  }
+}

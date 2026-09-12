@@ -1,0 +1,184 @@
+{
+  "id": "family-parenting-childcare",
+  "label": "Family, parenting & childcare",
+  "description": "Everything from trying to conceive through raising kids: fertility and pregnancy, baby products, daycare operators and their software, nannies, kids' learning and devices, family logistics, employer family benefits and co-parenting.",
+  "examples": [
+    "Brightwheel — daycare management and parent-communication software used by 70,000+ preschools",
+    "FirstCry — Indian baby and kids retailer with 1,000+ stores, public since 2024",
+    "Maven Clinic — virtual clinic for fertility, pregnancy and parenting sold as an employer benefit"
+  ],
+  "tailwinds": [
+    "US childcare costs exceed median rent in most states and the $24B ARPA stabilization funding expired in September 2023, closing centers and pushing families to informal care and employers to step in.",
+    "The FTC's updated COPPA rule (finalized January 2025) and app-store age-verification laws in Utah and Texas (2025) rewrote what any kids' product must do about data and parental consent.",
+    "Birth rates hit record lows in the US (1.6) and India (2.0) while IVF cycles keep rising, so per-child spending is up even as the number of children falls."
+  ],
+  "tags": ["consumer-scale", "regulated", "fragmented", "services-heavy"],
+  "subsectors": [
+    {
+      "id": "fertility-pregnancy",
+      "label": "Fertility, pregnancy and postpartum",
+      "description": "Cycle tracking, fertility clinics and financing, IVF benefits, prenatal care apps and postpartum support. Clinics and benefit managers earn most of the revenue; apps are the top of the funnel.",
+      "examples": [
+        "Flo — period and pregnancy tracking app with 70M monthly users",
+        "Kindbody — fertility clinic chain sold as an employer benefit",
+        "Indira IVF — India's largest IVF chain with 150+ clinics"
+      ],
+      "tailwinds": [
+        "Over 20 US states now mandate some fertility coverage and 40%+ of large employers offer IVF benefits (Mercer 2024), turning fertility from out-of-pocket into a reimbursed service."
+      ]
+    },
+    {
+      "id": "baby-products-dtc-retail",
+      "label": "Baby and kids products",
+      "description": "Diapers, formula, strollers, clothing, toys and gear sold DTC, in marketplaces and through specialty retailers. High repeat purchase for consumables, heavy competition from Amazon and private label.",
+      "examples": [
+        "Coterie — premium DTC diaper brand",
+        "Mamaearth — Honasa's toxin-free baby and personal care brand, public in India since 2023",
+        "Lalo — DTC baby gear brand (high chairs, play tables) sold via Target and its own site"
+      ],
+      "tailwinds": [
+        "The 2022 US formula shortage and 2024 FDA formula-rule changes opened shelf space for new entrants like ByHeart and Bobbie after decades of a three-company oligopoly."
+      ]
+    },
+    {
+      "id": "childcare-operators-preschools",
+      "label": "Childcare operators and preschools",
+      "description": "Daycare chains, preschools and after-school programs. Thin margins, staff turnover around 40% a year, heavy licensing and ratio rules.",
+      "examples": [
+        "KinderCare — largest US for-profit childcare operator with 1,500+ centers, IPO in 2024",
+        "Bright Horizons — employer-sponsored childcare centers and backup care",
+        "KLAY — Indian corporate-daycare chain with 150+ centers"
+      ],
+      "tailwinds": [
+        "India's Maternity Benefit Amendment requires creche facilities at every workplace with 50+ employees, and enforcement circulars since 2023 pushed corporates to contract daycare operators."
+      ]
+    },
+    {
+      "id": "childcare-management-software",
+      "label": "Childcare management software",
+      "description": "Attendance, billing, subsidy paperwork, parent messaging and licensing compliance for daycares and preschools. Brightwheel and Procare lead; payments attach is the revenue engine.",
+      "examples": [
+        "Procare Solutions — legacy childcare center software with 37,000 customers, acquired by Roper for $1.86B in 2024",
+        "Brightwheel — mobile-first daycare software with tuition payments and parent app",
+        "Playground — newer childcare software with automated subsidy billing"
+      ],
+      "tailwinds": [
+        "State subsidy programs moved to attendance-based and then enrollment-based payment under 2024 federal CCDF rules, requiring centers to report digitally and creating a compliance reason to buy software."
+      ]
+    },
+    {
+      "id": "nanny-babysitter-marketplaces",
+      "label": "Nanny, babysitter and backup-care marketplaces",
+      "description": "Matching families with sitters, nannies and au pairs, plus employer-paid backup care when regular care falls through. Trust, background checks and payroll tax are the hard parts.",
+      "examples": [
+        "Care.com — largest caregiver marketplace, owned by IAC",
+        "UrbanSitter — vetted babysitter booking with social-graph recommendations",
+        "Yoopies — European childcare and home-help marketplace"
+      ],
+      "tailwinds": [
+        "Household employment rules now require W-2 payroll for nannies in the US above $2,700 a year, and services like HomePay and Poppins Payroll show families will pay to stay compliant."
+      ]
+    },
+    {
+      "id": "parenting-content-community",
+      "label": "Parenting content and community",
+      "description": "Advice, forums, expert Q&A and peer communities for expecting and new parents. Monetized by ads, brand partnerships and premium content.",
+      "examples": [
+        "Peanut — social app for mothers with 5M+ users",
+        "BabyCenter — pregnancy and parenting content site owned by Everyday Health",
+        "Parentune — Indian parenting community and expert Q&A app"
+      ],
+      "tailwinds": [
+        "Google's 2024 AI Overviews cut referral traffic to parenting content sites, pushing the category toward apps, newsletters and paid expert access instead of SEO."
+      ]
+    },
+    {
+      "id": "kids-learning-early-education",
+      "label": "Kids' learning and early education",
+      "description": "Apps, kits and classes for ages 0-10: phonics, math, coding, languages and school readiness. High parental willingness to pay, but churn when the child ages out.",
+      "examples": [
+        "Lingokids — English-learning app for kids with 100M+ downloads",
+        "Osmo — physical-digital learning kits for iPad, owned by Byju's",
+        "Khan Academy Kids — free early-learning app from Khan Academy"
+      ],
+      "tailwinds": [
+        "India's NEP 2020 formalized foundational literacy and numeracy for ages 3-8 and the 2023 curriculum framework, creating demand for structured early-learning content in vernacular languages."
+      ]
+    },
+    {
+      "id": "kids-devices-parental-controls",
+      "label": "Kids' devices and parental controls",
+      "description": "Phones, watches and monitoring software designed for children, plus screen-time and location controls that parents install on regular devices.",
+      "examples": [
+        "Bark — monitoring app and kids' phone that flags risky messages",
+        "Gabb — kid-safe phones and watches with no app store",
+        "Qustodio — cross-platform parental control software"
+      ],
+      "tailwinds": [
+        "Australia's under-16 social media ban (December 2025), Florida's under-14 ban and school phone bans in 20+ US states created a wave of parents seeking controlled devices rather than smartphones."
+      ]
+    },
+    {
+      "id": "family-logistics-scheduling",
+      "label": "Family logistics and household coordination",
+      "description": "Shared calendars, chore and grocery lists, carpools, family location and meal planning. Widely used but historically hard to monetize beyond a few dollars a month.",
+      "examples": [
+        "Cozi — shared family calendar and lists app",
+        "Life360 — family location and driving-safety app with 80M users, profitable and public",
+        "Maple — family task-management app that lets parents split household work"
+      ],
+      "tailwinds": [
+        "Life360 reached $370M revenue in 2024 by bundling location, crash detection and tracking hardware, proving family apps can charge $15 a month when safety is the hook."
+      ]
+    },
+    {
+      "id": "family-finance-kids-money",
+      "label": "Family finance and kids' money",
+      "description": "Debit cards and allowance apps for kids, 529 and education savings, and family budgeting. Banks white-label these; startups sell subscriptions to parents.",
+      "examples": [
+        "Greenlight — kids' debit card and allowance app with 6M+ users",
+        "GoHenry — kids' banking app acquired by Acorns in 2023",
+        "Junio — Indian prepaid card and pocket-money app for teens"
+      ],
+      "tailwinds": [
+        "Chase and Capital One launched free teen accounts in 2023-24 and Greenlight signed white-label deals with Truist and others, so distribution is shifting from consumer subscription to bank-embedded."
+      ]
+    },
+    {
+      "id": "employer-family-benefits",
+      "label": "Employer family benefits",
+      "description": "Fertility, parental leave, backup care, childcare stipends and return-to-work programs sold to HR teams. Buyers are benefits leaders; users are employees.",
+      "examples": [
+        "Carrot Fertility — fertility and family-forming benefits for 1,000+ employers",
+        "Cleo — virtual family support benefit from pregnancy through teens",
+        "Vivvi — employer-sponsored childcare centers and backup care in New York"
+      ],
+      "tailwinds": [
+        "The Dobbs decision (2022) and IVF coverage fights made family benefits a recruiting differentiator, and Mercer found 42% of large employers offered IVF coverage in 2024, up from 27% in 2020."
+      ]
+    },
+    {
+      "id": "special-needs-pediatric-therapy",
+      "label": "Special needs and pediatric therapy",
+      "description": "Autism (ABA), speech, occupational and behavioral therapy for children, delivered in clinics, homes, schools and by telehealth. Insurance-reimbursed with heavy documentation.",
+      "examples": [
+        "Cortica — autism care provider combining medical, ABA and developmental therapy",
+        "Expressable — telehealth speech therapy for children",
+        "Mom's Belief — Indian home-based therapy program for children with developmental delays"
+      ],
+      "tailwinds": [
+        "US autism diagnosis rates rose to 1 in 31 children (CDC 2025) and all 50 states mandate ABA coverage, while therapist shortages leave families on 6-12 month waitlists."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Large employers' HR and benefits teams, national childcare chains like KinderCare and Bright Horizons, and insurers covering fertility and pediatric therapy.",
+    "b2b-mid-market": "Regional daycare chains, preschool franchises, therapy provider groups and hospital maternity programs buying software and staffing.",
+    "b2b-smb": "Single-site daycares, home-based childcare providers, independent pediatric therapists and small kids' activity businesses.",
+    "b2c": "Parents and expecting couples paying for apps, subscriptions, products, sitters, classes and devices, typically with a spending spike in the first two years.",
+    "b2b2c": "Employers, health plans and banks that pay for or embed family products (fertility benefits, backup care, kids' cards) delivered to employees or customers.",
+    "prosumer": "Home daycare operators, professional nannies and parent-influencers who buy tools for what is effectively a small business.",
+    "government": "State childcare subsidy agencies, Head Start and India's Anganwadi network, which fund care and set licensing and reporting rules that software must handle.",
+    "marketplace": "Caregiver marketplaces (Care.com, UrbanSitter) and resale platforms for baby gear match families with sitters, nannies and secondhand products."
+  }
+}

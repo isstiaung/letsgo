@@ -1,0 +1,113 @@
+{
+  "id": "agriculture-agtech",
+  "label": "Agriculture & food production",
+  "description": "Everything from seed and fertilizer through the farm, livestock and fisheries to the first sale of produce, including the equipment, finance, advisory and supply chains that serve farmers.",
+  "examples": [
+    "DeHaat — Indian full-stack platform selling inputs, advisory and output linkage to 2 million farmers",
+    "John Deere — farm equipment maker turned precision-agriculture software company",
+    "Ninjacart — B2B supply chain moving fresh produce from Indian farms to retailers",
+    "Pivot Bio — microbial nitrogen that replaces synthetic fertilizer on corn"
+  ],
+  "tailwinds": [
+    "India's Agri Stack and digital crop survey, rolled out in 2024, give lenders and insurers verified land and crop records for over 100 million farmers for the first time",
+    "US farm labor wages rose over 25 percent between 2019 and 2024 and H-2A guest-worker visas passed 370,000 per year, pushing growers toward automation",
+    "Fertilizer prices tripled after 2021 and remain volatile, making biological and precision-application alternatives commercially interesting"
+  ],
+  "tags": ["fragmented", "india-strong", "hardware", "services-heavy"],
+  "subsectors": [
+    {
+      "id": "farm-inputs-distribution",
+      "label": "Farm inputs & distribution",
+      "description": "Seed, fertilizer, agrochemical and feed sales through dealer networks and increasingly through apps and rural franchise stores. Operated by input majors, cooperatives, 280,000-plus Indian agri-retailers and platform startups.",
+      "examples": ["AgroStar — Indian app and store network selling agri inputs with advisory", "Nutrien Ag Solutions — largest US farm input retailer", "BigHaat — online agri-input marketplace for Indian farmers"],
+      "tailwinds": ["India's 2025 rollout of a national fertilizer subsidy DBT via Aadhaar-linked point-of-sale devices creates digital purchase records at every retailer"]
+    },
+    {
+      "id": "precision-agriculture-farm-software",
+      "label": "Precision agriculture & farm software",
+      "description": "Satellite and sensor data, variable-rate application, farm management systems and agronomy models. Operated by equipment OEMs, seed companies and SaaS vendors.",
+      "examples": ["Climate FieldView — Bayer's digital farming platform", "Cropin — Indian farm intelligence and crop-yield prediction platform", "John Deere Operations Center — fleet and field data platform for Deere equipment"],
+      "tailwinds": ["Starlink and other LEO satellite broadband reached rural US farms in 2023-24, removing the connectivity gap that blocked cloud-connected equipment"]
+    },
+    {
+      "id": "farm-equipment-robotics",
+      "label": "Farm equipment & robotics",
+      "description": "Tractors, harvesters, autonomous weeders and drones, plus rental platforms for smallholders. Operated by legacy OEMs, robotics startups and equipment rental networks.",
+      "examples": ["Mahindra Tractors — world's largest tractor maker by volume", "Carbon Robotics — laser weeding robots for row crops", "Monarch Tractor — electric autonomous tractor for vineyards"],
+      "tailwinds": ["India's Ministry of Agriculture cleared agri-drone use in 2022 and subsidizes up to 80 percent of drone cost for cooperatives and FPOs"]
+    },
+    {
+      "id": "biologicals-crop-protection",
+      "label": "Biologicals & crop protection",
+      "description": "Microbial fertilizers, biopesticides, biostimulants and gene-edited seeds that replace or reduce synthetic chemistry. Operated by ag-biotech startups and the crop science divisions of Bayer, Corteva and UPL.",
+      "examples": ["Pivot Bio — nitrogen-fixing microbes applied at planting", "Sea6 Energy — Indian seaweed-based biostimulants and crop protection", "Indigo Ag — microbial seed coatings and carbon programs"],
+      "tailwinds": ["The EU Farm to Fork strategy targets a 50 percent cut in chemical pesticide use by 2030, and India's 2024 National Mission on Natural Farming funds 10 million farmers to shift off synthetics"]
+    },
+    {
+      "id": "fresh-produce-supply-chain",
+      "label": "Fresh produce supply chain & output linkage",
+      "description": "Aggregation, grading, cold chain and B2B sale of fruit, vegetables and grain from farm gate to retailers and processors. Operated by mandi traders, B2B startups and retailer sourcing arms.",
+      "examples": ["Ninjacart — farm-to-retailer produce supply chain in India", "WayCool — Indian fresh food distribution to kiranas and restaurants", "Full Harvest — B2B marketplace for surplus and imperfect produce in the US"],
+      "tailwinds": ["India loses an estimated 30 to 40 percent of fruit and vegetables after harvest, and quick-commerce players like Zepto and Blinkit now source directly from farm aggregators"]
+    },
+    {
+      "id": "agri-finance-insurance",
+      "label": "Agri finance & insurance",
+      "description": "Crop loans, warehouse receipt finance, invoice financing for traders, and crop and livestock insurance. Operated by banks, NBFCs, cooperatives and fintechs.",
+      "examples": ["Samunnati — Indian NBFC lending to FPOs and agri value chains", "Arya.ag — warehouse receipt financing against stored grain", "ProducePay — financing and marketplace for produce growers in Latin America"],
+      "tailwinds": ["India's PMFBY crop insurance scheme paid out over Rs 1.5 lakh crore in claims through 2024 and is moving to satellite-based yield assessment for faster settlement"]
+    },
+    {
+      "id": "controlled-environment-agriculture",
+      "label": "Controlled environment agriculture",
+      "description": "Greenhouses, vertical farms, hydroponics and the lighting, climate control and automation that run them. Operated by greenhouse growers, a shrinking group of vertical farm startups and equipment suppliers.",
+      "examples": ["Gotham Greens — greenhouse leafy greens sold in US supermarkets", "Oishii — vertical farm producing premium strawberries", "Village Farms — large-scale greenhouse tomatoes and cucumbers in North America"],
+      "tailwinds": ["The 2023-24 bankruptcies of AppHarvest, Bowery and Plenty's original model pushed capital from energy-hungry vertical farms toward lower-cost greenhouses and automation retrofits"]
+    },
+    {
+      "id": "livestock-dairy-aquaculture",
+      "label": "Livestock, dairy & aquaculture",
+      "description": "Animal health, feed, breeding, dairy collection and fish and shrimp farming. Operated by cooperatives, feed and animal health companies and IoT startups.",
+      "examples": ["Stellapps — IoT and payments for Indian dairy cooperatives", "Halter — GPS collars that herd and monitor cattle in New Zealand", "Aquaconnect — Indian platform for shrimp and fish farmers covering inputs, credit and sales"],
+      "tailwinds": ["India is the world's largest milk producer at over 230 million tonnes a year, and shrimp exports crossed USD 5 billion, both with almost no farm-level digitization"]
+    },
+    {
+      "id": "commodity-trading-warehousing",
+      "label": "Commodity trading & warehousing",
+      "description": "Grain and oilseed trading, storage, quality testing and exchange-traded contracts. Operated by global traders, mandi commission agents, warehouse operators and exchanges.",
+      "examples": ["Cargill — global grain and oilseed trader", "Origo Commodities — Indian post-harvest storage and collateral management", "NCDEX — Indian commodity derivatives exchange for agricultural products"],
+      "tailwinds": ["India's WDRA-registered electronic warehouse receipts became usable as loan collateral across banks, and eNAM now connects over 1,400 mandis"]
+    },
+    {
+      "id": "food-processing-grading",
+      "label": "Food processing, sorting & grading",
+      "description": "Primary processing, sorting and grading machinery, computer vision quality assessment and contract processing. Operated by equipment makers, processors and vision startups.",
+      "examples": ["TOMRA — optical sorting machines for produce and grain", "Intello Labs — image-based quality grading for fruit and vegetables", "Buhler — milling and processing equipment"],
+      "tailwinds": ["India's PLI scheme for food processing committed Rs 10,900 crore in incentives and processing still covers under 10 percent of Indian farm output"]
+    },
+    {
+      "id": "agri-traceability-compliance",
+      "label": "Traceability, certification & export compliance",
+      "description": "Farm-to-fork traceability, residue testing, organic and sustainability certification and export documentation. Operated by certification bodies, testing labs and traceability SaaS vendors.",
+      "examples": ["TraceX — blockchain traceability for Indian agri exporters", "FoodChain ID — testing and certification for food supply chains", "SourceTrace — smallholder supply chain traceability software"],
+      "tailwinds": ["The EU Deforestation Regulation requires geolocated proof of origin for coffee, cocoa, soy, palm oil, rubber, cattle and wood entering Europe, and FDA's FSMA 204 rule mandates lot-level traceability for high-risk foods"]
+    },
+    {
+      "id": "farm-labor-back-office",
+      "label": "Farm labor, payroll & back office",
+      "description": "Guest-worker visa processing, farm payroll, grain contract management and accounting built for farm operations. Operated by niche SaaS vendors and labor contractors.",
+      "examples": ["Seso — H-2A visa processing and payroll for US farms", "Bushel — grain contracts, payments and settlements for elevators and growers", "Conservis — farm financial and operational planning software"],
+      "tailwinds": ["The US Department of Labor's 2024 H-2A rule changes and rising adverse effect wage rates increased paperwork and per-worker cost for every farm using guest labor"]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Input majors like Bayer and UPL, food processors, global grain traders and large retailers with contract-farming or sourcing programs.",
+    "b2b-mid-market": "Large commercial farms in the US and Australia, mid-size processors, sugar mills and dairy cooperatives with hundreds of collection centers.",
+    "b2b-smb": "Agri-input retailers, mandi traders, small processors, custom hiring centers and Farmer Producer Organisations with a few hundred members.",
+    "b2c": "Individual farmers buying inputs, advisory, equipment rental and loans, which in India means smallholders averaging about one hectare who pay in small amounts and mostly through cash or UPI.",
+    "b2b2c": "Reaching farmers through input retailers, cooperatives, contract-farming processors, banks and government extension programs that already have their trust.",
+    "prosumer": "Progressive large farmers and agronomists who buy drones, soil sensors and paid advisory for their own operations and then resell services to neighbors.",
+    "government": "Agriculture ministries, state departments, NABARD, crop insurance schemes and public procurement agencies that buy technology and run subsidy and extension programs.",
+    "marketplace": "Two-sided platforms matching farmers with input sellers, equipment owners, buyers of produce or lenders, usually taking a margin on the goods rather than a software fee."
+  }
+}

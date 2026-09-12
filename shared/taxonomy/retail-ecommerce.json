@@ -1,0 +1,113 @@
+{
+  "id": "retail-ecommerce",
+  "label": "Retail & e-commerce",
+  "description": "Selling goods to consumers and businesses through online marketplaces, storefronts, physical stores and quick commerce, and the logistics, payments, advertising and back-office that make retail work.",
+  "examples": [
+    "Amazon — global marketplace, logistics network and retail media business",
+    "Shopify — storefront and commerce infrastructure for millions of merchants",
+    "Meesho — Indian marketplace focused on unbranded goods for tier 2 and 3 cities",
+    "Zepto — 10-minute grocery delivery from dark stores in India"
+  ],
+  "tailwinds": [
+    "Quick commerce grew to over USD 7 billion in Indian GMV by 2025 with Blinkit, Zepto and Instamart operating over 3,000 dark stores",
+    "The US ended the USD 800 de minimis duty exemption in 2025, breaking the direct-from-China model that Temu and Shein relied on and shifting demand to domestic fulfilment",
+    "Retail media became a USD 150 billion global ad market as third-party cookies eroded, giving every retailer with traffic a high-margin revenue line"
+  ],
+  "tags": ["consumer-scale", "winner-take-most", "fast-moving", "india-strong"],
+  "subsectors": [
+    {
+      "id": "storefront-platforms-commerce-infrastructure",
+      "label": "Storefront platforms & commerce infrastructure",
+      "description": "Hosted storefronts, headless commerce APIs, product catalog and order management. Operated by platform vendors ranging from Shopify to enterprise suites.",
+      "examples": ["Shopify — hosted storefronts and checkout for merchants of all sizes", "Dukaan — storefront builder for Indian small sellers", "commercetools — headless commerce APIs for large retailers"],
+      "tailwinds": ["OpenAI, Google and Perplexity launched in-chat shopping and checkout in 2025, forcing storefronts to expose structured product and checkout data to AI agents"]
+    },
+    {
+      "id": "marketplaces",
+      "label": "Horizontal & vertical marketplaces",
+      "description": "Multi-seller platforms where the platform owns discovery, trust and often logistics. Operated by a handful of national winners plus category specialists.",
+      "examples": ["Flipkart — Walmart-owned Indian marketplace", "Meesho — zero-commission marketplace for small sellers", "Etsy — marketplace for handmade and vintage goods"],
+      "tailwinds": ["Meesho reached over 175 million annual transacting users by 2025, showing that unbranded, sub-Rs 500 goods can sustain a marketplace at scale"]
+    },
+    {
+      "id": "quick-commerce-hyperlocal",
+      "label": "Quick commerce & hyperlocal delivery",
+      "description": "Dark stores and 10 to 30 minute delivery of groceries and increasingly electronics, apparel and pharmacy. Operated by well-capitalized delivery platforms and retailer-backed entrants.",
+      "examples": ["Blinkit — Zomato's quick commerce arm", "Swiggy Instamart — quick commerce grocery in 100+ Indian cities", "Gopuff — US instant delivery of convenience goods"],
+      "tailwinds": ["Blinkit passed Zomato's food delivery business in gross order value in 2025, and Amazon, Flipkart and Reliance all launched competing quick commerce services"]
+    },
+    {
+      "id": "logistics-fulfilment-last-mile",
+      "label": "Logistics, fulfilment & last mile",
+      "description": "Warehousing, pick-pack, courier aggregation and last-mile delivery for online orders. Operated by 3PLs, courier networks and shipping aggregators.",
+      "examples": ["Delhivery — Indian express parcel and supply chain network", "Shiprocket — shipping aggregator for Indian D2C sellers", "ShipBob — fulfilment network for US e-commerce brands"],
+      "tailwinds": ["India's ONDC and Amazon's opening of its logistics network to third-party sellers in 2024-25 commoditized delivery, moving competition to speed and returns"]
+    },
+    {
+      "id": "returns-reverse-logistics",
+      "label": "Returns & reverse logistics",
+      "description": "Return initiation, drop-off networks, refurbishment and resale of returned goods. Operated by returns SaaS vendors, courier networks and liquidation specialists.",
+      "examples": ["Loop Returns — returns management and exchanges for Shopify brands", "Happy Returns — UPS-owned box-free return bars", "Optoro — returns processing and resale for retailers"],
+      "tailwinds": ["US retail returns hit about USD 890 billion in 2024, roughly 17 percent of sales, and Amazon, H&M and Zara began charging for some returns"]
+    },
+    {
+      "id": "payments-checkout-fraud",
+      "label": "Payments, checkout, BNPL & fraud",
+      "description": "Payment gateways, one-click checkout, buy-now-pay-later and fraud screening at checkout. Operated by payment processors, BNPL lenders and fraud vendors.",
+      "examples": ["Razorpay — Indian payment gateway and checkout", "Affirm — buy-now-pay-later at US checkouts", "Signifyd — guarantees e-commerce orders against fraud chargebacks"],
+      "tailwinds": ["UPI processes over 18 billion transactions a month in India with zero merchant fees, and RBI allowed credit on UPI, which changes checkout economics for every Indian merchant"]
+    },
+    {
+      "id": "retail-media-advertising",
+      "label": "Retail media & advertising",
+      "description": "Sponsored listings, on-site display and off-site audience targeting sold by retailers using first-party purchase data. Operated by retailer ad units and ad-tech vendors.",
+      "examples": ["Amazon Ads — sponsored products and display across Amazon properties", "Criteo — retail media platform used by Walmart, Target and others", "Instacart Ads — CPG advertising on grocery delivery"],
+      "tailwinds": ["Amazon's advertising business passed USD 56 billion in 2024, and Flipkart, Zepto and Blinkit all now earn a meaningful share of revenue from brand ads"]
+    },
+    {
+      "id": "store-tech-pos",
+      "label": "Physical store technology & POS",
+      "description": "Point-of-sale, self-checkout, electronic shelf labels, store inventory scanners and unified commerce for brick-and-mortar retailers. Operated by POS vendors and hardware makers.",
+      "examples": ["Ginesys — retail ERP and POS for Indian apparel and lifestyle chains", "Zebra Technologies — handheld scanners and mobile computers for stores", "Square — POS and payments for small physical retailers"],
+      "tailwinds": ["Walmart and Kroger rolled out electronic shelf labels chain-wide in 2024-25, enabling dynamic pricing and shelf-level inventory tracking"]
+    },
+    {
+      "id": "inventory-planning-pricing",
+      "label": "Inventory planning, merchandising & pricing",
+      "description": "Demand forecasting, allocation, replenishment, markdown and pricing optimization. Operated by enterprise supply chain vendors and AI-native startups.",
+      "examples": ["o9 Solutions — supply chain planning platform", "Increff — merchandising and allocation software for Indian fashion retailers", "RELEX — retail forecasting and replenishment"],
+      "tailwinds": ["Target, Walmart and Nike all reported multi-billion dollar excess inventory in 2022-23, making forecasting accuracy a board-level priority"]
+    },
+    {
+      "id": "b2b-wholesale-distribution",
+      "label": "B2B wholesale & distribution",
+      "description": "Digital wholesale for kiranas, pharmacies, boutiques and independent retailers, replacing distributors and sales reps. Operated by B2B marketplaces and brand-owned distribution apps.",
+      "examples": ["Udaan — B2B marketplace supplying Indian kiranas", "Faire — wholesale marketplace connecting brands and independent boutiques", "Jumbotail — B2B grocery wholesale with its own store franchise"],
+      "tailwinds": ["India has about 13 million kiranas that still buy from local distributors, and ONDC's open network aims to let any app sell to them"]
+    },
+    {
+      "id": "resale-recommerce",
+      "label": "Resale & recommerce",
+      "description": "Secondhand marketplaces, refurbished electronics, trade-in programs and brand-run resale. Operated by peer-to-peer platforms and refurbishment specialists.",
+      "examples": ["Cashify — Indian used smartphone buyback and refurbishment", "Back Market — refurbished electronics marketplace", "ThredUp — managed marketplace for secondhand clothing"],
+      "tailwinds": ["The EU right-to-repair directive adopted in 2024 requires manufacturers to repair devices and extends legal guarantees, which lifts residual values of used goods"]
+    },
+    {
+      "id": "cross-border-tax-customs-compliance",
+      "label": "Cross-border, tax & customs compliance",
+      "description": "Sales tax and GST calculation, duties, landed cost, customs paperwork and international checkout. Operated by tax engines, cross-border merchants of record and customs brokers.",
+      "examples": ["Avalara — sales tax and GST compliance automation", "Global-e — cross-border checkout and duties for brands", "Zonos — landed cost calculation and duty collection"],
+      "tailwinds": ["The end of US de minimis in 2025 means every international shipment now needs tariff classification and duty collection, up from near zero paperwork before"]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "National retailers and marketplaces like Walmart, Reliance Retail, Flipkart and Target, plus FMCG majors buying retail media and supply chain software.",
+    "b2b-mid-market": "Multi-store regional chains, D2C brands doing Rs 50 to 500 crore in revenue, and large marketplace sellers with their own warehouses.",
+    "b2b-smb": "Kiranas, boutique owners, single-store retailers and marketplace sellers doing under a few crore, who buy through their POS, aggregator or wholesaler.",
+    "b2c": "Online and offline shoppers, including the 175 million-plus Indians who now buy on Meesho and quick commerce apps from tier 2 and 3 cities.",
+    "b2b2c": "Reaching shoppers through marketplaces, retailer apps, payment gateways or quick commerce platforms that already own the checkout.",
+    "prosumer": "Power sellers, resellers and social commerce entrepreneurs who buy their own listing, shipping and pricing tools to run a one-person store.",
+    "government": "Rare here: ONDC and public procurement portals like GeM are the main touchpoints, plus customs and tax authorities as regulators.",
+    "marketplace": "The core model of this industry: multi-seller platforms for goods, wholesale, resale and logistics that take a commission on each transaction."
+  }
+}

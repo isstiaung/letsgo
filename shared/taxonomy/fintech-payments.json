@@ -1,0 +1,112 @@
+{
+  "id": "fintech-payments",
+  "label": "Fintech & payments",
+  "description": "Moving, lending, storing and verifying money: payment acceptance, wallets, banking infrastructure, consumer and SME credit, cross-border transfers, fraud, compliance and the back-office finance tools built on top.",
+  "examples": [
+    "Stripe — payment acceptance and financial infrastructure APIs for online businesses",
+    "PhonePe — India's largest UPI payments app with 500M+ registered users",
+    "Nubank — Brazilian digital bank with 100M+ customers across Latin America"
+  ],
+  "tailwinds": [
+    "UPI processes 18-20 billion transactions a month at near-zero cost, and India's Account Aggregator framework lets users share bank data with consent, making data-driven lending possible for people with no credit file.",
+    "The US GENIUS Act (2025) created a federal framework for payment stablecoins, and the CFPB's Section 1033 rule mandates open banking APIs, both of which lower the moat of incumbent rails.",
+    "Interest rates above the 2010s zero-rate era make deposit and float economics attractive again, reviving neobank and treasury products."
+  ],
+  "tags": ["regulated", "fast-moving", "india-strong", "winner-take-most"],
+  "subsectors": [
+    {
+      "id": "payment-acceptance-gateways",
+      "label": "Payment acceptance & gateways",
+      "description": "Online and in-store checkout, card acquiring, UPI collection, subscription billing and payouts for merchants; dominated by a few large PSPs with thin margins.",
+      "examples": ["Razorpay — Indian payment gateway with payroll and banking add-ons", "Adyen — single-platform acquirer for global enterprises", "Pine Labs — Indian POS terminals and merchant credit"],
+      "tailwinds": ["UPI's zero MDR has pushed Indian PSPs to monetise through lending, SaaS and cross-border, while US surcharging rules and debit routing mandates reopen the merchant-fee stack."]
+    },
+    {
+      "id": "consumer-wallets-p2p",
+      "label": "Consumer wallets & P2P payments",
+      "description": "Mobile wallets, super-apps and peer-to-peer transfer apps that own the consumer payment front end.",
+      "examples": ["Cash App — Block's P2P, banking and investing app", "Paytm — Indian wallet and UPI app with merchant services", "Venmo — PayPal-owned US P2P app"],
+      "tailwinds": ["NPCI's 30% UPI market-share cap for third-party apps (repeatedly deferred) and UPI-credit-line integration are reshaping who can win Indian consumer payments."]
+    },
+    {
+      "id": "cross-border-remittances",
+      "label": "Cross-border payments & remittances",
+      "description": "Consumer remittances and B2B international payments, FX, and multi-currency accounts; competes with SWIFT correspondent banking on cost and speed.",
+      "examples": ["Wise — low-cost international transfers and multi-currency accounts", "Remitly — digital remittances focused on migrant workers", "Nium — B2B cross-border payout infrastructure headquartered in Singapore"],
+      "tailwinds": ["India receives $120B+ a year in remittances, and stablecoin rails now settle cross-border payments in minutes at a fraction of correspondent-bank cost."]
+    },
+    {
+      "id": "banking-as-a-service-infrastructure",
+      "label": "Banking-as-a-service & card issuing",
+      "description": "APIs and sponsor-bank relationships that let non-banks issue cards, open accounts and hold deposits; hit hard by the 2024 Synapse collapse.",
+      "examples": ["Marqeta — modern card issuing platform", "M2P Fintech — Chennai-based API infrastructure for banks and fintechs", "Unit — embedded banking platform for software companies"],
+      "tailwinds": ["After Synapse's 2024 bankruptcy, US regulators demand direct ledger visibility from sponsor banks, favouring infrastructure that gives banks control."]
+    },
+    {
+      "id": "consumer-lending-bnpl",
+      "label": "Consumer lending & BNPL",
+      "description": "Personal loans, credit cards, buy-now-pay-later and credit lines for individuals, originated digitally and often funded by partner banks and NBFCs.",
+      "examples": ["Affirm — point-of-sale instalment loans in the US", "KreditBee — Indian app-based personal loans for young salaried users", "Klarna — global BNPL and shopping app"],
+      "tailwinds": ["RBI's 2022 digital lending guidelines and the 2024 unsecured-lending risk-weight hike are forcing Indian lenders toward compliant, better-underwritten models."]
+    },
+    {
+      "id": "sme-lending-working-capital",
+      "label": "SME lending & working capital",
+      "description": "Term loans, invoice discounting, revenue-based financing and supply-chain finance for small businesses, underwritten from bank, GST and platform data.",
+      "examples": ["Lendingkart — Indian digital lender to MSMEs", "OakNorth — UK bank lending to mid-size businesses with a licensed credit platform", "Capchase — revenue-based financing for SaaS companies"],
+      "tailwinds": ["India's TReDS invoice-discounting platforms and mandatory e-invoicing give lenders verified receivables data for the 60M+ MSMEs most banks ignore."]
+    },
+    {
+      "id": "neobanks-digital-banking",
+      "label": "Neobanks & digital banking",
+      "description": "Consumer and SME banking front ends on top of partner banks or own licences, competing on UX, fees and niche segments.",
+      "examples": ["Chime — largest US neobank, built on interchange", "Jupiter — Indian neobank on top of partner banks", "Mercury — banking for startups and small businesses"],
+      "tailwinds": ["The RBI does not grant digital-only bank licences, so Indian neobanks compete as partner-bank front ends, while US neobanks are using higher rates to monetise deposits."]
+    },
+    {
+      "id": "b2b-payments-ap-ar-spend",
+      "label": "B2B payments, AP/AR & spend management",
+      "description": "Corporate cards, bill pay, invoicing, expense management and treasury tools for finance teams.",
+      "examples": ["Ramp — corporate cards and spend automation", "Bill.com — accounts payable and receivable for SMBs and accountants", "Airwallex — global business accounts, cards and payouts"],
+      "tailwinds": ["Interchange-funded corporate cards and 5% yields on idle cash let spend-management tools be free for the customer while still profitable."]
+    },
+    {
+      "id": "fraud-risk-identity",
+      "label": "Fraud, risk & identity verification",
+      "description": "KYC/KYB onboarding, document and biometric checks, transaction fraud scoring and account-takeover prevention sold to banks, fintechs and marketplaces.",
+      "examples": ["Persona — identity verification workflows", "Signzy — Indian digital KYC and onboarding APIs", "Sardine — device and behaviour-based fraud detection"],
+      "tailwinds": ["Generative-AI deepfakes broke selfie-based KYC in 2024, and RBI and FinCEN now push for liveness, device intelligence and continuous monitoring."]
+    },
+    {
+      "id": "open-banking-credit-data",
+      "label": "Open banking, credit bureaus & data",
+      "description": "Account aggregation, bank-data APIs, alternative credit scores and bureau data that other fintechs build on.",
+      "examples": ["Plaid — bank account connectivity APIs in the US", "Setu — Indian Account Aggregator and Bharat Bill Pay APIs, owned by Pine Labs", "Experian — global credit bureau"],
+      "tailwinds": ["India's Account Aggregator ecosystem crossed 100M consents and the CFPB's 1033 rule forces US banks to offer free data APIs by 2026-2030."]
+    },
+    {
+      "id": "collections-recovery",
+      "label": "Collections & debt recovery",
+      "description": "Digital-first collections, agent networks, legal recovery and repayment nudging for lenders; a manual, compliance-heavy corner of lending.",
+      "examples": ["TrueAccord — digital debt collection using machine learning", "Credgenics — Indian SaaS for collections and legal recovery", "January — consumer-friendly collections platform in the US"],
+      "tailwinds": ["RBI's 2024 collections conduct rules and the CFPB's Regulation F limit call frequency, pushing lenders from call centres to digital, consent-based outreach."]
+    },
+    {
+      "id": "payroll-earned-wage-access",
+      "label": "Payroll, earned wage access & worker finance",
+      "description": "Payroll processing, on-demand salary advances and financial products distributed through employers and gig platforms.",
+      "examples": ["Gusto — payroll and benefits for US SMBs", "Refyne — Indian earned-wage-access product embedded in employer payroll", "DailyPay — on-demand pay for hourly US workers"],
+      "tailwinds": ["Gig and hourly workforces in both India and the US are growing faster than salaried jobs, and employers use early-wage access as a retention tool."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Banks, card networks, large NBFCs, telcos and top-100 e-commerce merchants signing multi-year infrastructure and processing deals.",
+    "b2b-mid-market": "Mid-size lenders, regional banks, growth-stage fintechs and online merchants processing $10M-$1B a year.",
+    "b2b-smb": "Kirana stores, restaurants, D2C brands, freelancers and professional practices needing acceptance, invoicing, payroll and a working-capital line.",
+    "b2c": "Consumers using wallets, neobank accounts, BNPL, remittances and personal loans.",
+    "b2b2c": "Employers, e-commerce platforms, gig apps and ERPs embedding payments, cards, insurance or credit for their end users.",
+    "prosumer": "Freelancers, creators and small traders who behave like consumers but need invoicing, FX and tax tooling.",
+    "government": "Central banks, NPCI and tax authorities building rails (UPI, FedNow, e-invoicing) and departments procuring disbursement or collections systems.",
+    "marketplace": "Lending marketplaces matching borrowers to lenders, and platforms matching merchants to acquirers or FX providers."
+  }
+}

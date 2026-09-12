@@ -1,0 +1,184 @@
+{
+  "id": "consumer-social-communities",
+  "label": "Consumer social & communities",
+  "description": "Apps and platforms where people post, chat, follow, gather and pay each other, from billion-user feeds to paid niche communities, plus the creator, moderation and analytics tools around them.",
+  "examples": [
+    "Discord — chat servers for gaming and interest communities with 200M+ monthly users",
+    "ShareChat — Indian-language social network and short-video app (Moj) for non-English users",
+    "Substack — newsletter and podcast publishing where writers charge subscriptions directly"
+  ],
+  "tailwinds": [
+    "Regulators forced structural change in 2024-25: the US TikTok divestiture law, the EU Digital Services Act, the UK Online Safety Act enforcement and Australia's under-16 social media ban all took effect.",
+    "Bluesky's AT Protocol and Threads' ActivityPub support made portable social graphs real for the first time, lowering the cost of launching a new network to a client app.",
+    "Group chats and closed communities now carry more sharing than public feeds, and Meta says most photo and link sharing on Instagram happens in DMs rather than posts."
+  ],
+  "tags": ["consumer-scale", "winner-take-most", "fast-moving", "global"],
+  "subsectors": [
+    {
+      "id": "creator-monetization-tools",
+      "label": "Creator monetization and publishing tools",
+      "description": "Subscriptions, tips, storefronts, newsletters and link pages that let creators earn outside platform ad revenue. Crowded but mostly single-feature products.",
+      "examples": [
+        "Patreon — membership subscriptions for podcasters, artists and video creators",
+        "Beehiiv — newsletter platform with built-in ad network and referral tooling",
+        "Stan Store — mobile storefront for selling courses and digital products from a bio link"
+      ],
+      "tailwinds": [
+        "YouTube paid creators $70B+ over 2021-23 and TikTok, Instagram and X all launched creator revenue-share programs in 2023-24, making creator income large enough to support banking, tax and tooling businesses."
+      ]
+    },
+    {
+      "id": "community-platforms-paid-groups",
+      "label": "Community platforms and paid groups",
+      "description": "Hosted spaces for courses, memberships and brand communities with chat, events and payments. Sold to creators, coaches and companies that want to own their audience off Facebook Groups.",
+      "examples": [
+        "Skool — paid community and course platform pushed by Alex Hormozi, charging $99 a month per group",
+        "Circle — community software used by course creators and SaaS companies for member hubs",
+        "Mighty Networks — communities with courses and native mobile apps for coaches and brands"
+      ],
+      "tailwinds": [
+        "Facebook Groups reach fell after Meta's 2023-24 feed changes favored Reels, pushing group admins to platforms where they control distribution and can charge."
+      ]
+    },
+    {
+      "id": "interest-forums-knowledge-communities",
+      "label": "Interest forums and knowledge communities",
+      "description": "Topic-based communities built on threads, upvotes and reputation, from Reddit to hobby-specific networks like Strava for runners and Letterboxd for film.",
+      "examples": [
+        "Reddit — 100M+ daily users across topic subreddits, IPO in 2024",
+        "Strava — activity-tracking social network for runners and cyclists with 150M users",
+        "Letterboxd — film-logging and review community that grew 5x since 2020"
+      ],
+      "tailwinds": [
+        "Reddit's $60M-a-year Google deal and $200M+ OpenAI deal in 2024 proved that human-written community content is worth paying for as AI training and search data."
+      ]
+    },
+    {
+      "id": "messaging-group-chat",
+      "label": "Messaging and group chat",
+      "description": "Private and semi-private messaging: WhatsApp, Telegram, iMessage, Discord DMs, plus apps built around specific group types like friends, families or class groups.",
+      "examples": [
+        "Telegram — messaging app with 1B monthly users, large public channels and a crypto-linked bot economy",
+        "Signal — nonprofit end-to-end encrypted messenger",
+        "Geneva — group chat app for clubs and communities, acquired by Bumble in 2024"
+      ],
+      "tailwinds": [
+        "The EU Digital Markets Act required WhatsApp to open interoperability with third-party messengers in 2024, the first regulatory crack in messaging network effects."
+      ]
+    },
+    {
+      "id": "short-video-live-streaming",
+      "label": "Short video and live streaming",
+      "description": "Algorithmic video feeds and live broadcasts with gifting, from TikTok and Reels to Twitch, Kick and Indian live-streaming apps built on tips.",
+      "examples": [
+        "Kick — Stake-backed Twitch rival paying streamers a 95/5 revenue split",
+        "Moj — ShareChat's short-video app for Indian regional languages",
+        "Loco — Indian game-streaming platform with live tipping"
+      ],
+      "tailwinds": [
+        "India banned TikTok in June 2020, creating a vacuum that Instagram Reels, YouTube Shorts, Moj and Josh are still fighting over, with 500M+ Indian short-video users."
+      ]
+    },
+    {
+      "id": "audio-social-podcasts",
+      "label": "Audio social, podcasts and voice rooms",
+      "description": "Podcasting networks, audio storytelling apps and voice-room products. Consumption is large, but social features around audio have mostly failed since Clubhouse.",
+      "examples": [
+        "Kuku FM — Indian audio-series subscription app with 4M+ paying users",
+        "Pocket FM — Indian audio-series app that expanded to the US with AI-generated content",
+        "Spotify — largest podcast platform by listeners after Joe Rogan and Gimlet deals"
+      ],
+      "tailwinds": [
+        "AI voice generation (ElevenLabs) cut the cost of producing a serialized audio episode from thousands of dollars to nearly zero, which Pocket FM now uses for most new titles."
+      ]
+    },
+    {
+      "id": "local-neighborhood-networks",
+      "label": "Local and neighborhood networks",
+      "description": "Networks organized by geography: neighborhood forums, apartment-society apps, campus and city communities. Monetize via local ads, classifieds and service referrals.",
+      "examples": [
+        "Nextdoor — neighborhood social network in 11 countries, public since 2021",
+        "MyGate — Indian gated-community app for visitor management that became a society-level social and commerce layer",
+        "Front Porch Forum — Vermont email-based community forum with very high household penetration"
+      ],
+      "tailwinds": [
+        "Local news outlets closed at a rate of two a week in the US in 2023-24 (Northwestern Medill), leaving neighborhood networks as the default source for local information."
+      ]
+    },
+    {
+      "id": "social-commerce-influencer-marketing",
+      "label": "Social commerce and influencer marketing",
+      "description": "Selling through creators and feeds: live shopping, affiliate storefronts, influencer marketplaces and agencies that match brands to creators.",
+      "examples": [
+        "Whatnot — live-shopping marketplace for collectibles and fashion, $5B valuation in 2025",
+        "LTK — affiliate platform where fashion creators link products and earn commission",
+        "Meesho — Indian reseller-driven social commerce marketplace with 150M+ users"
+      ],
+      "tailwinds": [
+        "TikTok Shop reached $9B+ US GMV in 2024 in its first full year, proving in-feed checkout works outside China."
+      ]
+    },
+    {
+      "id": "trust-safety-moderation",
+      "label": "Trust, safety and content moderation",
+      "description": "Vendors and internal teams that detect abuse, CSAM, fraud and policy violations, verify ages and handle appeals. Regulation is turning this from cost center to mandatory spend.",
+      "examples": [
+        "Hive — AI moderation APIs for images, video, text and audio used by Reddit and Bumble",
+        "ActiveFence — threat intelligence and moderation tooling for platforms",
+        "Yoti — age-estimation and identity verification used by Instagram and OnlyFans"
+      ],
+      "tailwinds": [
+        "The UK Online Safety Act's age-verification duties took effect in July 2025 and Australia's under-16 ban in December 2025, both requiring platforms to buy age-assurance tech or exit those markets."
+      ]
+    },
+    {
+      "id": "social-analytics-listening-tools",
+      "label": "Social analytics, listening and scheduling tools",
+      "description": "Software brands and agencies use to schedule posts, monitor mentions, measure sentiment and report on social campaigns. Mature market led by Sprinklr, Sprout and Hootsuite.",
+      "examples": [
+        "Sprinklr — enterprise social listening and customer-experience suite, public since 2021",
+        "Sprout Social — mid-market social media management and analytics",
+        "Brandwatch — social listening and consumer research owned by Cision"
+      ],
+      "tailwinds": [
+        "X cut off free API access and priced enterprise access at $42,000 a month in 2023, breaking every listening tool's Twitter dataset and forcing a rebuild around Reddit, TikTok and Threads."
+      ]
+    },
+    {
+      "id": "gaming-social-virtual-worlds",
+      "label": "Gaming social and virtual worlds",
+      "description": "Games as social venues: Roblox, Fortnite, Rec Room, VRChat and the creator economies inside them. Teens spend more social time here than on feeds.",
+      "examples": [
+        "Roblox — user-generated game platform with 80M+ daily users paying creators $800M+ a year",
+        "Rec Room — cross-platform social VR and mobile hangout with user-built rooms",
+        "VRChat — social VR platform with user-made avatars and worlds"
+      ],
+      "tailwinds": [
+        "Roblox's daily active users over 13 now outnumber those under 13, and its 2024 launch of real-money economies and Shopify integration turned it into a commerce platform."
+      ]
+    },
+    {
+      "id": "identity-dm-safety-new-networks",
+      "label": "Decentralized and new-protocol networks",
+      "description": "Networks built on open protocols (AT Protocol, ActivityPub, Farcaster, Nostr) where identity and follows are portable. Small but the most active place for new social clients.",
+      "examples": [
+        "Bluesky — AT Protocol network with 35M+ users after the 2024 X exodus",
+        "Mastodon — nonprofit federated microblogging on ActivityPub",
+        "Farcaster — crypto-linked social protocol with the Warpcast client and in-feed mini apps"
+      ],
+      "tailwinds": [
+        "Meta's Threads added ActivityPub federation in 2024, so a single-developer client can now reach Threads, Mastodon and Bluesky users without permission from any platform."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Consumer brands and Fortune 500 marketing teams buying social listening, influencer campaigns and moderation tooling, plus platforms themselves buying trust-and-safety infrastructure.",
+    "b2b-mid-market": "DTC brands, media companies, gaming studios and agencies paying for scheduling, analytics, community software and creator-marketplace access.",
+    "b2b-smb": "Coaches, course sellers, local businesses and small publishers running paid communities, newsletters or influencer collabs on a few hundred dollars a month.",
+    "b2c": "The core: hundreds of millions of people scrolling, posting, chatting and paying for subscriptions, tips, gifts or premium features.",
+    "b2b2c": "Creators and community leaders who bring their audience onto a platform that then charges the audience (Patreon, Skool, Substack take rates).",
+    "prosumer": "Full-time creators, streamers and newsletter writers who pay for editing, analytics, link pages and monetization stacks as a business expense.",
+    "government": "Rare as a buyer, but decisive as a regulator: DSA, Online Safety Act, IT Rules 2021 and age-verification laws dictate product requirements.",
+    "marketplace": "Two-sided models are common: influencer marketplaces, live-shopping platforms and creator storefronts all match supply (creators) with demand (brands or fans)."
+  }
+}

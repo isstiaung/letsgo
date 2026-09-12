@@ -1,0 +1,112 @@
+{
+  "id": "wealth-capital-markets",
+  "label": "Wealth, investing & capital markets",
+  "description": "How individuals and institutions invest: brokerages, advisors, asset managers, private markets, exchanges, market data, custody, clearing and the compliance and back-office around them.",
+  "examples": [
+    "Zerodha — India's largest retail stockbroker by active clients, bootstrapped",
+    "BlackRock — world's largest asset manager and owner of the Aladdin risk platform",
+    "Carta — cap table, fund administration and private-share liquidity platform"
+  ],
+  "tailwinds": [
+    "India went from 40M to 190M+ demat accounts between 2020 and 2025, and monthly SIP inflows exceed 25,000 crore rupees, creating a retail investor base that did not exist five years ago.",
+    "US securities moved to T+1 settlement in May 2024 and India to T+1 in 2023, compressing back-office timelines and exposing manual processes.",
+    "Private markets now hold more than $13 trillion in assets and are opening to accredited retail via evergreen funds, tokenisation pilots and secondaries platforms."
+  ],
+  "tags": ["regulated", "winner-take-most", "india-strong", "us-strong"],
+  "subsectors": [
+    {
+      "id": "retail-brokerage-trading",
+      "label": "Retail brokerage & trading apps",
+      "description": "Discount brokers and trading apps for stocks, ETFs, F&O, crypto and fractional shares; mostly won on cost and UX, monetised by derivatives and float.",
+      "examples": ["Groww — Indian investing app that overtook Zerodha in active clients", "Robinhood — commission-free US brokerage", "Public — US brokerage with bonds, options and social features"],
+      "tailwinds": ["SEBI's 2024 curbs on weekly index options and true-to-label charges are cutting F&O revenue, forcing Indian brokers to diversify into wealth and lending."]
+    },
+    {
+      "id": "robo-advisors-digital-wealth",
+      "label": "Robo-advisors & digital wealth platforms",
+      "description": "Automated portfolio construction, goal-based investing and mutual fund distribution for mass-affluent users.",
+      "examples": ["Wealthfront — automated investing and cash accounts", "Scripbox — Indian goal-based mutual fund advisory", "Betterment — robo-advisor with a growing advisor and 401k business"],
+      "tailwinds": ["India's direct mutual fund plans and SEBI's execution-only platform rules changed how digital distributors can charge, rewarding advice-led models."]
+    },
+    {
+      "id": "advisor-tech-ria-platforms",
+      "label": "Advisor tech & RIA platforms",
+      "description": "Portfolio management, reporting, rebalancing, CRM and custody integrations for registered investment advisors and independent financial advisors.",
+      "examples": ["Addepar — portfolio reporting for wealth managers and family offices", "Altruist — custodian and software built for independent RIAs", "Orion — portfolio accounting and trading for advisors"],
+      "tailwinds": ["Advisors are leaving wirehouses for independent RIAs at record rates, and SEBI's push to expand registered investment advisers in India is stuck at ~1,000, leaving room for advisor enablement."]
+    },
+    {
+      "id": "asset-management-funds",
+      "label": "Asset management & funds",
+      "description": "Mutual funds, ETFs, index funds and portfolio management services; scale players win on fees, new entrants on niche or passive products.",
+      "examples": ["Vanguard — low-cost index fund pioneer", "Navi Mutual Fund — low-expense index funds from Sachin Bansal's Navi", "Zerodha Fund House — passive-only Indian AMC launched in 2023"],
+      "tailwinds": ["Passive funds crossed 50% of US fund assets in 2024, and India's SEBI created a new lighter-touch mutual fund licence for passive-only managers."]
+    },
+    {
+      "id": "alternatives-private-markets",
+      "label": "Alternatives & private markets",
+      "description": "Private equity, venture, private credit, real estate and pre-IPO shares, and the platforms that let smaller investors access them.",
+      "examples": ["Moonfare — feeder-fund access to top PE and VC funds for individuals", "Grip Invest — Indian platform for SEBI-regulated securitised debt and leasing", "iCapital — alternatives marketplace for wealth managers"],
+      "tailwinds": ["Private credit surpassed $2 trillion, and SEBI's 2024 framework for small-ticket securitised debt instruments legalised fractional alternatives for Indian retail."]
+    },
+    {
+      "id": "exchanges-trading-infrastructure",
+      "label": "Exchanges & trading infrastructure",
+      "description": "Stock, derivatives, crypto and bond exchanges, matching engines, order-management systems and brokerage-as-a-service APIs.",
+      "examples": ["NSE — world's largest derivatives exchange by contracts traded", "DriveWealth — brokerage-as-a-service enabling fractional US stock trading in other apps", "Tradeweb — electronic trading platform for bonds and derivatives"],
+      "tailwinds": ["24/5 US equity trading is arriving via alternative trading systems, and Indian exchanges opened GIFT City for dollar-denominated products."]
+    },
+    {
+      "id": "market-data-research-analytics",
+      "label": "Market data, research & analytics",
+      "description": "Terminals, fundamental and alternative data, screeners and research distribution for both institutional desks and retail investors.",
+      "examples": ["Bloomberg — terminal and data business serving 350,000+ users", "Tickertape — Indian stock screener and research app owned by Smallcase", "Koyfin — affordable terminal alternative for analysts and investors"],
+      "tailwinds": ["LLMs make earnings-call, filing and news summarisation cheap, threatening the research-aggregation layer that terminals charged $25K a seat for."]
+    },
+    {
+      "id": "custody-clearing-settlement",
+      "label": "Custody, clearing & settlement",
+      "description": "Depositories, clearing corporations, custodians and post-trade processing that hold securities and settle trades.",
+      "examples": ["DTCC — US central securities depository and clearing house", "CDSL — Indian depository with 140M+ demat accounts", "Apex Fintech Solutions — clearing and custody powering many US fintech brokerages"],
+      "tailwinds": ["T+1 settlement and tokenised-security pilots (DTCC, NSDL) are forcing rebuilds of reconciliation and corporate-action processing."]
+    },
+    {
+      "id": "fund-administration-back-office",
+      "label": "Fund administration & back-office",
+      "description": "NAV calculation, investor onboarding, capital calls, reporting and accounting for funds, mostly outsourced to administrators and spreadsheets.",
+      "examples": ["Juniper Square — investor management and fund admin for private funds", "Allvue Systems — portfolio and fund accounting for alternative managers", "SS&C Technologies — largest fund administrator and financial software vendor"],
+      "tailwinds": ["The number of private funds has multiplied while LPs demand ILPA-standard reporting, and India's AIF count crossed 1,400 with mandatory quarterly SEBI filings."]
+    },
+    {
+      "id": "compliance-surveillance-regtech",
+      "label": "Compliance, surveillance & regtech",
+      "description": "Trade surveillance, communications archiving, insider-trading controls, suitability and regulatory reporting for brokers, funds and exchanges.",
+      "examples": ["Nasdaq Trade Surveillance — market abuse detection for exchanges and brokers", "Smarsh — communications capture and archiving for financial firms", "Behavox — AI monitoring of employee communications for misconduct"],
+      "tailwinds": ["US regulators fined banks over $2.5B for unarchived WhatsApp messages, and SEBI's 2024 structured digital database and finfluencer rules add new surveillance duties."]
+    },
+    {
+      "id": "tax-estate-financial-planning",
+      "label": "Tax, estate & financial planning",
+      "description": "Tax filing and optimisation, estate and trust planning, and holistic financial planning tools for individuals and advisors.",
+      "examples": ["Cleartax — Indian tax filing and GST platform", "Wealth.com — digital estate planning distributed through advisors", "eMoney Advisor — financial planning software used by US advisors"],
+      "tailwinds": ["An estimated $80 trillion will transfer from US baby boomers to heirs by 2045, and India's 2024 capital gains tax changes made portfolio tax planning materially more complex."]
+    },
+    {
+      "id": "fixed-income-bonds-retail",
+      "label": "Fixed income & retail bonds",
+      "description": "Corporate bonds, government securities, debentures and yield products distributed to retail and HNI investors; historically an institutional market.",
+      "examples": ["Wint Wealth — Indian platform selling SEBI-regulated corporate bonds to retail", "YieldStreet — alternative income investments for US individuals", "GoldenPi — online bond marketplace in India"],
+      "tailwinds": ["SEBI cut the minimum corporate bond face value to 10,000 rupees in 2024 and RBI Retail Direct lets individuals buy G-Secs directly."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Exchanges, depositories, large asset managers, wirehouses and global banks buying trading, risk and compliance infrastructure.",
+    "b2b-mid-market": "Regional brokers, mid-size AMCs, alternative fund managers, family offices and RIA firms managing $1B-$50B.",
+    "b2b-smb": "Independent financial advisors, mutual fund distributors, small RIAs, CA firms and boutique fund managers.",
+    "b2c": "Retail investors and traders using brokerage, mutual fund, bond and robo-advisory apps.",
+    "b2b2c": "Banks, payroll providers, fintech apps and employers embedding investing, ESOP or retirement products for their users.",
+    "prosumer": "Active traders, part-time analysts and finfluencers paying for data, screeners, algo tools and research.",
+    "government": "Regulators (SEBI, SEC), central banks, sovereign funds and public pension schemes like NPS and EPFO.",
+    "marketplace": "Platforms matching investors to funds, bonds or pre-IPO shares, and startups to secondary buyers."
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "id": "telecom-connectivity",
+  "label": "Telecom & connectivity",
+  "description": "Networks that move voice and data (mobile, fixed broadband, satellite, enterprise WAN) plus the towers, fiber, software, billing and compliance stack that operators and their customers depend on.",
+  "examples": [
+    "Reliance Jio — India's largest mobile and fiber operator with 480M+ subscribers",
+    "Starlink — SpaceX's low-earth-orbit satellite broadband service for homes, ships, planes and militaries",
+    "Twilio — programmable SMS, voice and email APIs that developers embed in apps"
+  ],
+  "tailwinds": [
+    "Direct-to-device satellite service went live in 2025 (T-Mobile with Starlink, AST SpaceMobile with AT&T and Verizon), turning any phone into a satellite terminal without new hardware.",
+    "India's Telecommunications Act 2023 and the 2025 satcom licensing framework opened spectrum-assignment and satellite-broadband rules that had been frozen for a decade, and Starlink, OneWeb and Jio-SES all hold or are pursuing Indian licenses.",
+    "The US BEAD program is disbursing $42.5B for rural broadband, and AT&T and Verizon are retiring copper networks by 2029, forcing a once-in-a-generation swap of legacy infrastructure."
+  ],
+  "tags": ["regulated", "capital-intensive", "hardware", "india-strong"],
+  "subsectors": [
+    {
+      "id": "mobile-operators-mvno",
+      "label": "Mobile operators and MVNOs",
+      "description": "Carriers that own spectrum and radio networks, and virtual operators that resell capacity under their own brand. Dominated by three-to-four carriers per country, with MVNOs competing on price, niche segments or bundled apps.",
+      "examples": [
+        "Bharti Airtel — second-largest Indian carrier, also operates in 14 African countries",
+        "Mint Mobile — US MVNO on T-Mobile's network, acquired by T-Mobile for $1.35B in 2024",
+        "Google Fi — Google's MVNO with eSIM-first onboarding and flat international roaming"
+      ],
+      "tailwinds": [
+        "eSIM-only iPhones in the US since 2022 collapsed the cost of switching carriers to a few taps, which is what MVNOs and travel-eSIM sellers like Airalo are built on."
+      ]
+    },
+    {
+      "id": "fiber-broadband-isp",
+      "label": "Fiber and fixed broadband ISPs",
+      "description": "Companies that build or lease last-mile fiber, cable or fixed wireless to serve homes and offices. Includes national incumbents, regional overbuilders and city-level ISPs in India.",
+      "examples": [
+        "ACT Fibernet — Bengaluru-based fiber ISP serving 2M+ homes across South India",
+        "Ziply Fiber — Pacific Northwest fiber overbuilder being acquired by BCE for C$7B",
+        "Excitel — Delhi-based low-cost fiber ISP that partners with local cable operators for last-mile"
+      ],
+      "tailwinds": [
+        "Fixed wireless access from T-Mobile and Verizon added more US broadband subscribers than cable in every quarter since 2022, breaking cable's local monopoly for the first time."
+      ]
+    },
+    {
+      "id": "towers-fiber-infrastructure",
+      "label": "Towers, fiber backbone and data-center interconnect",
+      "description": "Passive infrastructure owners who lease towers, small-cell sites, dark fiber and subsea capacity to carriers and hyperscalers. Long contracts, real-estate-like economics.",
+      "examples": [
+        "Indus Towers — India's largest tower company with 230,000+ sites, majority owned by Airtel",
+        "American Tower — owns 220,000+ cell sites globally plus the CoreSite data-center business",
+        "Zayo — US and European fiber backbone provider selling dark fiber and wavelengths to hyperscalers"
+      ],
+      "tailwinds": [
+        "AI data-center buildouts pushed long-haul fiber demand up sharply in 2024-25, with Zayo and Lumen signing multi-billion-dollar wavelength deals with Microsoft and others."
+      ]
+    },
+    {
+      "id": "satellite-connectivity",
+      "label": "Satellite broadband and direct-to-device",
+      "description": "LEO and GEO constellations providing broadband to remote homes, ships, aircraft, militaries and increasingly ordinary phones. Capital-heavy, licensed per country.",
+      "examples": [
+        "Eutelsat OneWeb — LEO constellation partnered with Airtel for enterprise and government backhaul in India",
+        "AST SpaceMobile — builds large-antenna satellites for direct-to-phone broadband with AT&T and Vodafone",
+        "Skylo — non-terrestrial-network provider behind satellite messaging on Pixel and Samsung phones"
+      ],
+      "tailwinds": [
+        "Starlink passed 5M subscribers in 2025 and the FCC granted supplemental coverage from space rules in 2024, creating a regulatory path for carriers to sell satellite as a standard plan feature."
+      ]
+    },
+    {
+      "id": "cpaas-messaging-voice-apis",
+      "label": "CPaaS: messaging, voice and verification APIs",
+      "description": "Developer-facing APIs for SMS, WhatsApp, RCS, voice calls and OTP verification, sitting on top of carrier interconnects. Margins are squeezed by carrier termination fees.",
+      "examples": [
+        "Sinch — Swedish CPaaS delivering 900B+ messages a year after acquiring Inteliquent and MessageMedia",
+        "Exotel — Bengaluru cloud telephony and contact-center APIs for Indian businesses",
+        "Gupshup — WhatsApp Business messaging platform with 10B+ messages a month, heavily used by Indian banks"
+      ],
+      "tailwinds": [
+        "Apple added RCS to iOS 18 in 2024 and Google turned on RCS Business Messaging, giving brands a rich, verified channel that carriers price separately from SMS."
+      ]
+    },
+    {
+      "id": "network-software-oss-bss",
+      "label": "Network software, Open RAN and OSS/BSS",
+      "description": "Software that runs carrier networks: radio access software, core networks, provisioning, inventory and service assurance. Historically sold by Ericsson, Nokia, Huawei, Amdocs and Netcracker in multi-year deals.",
+      "examples": [
+        "Mavenir — cloud-native Open RAN and packet core vendor used by DISH and Deutsche Telekom",
+        "Rakuten Symphony — commercializes the Open RAN stack Rakuten Mobile built in Japan",
+        "Tejas Networks — Tata-owned Indian optical and RAN equipment maker supplying BSNL's 4G network"
+      ],
+      "tailwinds": [
+        "AT&T's $14B Open RAN contract with Ericsson (2023) and BSNL's 100,000-site indigenous 4G rollout (2024-25) moved Open RAN from trials to national-scale deployments."
+      ]
+    },
+    {
+      "id": "enterprise-networking-sase",
+      "label": "Enterprise WAN, SD-WAN and SASE",
+      "description": "Managed connectivity and security for multi-site businesses: SD-WAN, secure web gateways, zero-trust access and 5G backup routers. Sold by carriers, security vendors and MSPs.",
+      "examples": [
+        "Cato Networks — single-vendor SASE platform combining SD-WAN and cloud security",
+        "Cradlepoint — Ericsson-owned 5G routers and wireless WAN for branches, vehicles and pop-up sites",
+        "Tata Communications — global enterprise network and managed services arm of Tata, owns a large subsea cable network"
+      ],
+      "tailwinds": [
+        "Gartner projects 80% of enterprises will have unified SASE vendors by 2027, up from 20% in 2023, collapsing the traditional MPLS-plus-firewall stack into subscription software."
+      ]
+    },
+    {
+      "id": "iot-connectivity-esim",
+      "label": "IoT connectivity and eSIM management",
+      "description": "SIMs, eSIM platforms and data plans for connected devices such as trackers, meters, vehicles and POS terminals. Vendors aggregate carriers globally and sell per-device subscriptions.",
+      "examples": [
+        "Hologram — US IoT SIM and connectivity platform covering 200+ countries on one SIM",
+        "Soracom — Japanese IoT connectivity provider with cellular, LoRa and satellite plans",
+        "Airalo — consumer travel eSIM marketplace with 10M+ users, valued at $1B+ in 2025"
+      ],
+      "tailwinds": [
+        "GSMA SGP.32 (eSIM IoT specification, finalized 2023-24) lets devices switch carriers remotely without the old SM-DP+ complexity, removing the biggest integration cost in IoT connectivity."
+      ]
+    },
+    {
+      "id": "spectrum-regulatory-interconnect-compliance",
+      "label": "Spectrum, licensing, lawful intercept and regulatory compliance",
+      "description": "The compliance layer: spectrum auctions and leasing, number portability, lawful intercept, emergency-call rules, STIR/SHAKEN robocall attestation and DLT template registration in India. Operators and CPaaS vendors must comply; specialist vendors handle it.",
+      "examples": [
+        "Neustar (TransUnion) — runs US number portability and caller-ID authentication services",
+        "Federated Wireless — spectrum access system operator for shared CBRS spectrum in the US",
+        "iconectiv — administers the US Number Portability Administration Center"
+      ],
+      "tailwinds": [
+        "TRAI's 2024-25 spam and scam rules (mandatory header and template registration, 160-series numbering for transactional calls) created a compliance step for every business that sends SMS or calls in India."
+      ]
+    },
+    {
+      "id": "telecom-billing-revenue-assurance",
+      "label": "Telecom billing, charging and revenue assurance",
+      "description": "Systems that rate usage, bill subscribers, settle wholesale interconnect and catch revenue leakage. Legacy is Amdocs and Oracle; challengers sell cloud-native charging to MVNOs and IoT providers.",
+      "examples": [
+        "Amdocs — billing and customer-care software running inside most tier-1 carriers",
+        "Subex — Bengaluru vendor of revenue assurance and fraud management for 190+ operators",
+        "Totogi — cloud-native charging system sold to carriers and MVNOs on public cloud"
+      ],
+      "tailwinds": [
+        "Carriers are launching 5G standalone network slices and satellite add-ons that legacy per-month billing cannot rate, forcing charging-system replacements that were postponed for 20 years."
+      ]
+    },
+    {
+      "id": "field-operations-installation",
+      "label": "Field operations, installation and site maintenance",
+      "description": "Technicians who install fiber drops, fix towers, splice cables and maintain generators, plus the scheduling, workforce and inspection software behind them. Very labor-heavy and contractor-driven.",
+      "examples": [
+        "Dycom Industries — largest US contractor for fiber construction and cable installation",
+        "Sterlite Technologies — Indian optical fiber maker that also builds and maintains fiber networks for operators",
+        "Salesforce Field Service — scheduling and dispatch software widely used by cable and telecom installers"
+      ],
+      "tailwinds": [
+        "BEAD-funded builds and copper retirement mean US fiber passings are growing roughly 10M homes a year through 2028 while fiber-splicer training programs cannot keep pace."
+      ]
+    },
+    {
+      "id": "private-5g-neutral-host",
+      "label": "Private 5G, neutral host and in-building wireless",
+      "description": "Dedicated cellular networks for factories, ports, mines, hospitals and stadiums, and shared in-building systems that carry all carriers' signals. Sold by equipment vendors, integrators and specialist startups.",
+      "examples": [
+        "Celona — private 5G/LTE appliances using CBRS spectrum for enterprises",
+        "Boldyn Networks — neutral-host operator for stadiums, transit and campuses",
+        "Ericsson Private 5G — packaged enterprise cellular network used by ports and manufacturers"
+      ],
+      "tailwinds": [
+        "India's DoT allowed enterprises to obtain captive non-public network spectrum directly in 2022, and the US CBRS band (2020) made 150 MHz of shared spectrum available without an auction."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Tier-1 carriers such as Jio, Airtel, Verizon and AT&T, plus tower companies and hyperscalers buying network software, backbone capacity and OSS/BSS in multi-year procurement cycles.",
+    "b2b-mid-market": "Regional ISPs, MVNOs, cable operators and multi-site companies (retail chains, hospital groups, logistics fleets) buying billing systems, SD-WAN and IoT connectivity.",
+    "b2b-smb": "Local cable operators, small ISPs, field-installation contractors and businesses needing cloud telephony, WhatsApp messaging or a few dozen IoT SIMs.",
+    "b2c": "Mobile and broadband subscribers choosing plans, buying travel eSIMs, or paying for satellite internet at a rural home.",
+    "b2b2c": "Carriers and device makers bundling connectivity into products: satellite messaging in a Pixel, an eSIM in a car or a data plan inside a handset-financing bundle.",
+    "prosumer": "Home-lab and remote-work power users buying Starlink, dual-WAN routers and unlocked 5G modems; a small but vocal segment.",
+    "government": "Telecom regulators (DoT, TRAI, FCC), spectrum agencies, defense buyers of satellite and private networks, and rural-broadband grant programs like BEAD and BharatNet.",
+    "marketplace": "Rare here: aggregators such as Airalo and Hologram that resell many carriers' capacity through one interface, and spectrum or dark-fiber exchanges."
+  }
+}

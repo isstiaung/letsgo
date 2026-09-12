@@ -1,0 +1,184 @@
+{
+  "id": "elder-care-aging",
+  "label": "Elder care & aging",
+  "description": "Care and services for people over 65 and the families who support them: home care, senior living, Medicare-focused primary care, dementia care, monitoring tech, caregiver support, estate planning and end-of-life services.",
+  "examples": [
+    "Honor — technology-enabled home care network that owns Home Instead, the largest home care franchise",
+    "PointClickCare — electronic health records used by most US skilled nursing facilities",
+    "Emoha — Indian elder-care service with emergency response, home visits and daily check-ins"
+  ],
+  "tailwinds": [
+    "Peak 65: a record 4.1M Americans turn 65 every year from 2024 to 2027, and India's 60+ population passes 150M in 2025 on its way to 350M by 2050.",
+    "Payment models shifted: Medicare Advantage now covers over half of US beneficiaries, CMS launched the GUIDE dementia care model in July 2024, and India extended Ayushman Bharat free hospital cover to everyone over 70 in October 2024.",
+    "The home care workforce is short by an estimated 1M+ workers by 2030, so anything that stretches caregiver time or lets families do more themselves has a buyer."
+  ],
+  "tags": ["regulated", "services-heavy", "fragmented", "us-strong"],
+  "subsectors": [
+    {
+      "id": "home-care-agencies",
+      "label": "Home care agencies",
+      "description": "Non-medical in-home help (bathing, meals, companionship) and home health (nursing, therapy) delivered by hourly caregivers. Highly fragmented: 30,000+ US agencies, mostly franchises and independents.",
+      "examples": [
+        "Home Instead — 1,200-franchise home care brand, owned by Honor since 2021",
+        "Portea Medical — Indian home healthcare provider for nursing, physio and elder care",
+        "BAYADA — large nonprofit US home health and hospice provider"
+      ],
+      "tailwinds": [
+        "CMS finalized the Medicaid Access Rule in 2024 requiring 80% of home care payments to go to worker wages by 2030, which squeezes agency overhead and rewards lean, software-run operators."
+      ]
+    },
+    {
+      "id": "home-care-agency-software",
+      "label": "Home care agency software and staffing",
+      "description": "Scheduling, electronic visit verification, caregiver payroll, training and recruiting for home care agencies. Sold per active client per month.",
+      "examples": [
+        "AlayaCare — home care agency platform with scheduling, billing and clinical documentation",
+        "WellSky — post-acute care software spanning home health, hospice and personal care",
+        "CareAcademy — online caregiver training and compliance courses for agencies"
+      ],
+      "tailwinds": [
+        "The 21st Century Cures Act made electronic visit verification mandatory for Medicaid home care in every state by 2023, so every agency now has to run visits through software."
+      ]
+    },
+    {
+      "id": "senior-living-operators",
+      "label": "Senior living and assisted living operators",
+      "description": "Independent living, assisted living, memory care and continuing-care communities. Real estate plus hospitality plus care, with occupancy and labor as the key metrics.",
+      "examples": [
+        "Brookdale Senior Living — largest US senior living operator with 600+ communities",
+        "Antara Senior Care — Max Group's senior living communities and care homes in India",
+        "Columbia Pacific Communities — senior living developer in South India"
+      ],
+      "tailwinds": [
+        "US senior housing construction fell to a 15-year low in 2024 while the 80+ population grows 4% a year, pushing occupancy to record highs and rents up double digits."
+      ]
+    },
+    {
+      "id": "senior-living-nursing-home-software",
+      "label": "Senior living and skilled nursing software",
+      "description": "EHRs, medication management, billing and family engagement for assisted living and nursing homes. PointClickCare dominates skilled nursing; assisted living is more open.",
+      "examples": [
+        "PointClickCare — EHR and billing for 27,000+ skilled nursing and senior living facilities",
+        "August Health — modern EHR and admissions software for assisted living",
+        "Yardi Senior Living — property management plus care records for senior housing"
+      ],
+      "tailwinds": [
+        "CMS's 2024 nursing home staffing mandate and expanded Five-Star reporting require facilities to prove hours-per-resident-day electronically, driving data and compliance software purchases."
+      ]
+    },
+    {
+      "id": "medicare-value-based-primary-care",
+      "label": "Medicare and value-based senior primary care",
+      "description": "Clinics and virtual providers paid per capita to keep seniors healthy under Medicare Advantage or ACO REACH. Large exits (Oak Street to CVS, One Medical to Amazon) but shaky unit economics.",
+      "examples": [
+        "Oak Street Health — Medicare-focused primary care clinics acquired by CVS for $10.6B in 2023",
+        "ChenMed — senior primary care centers in low-income US neighborhoods",
+        "Devoted Health — Medicare Advantage insurer with its own clinical staff"
+      ],
+      "tailwinds": [
+        "Medicare Advantage enrollment passed 50% of beneficiaries in 2023 and CMS's 2025 risk-adjustment changes are forcing plans to seek providers who can actually manage cost rather than just code."
+      ]
+    },
+    {
+      "id": "remote-monitoring-aging-in-place",
+      "label": "Remote monitoring and aging in place",
+      "description": "Fall detection, medical alerts, passive sensors, smart pill dispensers and simplified phones that let seniors stay home longer. Sold to families, and increasingly to insurers and agencies.",
+      "examples": [
+        "Lively — Best Buy's medical alert devices and simplified Jitterbug phones",
+        "SafelyYou — AI fall detection cameras for memory care communities",
+        "Hero — smart pill dispenser with caregiver alerts"
+      ],
+      "tailwinds": [
+        "Medicare started paying for remote patient monitoring codes in 2019 and expanded them in 2024, giving providers a billing reason to put sensors in seniors' homes."
+      ]
+    },
+    {
+      "id": "family-caregiver-support-navigation",
+      "label": "Family caregiver support and care navigation",
+      "description": "Services that help adult children coordinate a parent's care: care managers, benefits navigation, logistics, respite and employer-sponsored caregiver support.",
+      "examples": [
+        "Wellthy — care concierge sold as an employee benefit",
+        "Samarth Eldercare — Indian service for NRI children to manage parents' care with local care managers",
+        "Carallel — caregiver support platform for health plans and employers"
+      ],
+      "tailwinds": [
+        "53M Americans are unpaid family caregivers (AARP 2020) and 60% work full-time, so employers now buy caregiver benefits the way they bought childcare benefits a decade ago."
+      ]
+    },
+    {
+      "id": "dementia-memory-care",
+      "label": "Dementia and memory care",
+      "description": "Diagnosis, caregiver coaching, memory care facilities and specialized monitoring for the 55M people with dementia worldwide. Long care durations and family exhaustion define the market.",
+      "examples": [
+        "Ceresti Health — digital caregiver coaching program for dementia families paid by health plans",
+        "SafelyYou — fall prevention for memory care units",
+        "Rippl Care — virtual dementia and behavioral health practice participating in the CMS GUIDE model"
+      ],
+      "tailwinds": [
+        "CMS's GUIDE model (July 2024) pays providers a monthly fee for dementia care navigation, respite and caregiver training for eight years, the first dedicated Medicare payment for dementia caregiving."
+      ]
+    },
+    {
+      "id": "companionship-loneliness-social",
+      "label": "Companionship and social engagement",
+      "description": "Paid companions, virtual senior centers, group classes and intergenerational programs to fight isolation. Often funded by Medicare Advantage supplemental benefits.",
+      "examples": [
+        "Papa — pairs college-age companions with seniors, reimbursed by Medicare Advantage plans",
+        "GetSetUp — live online classes for older adults",
+        "Eldera — matches seniors with children for weekly video mentoring"
+      ],
+      "tailwinds": [
+        "Medicare Advantage plans can pay for non-medical supplemental benefits since 2019, which is how Papa reached 60+ health plan contracts by 2023."
+      ]
+    },
+    {
+      "id": "estate-financial-fraud-protection",
+      "label": "Estate planning, financial protection and elder fraud",
+      "description": "Wills and trusts, power of attorney, account monitoring for cognitive decline, and scam protection. Financial firms and insurers are natural distribution partners.",
+      "examples": [
+        "Trust & Will — online estate planning with 1M+ users",
+        "Carefull — monitors seniors' bank accounts for fraud and money mistakes, sold via banks and advisors",
+        "EverSafe — financial monitoring and alerts for older adults"
+      ],
+      "tailwinds": [
+        "The FBI reported elder fraud losses of $4.9B in 2024, up 43% year over year, and $84T is expected to pass between generations by 2045, both of which put banks under pressure to offer protection tools."
+      ]
+    },
+    {
+      "id": "hospice-end-of-life-death-care",
+      "label": "Hospice, end-of-life and death care",
+      "description": "Hospice and palliative care providers, advance directives, funeral planning and after-death estate settlement. Growing, reimbursed by Medicare, and largely un-digitized.",
+      "examples": [
+        "VITAS Healthcare — largest US hospice provider, owned by Chemed",
+        "Empathy — after-loss support and estate settlement platform sold through life insurers and employers",
+        "Anthyesti — Indian funeral services company handling cremation logistics end to end"
+      ],
+      "tailwinds": [
+        "US deaths exceed 3M a year and Medicare hospice spending crossed $25B in 2023, while private equity now owns most of the top 10 hospice chains and is actively buying software."
+      ]
+    },
+    {
+      "id": "medicaid-hcbs-government-programs",
+      "label": "Medicaid, HCBS and government aging programs",
+      "description": "The public payer side: Medicaid home and community-based services, PACE programs, Area Agencies on Aging, and India's senior citizen schemes. Slow, compliance-heavy, but the largest source of care funding.",
+      "examples": [
+        "HHAeXchange — Medicaid home care EVV and billing aggregator used by state programs",
+        "Sandata — state-mandated EVV vendor for Medicaid home care",
+        "InnovAge — publicly traded operator of PACE programs for dual-eligible seniors"
+      ],
+      "tailwinds": [
+        "CMS's 2024 HCBS rule requires states to publish waitlist and payment-rate data starting 2026 and to spend 80% of payments on wages, forcing states to modernize their program administration."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Medicare Advantage insurers, national senior living operators (Brookdale, Sunrise), large hospice chains, banks and life insurers buying care programs and protection tools.",
+    "b2b-mid-market": "Regional home care agencies, multi-site assisted living groups, hospital systems' post-acute divisions and Indian elder-care chains.",
+    "b2b-smb": "Single-location home care franchisees, independent geriatric care managers, small adult day centers and family-run assisted living homes.",
+    "b2c": "Adult children (often 45-60, frequently paying from afar) and seniors themselves buying alerts, care hours, estate documents and companionship.",
+    "b2b2c": "Health plans and employers that fund caregiver support, companionship or monitoring delivered to members and employees.",
+    "prosumer": "Rare here: independent caregivers and care managers who buy scheduling and billing tools for their own practice.",
+    "government": "CMS, state Medicaid agencies, Area Agencies on Aging, the VA and India's Ministry of Social Justice, which fund most formal care and set EVV, staffing and quality rules.",
+    "marketplace": "Caregiver and companion marketplaces (Care.com, Papa) and senior living referral platforms (A Place for Mom) that match families with providers for a fee."
+  }
+}

@@ -1,0 +1,242 @@
+import { and, eq, inArray, sql } from "drizzle-orm";
+import { POSITIVE_SWIPES, CUSTOMER_TYPE_LABEL, type SwipeDirection, type DeckSummary, type CardView, type MatchNode, type NodeRow } from "@letsgo/shared";
+import { schema, j, type Db } from "../db";
+
+type U = { id: string; email: string; name: string };
+type SwipeMap = Map<string, Map<string, { direction: SwipeDirection; note: string | null }>>; // node -> user -> swipe
+
+export function rowToNode(r: typeof schema.nodes.$inferSelect): NodeRow {
+  return {
+    id: r.id,
+    level: r.level,
+    kind: r.kind as NodeRow["kind"],
+    parent_id: r.parent_id,
+    industry_id: r.industry_id,
+    label: r.label,
+    description: r.description,
+    meta: j(r.meta, {}),
+    sort: r.sort,
+    generated: !!r.generated,
+    hidden: !!r.hidden,
+  };
+}
+
+export async function loadSwipes(db: Db, userIds: string[]): Promise<SwipeMap> {
+  if (!userIds.length) return new Map();
+  const rows = await db.select().from(schema.swipes).where(inArray(schema.swipes.user_id, userIds));
+  const m: SwipeMap = new Map();
+  for (const r of rows) {
+    if (!m.has(r.node_id)) m.set(r.node_id, new Map());
+    m.get(r.node_id)!.set(r.user_id, { direction: r.direction as SwipeDirection, note: r.note });
+  }
+  return m;
+}
+
+export const pos = (d?: SwipeDirection | null) => !!d && POSITIVE_SWIPES.includes(d);
+export const matched = (sw: SwipeMap, nodeId: string, a: string, b?: string) =>
+  !!b && pos(sw.get(nodeId)?.get(a)?.direction) && pos(sw.get(nodeId)?.get(b)?.direction);
+
+/** All nodes except opportunities (those are loaded per deck). */
+export async function loadStructure(db: Db) {
+  const rows = await db
+    .select()
+    .from(schema.nodes)
+    .where(and(eq(schema.nodes.hidden, 0), sql`${schema.nodes.kind} != 'opportunity'`))
+    .orderBy(schema.nodes.sort, schema.nodes.label);
+  return rows.map(rowToNode);
+}
+
+export async function opportunityCounts(db: Db) {
+  const rows = await db
+    .select({ parent_id: schema.nodes.parent_id, n: sql<number>`count(*)` })
+    .from(schema.nodes)
+    .where(and(eq(schema.nodes.kind, "opportunity"), eq(schema.nodes.hidden, 0)))
+    .groupBy(schema.nodes.parent_id);
+  return new Map(rows.map((r) => [r.parent_id ?? "", Number(r.n)]));
+}
+
+export function gateFor(industryId: string, structure: NodeRow[], sw: SwipeMap, me: U, other: U | null, pendingJobIndustries: Set<string>) {
+  const l2 = structure.filter((n) => n.industry_id === industryId && (n.kind === "subsector" || n.kind === "customer"));
+  const doneBy = (uid: string) => l2.every((n) => sw.get(n.id)?.has(uid));
+  const both_finished = !!other && l2.length > 0 && doneBy(me.id) && doneBy(other.id);
+  const subs = l2.filter((n) => n.kind === "subsector" && matched(sw, n.id, me.id, other?.id));
+  const custs = l2.filter((n) => n.kind === "customer" && matched(sw, n.id, me.id, other?.id));
+  const existing = new Set(
+    structure.filter((n) => n.kind === "path" && n.industry_id === industryId).map((n) => `${n.parent_id}|${n.meta.customer_type}`),
+  );
+  const pairs = subs.flatMap((s) => custs.map((c) => ({ subsector: s, customer: c, key: `${s.id}|${c.meta.customer_type}` })));
+  const newPairs = pairs.filter((p) => !existing.has(p.key));
+  return {
+    both_finished,
+    pending_job: pendingJobIndustries.has(industryId),
+    new_pairs: newPairs.length,
+    generated_pairs: pairs.length - newPairs.length,
+    pairs,
+    newPairs,
+  };
+}
+
+export async function pendingJobIndustries(db: Db) {
+  const rows = await db
+    .select({ payload: schema.jobs.payload })
+    .from(schema.jobs)
+    .where(and(eq(schema.jobs.kind, "generate_deck"), inArray(schema.jobs.status, ["queued", "running"])));
+  return new Set(rows.map((r) => String(j<{ industry_id?: string }>(r.payload, {}).industry_id ?? "")));
+}
+
+export async function listDecks(db: Db, me: U, other: U | null): Promise<DeckSummary[]> {
+  const [structure, sw, oppCounts, pending] = await Promise.all([loadStructure(db), loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[]), opportunityCounts(db), pendingJobIndustries(db)]);
+  const byId = new Map(structure.map((n) => [n.id, n]));
+  const progress = (ids: string[]) => ({
+    total: ids.length,
+    mine_done: ids.filter((id) => sw.get(id)?.has(me.id)).length,
+    theirs_done: other ? ids.filter((id) => sw.get(id)?.has(other.id)).length : 0,
+    matched: ids.filter((id) => matched(sw, id, me.id, other?.id)).length,
+  });
+
+  const decks: DeckSummary[] = [];
+  const industries = structure.filter((n) => n.kind === "industry");
+  decks.push({ id: "l1", level: 1, title: "Industries", industry_id: null, ...progress(industries.map((n) => n.id)) });
+
+  for (const ind of industries) {
+    if (!matched(sw, ind.id, me.id, other?.id)) continue;
+    const l2 = structure.filter((n) => n.industry_id === ind.id && (n.kind === "subsector" || n.kind === "customer"));
+    const g = gateFor(ind.id, structure, sw, me, other, pending);
+    decks.push({
+      id: `l2:${ind.id}`,
+      level: 2,
+      title: ind.label,
+      subtitle: "Sub-sectors and customer types",
+      industry_id: ind.id,
+      ...progress(l2.map((n) => n.id)),
+      gate: { both_finished: g.both_finished, pending_job: g.pending_job, new_pairs: g.new_pairs, generated_pairs: g.generated_pairs },
+    });
+  }
+
+  // L3 decks: one per path whose subsector and customer type are both matched.
+  const oppRows = await db
+    .select({ id: schema.nodes.id, parent_id: schema.nodes.parent_id })
+    .from(schema.nodes)
+    .where(and(eq(schema.nodes.kind, "opportunity"), eq(schema.nodes.hidden, 0)));
+  const oppByPath = new Map<string, string[]>();
+  for (const r of oppRows) {
+    if (!oppByPath.has(r.parent_id!)) oppByPath.set(r.parent_id!, []);
+    oppByPath.get(r.parent_id!)!.push(r.id);
+  }
+  for (const p of structure.filter((n) => n.kind === "path")) {
+    const sub = byId.get(p.parent_id!);
+    const custId = `cust:${p.industry_id}/${p.meta.customer_type}`;
+    if (!sub || !matched(sw, sub.id, me.id, other?.id) || !matched(sw, custId, me.id, other?.id)) continue;
+    const ids = oppByPath.get(p.id) ?? [];
+    if (!ids.length && !oppCounts.get(p.id)) continue;
+    const ind = byId.get(p.industry_id!);
+    decks.push({
+      id: `l3:${p.id}`,
+      level: 3,
+      title: `${sub.label} × ${CUSTOMER_TYPE_LABEL[String(p.meta.customer_type)] ?? p.meta.customer_type}`,
+      subtitle: ind?.label,
+      industry_id: p.industry_id,
+      ...progress(ids),
+    });
+  }
+  return decks;
+}
+
+function breadcrumbs(n: NodeRow, byId: Map<string, NodeRow>) {
+  const out: CardView["path"] = [];
+  let cur = n.parent_id ? byId.get(n.parent_id) : undefined;
+  while (cur) {
+    out.unshift({ id: cur.id, kind: cur.kind, label: cur.label });
+    cur = cur.parent_id ? byId.get(cur.parent_id) : undefined;
+  }
+  return out;
+}
+
+export async function deckCards(db: Db, deckId: string, me: U, other: U | null): Promise<{ cards: CardView[]; total: number; title: string }> {
+  const structure = await loadStructure(db);
+  const byId = new Map(structure.map((n) => [n.id, n]));
+  let pool: NodeRow[] = [];
+  let title = "";
+  if (deckId === "l1") {
+    pool = structure.filter((n) => n.kind === "industry");
+    title = "Industries";
+  } else if (deckId.startsWith("l2:")) {
+    const ind = deckId.slice(3);
+    pool = structure.filter((n) => n.industry_id === ind && (n.kind === "subsector" || n.kind === "customer"));
+    title = byId.get(ind)?.label ?? ind;
+  } else if (deckId.startsWith("l3:")) {
+    const pathId = deckId.slice(3);
+    const rows = await db
+      .select()
+      .from(schema.nodes)
+      .where(and(eq(schema.nodes.parent_id, pathId), eq(schema.nodes.kind, "opportunity"), eq(schema.nodes.hidden, 0)))
+      .orderBy(schema.nodes.sort);
+    pool = rows.map(rowToNode);
+    for (const p of pool) byId.set(p.id, p);
+    const path = byId.get(pathId);
+    title = path ? `${byId.get(path.parent_id!)?.label ?? ""} × ${CUSTOMER_TYPE_LABEL[String(path.meta.customer_type)] ?? ""}` : "Opportunities";
+  }
+  const sw = await loadSwipes(db, [me.id]);
+  // Sub-sectors first, then customer types, then by sort. Shuffle within L1 deterministically per user so both don't anchor on order.
+  const cards = pool.filter((n) => !sw.get(n.id)?.has(me.id)).map((n) => ({ ...n, path: breadcrumbs(n, byId) }));
+  return { cards, total: pool.length, title };
+}
+
+export async function matchTree(db: Db, me: U, other: U | null): Promise<{ tree: MatchNode[]; disagreements: MatchNode[] }> {
+  const [structure, sw] = await Promise.all([loadStructure(db), loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[])]);
+  const ideaCounts = new Map<string, number>();
+  const ic = await db.select({ node_id: schema.ideas.node_id, n: sql<number>`count(*)` }).from(schema.ideas).groupBy(schema.ideas.node_id);
+  for (const r of ic) ideaCounts.set(r.node_id, Number(r.n));
+
+  const opp = await db
+    .select()
+    .from(schema.nodes)
+    .where(and(eq(schema.nodes.kind, "opportunity"), eq(schema.nodes.hidden, 0)))
+    .orderBy(schema.nodes.sort);
+  const all = [...structure, ...opp.map(rowToNode)];
+
+  const toMatch = (n: NodeRow): MatchNode => ({
+    ...n,
+    mine: sw.get(n.id)?.get(me.id)?.direction ?? null,
+    theirs: other ? (sw.get(n.id)?.get(other.id)?.direction ?? null) : null,
+    mine_note: sw.get(n.id)?.get(me.id)?.note ?? null,
+    theirs_note: other ? (sw.get(n.id)?.get(other.id)?.note ?? null) : null,
+    idea_count: ideaCounts.get(n.id) ?? 0,
+    children: [],
+  });
+  const byParent = new Map<string | null, NodeRow[]>();
+  for (const n of all) {
+    const k = n.parent_id ?? null;
+    if (!byParent.has(k)) byParent.set(k, []);
+    byParent.get(k)!.push(n);
+  }
+  const isMatched = (n: NodeRow) => matched(sw, n.id, me.id, other?.id);
+  const build = (n: NodeRow): MatchNode => {
+    const m = toMatch(n);
+    const kids = byParent.get(n.id) ?? [];
+    m.children = kids
+      .filter((k) => {
+        if (k.kind === "path") {
+          const custId = `cust:${k.industry_id}/${k.meta.customer_type}`;
+          return isMatched(byIdNode(k.parent_id!)) && matched(sw, custId, me.id, other?.id);
+        }
+        return isMatched(k);
+      })
+      .map(build);
+    return m;
+  };
+  const byIdMap = new Map(all.map((n) => [n.id, n]));
+  const byIdNode = (id: string) => byIdMap.get(id)!;
+  // customers hang off industry; we show them as a flat list under the industry too.
+  const tree = all.filter((n) => n.kind === "industry" && isMatched(n)).map(build);
+
+  const disagreements = all
+    .filter((n) => n.kind !== "path" && !isMatched(n))
+    .filter((n) => {
+      const a = sw.get(n.id)?.get(me.id)?.direction;
+      const b = other ? sw.get(n.id)?.get(other.id)?.direction : undefined;
+      return a && b && pos(a) !== pos(b);
+    })
+    .map(toMatch);
+  return { tree, disagreements };
+}

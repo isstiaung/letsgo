@@ -1,0 +1,112 @@
+{
+  "id": "life-sciences-biotech",
+  "label": "Life sciences, pharma & biotech",
+  "description": "Discovering, testing, manufacturing, regulating and selling drugs, diagnostics and medical devices, and the labs, CROs, CDMOs and software that support that pipeline.",
+  "examples": [
+    "Sun Pharma — India's largest pharmaceutical company, mostly generics and specialty drugs",
+    "Veeva Systems — cloud software for pharma regulatory, clinical and commercial operations",
+    "Recursion — AI-driven drug discovery company running automated wet labs"
+  ],
+  "tailwinds": [
+    "Drugs worth roughly $200B in annual revenue lose patent protection by 2030, driving biosimilar and generic demand and pushing big pharma to buy pipeline.",
+    "The FDA Modernization Act 2.0 (2022) removed the animal-testing requirement for IND filings, opening the door to organoid, in-silico and organ-on-chip alternatives.",
+    "The US BIOSECURE Act push is moving CDMO and research outsourcing away from China, with India and the US as the main beneficiaries."
+  ],
+  "tags": ["regulated", "capital-intensive", "long-sales-cycle", "global"],
+  "subsectors": [
+    {
+      "id": "drug-discovery-platforms",
+      "label": "Drug discovery & computational biology",
+      "description": "Target identification, molecule design and preclinical screening using ML models, automated labs and large biological datasets; run by platform biotechs and pharma R&D groups.",
+      "examples": ["Insitro — machine-learning drug discovery using cell-based disease models", "Isomorphic Labs — Alphabet spin-out applying AlphaFold-style models to drug design", "Aganitha — Hyderabad-based computational biology services for pharma"],
+      "tailwinds": ["AlphaFold 3 and open protein-structure databases have made structure prediction essentially free, shifting the bottleneck to wet-lab validation and data."]
+    },
+    {
+      "id": "clinical-trials-cro",
+      "label": "Clinical trials & CROs",
+      "description": "Contract research organisations that run Phase I-IV trials, recruit patients, monitor sites and manage data on behalf of sponsors.",
+      "examples": ["IQVIA — largest global CRO and healthcare data provider", "Medpace — full-service US CRO for small and mid biotechs", "Veeda Clinical Research — Ahmedabad-based CRO for bioequivalence and Phase I studies"],
+      "tailwinds": ["India's 2019 New Drugs and Clinical Trials Rules cut approval timelines to 90 days and global trial-site demand is outstripping US and EU capacity."]
+    },
+    {
+      "id": "clinical-trial-software",
+      "label": "Clinical trial software & decentralised trials",
+      "description": "EDC, eTMF, patient recruitment, eConsent and remote-trial tooling sold to sponsors, CROs and trial sites.",
+      "examples": ["Medidata — electronic data capture and trial management, owned by Dassault", "Florence Healthcare — site-facing eISF and document workflow for trials", "Science 37 — decentralised clinical trial operating platform"],
+      "tailwinds": ["FDA's 2023 decentralised-trial guidance formally allows remote consent, home visits and wearables as endpoints."]
+    },
+    {
+      "id": "contract-manufacturing-cdmo",
+      "label": "Contract manufacturing (CDMO/CMO)",
+      "description": "Outsourced manufacturing of small molecules, biologics, sterile injectables and cell therapies from clinical to commercial scale.",
+      "examples": ["Lonza — Swiss CDMO for biologics and cell and gene therapies", "Syngene — Bangalore-based contract research and manufacturing arm of Biocon", "Samsung Biologics — large-scale biologics manufacturing in Korea"],
+      "tailwinds": ["GLP-1 injectable demand has sold out global sterile fill-finish capacity, and the BIOSECURE push is redirecting contracts away from WuXi."]
+    },
+    {
+      "id": "generics-api-supply-chain",
+      "label": "Generics & API manufacturing",
+      "description": "Bulk active pharmaceutical ingredients, formulations and biosimilars, where India and China dominate volume and the US is the largest end market.",
+      "examples": ["Dr. Reddy's Laboratories — Indian generics and API maker with a large US business", "Divi's Laboratories — Hyderabad-based pure-play API manufacturer", "Teva — world's largest generics company"],
+      "tailwinds": ["India's PLI scheme for bulk drugs funds 50+ domestic API plants to reduce a 70% dependence on Chinese key starting materials."]
+    },
+    {
+      "id": "regulatory-quality-compliance",
+      "label": "Regulatory affairs, quality & GxP compliance",
+      "description": "Submissions to FDA/EMA/CDSCO, quality management systems, batch records, audit readiness and validated software; staffed by regulatory consultants and QA teams.",
+      "examples": ["MasterControl — quality management system software for regulated manufacturers", "Certara — regulatory writing and model-based drug development software", "Freyr — Hyderabad-headquartered regulatory affairs services firm"],
+      "tailwinds": ["The FDA issued a record number of warning letters to Indian plants in 2023-24, and the EU's Annex 1 sterile manufacturing rules took effect in 2023."]
+    },
+    {
+      "id": "lab-tools-instruments-automation",
+      "label": "Lab tools, reagents & automation",
+      "description": "Instruments, consumables, liquid-handling robots and lab informatics used by research and QC labs.",
+      "examples": ["Thermo Fisher Scientific — largest supplier of lab instruments and reagents", "Benchling — cloud lab notebook and data platform for biotech R&D", "Opentrons — low-cost open-source pipetting robots"],
+      "tailwinds": ["Self-driving lab setups are getting cheaper as pipetting robots fall below $10K, letting small biotechs automate assays that used to need a core facility."]
+    },
+    {
+      "id": "genomics-molecular-diagnostics",
+      "label": "Genomics & molecular diagnostics",
+      "description": "Sequencing, liquid biopsy, carrier screening and companion diagnostics; a mix of instrument makers, clinical labs and data companies.",
+      "examples": ["Illumina — dominant DNA sequencing instrument maker", "MedGenome — Bangalore-based genetic testing lab and research provider", "Guardant Health — blood-based cancer screening and monitoring tests"],
+      "tailwinds": ["Whole-genome sequencing dropped under $200 per genome in 2024, and the GenomeIndia project sequenced 10,000 Indian genomes as a public reference."]
+    },
+    {
+      "id": "medical-devices-hardware",
+      "label": "Medical devices & hardware",
+      "description": "Implants, surgical robots, monitors, consumables and diagnostic hardware; includes both global majors and India's growing device-manufacturing base.",
+      "examples": ["Medtronic — largest medical device company", "SS Innovations — Indian maker of the low-cost SSi Mantra surgical robot", "Poly Medicure — Indian manufacturer of catheters and infusion consumables"],
+      "tailwinds": ["India's 2023 National Medical Devices Policy and device PLI aim to cut 80% import dependence, and the FDA's QMSR aligns US device quality rules to ISO 13485 from 2026."]
+    },
+    {
+      "id": "pharma-commercial-sales-marketing",
+      "label": "Pharma commercial, sales & market access",
+      "description": "Field-force CRM, physician engagement, real-world evidence, pricing and reimbursement, and patient support programs for launched drugs.",
+      "examples": ["Komodo Health — healthcare claims data and analytics for pharma commercial teams", "Doceree — programmatic physician marketing platform with Indian roots", "EVERSANA — outsourced commercialisation services for pharma"],
+      "tailwinds": ["Medicare drug-price negotiation under the IRA starts cutting prices in 2026, forcing manufacturers to rethink launch sequencing and market-access strategy."]
+    },
+    {
+      "id": "pharmacovigilance-drug-safety",
+      "label": "Pharmacovigilance & drug safety",
+      "description": "Adverse-event case intake, signal detection, periodic safety reports and regulatory reporting, mostly done by large outsourced teams.",
+      "examples": ["ArisGlobal — LifeSphere safety and regulatory software", "Oracle Argus — incumbent adverse-event case management system", "IQVIA — outsourced pharmacovigilance operations"],
+      "tailwinds": ["Adverse-event case volumes grow ~10-15% a year and are mostly handled by manual data entry, making case processing a clear automation target."]
+    },
+    {
+      "id": "cell-gene-therapy-advanced-modalities",
+      "label": "Cell, gene therapy & new modalities",
+      "description": "CAR-T, gene editing, mRNA, RNAi and radiopharmaceuticals, along with the specialised manufacturing and logistics they require.",
+      "examples": ["ImmunoACT — IIT Bombay spin-out that launched India's first approved CAR-T therapy", "Vertex Pharmaceuticals — maker of Casgevy, the first CRISPR-based approved therapy", "Cryoport — temperature-controlled logistics for cell and gene therapies"],
+      "tailwinds": ["The first CRISPR therapy was approved in 2023, and India's CAR-T launched at under $50K, one-tenth of US pricing."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Top-50 pharma companies, large CROs and CDMOs, and global instrument makers running multi-year validated deployments.",
+    "b2b-mid-market": "Clinical-stage biotechs, Indian mid-cap generics makers, regional CROs and specialty device companies with 50-1,000 staff.",
+    "b2b-smb": "Individual research labs, small CROs, standalone genetic-testing labs and seed-stage biotechs buying tools on a credit card or grant.",
+    "b2c": "Rare here: consumers buying genetic tests, supplements or direct-to-consumer prescriptions; most spend is intermediated by doctors and payers.",
+    "b2b2c": "Pharma-funded patient support, adherence and diagnostic programs delivered through clinics, pharmacies or insurers.",
+    "prosumer": "Academic PIs, bioinformaticians and bench scientists picking their own notebook, analysis and protocol tools.",
+    "government": "Regulators (FDA, CDSCO), national labs, ICMR/NIH funders and public procurement of vaccines and essential medicines.",
+    "marketplace": "Platforms matching sponsors to trial sites or CROs, labs to reagent suppliers, and buyers to API manufacturers."
+  }
+}

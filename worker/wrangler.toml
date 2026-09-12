@@ -1,0 +1,31 @@
+name = "letsgo"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "../web/dist"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "letsgo-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "ARTIFACTS"
+bucket_name = "letsgo-artifacts"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+ALLOWED_EMAILS = "founder@example.com,cofounder@example.com"
+# Cloudflare Access. Set ACCESS_TEAM_DOMAIN (e.g. "myteam.cloudflareaccess.com") and ACCESS_AUD
+# (the Access application's Audience tag) as secrets or vars once the Access app exists.
+# HARNESS_SERVICE_TOKEN_ID is the Client ID of the Access service token the harness uses.
+ACCESS_TEAM_DOMAIN = ""
+ACCESS_AUD = ""
+HARNESS_SERVICE_TOKEN_ID = ""

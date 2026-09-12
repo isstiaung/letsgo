@@ -1,0 +1,171 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValue, useTransform, type PanInfo } from "framer-motion";
+import { Check, X, Star, MessageSquarePlus, Undo2 } from "lucide-react";
+import type { CardView, SwipeDirection } from "@letsgo/shared";
+import { CUSTOMER_TYPE_LABEL } from "@letsgo/shared";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
+
+export function CardBody({ card, compact }: { card: CardView; compact?: boolean }) {
+  const meta = card.meta as any;
+  const levelTone = card.kind === "industry" ? "bg-l1" : card.kind === "opportunity" ? "bg-l3" : "bg-l2";
+  const kindLabel = card.kind === "industry" ? "Industry" : card.kind === "subsector" ? "Sub-sector" : card.kind === "customer" ? "Customer type" : "Opportunity";
+  return (
+    <div className="flex flex-col h-full">
+      <div className="flex items-center gap-2 mb-3">
+        <span className={cn("h-2 w-2 rounded-full", levelTone)} />
+        <span className="text-xs text-ink-2">{kindLabel}</span>
+        {card.path.length > 0 && <span className="text-xs text-ink-3 truncate">· {card.path.map((p) => p.kind === "path" ? CUSTOMER_TYPE_LABEL[String((card.meta as any).customer_type)] ?? "" : p.label).filter(Boolean).join(" › ")}</span>}
+      </div>
+      <h2 className={cn("display font-semibold leading-tight", compact ? "text-xl" : "text-2xl md:text-3xl")}>{card.label}</h2>
+      {card.kind === "opportunity" ? (
+        <div className="mt-4 space-y-3 text-sm leading-relaxed overflow-y-auto no-scrollbar">
+          <Row k="Who" v={meta.who} />
+          <Row k="Today" v={meta.today} />
+          <Row k="What changed" v={meta.changed} />
+          {meta.adjacent?.length > 0 && <Row k="Adjacent" v={meta.adjacent.join(" · ")} />}
+        </div>
+      ) : (
+        <div className="mt-3 space-y-3 text-sm leading-relaxed overflow-y-auto no-scrollbar">
+          <p className="text-ink-2">{card.description}</p>
+          {meta.examples?.length > 0 && (
+            <div>
+              <div className="text-xs text-ink-3 mb-1">For example</div>
+              <ul className="space-y-0.5">{meta.examples.map((e: string) => <li key={e} className="text-ink">{e}</li>)}</ul>
+            </div>
+          )}
+          {meta.tailwinds?.length > 0 && (
+            <div>
+              <div className="text-xs text-ink-3 mb-1">Why now</div>
+              <ul className="space-y-0.5">{meta.tailwinds.map((e: string) => <li key={e} className="text-ink">{e}</li>)}</ul>
+            </div>
+          )}
+        </div>
+      )}
+      {meta.tags?.length > 0 && <div className="mt-auto pt-3 flex flex-wrap gap-1">{meta.tags.map((t: string) => <Badge key={t}>{t}</Badge>)}</div>}
+    </div>
+  );
+}
+function Row({ k, v }: { k: string; v: string }) {
+  return (
+    <div>
+      <div className="text-xs text-ink-3">{k}</div>
+      <div>{v}</div>
+    </div>
+  );
+}
+
+const SWIPE_X = 110, SWIPE_Y = 120;
+
+function TopCard({ card, onSwipe, exitDir }: { card: CardView; onSwipe: (d: SwipeDirection) => void; exitDir: SwipeDirection | null }) {
+  const x = useMotionValue(0), y = useMotionValue(0);
+  const rotate = useTransform(x, [-250, 250], [-12, 12]);
+  const yesO = useTransform(x, [30, SWIPE_X], [0, 1]);
+  const noO = useTransform(x, [-30, -SWIPE_X], [0, 1]);
+  const superO = useTransform(y, [-30, -SWIPE_Y], [0, 1]);
+  const onEnd = (_: unknown, info: PanInfo) => {
+    const { x: dx, y: dy } = info.offset;
+    const vx = info.velocity.x, vy = info.velocity.y;
+    if (dy < -SWIPE_Y && Math.abs(dx) < SWIPE_X || vy < -900) return onSwipe("super");
+    if (dx > SWIPE_X || vx > 900) return onSwipe("yes");
+    if (dx < -SWIPE_X || vx < -900) return onSwipe("no");
+  };
+  const exit = exitDir === "yes" ? { x: 600, rotate: 15, opacity: 0 } : exitDir === "no" ? { x: -600, rotate: -15, opacity: 0 } : exitDir === "super" ? { y: -700, opacity: 0 } : { opacity: 0 };
+  return (
+    <motion.div
+      key={card.id}
+      className="swipe-card absolute inset-0 p-5 md:p-7 cursor-grab active:cursor-grabbing touch-none select-none"
+      style={{ x, y, rotate }}
+      drag
+      dragElastic={0.9}
+      dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
+      onDragEnd={onEnd}
+      initial={{ scale: 0.96, opacity: 0.6 }}
+      animate={{ scale: 1, opacity: 1 }}
+      exit={exit}
+      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+      whileTap={{ scale: 1.01 }}
+    >
+      <motion.div style={{ opacity: yesO }} className="absolute top-5 left-5 rotate-[-12deg] rounded-lg border-4 border-yes px-3 py-1 text-yes display text-2xl font-bold">YES</motion.div>
+      <motion.div style={{ opacity: noO }} className="absolute top-5 right-5 rotate-[12deg] rounded-lg border-4 border-no px-3 py-1 text-no display text-2xl font-bold">NO</motion.div>
+      <motion.div style={{ opacity: superO }} className="absolute bottom-6 inset-x-0 text-center text-super display text-2xl font-bold">SUPER YES</motion.div>
+      <CardBody card={card} />
+    </motion.div>
+  );
+}
+
+export function SwipeDeck({ cards, total, onSwipe, onUndo, canUndo, busy }: {
+  cards: CardView[];
+  total: number;
+  onSwipe: (card: CardView, d: SwipeDirection, note: string | null) => Promise<void> | void;
+  onUndo?: () => void;
+  canUndo?: boolean;
+  busy?: boolean;
+}) {
+  const [exitDir, setExitDir] = useState<SwipeDirection | null>(null);
+  const [note, setNote] = useState("");
+  const [noteOpen, setNoteOpen] = useState(false);
+  const top = cards[0];
+  const noteRef = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => { setNote(""); setNoteOpen(false); }, [top?.id]);
+  useEffect(() => { if (noteOpen) noteRef.current?.focus(); }, [noteOpen]);
+  const done = total - cards.length;
+  const fire = async (d: SwipeDirection) => {
+    if (!top || busy) return;
+    setExitDir(d);
+    await onSwipe(top, d, note.trim() || null);
+  };
+  const stack = useMemo(() => cards.slice(1, 3), [cards]);
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement)?.tagName === "TEXTAREA") return;
+      if (e.key === "ArrowRight") fire("yes");
+      if (e.key === "ArrowLeft") fire("no");
+      if (e.key === "ArrowUp") fire("super");
+    };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  });
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between text-xs text-ink-2">
+        <span>{done} of {total}</span>
+        <div className="h-1.5 flex-1 mx-3 rounded-full bg-line overflow-hidden"><div className="h-full bg-ink transition-all" style={{ width: `${total ? (done / total) * 100 : 0}%` }} /></div>
+        <span>{cards.length} left</span>
+      </div>
+      <div className="relative h-[62dvh] min-h-[420px] max-h-[640px]">
+        {stack.map((c, i) => (
+          <div key={c.id} className="swipe-card absolute inset-0 p-5 md:p-7 pointer-events-none" style={{ transform: `translateY(${(i + 1) * 10}px) scale(${1 - (i + 1) * 0.04})`, opacity: 1 - (i + 1) * 0.25, zIndex: 5 - i }}>
+            <CardBody card={c} />
+          </div>
+        ))}
+        <AnimatePresence mode="popLayout">{top && <div className="absolute inset-0 z-10"><TopCard key={top.id} card={top} onSwipe={fire} exitDir={exitDir} /></div>}</AnimatePresence>
+        {!top && (
+          <div className="surface absolute inset-0 flex flex-col items-center justify-center text-center p-8">
+            <div className="display text-2xl font-semibold">Deck finished</div>
+            <p className="text-sm text-ink-2 mt-2">Matches show up as soon as your cofounder finishes too.</p>
+          </div>
+        )}
+      </div>
+      {top && (
+        <>
+          {noteOpen && (
+            <div className="field p-2">
+              <textarea ref={noteRef} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Why? One line is enough. Goes into the report's founder-fit section." className="w-full bg-transparent text-sm outline-none resize-none min-h-[56px] px-1" maxLength={500} />
+            </div>
+          )}
+          <div className="flex items-center justify-center gap-3">
+            <Button variant="secondary" size="icon" onClick={onUndo} disabled={!canUndo} aria-label="Undo last swipe"><Undo2 size={18} /></Button>
+            <Button variant="no" size="iconLg" className="btn-gloss" onClick={() => fire("no")} aria-label="No"><X size={26} /></Button>
+            <Button variant="super" size="icon" className="btn-gloss h-12 w-12" onClick={() => fire("super")} aria-label="Super yes"><Star size={20} /></Button>
+            <Button variant="yes" size="iconLg" className="btn-gloss" onClick={() => fire("yes")} aria-label="Yes"><Check size={26} /></Button>
+            <Button variant={noteOpen || note ? "default" : "secondary"} size="icon" onClick={() => setNoteOpen((v) => !v)} aria-label="Add a note"><MessageSquarePlus size={18} /></Button>
+          </div>
+          <p className="text-center text-[11px] text-ink-3">Drag right for yes, left for no, up for super yes.</p>
+        </>
+      )}
+    </div>
+  );
+}
