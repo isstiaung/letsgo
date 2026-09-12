@@ -93,7 +93,7 @@ export function Idea() {
             {current.sources?.length > 0 && (
               <div className="mt-5 pt-4 border-t border-line">
                 <div className="text-xs text-ink-3 mb-2">Sources</div>
-                <ul className="space-y-1 text-xs">{current.sources.map((s: any, i: number) => <li key={i}><a className="text-me underline" href={s.url} target="_blank" rel="noreferrer">{s.title || s.url}</a>{s.note && <span className="text-ink-3"> · {s.note}</span>}</li>)}</ul>
+                <ul className="space-y-1 text-xs [overflow-wrap:anywhere]">{current.sources.map((s: any, i: number) => <li key={i}><a className="text-me underline" href={s.url} target="_blank" rel="noreferrer">{s.title || s.url}</a>{s.note && <span className="text-ink-3"> · {s.note}</span>}</li>)}</ul>
               </div>
             )}
           </section>
@@ -147,7 +147,8 @@ function Scorecard({ idea, report }: { idea: any; report: any }) {
             const val = h.id === "discretionary" ? d : x, set = h.id === "discretionary" ? setD : setX;
             return (
               <div key={h.id}>
-                <div className="flex items-center justify-between text-sm mb-1"><span>{h.label}</span><span className="text-xs text-ink-3">{h.hint}</span></div>
+                <div className="text-sm">{h.label}</div>
+                <div className="text-xs text-ink-3 mb-1.5">{h.hint}</div>
                 <div className="flex gap-1.5">{[1, 2, 3, 4, 5].map((i) => <button key={i} className={cn("h-9 flex-1 rounded-lg border text-sm font-medium", val === i ? "bg-me text-white border-me" : "bg-card border-line hover:border-ink-3")} onClick={() => set(val === i ? null : i)}>{i}</button>)}</div>
                 {bothScored && <div className="text-xs mt-1 flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-them" />{me.data?.other?.name}: {h.id === "discretionary" ? theirs.discretionary : theirs.excitement}/5</div>}
               </div>

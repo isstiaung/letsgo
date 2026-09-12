@@ -56,6 +56,12 @@ launchd rather than cron: launchd runs a missed job when the laptop wakes; cron 
 
 To stop: `npm run uninstall:launchd`.
 
+What a run costs, measured 2026-09-12 with Fable and web search: one deck job for an industry
+with 4 matched paths took about 6 minutes and produced 42 cards; one idea report took about
+8 minutes and cited 44 sources. Both show up as `total_cost_usd` in the transcript (roughly
+$2 and $4 respectively), which is informational under a subscription. With the 5-ideas-per-run
+cap, a busy hour is under an hour of laptop time.
+
 The harness needs `claude` on the PATH of the logged-in user (the installer captures the current PATH) and an active Claude subscription. It runs `claude -p` with `--tools WebSearch,WebFetch`, no MCP servers, no settings from this repo, in a scratch cwd, so nothing from your other projects leaks into the analysis.
 
 ## Local development
