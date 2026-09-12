@@ -1,0 +1,160 @@
+{
+  "id": "hardware-iot",
+  "label": "Hardware & IoT",
+  "description": "Connected physical products and the components, connectivity, firmware, manufacturing and lifecycle services behind them, from wearables and smart meters to fleet trackers and edge AI boxes.",
+  "examples": [
+    "Samsara — connected fleet and industrial IoT platform",
+    "Tuya — IoT cloud platform powering thousands of consumer device brands",
+    "boAt — Indian consumer electronics brand for audio and wearables"
+  ],
+  "tailwinds": [
+    "The EU Cyber Resilience Act requires every connected product sold in Europe to ship with security updates and vulnerability handling from 2027, forcing device makers to buy fleet and firmware management.",
+    "Cellular IoT modules with LTE-M and NB-IoT now cost under USD 5 and eSIM data plans under USD 1 a month, making it viable to connect low-value assets.",
+    "India's Electronics Component Manufacturing Scheme and smartphone PLI created a domestic EMS base at Dixon, Kaynes and Syrma that hardware startups can now build on without going to Shenzhen."
+  ],
+  "tags": ["hardware", "capital-intensive", "fragmented", "global"],
+  "subsectors": [
+    {
+      "id": "iot-platforms-connectivity",
+      "label": "IoT platforms & connectivity",
+      "description": "Device cloud, provisioning, messaging and cellular or LPWAN connectivity that product companies buy rather than build.",
+      "examples": [
+        "Particle — IoT device platform with integrated cellular connectivity",
+        "Hologram — global IoT SIM and connectivity management",
+        "AWS IoT Core — managed device messaging and fleet services"
+      ],
+      "tailwinds": ["Satellite direct-to-device services from Starlink and others plus eSIM standardisation make single-SKU global connectivity possible for the first time."]
+    },
+    {
+      "id": "fleet-telematics-asset-tracking",
+      "label": "Fleet telematics & asset tracking",
+      "description": "GPS trackers, dashcams and sensors for trucks, construction equipment and shipping assets, with strong compliance drivers.",
+      "examples": [
+        "Samsara — telematics, dashcams and equipment monitoring",
+        "Geotab — fleet telematics with the largest connected-vehicle dataset",
+        "LocoNav — fleet management and telematics for Indian and emerging-market fleets"
+      ],
+      "tailwinds": ["India's AIS 140 mandate requires tracking devices on commercial passenger vehicles, and US insurers give discounts for AI dashcams that cut accident claims."]
+    },
+    {
+      "id": "smart-home-consumer-devices",
+      "label": "Smart home & consumer devices",
+      "description": "Cameras, locks, thermostats, lighting and appliances for consumers, sold through retail and platform ecosystems.",
+      "examples": [
+        "Ring — video doorbells and home security, owned by Amazon",
+        "Ecobee — smart thermostats",
+        "Atomberg — energy-efficient smart fans and appliances from Mumbai"
+      ],
+      "tailwinds": ["The Matter standard finally lets devices work across Apple, Google and Amazon ecosystems, reducing the platform risk that killed earlier smart home startups."]
+    },
+    {
+      "id": "wearables-health-devices",
+      "label": "Wearables & health devices",
+      "description": "Smartwatches, rings, earbuds, continuous glucose monitors and other body-worn sensors, mixing consumer electronics and medical device rules.",
+      "examples": [
+        "Oura — smart ring for sleep and recovery tracking",
+        "Whoop — subscription fitness and health wearable",
+        "Ultrahuman — smart ring and metabolic tracking from Bangalore"
+      ],
+      "tailwinds": ["Over-the-counter continuous glucose monitors were approved in the US in 2024, and India became the largest smartwatch market by volume, mostly under USD 50."]
+    },
+    {
+      "id": "sensors-modules-components",
+      "label": "Sensors, modules & components",
+      "description": "MEMS sensors, radio modules, microcontrollers and power components that go into every connected product, sold by large semiconductor and module vendors.",
+      "examples": [
+        "Bosch Sensortec — MEMS motion and environmental sensors",
+        "Quectel — cellular, GNSS and Wi-Fi modules",
+        "Nordic Semiconductor — Bluetooth Low Energy and cellular IoT chips"
+      ],
+      "tailwinds": ["US and EU restrictions on Chinese modules in critical infrastructure are creating demand for non-Chinese alternatives at higher prices."]
+    },
+    {
+      "id": "edge-ai-hardware",
+      "label": "Edge AI hardware",
+      "description": "Compute modules, accelerators and software that run vision and language models on cameras, vehicles, factory boxes and appliances.",
+      "examples": [
+        "NVIDIA Jetson — embedded GPU modules for robots and edge devices",
+        "Hailo — low-power AI accelerator chips for edge devices",
+        "Edge Impulse — edge ML development platform, acquired by Qualcomm"
+      ],
+      "tailwinds": ["Small language and vision models under one billion parameters now run on sub-USD 100 hardware, letting devices work offline and without per-query cloud fees."]
+    },
+    {
+      "id": "hardware-design-prototyping",
+      "label": "Hardware design & prototyping",
+      "description": "Electronics CAD, PCB prototyping, simulation and the AI copilots emerging for circuit and firmware design.",
+      "examples": [
+        "Altium — PCB design software, now owned by Renesas",
+        "Flux — browser-based collaborative PCB design with AI assistance",
+        "JLCPCB — low-cost PCB prototyping and assembly"
+      ],
+      "tailwinds": ["LLMs can now read datasheets and draft schematics and firmware, compressing the weeks of manual work between idea and first prototype."]
+    },
+    {
+      "id": "contract-manufacturing-ems",
+      "label": "Contract manufacturing & EMS",
+      "description": "Electronics manufacturing services that assemble boards and finished devices for brands, from global giants to India's PLI-backed players.",
+      "examples": [
+        "Jabil — global electronics manufacturing services",
+        "Dixon Technologies — largest Indian EMS for phones, TVs and appliances",
+        "Kaynes Technology — Indian EMS and emerging OSAT provider"
+      ],
+      "tailwinds": ["Tariffs and China-plus-one have moved phone and appliance assembly to India and Vietnam, and Indian EMS revenue is growing over 30 percent a year."]
+    },
+    {
+      "id": "device-management-firmware-ota",
+      "label": "Device management & firmware OTA",
+      "description": "Over-the-air updates, crash reporting, fleet health and security patching for deployed devices.",
+      "examples": [
+        "Memfault — device observability and OTA for embedded products",
+        "Balena — container-based fleet management for Linux devices",
+        "Mender — open-source OTA updates for embedded Linux"
+      ],
+      "tailwinds": ["The EU Cyber Resilience Act and US Cyber Trust Mark require documented update mechanisms, turning OTA from optional to a compliance line item."]
+    },
+    {
+      "id": "smart-buildings-energy-metering",
+      "label": "Smart buildings & energy metering",
+      "description": "Smart meters, building management, HVAC controls and energy monitoring for utilities, commercial buildings and homes.",
+      "examples": [
+        "Landis+Gyr — smart meters and grid edge devices",
+        "Genus Power — Indian smart meter manufacturer",
+        "Facilio — property operations and building management software from Chennai"
+      ],
+      "tailwinds": ["India's RDSS scheme is funding 250 million prepaid smart meters, and commercial building energy codes in the EU and US now require monitoring and automated controls."]
+    },
+    {
+      "id": "component-distribution-procurement",
+      "label": "Component distribution & procurement",
+      "description": "Distributors, search engines and procurement tools for sourcing electronic parts, managing BOMs and hedging shortages.",
+      "examples": [
+        "Digi-Key — electronic component distributor",
+        "Octopart — component search engine, owned by Altium",
+        "Cofactr — supply chain and inventory management for hardware companies"
+      ],
+      "tailwinds": ["The 2021-2023 chip shortage and tariff swings made BOM risk management a standing function at hardware companies rather than a one-off scramble."]
+    },
+    {
+      "id": "repair-refurbishment-ewaste",
+      "label": "Repair, refurbishment & e-waste",
+      "description": "Device trade-in, refurbishment, spare parts, right-to-repair services and recycling, a growing regulated corner.",
+      "examples": [
+        "Back Market — marketplace for refurbished electronics",
+        "Cashify — smartphone trade-in and refurbishment from Delhi",
+        "Attero — e-waste and lithium battery recycling in India"
+      ],
+      "tailwinds": ["India's E-Waste Management Rules 2022 impose extended producer responsibility targets, and EU right-to-repair rules require parts and manuals for seven to ten years."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Logistics fleets, utilities, appliance and automotive OEMs buying tens of thousands of devices or connectivity lines through multi-year contracts with certification requirements.",
+    "b2b-mid-market": "Regional fleet operators, building owners and product companies with a few thousand units who buy telematics, meters and device management on annual contracts.",
+    "b2b-smb": "Small hardware startups buying modules, prototyping and EMS runs of 100-10,000 units, and small fleets buying trackers on monthly plans.",
+    "b2c": "Consumers buying wearables, smart home devices and earbuds through Amazon, Flipkart and retail, with under USD 50 price points dominating in India.",
+    "b2b2c": "Insurers, telcos and utilities distributing devices to their customers, and device brands built on white-label platforms like Tuya.",
+    "prosumer": "Makers and engineers buying Raspberry Pi, dev kits, Jetson modules and prototyping services personally.",
+    "government": "Utilities and municipal bodies procuring smart meters, streetlight controllers and public safety cameras through tenders with domestic manufacturing requirements.",
+    "marketplace": "Component distributors and search engines, refurbished device marketplaces and IoT connectivity exchanges."
+  }
+}

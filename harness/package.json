@@ -1,0 +1,23 @@
+{
+  "name": "@letsgo/harness",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "once": "tsx src/run.ts",
+    "dry": "tsx src/run.ts --dry",
+    "typecheck": "tsc --noEmit",
+    "install:launchd": "bash launchd/install.sh",
+    "uninstall:launchd": "launchctl bootout gui/$(id -u)/app.letsgo.harness 2>/dev/null; rm -f ~/Library/LaunchAgents/app.letsgo.harness.plist; echo removed"
+  },
+  "dependencies": {
+    "@letsgo/shared": "*",
+    "dotenv": "^16.4.7",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

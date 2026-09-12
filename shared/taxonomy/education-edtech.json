@@ -1,0 +1,113 @@
+{
+  "id": "education-edtech",
+  "label": "Education & edtech",
+  "description": "K-12 schooling and tutoring, test prep, higher education, language learning, early childhood, study abroad and the software, content, fintech and administration that schools and learners buy.",
+  "examples": [
+    "Physics Wallah — Indian test prep company that grew from YouTube to offline centers and an IPO",
+    "Duolingo — language learning app with over 130 million monthly users",
+    "Coursera — online courses and degrees from universities",
+    "Instructure — maker of the Canvas learning management system"
+  ],
+  "tailwinds": [
+    "Physics Wallah's 2025 IPO and Byju's collapse together reset Indian edtech toward hybrid, low-price test prep instead of high-ticket sales-driven models",
+    "Chegg lost over 95 percent of its value after ChatGPT, and US federal ESSER pandemic funding for schools expired in September 2024, cutting the budgets many edtech vendors sold into",
+    "India's 2024 coaching center guidelines barred enrolling students under 16 and NEET drew 2.3 million applicants for about 110,000 medical seats"
+  ],
+  "tags": ["consumer-scale", "india-strong", "fragmented", "long-sales-cycle"],
+  "subsectors": [
+    {
+      "id": "k12-test-prep-tutoring",
+      "label": "K-12 test prep & tutoring",
+      "description": "Coaching for JEE, NEET, board exams, SAT and similar, delivered offline, online and hybrid. Operated by coaching chains, online-first brands and millions of local tutors.",
+      "examples": ["Physics Wallah — low-price JEE and NEET prep with over 100 offline centers", "Allen Career Institute — Kota-based coaching chain", "Kumon — after-school math and reading franchise"],
+      "tailwinds": ["Allen and Aakash both shifted to hybrid models after Physics Wallah proved Rs 4,000 a year courses can produce top ranks, collapsing the price of test prep"]
+    },
+    {
+      "id": "k12-school-software-lms",
+      "label": "K-12 school software & LMS",
+      "description": "Learning management, classroom tools, student information systems and integrated school platforms. Operated by LMS vendors, Google and Microsoft, and school-partnership companies.",
+      "examples": ["Instructure Canvas — LMS used across K-12 and higher education", "Teachmint — Indian school operating system for teaching and administration", "LEAD — Indian integrated curriculum and technology for private schools"],
+      "tailwinds": ["The end of ESSER funding in 2024 forced US districts to cut vendors, while India's 1.4 million schools remain largely undigitized outside the top private tier"]
+    },
+    {
+      "id": "higher-education-online-degrees",
+      "label": "Higher education & online degrees",
+      "description": "Online degrees, MOOCs, university partnerships and executive education. Operated by online program managers, MOOC platforms and universities themselves.",
+      "examples": ["Coursera — courses and degrees from universities and companies", "upGrad — Indian online degrees and executive programs", "Emeritus — executive education with top business schools"],
+      "tailwinds": ["2U's 2024 bankruptcy ended the revenue-share OPM model, while India's UGC rules now let universities offer fully online degrees and the US faces a demographic enrollment cliff from 2025"]
+    },
+    {
+      "id": "language-learning",
+      "label": "Language learning",
+      "description": "Apps, tutoring marketplaces and test prep for English, foreign languages and exams like IELTS. Operated by consumer app companies and tutor marketplaces.",
+      "examples": ["Duolingo — gamified language app with over 130 million monthly users", "Preply — marketplace for live language tutors", "Cambly — on-demand English conversation with native speakers"],
+      "tailwinds": ["Duolingo's AI conversation practice and its growth to 130 million monthly users compressed the market, while English test prep for migration remains a large paid segment in India"]
+    },
+    {
+      "id": "early-childhood-preschool",
+      "label": "Early childhood & preschool",
+      "description": "Preschools, daycare, parenting content and developmental toys. Operated by preschool chains, daycare software vendors and play-based product brands.",
+      "examples": ["Brightwheel — daycare management and parent communication software", "KLAY — Indian corporate daycare and preschool chain", "Lovevery — stage-based play kits by subscription"],
+      "tailwinds": ["US childcare costs exceed public college tuition in most states, and Indian employers with over 50 staff must provide creche access under the Maternity Benefit Act"]
+    },
+    {
+      "id": "study-abroad-admissions-loans",
+      "label": "Study abroad, admissions & education loans",
+      "description": "Counselling, applications, test prep, visas and loans for students going overseas. Operated by counselling platforms, lenders and recruitment agents.",
+      "examples": ["Leap Scholar — Indian study abroad counselling, test prep and loans", "MPOWER Financing — no-cosigner loans for international students", "ApplyBoard — recruitment platform for international student admissions"],
+      "tailwinds": ["Canada cut study permits by 35 percent in 2024 and further in 2025, and Australia and the UK tightened rules, redirecting 1.3 million Indian students abroad toward Germany, Ireland and the US"]
+    },
+    {
+      "id": "ai-tutors-assessment",
+      "label": "AI tutors & assessment",
+      "description": "AI tutoring, automated grading, lesson planning assistants and AI writing detection. Operated by nonprofits, AI-native startups and incumbent assessment companies.",
+      "examples": ["Khanmigo — Khan Academy's AI tutor for students and teachers", "MagicSchool — AI lesson planning and grading assistant for teachers", "Turnitin — plagiarism and AI writing detection"],
+      "tailwinds": ["OpenAI and Google launched free education tiers and study modes in 2025, so standalone AI tutors must win on curriculum alignment and school distribution rather than model quality"]
+    },
+    {
+      "id": "education-fintech-fees",
+      "label": "Education fintech & fee collection",
+      "description": "School fee financing and collection, student loans and payment plans. Operated by fintech NBFCs and loan servicers.",
+      "examples": ["GrayQuest — monthly fee financing for Indian schools", "Jodo — fee collection and instalment plans for schools and colleges", "Nelnet — US student loan servicing and school payment plans"],
+      "tailwinds": ["Indian private school fees rose 10 to 15 percent a year and lenders like GrayQuest now partner with thousands of schools to convert annual fees into monthly EMIs"]
+    },
+    {
+      "id": "school-operations-admin",
+      "label": "School operations, ERP & compliance",
+      "description": "Admissions, attendance, transport, accreditation records and ERP for schools and universities. Operated by education ERP vendors and university system integrators.",
+      "examples": ["Ellucian — ERP for universities", "Entab — Indian school ERP for CBSE and ICSE schools", "Veracross — student information system for independent schools"],
+      "tailwinds": ["India's NEP 2020 and the APAAR student ID rollout require schools to maintain digital records for every student, and NAAC accreditation for colleges is moving to a data-driven binary system"]
+    },
+    {
+      "id": "curriculum-content-publishing",
+      "label": "Curriculum, content & publishing",
+      "description": "Textbooks, digital curriculum, supplementary content and adaptive learning products. Operated by publishers, curriculum companies and content marketplaces.",
+      "examples": ["Pearson — education publisher and assessment company", "S Chand — Indian textbook publisher", "Amplify — US K-8 digital curriculum"],
+      "tailwinds": ["NCERT rewrote textbooks across grades under NEP 2020 and US states adopting science-of-reading laws forced districts to replace literacy curricula"]
+    },
+    {
+      "id": "teacher-tools-professional-development",
+      "label": "Teacher tools & professional development",
+      "description": "Lesson resources, classroom engagement, teacher training and certification. Operated by resource marketplaces, engagement tools and training providers.",
+      "examples": ["Teachers Pay Teachers — marketplace for teacher-created resources, owned by IXL", "Kahoot — game-based classroom quizzes", "Nearpod — interactive lesson delivery"],
+      "tailwinds": ["India's NEP 2020 requires 50 hours of continuous professional development per teacher per year, and the DIKSHA platform has trained over 10 million teachers"]
+    },
+    {
+      "id": "coding-stem-enrichment",
+      "label": "Coding, STEM & kids enrichment",
+      "description": "After-school coding, math, robotics and AI literacy for children, online and in centers. Operated by online class companies, franchise centers and nonprofits.",
+      "examples": ["Cuemath — Indian online math tutoring for kids", "Outschool — marketplace for live online kids classes", "BrightChamps — coding and financial literacy classes for kids"],
+      "tailwinds": ["After WhiteHat Jr shut down in 2023, the category reset, but China made AI education compulsory in schools from 2025 and a US executive order pushed K-12 AI literacy"]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Universities, large school chains, state boards, publishers and companies like Pearson buying platforms, content and assessment at scale.",
+    "b2b-mid-market": "Private school groups with 5 to 50 schools, coaching chains, colleges and mid-size universities buying ERP, LMS and fee financing.",
+    "b2b-smb": "Individual private schools, small coaching centers, preschools and tutors who buy low-cost SaaS and usually pay annually with high price sensitivity.",
+    "b2c": "Parents and students paying for test prep, tutoring, apps and study abroad, with Indian parents spending a large share of household income on coaching.",
+    "b2b2c": "Reaching students through schools, employers offering education benefits, banks bundling fee financing and universities white-labelling online programs.",
+    "prosumer": "Teachers and tutors buying their own tools, content and marketplace access to run classes independently.",
+    "government": "Education ministries, state boards, NCERT, US school districts and public universities that buy through tenders and set curriculum and compliance rules.",
+    "marketplace": "Tutor marketplaces, teacher resource marketplaces, kids class platforms and student recruitment networks matching learners with providers."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "id": "energy-utilities",
+  "label": "Energy & utilities",
+  "description": "Generating, storing, transmitting, trading, retailing and conserving electricity, fuels and water, from solar and grid operators to oil and gas, nuclear, hydrogen, carbon markets and utility back-office systems.",
+  "examples": [
+    "NextEra Energy — largest US utility and renewable generator",
+    "ReNew — Indian renewable energy producer with 10 GW+ of solar and wind",
+    "Octopus Energy — UK retailer whose Kraken platform is licensed to other utilities"
+  ],
+  "tailwinds": [
+    "US electricity demand is growing for the first time in 20 years because of data centres, with hyperscalers signing gigawatt-scale power deals and utilities raising capex plans by 50%.",
+    "India targets 500 GW of non-fossil capacity by 2030 and added 30 GW of renewables in FY25 alone, while PM Surya Ghar subsidises rooftop solar for 10 million homes.",
+    "Solar modules fell below $0.10/W and battery storage below $150/kWh installed, making solar-plus-storage the cheapest new power in most of the world and creating grid-integration problems that need software."
+  ],
+  "tags": ["capital-intensive", "regulated", "hardware", "global"],
+  "subsectors": [
+    {
+      "id": "rooftop-distributed-solar",
+      "label": "Rooftop & distributed solar",
+      "description": "Residential and commercial rooftop solar installers, inverter makers, financing and monitoring; a local, installer-fragmented market.",
+      "examples": ["Sunrun — largest US residential solar and storage installer", "SolarSquare — Indian residential rooftop solar installer", "Enphase — microinverters and home energy systems"],
+      "tailwinds": ["PM Surya Ghar pays households up to 78,000 rupees for rooftop systems, while the US 25D residential credit ends after 2025, forcing installers to shift to leases and commercial."]
+    },
+    {
+      "id": "utility-scale-renewables-ipp",
+      "label": "Utility-scale renewables & IPPs",
+      "description": "Independent power producers and developers building solar parks, wind farms and hybrid projects that sell power under long-term contracts.",
+      "examples": ["Adani Green — largest Indian renewable IPP", "Brookfield Renewable — global renewable power owner and operator", "Waaree Energies — India's largest solar module maker"],
+      "tailwinds": ["India's SECI and state tenders are shifting to firm and dispatchable renewable contracts, and hyperscalers are signing direct PPAs at record volumes."]
+    },
+    {
+      "id": "energy-storage-bess",
+      "label": "Energy storage & BESS",
+      "description": "Grid-scale and behind-the-meter batteries, long-duration storage and the software that dispatches them.",
+      "examples": ["Fluence — grid-scale energy storage systems and software", "Tesla Megapack — utility battery storage product", "Form Energy — 100-hour iron-air batteries"],
+      "tailwinds": ["India ran its first standalone storage tenders and viability-gap funding in 2023-24, and US storage installations doubled year on year with LFP cell prices near $50/kWh."]
+    },
+    {
+      "id": "grid-transmission-distribution",
+      "label": "Grid, transmission & distribution",
+      "description": "Transmission lines, substations, smart meters, grid software and the discoms and transmission companies that own them.",
+      "examples": ["GE Vernova — grid equipment and software spun out of GE", "Power Grid Corporation of India — national transmission utility", "Camus Energy — grid orchestration software for distribution utilities"],
+      "tailwinds": ["India's RDSS scheme is funding 250M smart meters, and interconnection queues in the US exceed 2,000 GW, making grid capacity the main bottleneck for new supply."]
+    },
+    {
+      "id": "demand-flexibility-vpp",
+      "label": "Demand response, VPPs & flexibility",
+      "description": "Aggregating home batteries, EVs, water heaters and industrial loads into virtual power plants that sell flexibility to grids and markets.",
+      "examples": ["Voltus — demand response aggregator for commercial and industrial loads", "Leap — API platform for distributed energy resources to earn in wholesale markets", "Sunverge — distributed energy management for utilities"],
+      "tailwinds": ["FERC Order 2222 lets aggregated distributed resources bid into US wholesale markets, and Indian regulators launched time-of-day tariffs from 2025."]
+    },
+    {
+      "id": "oil-gas-upstream-midstream",
+      "label": "Oil & gas: upstream, midstream & services",
+      "description": "Exploration, production, pipelines, refining and the oilfield services and data companies supporting them; still the largest energy segment by revenue.",
+      "examples": ["Reliance Industries — operator of the world's largest refining complex at Jamnagar", "Enverus — energy data and analytics for oil and gas", "Schlumberger (SLB) — largest oilfield services company"],
+      "tailwinds": ["Methane fee rules in the US and the EU methane regulation require measured emissions data, and India's gas grid expansion is adding city gas distribution networks."]
+    },
+    {
+      "id": "utility-billing-customer-systems",
+      "label": "Utility billing, CIS & customer operations",
+      "description": "Billing, metering data management, customer portals and collections for electricity, gas and water utilities; dominated by legacy systems.",
+      "examples": ["Kraken — Octopus Energy's utility billing and operations platform licensed to others", "Oracle Utilities — customer information and billing systems", "Fluentgrid — Indian smart-grid and utility billing software vendor"],
+      "tailwinds": ["Smart meters and time-of-use tariffs break monthly flat-rate billing systems, and Indian discoms are being pushed to prepaid metering to cut losses."]
+    },
+    {
+      "id": "energy-efficiency-buildings-industrial",
+      "label": "Energy efficiency: buildings & industry",
+      "description": "Retrofits, heat pumps, HVAC optimisation, industrial efficiency and energy monitoring that reduce consumption for building owners and factories.",
+      "examples": ["BlocPower — electrification retrofits for US buildings", "75F — IoT building controls with large Indian operations", "Turntide — efficient motors for HVAC and industrial use"],
+      "tailwinds": ["India's PAT scheme and carbon credit trading scheme (from 2026) put a price on industrial energy use, and US building-performance standards fine inefficient buildings."]
+    },
+    {
+      "id": "nuclear-fusion-geothermal",
+      "label": "Nuclear, fusion & geothermal",
+      "description": "Small modular reactors, fusion companies and next-generation geothermal, aiming at firm clean power for data centres and industry.",
+      "examples": ["Fervo Energy — enhanced geothermal using oil and gas drilling techniques", "Oklo — small fast reactor developer backed by Sam Altman", "Commonwealth Fusion Systems — building the SPARC tokamak"],
+      "tailwinds": ["Microsoft, Google and Amazon signed nuclear and geothermal power deals in 2024, and India opened nuclear to private investment with the 2025 SHANTI Act."]
+    },
+    {
+      "id": "hydrogen-biofuels-clean-fuels",
+      "label": "Hydrogen, biofuels & clean fuels",
+      "description": "Electrolysers, green hydrogen and ammonia, ethanol, biogas, sustainable aviation fuel and the projects producing them.",
+      "examples": ["Ohmium — electrolyser maker with manufacturing in Bangalore", "Praj Industries — Indian ethanol and biofuel plant engineering company", "LanzaTech — carbon recycling into fuels and chemicals"],
+      "tailwinds": ["India's National Green Hydrogen Mission funds 5 MMT of production by 2030 and mandates 20% ethanol blending, while the EU's ReFuelEU requires 2% SAF from 2025."]
+    },
+    {
+      "id": "carbon-markets-climate-accounting",
+      "label": "Carbon markets & climate accounting",
+      "description": "Emissions measurement, carbon credit origination and ratings, and reporting software for companies facing disclosure rules.",
+      "examples": ["Watershed — enterprise carbon accounting and reporting", "Varaha — Indian carbon-credit developer for regenerative agriculture", "Sylvera — carbon credit ratings"],
+      "tailwinds": ["SEBI's BRSR Core makes emissions assurance mandatory for top listed Indian companies, and the EU's CBAM tariff on steel, cement and aluminium starts in 2026."]
+    },
+    {
+      "id": "water-wastewater-utilities",
+      "label": "Water & wastewater utilities",
+      "description": "Water supply, treatment, metering, leak detection and wastewater plants, run by municipalities and concessionaires.",
+      "examples": ["Xylem — water technology and smart metering company", "Veolia — global water and waste services operator", "WEGoT — Chennai IoT water metering for apartment complexes"],
+      "tailwinds": ["India's Jal Jeevan Mission has connected 150M rural households to piped water since 2019, and US PFAS drinking-water limits set in 2024 force treatment upgrades."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Utilities and discoms, large IPPs, oil majors, grid operators and hyperscalers buying power and infrastructure at gigawatt scale.",
+    "b2b-mid-market": "Regional developers, EPC contractors, mid-size manufacturers buying efficiency or captive power, and municipal water boards.",
+    "b2b-smb": "Rooftop solar installers, small factories, commercial buildings, petrol pumps and local electrical contractors.",
+    "b2c": "Households buying rooftop solar, home batteries, EV chargers, efficient appliances and choosing retail energy plans where markets are open.",
+    "b2b2c": "Utilities, housing societies, lenders and retailers bundling solar, storage, prepaid power or efficiency upgrades for end customers.",
+    "prosumer": "Rare here: homeowners with solar and batteries who sell power back or join VPPs, and energy enthusiasts running home automation.",
+    "government": "Central and state electricity boards, SECI, MNRE, DOE, public utilities and water boards as both regulators and the largest buyers.",
+    "marketplace": "Power exchanges (IEX), renewable certificate and carbon credit markets, and platforms matching buyers to installers or PPAs."
+  }
+}

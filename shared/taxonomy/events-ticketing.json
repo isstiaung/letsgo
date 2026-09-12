@@ -1,0 +1,184 @@
+{
+  "id": "events-ticketing",
+  "label": "Events & ticketing",
+  "description": "Live gatherings and the business around them: primary and resale ticketing, concert promoters and festivals, conferences and trade shows, venues, sports fan sales, production and staffing, community meetups, weddings and virtual events.",
+  "examples": [
+    "Live Nation Entertainment — largest promoter and owner of Ticketmaster, facing a 2024 DOJ antitrust suit",
+    "BookMyShow — India's dominant ticketing platform for movies, concerts and live events",
+    "Luma — event pages and RSVP tool that became the default for tech meetups"
+  ],
+  "tailwinds": [
+    "The DOJ and 30 states sued to break up Live Nation-Ticketmaster in May 2024 with trial set for 2026, and the FTC's all-in pricing rule took effect in May 2025, the biggest structural shake-up of ticketing in 15 years.",
+    "India's live-events market roughly doubled from 2023 to 2025 (Coldplay's Ahmedabad shows drew 220,000 people, Zomato launched District, Lollapalooza and Bandland arrived), with ticketing infrastructure still thin.",
+    "Post-pandemic attendance stayed high: Live Nation reported record 150M+ fans in 2024 and Eventbrite and Partiful report growth in small, in-person gatherings among under-30s."
+  ],
+  "tags": ["consumer-scale", "winner-take-most", "services-heavy", "india-strong"],
+  "subsectors": [
+    {
+      "id": "primary-ticketing-platforms",
+      "label": "Primary ticketing platforms",
+      "description": "Selling first-issue tickets for venues, promoters and organizers: Ticketmaster and AXS at the top, Eventbrite and DICE for smaller events, BookMyShow and District in India.",
+      "examples": [
+        "Ticketmaster — Live Nation's ticketing arm selling 600M+ tickets a year",
+        "DICE — mobile-first ticketing with waiting lists and no resale markups",
+        "District by Zomato — ticketing and dining app built on the Paytm Insider acquisition"
+      ],
+      "tailwinds": [
+        "Zomato paid Rs 2,048 crore for Paytm Insider in 2024 and Swiggy launched Scenes, turning Indian event ticketing into a battleground between the two largest consumer apps."
+      ]
+    },
+    {
+      "id": "secondary-resale-ticketing",
+      "label": "Secondary and resale ticketing",
+      "description": "Marketplaces for fans and brokers to resell tickets. High take rates (20-30% combined) and a constant target of anti-scalping and price-cap legislation.",
+      "examples": [
+        "StubHub — largest resale marketplace, filed for IPO in 2025",
+        "Vivid Seats — public resale marketplace with loyalty rewards",
+        "TickPick — no-fee resale marketplace"
+      ],
+      "tailwinds": [
+        "The UK government consulted on a resale price cap in 2025 after the Oasis dynamic-pricing backlash, and Ireland and several US states already cap markups, forcing resale platforms to diversify."
+      ]
+    },
+    {
+      "id": "b2b-event-management-registration",
+      "label": "Event management and registration software",
+      "description": "Registration, agendas, attendee apps, lead capture and venue sourcing for corporate events and conferences. Cvent dominates enterprise; Indian-founded players grew fast during the virtual era.",
+      "examples": [
+        "Cvent — event management and venue sourcing, taken private by Blackstone for $4.6B in 2023",
+        "Zuddl — Bengaluru-founded event platform for conferences and field marketing",
+        "Bizzabo — event experience software for B2B conferences"
+      ],
+      "tailwinds": [
+        "B2B marketers shifted budget back to in-person field events after 2023, and Cvent reports corporate event volume above 2019 levels with organizers demanding CRM-connected attribution."
+      ]
+    },
+    {
+      "id": "concert-promoters-festivals",
+      "label": "Concert promoters and festivals",
+      "description": "Companies that book artists, rent venues and take financial risk on shows and multi-day festivals. Live Nation and AEG dominate; independents and Indian promoters are growing.",
+      "examples": [
+        "AEG Presents — second-largest promoter, runs Coachella",
+        "BookMyShow Live — promoter arm that brought Coldplay and Ed Sheeran to India",
+        "Superstruct — European festival group owned by KKR"
+      ],
+      "tailwinds": [
+        "Global touring revenue hit records in 2023-24 (Taylor Swift's Eras Tour grossed $2B), and Indian states now offer promoter incentives after the Coldplay and Diljit tours showed tax revenue."
+      ]
+    },
+    {
+      "id": "conferences-trade-shows-organizers",
+      "label": "Conferences and trade shows",
+      "description": "Professional exhibitions and conferences run by organizers who own the brand and sell booths, sponsorships and passes. Highly profitable, cyclical, dominated by a few listed groups.",
+      "examples": [
+        "Informa — largest exhibitions organizer with 450+ B2B events",
+        "RX (Reed Exhibitions) — RELX's events arm with 400+ shows including Comic-Con",
+        "Emerald — US trade show operator across retail, design and safety"
+      ],
+      "tailwinds": [
+        "Trade show revenue passed 2019 levels in 2024 and Informa's organic growth ran above 10%, while organizers are buying data and matchmaking tools to justify booth prices."
+      ]
+    },
+    {
+      "id": "venues-operations-management",
+      "label": "Venues and venue operations",
+      "description": "Arenas, theaters, clubs and convention centers plus the software for booking, box office, concessions and access control. Operators mix real estate, food and beverage and ticketing revenue.",
+      "examples": [
+        "Oak View Group — arena developer and operator with Climate Pledge Arena and Co-op Live",
+        "Tessitura — box office and CRM for performing arts venues",
+        "Momentus Technologies — venue and event management software for convention centers"
+      ],
+      "tailwinds": [
+        "Cashless concessions and mobile-only entry became standard at US arenas by 2024, raising per-cap spending 20%+ and forcing venues to replace 20-year-old POS and access systems."
+      ]
+    },
+    {
+      "id": "sports-ticketing-fan-engagement",
+      "label": "Sports ticketing and fan engagement",
+      "description": "Season tickets, matchday sales, membership and fan data for teams and leagues. Teams increasingly run their own platforms to own fan relationships.",
+      "examples": [
+        "SeatGeek — primary ticketing for the Dallas Cowboys and several MLS and NFL teams, plus resale",
+        "Ticketgenie — Indian sports ticketing platform used for IPL franchises",
+        "Paciolan — college athletics ticketing owned by Learfield"
+      ],
+      "tailwinds": [
+        "IPL media rights hit Rs 48,390 crore for 2023-27 and stadium attendance in India is sold out for most matches, while US teams left Ticketmaster for SeatGeek and Tickets.com to keep fan data."
+      ]
+    },
+    {
+      "id": "event-production-av-staging",
+      "label": "Event production, AV and staging",
+      "description": "Stages, sound, lighting, video walls, trussing and crews for concerts, conferences and corporate events. Equipment-heavy rental businesses with skilled labor.",
+      "examples": [
+        "PRG (Production Resource Group) — global production and equipment rental company",
+        "Encore Global — in-house AV provider for hotels and conferences",
+        "Wizcraft — Indian event production company behind IIFA and large brand launches"
+      ],
+      "tailwinds": [
+        "LED wall prices fell roughly 50% from 2019 to 2024 and Indian production capacity expanded after the 2024-25 stadium tour wave exposed shortages of stages and rigging."
+      ]
+    },
+    {
+      "id": "event-staffing-security-crowd",
+      "label": "Event staffing, security and crowd management",
+      "description": "Ushers, stewards, security guards, bartenders and crowd control hired per event. Labor marketplaces and specialist agencies with heavy compliance on safety.",
+      "examples": [
+        "Contemporary Services Corporation — crowd management and security for US stadiums and the Super Bowl",
+        "Instawork — shift marketplace supplying event and hospitality staff",
+        "Rhubarb Hospitality — event catering and staffing at venues like Sky Garden"
+      ],
+      "tailwinds": [
+        "The UK's Martyn's Law (Terrorism Protection of Premises Act, 2025) requires venues over 200 capacity to have security plans, and the Astroworld and Kanjuruhan tragedies drove crowd-safety mandates worldwide."
+      ]
+    },
+    {
+      "id": "community-meetups-social-events",
+      "label": "Community meetups and social events",
+      "description": "Tools and platforms for small gatherings: meetups, parties, run clubs, supper clubs and interest groups. Low or no ticket price, monetized by fees, subscriptions or ads.",
+      "examples": [
+        "Partiful — party invite app, Google's 2024 app of the year in the US",
+        "Meetup — long-running interest-group event platform",
+        "Posh — ticketing and promoter tools for nightlife and party organizers"
+      ],
+      "tailwinds": [
+        "Run clubs, supper clubs and hobby meetups exploded among Gen Z after 2023 as an alternative to dating apps and bars, and Eventbrite reports double-digit growth in free community events."
+      ]
+    },
+    {
+      "id": "weddings-private-events",
+      "label": "Weddings and private events",
+      "description": "Wedding planning, vendor marketplaces, registries and invitations, plus corporate parties and celebrations. Indian weddings alone are a $130B annual market.",
+      "examples": [
+        "The Knot Worldwide — wedding planning and vendor marketplace, owner of WeddingWire",
+        "WedMeGood — Indian wedding vendor discovery and planning platform",
+        "Zola — wedding registry, website and planning tools"
+      ],
+      "tailwinds": [
+        "India hosts 10M+ weddings a year at rising average cost (Rs 12 lakh+ urban) and the 2024 winter season alone saw 48 lakh weddings, while US couples spend $33,000 on average (The Knot 2024)."
+      ]
+    },
+    {
+      "id": "virtual-hybrid-streaming-events",
+      "label": "Virtual, hybrid and streamed events",
+      "description": "Webinars, virtual conferences and paid livestreams of concerts and sports. Shrank after Hopin's collapse but remains a channel for B2B marketing and pay-per-view.",
+      "examples": [
+        "ON24 — webinar and digital experience platform for B2B marketing",
+        "Veeps — Live Nation's concert livestreaming service",
+        "Goldcast — video events platform for B2B marketers"
+      ],
+      "tailwinds": [
+        "Hopin's fall from $7.75B to fire-sale in 2023 cleared the field, and remaining vendors are repositioning around AI-generated content repurposing and pipeline attribution rather than attendance."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Live Nation, AEG, Informa, major venues and sports leagues buying ticketing, access control, production and data platforms in multi-year exclusive contracts.",
+    "b2b-mid-market": "Independent promoters, regional venues, trade show organizers, corporate marketing teams and Indian event companies buying registration, ticketing and staffing.",
+    "b2b-smb": "Wedding planners, nightlife promoters, small theaters, meetup organizers and single-venue operators using Eventbrite, Posh, Luma or BookMyShow's self-serve tools.",
+    "b2c": "Fans and attendees buying tickets, resale seats, merch and travel, plus couples planning weddings.",
+    "b2b2c": "Venues and organizers that route consumer sales through a white-label ticketing partner, and brands sponsoring events to reach attendees.",
+    "prosumer": "Semi-professional organizers, DJs, community hosts and supper-club runners who earn from ticketed events they run on the side.",
+    "government": "City tourism boards, convention center authorities and state governments that subsidize festivals and regulate crowd safety, resale and entertainment tax.",
+    "marketplace": "Resale (StubHub), wedding vendors (The Knot, WedMeGood) and staffing (Instawork) are true marketplaces; primary ticketing behaves like a distribution exclusive."
+  }
+}

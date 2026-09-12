@@ -1,0 +1,184 @@
+{
+  "id": "smb-vertical-saas",
+  "label": "SMB operations & vertical SaaS",
+  "description": "Software that runs a specific kind of small business end to end (restaurants, salons, gyms, clinics, auto shops, contractors, hotels, nonprofits) plus the horizontal back-office and embedded payments layers that small businesses actually pay for.",
+  "examples": [
+    "Toast — restaurant POS and operations platform with 130,000+ locations",
+    "Zenoti — Bellevue and Hyderabad based salon, spa and medspa software",
+    "Zoho Books — Indian accounting and invoicing software bundled with Zoho's SMB suite"
+  ],
+  "tailwinds": [
+    "Payments attach became the business model: Toast, ServiceTitan and Mindbody earn more from processing and financing than from subscriptions, so vertical software can be sold cheap and monetized on volume.",
+    "India's UPI passes 18B transactions a month and GST e-invoicing now applies to businesses above Rs 5 crore turnover, digitizing the records that 63M MSMEs used to keep on paper.",
+    "AI voice agents (Slang.ai, Goodcall, Retell) can answer a clinic or restaurant phone for under $1 a call, giving vertical SaaS vendors a new high-value module to sell in 2024-25."
+  ],
+  "tags": ["fragmented", "india-strong", "us-strong", "ai-native"],
+  "subsectors": [
+    {
+      "id": "restaurants-food-service",
+      "label": "Restaurants and food service",
+      "description": "POS, kitchen display, online ordering, delivery integration, inventory and staff scheduling for restaurants, cafes and cloud kitchens. Payments and lending drive vendor revenue.",
+      "examples": [
+        "Toast — restaurant platform with POS, payroll and Toast Capital lending",
+        "Petpooja — Indian restaurant POS and billing used by 50,000+ outlets",
+        "Restroworks — Indian-origin cloud restaurant management (formerly Posist) for chains"
+      ],
+      "tailwinds": [
+        "Third-party delivery commissions of 15-30% pushed restaurants to buy first-party ordering and loyalty stacks, and Zomato and Swiggy's 2024-25 platform fee hikes made that pain acute in India."
+      ]
+    },
+    {
+      "id": "salons-spas-beauty-wellness",
+      "label": "Salons, spas and beauty",
+      "description": "Booking, POS, memberships, marketing and staff commissions for salons, barbershops, spas and medspas. Consumer marketplaces (Fresha) and pure software (Zenoti, Boulevard) compete.",
+      "examples": [
+        "Fresha — free salon booking software monetized on payments, 120,000+ venues",
+        "Boulevard — premium salon and medspa software with client experience focus",
+        "Zenoti — enterprise salon and spa chain software, unicorn since 2020"
+      ],
+      "tailwinds": [
+        "Medspas (Botox, laser, weight-loss shots) became the fastest-growing US beauty format with 10,000+ locations by 2024, needing clinical charting on top of salon booking."
+      ]
+    },
+    {
+      "id": "fitness-gyms-studios",
+      "label": "Fitness, gyms and studios",
+      "description": "Membership billing, class scheduling, access control and retention tooling for gyms, boutique studios and personal trainers. Mindbody and ABC Fitness dominate; Glofox and newer players chase boutiques.",
+      "examples": [
+        "Mindbody — studio booking and marketplace app, merged with ClassPass",
+        "ABC Fitness — billing and member management for big-box gyms",
+        "Glofox — boutique studio software owned by ABC Fitness"
+      ],
+      "tailwinds": [
+        "US gym memberships hit a record 77M in 2024 (HFA) and Gen Z is the fastest-growing member cohort, while Peloton-style at-home fitness lost share back to physical studios."
+      ]
+    },
+    {
+      "id": "retail-pos-inventory",
+      "label": "Retail POS and inventory",
+      "description": "Point of sale, inventory, e-commerce sync and loyalty for independent shops and small chains. Square and Shopify POS in the West; Vyapar and Ginesys in India.",
+      "examples": [
+        "Square — POS and payments for small retailers and cafes, part of Block",
+        "Lightspeed — retail and restaurant POS with supplier network",
+        "Vyapar — Indian billing, inventory and GST software with 5M+ business users"
+      ],
+      "tailwinds": [
+        "Tap-to-pay on iPhone and Android (2022-24) turned any phone into a card terminal, removing the hardware cost that kept micro-retailers on cash."
+      ]
+    },
+    {
+      "id": "auto-repair-dealers",
+      "label": "Auto repair shops and dealers",
+      "description": "Shop management, digital vehicle inspections, parts ordering and dealer management systems. Independent shops use Tekmetric or Shopmonkey; dealers are locked into CDK and Reynolds.",
+      "examples": [
+        "Tekmetric — cloud shop management for independent auto repair shops",
+        "Shopmonkey — auto shop software with estimates, payments and messaging",
+        "CDK Global — dealer management system for 15,000 dealerships, hit by a 2024 ransomware attack"
+      ],
+      "tailwinds": [
+        "The June 2024 CDK ransomware outage shut down thousands of dealerships for weeks and triggered the first serious DMS switching conversations in decades."
+      ]
+    },
+    {
+      "id": "dental-medical-practices",
+      "label": "Dental, medical and clinic practices",
+      "description": "Practice management, patient communication, billing and insurance for dentists, physios, small clinics and veterinarians. Different from hospital EHRs: sold to owner-operators.",
+      "examples": [
+        "Weave — phone, messaging and payments platform for dental and medical offices",
+        "Dentrix — Henry Schein's dental practice management software",
+        "Practo Ray — Indian clinic management and appointment software"
+      ],
+      "tailwinds": [
+        "Dental service organizations now own 30%+ of US dental practices, and each acquisition standardizes on cloud practice software, creating a steady replacement cycle."
+      ]
+    },
+    {
+      "id": "construction-contractors-trades",
+      "label": "Construction contractors and small builders",
+      "description": "Estimating, job costing, scheduling and client portals for residential builders, remodelers and specialty contractors below the Procore tier.",
+      "examples": [
+        "Buildertrend — project management for home builders and remodelers",
+        "Powerplay — Indian construction site management app for small contractors",
+        "Houzz Pro — CRM, estimates and 3D design for remodelers"
+      ],
+      "tailwinds": [
+        "US residential remodeling spend near $500B a year and India's affordable-housing push under PMAY keep small builders busy, while material price swings since 2021 made job-cost tracking a survival need."
+      ]
+    },
+    {
+      "id": "hospitality-small-hotels",
+      "label": "Small hotels and vacation rentals",
+      "description": "Property management, channel management, booking engines and revenue management for independent hotels, hostels, homestays and short-term rental operators.",
+      "examples": [
+        "Cloudbeds — hospitality management platform for independent hotels",
+        "Mews — cloud PMS for hotels with automated payments",
+        "eZee — Indian hotel PMS and channel manager owned by Yanolja"
+      ],
+      "tailwinds": [
+        "Airbnb and Booking.com now push small properties toward professional tooling, and India's spiritual and domestic tourism boom (Ayodhya, Kashi) created thousands of new small hotels."
+      ]
+    },
+    {
+      "id": "education-coaching-tutoring-businesses",
+      "label": "Coaching centers, tutoring and schools",
+      "description": "Fee collection, attendance, live classes, tests and parent communication for coaching institutes, tutors and small schools. Very large in India.",
+      "examples": [
+        "Classplus — Indian software for coaching institutes to sell courses under their own brand",
+        "Teachmint — school and coaching management platform in India",
+        "Kajabi — course and coaching business platform for creators"
+      ],
+      "tailwinds": [
+        "India has 1M+ coaching centers and the 2024 government guidelines on coaching regulation require enrollment records, fee receipts and age checks, which paper systems cannot produce."
+      ]
+    },
+    {
+      "id": "nonprofits-churches-associations",
+      "label": "Nonprofits, churches and associations",
+      "description": "Donor management, online giving, event and member management for charities, congregations and clubs. Blackbaud is the incumbent; Bloomerang, Pushpay and Givebutter grow in the mid-market.",
+      "examples": [
+        "Bloomerang — donor CRM for small and mid-size nonprofits",
+        "Givebutter — free fundraising platform monetized on optional donor tips",
+        "Pushpay — giving and church management software"
+      ],
+      "tailwinds": [
+        "US charitable giving hit $590B in 2024 and online giving grew faster than total giving for the tenth year, while Blackbaud's price hikes after its 2020 breach pushed customers to switch."
+      ]
+    },
+    {
+      "id": "smb-back-office-accounting-payroll",
+      "label": "SMB back office: accounting, payroll, HR",
+      "description": "Horizontal tools every small business uses: books, invoicing, payroll, benefits, expense and tax. Intuit dominates the US; Zoho, Tally and RazorpayX compete in India.",
+      "examples": [
+        "Gusto — payroll and benefits for 400,000+ small businesses",
+        "Tally Solutions — Indian accounting software with 2M+ business users",
+        "Khatabook — digital ledger app for Indian shopkeepers"
+      ],
+      "tailwinds": [
+        "Intuit's move upmarket with QuickBooks Enterprise Suite and $1,000+ a year pricing in 2024-25 reopened the low end for challengers, and AI bookkeeping now closes books without a human."
+      ]
+    },
+    {
+      "id": "embedded-payments-fintech-for-smbs",
+      "label": "Embedded payments, lending and insurance for SMBs",
+      "description": "Payment processing, merchant cash advance, invoice financing and insurance sold inside vertical software rather than by banks. Where most vertical SaaS margin now comes from.",
+      "examples": [
+        "Toast Capital — revenue-based loans repaid through restaurant card sales",
+        "Rapyd — fintech-as-a-service for platforms embedding payments",
+        "Razorpay — Indian payment gateway with lending and payroll for SMBs"
+      ],
+      "tailwinds": [
+        "Adyen, Stripe and Razorpay all launched platform-embedded card issuing and lending in 2023-24, so a 20-person vertical SaaS can offer loans without a banking license."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Rare here: franchisors, DSOs, hotel groups and restaurant chains that buy on behalf of hundreds of locations and demand multi-site reporting.",
+    "b2b-mid-market": "Multi-location operators with 5-50 sites (salon chains, regional gym groups, clinic groups) that need consolidated reporting and central marketing.",
+    "b2b-smb": "The core buyer: owner-operated restaurants, salons, gyms, shops, clinics and contractors paying $50-500 a month plus payment processing.",
+    "b2c": "Indirect: the diners, patients and members who book, pay and get reminders through the software but never buy it.",
+    "b2b2c": "Marketplaces and franchisors that provision software to their merchants (Fresha's consumer app, Zomato's Hyperpure and POS bundles).",
+    "prosumer": "Solo operators: personal trainers, freelance stylists, tutors and home bakers running a one-person business on the same tools.",
+    "government": "Not a buyer, but GST e-invoicing, FSSAI, US sales-tax nexus rules and state licensing create compliance features every vertical must ship.",
+    "marketplace": "Booking marketplaces (Mindbody, Fresha, Practo) that double as the merchant's software and bring consumer demand."
+  }
+}

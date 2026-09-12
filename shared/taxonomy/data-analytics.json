@@ -1,0 +1,160 @@
+{
+  "id": "data-analytics",
+  "label": "Data & analytics",
+  "description": "The pipelines, warehouses, governance, BI and analytics services companies use to collect, move, model and make decisions from data.",
+  "examples": [
+    "Snowflake — cloud data warehouse sold on consumption",
+    "Databricks — lakehouse platform for data engineering, analytics and ML",
+    "Atlan — active metadata and data catalog founded in India"
+  ],
+  "tailwinds": [
+    "Open table formats like Apache Iceberg decoupled storage from compute, with Databricks paying over USD 1 billion for Tabular in 2024, so warehouses now compete on engines rather than lock-in.",
+    "LLMs made natural-language querying over governed data actually work, reviving the decades-old promise of self-serve analytics for non-technical users.",
+    "Consumption pricing at Snowflake and Databricks turned data spend into a monthly line CFOs scrutinise, creating demand for cost control and cheaper alternatives."
+  ],
+  "tags": ["fast-moving", "winner-take-most", "global", "india-strong"],
+  "subsectors": [
+    {
+      "id": "data-warehouses-lakehouses",
+      "label": "Data warehouses & lakehouses",
+      "description": "Central analytical stores and their query engines, from cloud warehouses to open lakehouse formats on object storage.",
+      "examples": [
+        "Snowflake — cloud data warehouse and AI data cloud",
+        "Google BigQuery — serverless data warehouse",
+        "ClickHouse — open-source columnar database for real-time analytics"
+      ],
+      "tailwinds": ["Iceberg support from every major vendor lets companies keep data in their own S3 buckets and swap query engines, which was not possible before 2024."]
+    },
+    {
+      "id": "data-integration-etl-elt",
+      "label": "Data integration & ELT",
+      "description": "Connectors and pipelines that pull data from SaaS apps, databases and events into the warehouse, priced by rows or connectors.",
+      "examples": [
+        "Fivetran — managed ELT connectors",
+        "Airbyte — open-source data integration with 500+ connectors",
+        "Hevo Data — no-code data pipeline platform from Bangalore"
+      ],
+      "tailwinds": ["LLMs can generate and maintain connectors for long-tail APIs, attacking the manual connector-building moat that made Fivetran valuable."]
+    },
+    {
+      "id": "transformation-orchestration",
+      "label": "Transformation & orchestration",
+      "description": "SQL modelling, dependency management and pipeline scheduling that turn raw tables into trusted metrics.",
+      "examples": [
+        "dbt Labs — SQL-based data transformation framework and cloud",
+        "Dagster — data orchestrator with asset-based lineage",
+        "Astronomer — managed Apache Airflow"
+      ],
+      "tailwinds": ["dbt's move to a paid-seat cloud model and its merger with SDF have left many teams shopping for cheaper or faster transformation tooling."]
+    },
+    {
+      "id": "bi-visualization",
+      "label": "BI & visualisation",
+      "description": "Dashboards, reports and ad-hoc analysis tools for analysts and business users, led by Microsoft, Salesforce and Google with a long tail of challengers.",
+      "examples": [
+        "Microsoft Power BI — dashboards bundled with Microsoft 365",
+        "Tableau — visual analytics, owned by Salesforce",
+        "Hex — collaborative notebooks and data apps"
+      ],
+      "tailwinds": ["AI-generated charts and narrative summaries are replacing static dashboards that studies show most business users never open."]
+    },
+    {
+      "id": "data-catalog-governance",
+      "label": "Data catalog & governance",
+      "description": "Metadata, lineage, access policies and data ownership tooling that lets regulated companies know what data they hold and who can use it.",
+      "examples": [
+        "Atlan — active metadata platform and catalog",
+        "Collibra — enterprise data governance and catalog",
+        "OpenMetadata — open-source metadata and lineage platform"
+      ],
+      "tailwinds": ["Enterprise AI copilots need permission-aware access to every table and document, making governance a prerequisite for AI budgets."]
+    },
+    {
+      "id": "data-quality-observability",
+      "label": "Data quality & observability",
+      "description": "Anomaly detection, freshness checks, schema change alerts and incident management for data pipelines.",
+      "examples": [
+        "Monte Carlo — data observability platform",
+        "Soda — data quality testing and monitoring",
+        "Great Expectations — open-source data validation framework"
+      ],
+      "tailwinds": ["Models and agents trained on silently broken pipelines produce confidently wrong output, so data quality is now an AI reliability problem."]
+    },
+    {
+      "id": "streaming-real-time-analytics",
+      "label": "Streaming & real-time analytics",
+      "description": "Event streaming, stream processing and low-latency analytical databases for operational use cases.",
+      "examples": [
+        "Confluent — managed Apache Kafka and stream processing",
+        "Redpanda — Kafka-compatible streaming platform in C++",
+        "Tinybird — real-time analytics APIs on ClickHouse"
+      ],
+      "tailwinds": ["Fraud detection, personalisation and agent triggers need sub-second data, which batch warehouse loads every hour cannot provide."]
+    },
+    {
+      "id": "customer-data-platforms-reverse-etl",
+      "label": "CDP & reverse ETL",
+      "description": "Collecting customer events, resolving identities and syncing warehouse audiences back into marketing, sales and support tools.",
+      "examples": [
+        "Twilio Segment — customer data platform and event collection",
+        "Hightouch — reverse ETL and composable CDP on the warehouse",
+        "RudderStack — open-source customer data pipeline founded in India"
+      ],
+      "tailwinds": ["The warehouse became the system of record for customer data, so marketing teams now want to activate warehouse tables directly rather than copy them into a separate CDP."]
+    },
+    {
+      "id": "product-analytics-experimentation",
+      "label": "Product analytics & experimentation",
+      "description": "Event-based user behaviour analysis, funnels, session replay and A/B testing for product teams.",
+      "examples": [
+        "Amplitude — product analytics and experimentation",
+        "Mixpanel — event analytics for product teams",
+        "PostHog — open-source all-in-one product analytics, replay and flags"
+      ],
+      "tailwinds": ["Warehouse-native analytics that query the company's own tables replaced the need to pipe events into a separate vendor store."]
+    },
+    {
+      "id": "ai-analysts-semantic-layers",
+      "label": "AI analysts & semantic layers",
+      "description": "Metric definitions and natural-language interfaces that let LLMs answer business questions correctly over governed data.",
+      "examples": [
+        "Cube — semantic layer and API for BI and AI agents",
+        "Snowflake Cortex Analyst — text-to-SQL over Snowflake semantic models",
+        "Julius AI — chat-based data analysis for business users"
+      ],
+      "tailwinds": ["Text-to-SQL accuracy jumped once models were grounded in a semantic layer, turning a research demo into a product category most BI vendors are racing to ship."]
+    },
+    {
+      "id": "external-data-marketplaces",
+      "label": "External & alternative data",
+      "description": "Company, firmographic, consumer, geospatial and web-scraped datasets sold to investors, marketers and analysts.",
+      "examples": [
+        "Dun & Bradstreet — business credit and firmographic data",
+        "Tracxn — private company and startup data platform from Bangalore",
+        "Datarade — marketplace for external and alternative data providers"
+      ],
+      "tailwinds": ["Warehouse-native data sharing on Snowflake and Databricks lets buyers subscribe to datasets without pipelines, and LLM agents consume structured data at volumes humans never could."]
+    },
+    {
+      "id": "analytics-consulting-services",
+      "label": "Analytics consulting & services",
+      "description": "Outsourced data engineering, analytics and AI teams, a large services-heavy business concentrated in India.",
+      "examples": [
+        "Fractal Analytics — AI and analytics services for Fortune 500 companies",
+        "Tiger Analytics — data science and engineering services",
+        "LatentView Analytics — listed Indian analytics services firm"
+      ],
+      "tailwinds": ["Every large enterprise needs data platform migrations and AI pilots at the same time, and cannot hire enough engineers, so services firms are growing faster than the software vendors they implement."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Chief data officers and data platform teams at banks, retailers, pharma and telcos running Snowflake or Databricks at multi-million dollar annual commits.",
+    "b2b-mid-market": "Data teams of 3-15 people at growth-stage companies that assemble a modern data stack from ELT, dbt and a BI tool on annual contracts.",
+    "b2b-smb": "Small companies with no data engineer who rely on built-in SaaS reports, spreadsheets and low-cost BI like Metabase.",
+    "b2c": "Rare here: consumers do not buy analytics infrastructure; the closest is personal finance and quantified-self dashboards.",
+    "b2b2c": "SaaS vendors embedding analytics dashboards into their own products for their customers' end users.",
+    "prosumer": "Analysts, freelancers and data journalists paying for notebooks, AI analysis tools and datasets individually.",
+    "government": "Statistics offices, tax authorities and city data teams buying warehouses, dashboards and open data portals through tenders.",
+    "marketplace": "Data exchanges like Snowflake Marketplace and Datarade where datasets are listed and transacted against cloud commits."
+  }
+}

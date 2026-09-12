@@ -1,0 +1,184 @@
+{
+  "id": "crypto-web3",
+  "label": "Crypto & web3",
+  "description": "Blockchain-based money and software: exchanges, stablecoins, custody, DeFi, base-layer chains, developer tooling, tokenized real-world assets, wallets, compliance, mining and staking, NFTs and games, and decentralized physical networks.",
+  "examples": [
+    "Coinbase — largest US crypto exchange, joined the S&P 500 in May 2025",
+    "Circle — issuer of the USDC stablecoin, IPO in June 2025",
+    "CoinDCX — Indian crypto exchange registered with FIU-India"
+  ],
+  "tailwinds": [
+    "The US GENIUS Act (signed July 2025) created a federal stablecoin license, the EU's MiCA became fully applicable in December 2024, and spot Bitcoin and Ether ETFs (January and July 2024) brought $100B+ of regulated inflows.",
+    "Stablecoin supply passed $250B in 2025 and Stripe paid $1.1B for Bridge, so stablecoin payments moved from crypto-native use to mainstream fintech and cross-border payroll.",
+    "Tokenized treasuries (BlackRock BUIDL, Franklin Templeton, Ondo) crossed $5B and Robinhood launched tokenized US stocks in Europe in 2025, giving real-world assets a working on-chain distribution channel."
+  ],
+  "tags": ["regulated", "fast-moving", "global", "winner-take-most"],
+  "subsectors": [
+    {
+      "id": "exchanges-brokerage-trading",
+      "label": "Exchanges and brokerage",
+      "description": "Centralized spot and derivatives venues plus retail brokers. Revenue is trading fees; regulation (licenses, KYC, tax withholding) varies sharply by country.",
+      "examples": [
+        "Binance — largest exchange by volume, paid a $4.3B US settlement in 2023",
+        "Kraken — US exchange that added stock trading in 2025 and pursued an IPO",
+        "CoinSwitch — Indian retail crypto app with 20M+ registered users"
+      ],
+      "tailwinds": [
+        "The SEC dropped its cases against Coinbase, Kraken and Binance in early 2025 and the CLARITY market-structure bill passed the House in July 2025, ending the US regulation-by-enforcement era."
+      ]
+    },
+    {
+      "id": "stablecoins-payments-remittance",
+      "label": "Stablecoins, payments and remittance",
+      "description": "Dollar-pegged tokens and the rails that use them for cross-border payments, payroll, merchant settlement and treasury. Issuers earn yield on reserves; orchestrators earn on flows.",
+      "examples": [
+        "Tether — issuer of USDT with $150B+ in circulation and multi-billion-dollar annual profit",
+        "Bridge — stablecoin orchestration API acquired by Stripe for $1.1B",
+        "BVNK — stablecoin payments infrastructure for businesses in Europe and Latin America"
+      ],
+      "tailwinds": [
+        "GENIUS Act licensing lets US banks and fintechs issue stablecoins, and Visa, Mastercard and PayPal all settle in USDC or PYUSD as of 2025, so stablecoin acceptance no longer requires a crypto counterparty."
+      ]
+    },
+    {
+      "id": "custody-institutional-infrastructure",
+      "label": "Custody and institutional infrastructure",
+      "description": "Qualified custodians, MPC wallet technology, prime brokerage and settlement for funds, ETFs, banks and corporates. Sold on security, insurance and regulatory status.",
+      "examples": [
+        "Fireblocks — MPC wallet and treasury infrastructure for 2,000+ institutions",
+        "Anchorage Digital — federally chartered US crypto bank",
+        "BitGo — qualified custodian holding assets for ETFs and exchanges"
+      ],
+      "tailwinds": [
+        "The SEC rescinded SAB 121 in January 2025, letting US banks hold crypto in custody without balance-sheet penalties, and BNY Mellon and State Street entered custody the same year."
+      ]
+    },
+    {
+      "id": "defi-protocols-onchain-finance",
+      "label": "DeFi protocols and on-chain finance",
+      "description": "Lending, trading, derivatives and yield protocols run by smart contracts and governed by tokens. Volumes concentrate in a handful of protocols on Ethereum, Solana and their L2s.",
+      "examples": [
+        "Uniswap — largest decentralized exchange, $2T+ cumulative volume",
+        "Aave — on-chain lending protocol with $20B+ deposits",
+        "Hyperliquid — on-chain perpetuals exchange that took share from centralized venues in 2024-25"
+      ],
+      "tailwinds": [
+        "Hyperliquid reached $10B+ daily perpetuals volume in 2025 and Coinbase integrated DEX trading in its main app, showing on-chain venues can match centralized user experience."
+      ]
+    },
+    {
+      "id": "l1-l2-blockchain-infrastructure",
+      "label": "L1 and L2 blockchain infrastructure",
+      "description": "Base chains and rollups that sell blockspace: Ethereum and its L2s, Solana, and app-specific chains. Funded by foundations and token treasuries; competition is on fees and developer mindshare.",
+      "examples": [
+        "Base — Coinbase's Ethereum L2, the largest rollup by activity",
+        "Solana Labs — high-throughput L1 behind most 2024-25 consumer and memecoin activity",
+        "Polygon — Ethereum scaling company with Indian founders"
+      ],
+      "tailwinds": [
+        "Ethereum's Dencun upgrade (March 2024) cut L2 transaction fees by 90%+, making sub-cent on-chain transactions the norm for consumer apps."
+      ]
+    },
+    {
+      "id": "developer-tooling-nodes-data",
+      "label": "Developer tooling, nodes and data",
+      "description": "Node providers, indexers, oracles, analytics dashboards and smart-contract security firms. The AWS-and-Datadog layer of crypto, sold as SaaS to protocol teams.",
+      "examples": [
+        "Alchemy — node and developer platform serving most major web3 apps",
+        "Chainlink — oracle network feeding price and off-chain data to DeFi",
+        "Dune — on-chain analytics with community-written SQL dashboards"
+      ],
+      "tailwinds": [
+        "Rollup-as-a-service stacks (OP Stack, Arbitrum Orbit, Polygon CDK) let any company launch its own chain in 2024-25, multiplying the number of networks that need nodes, indexing and monitoring."
+      ]
+    },
+    {
+      "id": "tokenization-rwa",
+      "label": "Tokenization and real-world assets",
+      "description": "Putting treasuries, funds, private credit, real estate and stocks on-chain for 24/7 settlement. Asset managers, banks and specialist issuers compete; distribution is the hard part.",
+      "examples": [
+        "Ondo Finance — tokenized US treasuries and yield products",
+        "Securitize — tokenization platform behind BlackRock's BUIDL fund",
+        "Superstate — tokenized fund manager for institutions"
+      ],
+      "tailwinds": [
+        "BlackRock's BUIDL passed $2B and Franklin Templeton, Fidelity and Apollo launched tokenized funds in 2024-25, and the SEC's crypto task force signaled a path for tokenized securities."
+      ]
+    },
+    {
+      "id": "wallets-consumer-apps-onboarding",
+      "label": "Wallets, consumer apps and onboarding",
+      "description": "Self-custody wallets, embedded wallets for apps, fiat on-ramps and consumer-facing crypto apps. Distribution is via app stores, which still restrict crypto features.",
+      "examples": [
+        "MetaMask — leading Ethereum browser and mobile wallet, 100M+ users",
+        "Phantom — Solana-first wallet that added Ethereum and Bitcoin",
+        "Privy — embedded wallet infrastructure acquired by Stripe in 2025"
+      ],
+      "tailwinds": [
+        "Embedded wallets with passkeys (Privy, Dynamic, Turnkey) removed seed phrases from onboarding, and Stripe's 2025 Privy acquisition puts that into every Stripe checkout."
+      ]
+    },
+    {
+      "id": "compliance-analytics-tax",
+      "label": "Compliance, blockchain analytics and tax",
+      "description": "Transaction monitoring, sanctions screening, travel-rule messaging and tax reporting for exchanges, banks, governments and individuals. Mandatory spend as regulation lands.",
+      "examples": [
+        "Chainalysis — blockchain analytics used by law enforcement and exchanges",
+        "TRM Labs — risk intelligence and compliance for crypto businesses",
+        "KoinX — Indian crypto tax calculation and reporting platform"
+      ],
+      "tailwinds": [
+        "The IRS 1099-DA reporting rule for brokers took effect for 2025 transactions and India's 1% TDS plus 30% tax regime since 2022 mean every exchange must produce tax-grade records."
+      ]
+    },
+    {
+      "id": "mining-staking-validators",
+      "label": "Mining, staking and validators",
+      "description": "Bitcoin mining companies, staking-as-a-service providers and validator operators. Energy costs, hardware and token prices drive margins; miners increasingly pivot to AI compute.",
+      "examples": [
+        "MARA (Marathon Digital) — largest public Bitcoin miner by hashrate",
+        "Core Scientific — miner that signed multi-billion AI hosting contracts with CoreWeave in 2024",
+        "Figment — staking infrastructure for institutions across 40+ networks"
+      ],
+      "tailwinds": [
+        "The April 2024 halving cut block rewards by half and pushed miners like Core Scientific and Hut 8 to lease power and data centers to AI clouds, creating a hybrid mining-plus-compute model."
+      ]
+    },
+    {
+      "id": "nft-gaming-consumer-culture",
+      "label": "NFTs, gaming and consumer culture",
+      "description": "Digital collectibles, on-chain games, memecoins, creator tokens and social protocols. Highly cyclical; the 2021 NFT boom collapsed but memecoins and Pudgy Penguins found mainstream retail.",
+      "examples": [
+        "OpenSea — NFT marketplace that led the 2021 cycle",
+        "Pudgy Penguins — NFT brand that sells plush toys in Walmart and launched the PENGU token",
+        "pump.fun — Solana memecoin launchpad that earned $500M+ in fees in 2024-25"
+      ],
+      "tailwinds": [
+        "Solana memecoin launchpads turned token creation into a consumer product in 2024, with pump.fun launching millions of tokens and generating more fees than most exchanges."
+      ]
+    },
+    {
+      "id": "depin-decentralized-physical-networks",
+      "label": "DePIN and decentralized physical networks",
+      "description": "Token-incentivized networks of real hardware: wireless hotspots, GPUs, storage, mapping cameras and energy. Tokens bootstrap supply; revenue must come from real customers.",
+      "examples": [
+        "Helium — decentralized wireless network with a mobile carrier and IoT coverage",
+        "Render Network — distributed GPU rendering and AI compute marketplace",
+        "Hivemapper — dashcam-based mapping network paying contributors in tokens"
+      ],
+      "tailwinds": [
+        "GPU scarcity for AI in 2023-25 gave decentralized compute networks (Render, Akash, io.net) real paying demand for the first time, rather than purely token-subsidized usage."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Banks, asset managers, payment networks (Visa, Stripe, PayPal) and exchanges buying custody, compliance, stablecoin rails and tokenization platforms.",
+    "b2b-mid-market": "Fintechs, neobanks, remittance companies and mid-size exchanges integrating stablecoin payments, wallets and analytics.",
+    "b2b-smb": "Protocol teams, web3 startups and crypto-native businesses buying nodes, indexing, audits and tax tooling.",
+    "b2c": "Retail traders, holders and collectors using exchanges, wallets and consumer apps, with activity swinging heavily with prices.",
+    "b2b2c": "Fintechs and consumer apps embedding crypto or stablecoin features their users never see as crypto (Robinhood, Revolut, Stripe checkout).",
+    "prosumer": "Active on-chain traders, validators and DePIN operators who run hardware, pay for analytics and use advanced wallets.",
+    "government": "Regulators and enforcement agencies (SEC, CFTC, FIU-India, FATF-driven regimes) buying blockchain analytics, and central banks piloting CBDCs.",
+    "marketplace": "NFT and token marketplaces, DEXs and compute networks are all two-sided markets matching sellers, liquidity providers or hardware operators with buyers."
+  }
+}

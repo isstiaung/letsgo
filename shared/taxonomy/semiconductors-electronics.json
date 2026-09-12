@@ -1,0 +1,160 @@
+{
+  "id": "semiconductors-electronics",
+  "label": "Semiconductors & electronics",
+  "description": "Designing, fabricating, packaging and testing chips and the electronic components built from them, plus the tools, equipment and services that the chip industry depends on.",
+  "examples": [
+    "NVIDIA — GPUs and systems for AI training and inference",
+    "TSMC — largest contract chip foundry",
+    "Tata Electronics — building India's first commercial fab in Dholera and an OSAT plant in Assam"
+  ],
+  "tailwinds": [
+    "AI accelerator demand pushed NVIDIA's data centre revenue past USD 100 billion a year and made advanced packaging capacity at TSMC the binding constraint for the whole industry.",
+    "The US CHIPS Act's USD 52 billion and the India Semiconductor Mission's USD 10 billion are funding new fabs and OSAT plants, with Micron's Sanand plant and Tata's Dholera fab starting up in 2025-2026.",
+    "US export controls on advanced chips and equipment to China split the market into two supply chains, creating demand for non-Chinese suppliers at every layer."
+  ],
+  "tags": ["capital-intensive", "winner-take-most", "hardware", "long-sales-cycle"],
+  "subsectors": [
+    {
+      "id": "fabless-design-ai-accelerators",
+      "label": "Fabless design & AI accelerators",
+      "description": "Companies that design processors, GPUs and custom accelerators and outsource fabrication, including a wave of AI chip startups.",
+      "examples": [
+        "NVIDIA — GPUs and the CUDA software ecosystem",
+        "Cerebras — wafer-scale AI processors",
+        "Mindgrove — Indian fabless startup designing RISC-V microcontrollers"
+      ],
+      "tailwinds": ["Hyperscalers are each designing custom accelerators with Broadcom and Marvell, and RISC-V lets startups avoid Arm licence fees."]
+    },
+    {
+      "id": "foundries-fabs",
+      "label": "Foundries & fabs",
+      "description": "Contract manufacturers that fabricate wafers at leading and mature nodes, the most capital-intensive layer with only a handful of players.",
+      "examples": [
+        "TSMC — leading-edge foundry making chips for Apple, NVIDIA and AMD",
+        "GlobalFoundries — mature-node foundry for automotive and IoT",
+        "Tata Electronics — 28nm-and-above fab under construction in Dholera with PSMC"
+      ],
+      "tailwinds": ["Mature-node chips for cars and industrial equipment are in structural shortage while subsidies fund new fabs in the US, Japan and India."]
+    },
+    {
+      "id": "eda-ip-design-tools",
+      "label": "EDA & semiconductor IP",
+      "description": "Chip design software, verification tools and licensable IP blocks like CPU cores and interfaces, a duopoly plus a long tail of IP vendors.",
+      "examples": [
+        "Synopsys — EDA tools and IP, now merged with Ansys",
+        "Cadence — EDA and system design software",
+        "Arm — licensable CPU architecture and cores"
+      ],
+      "tailwinds": ["AI-assisted place-and-route and verification are cutting design cycles, and the US barred EDA exports to China in 2025 before partially reversing, showing how strategic the layer is."]
+    },
+    {
+      "id": "equipment-materials",
+      "label": "Semiconductor equipment & materials",
+      "description": "Lithography, etch, deposition and metrology tools plus wafers, gases and chemicals sold to fabs, dominated by a few Western and Japanese vendors.",
+      "examples": [
+        "ASML — sole supplier of EUV lithography machines",
+        "Applied Materials — deposition, etch and inspection equipment",
+        "Entegris — specialty chemicals, filters and materials for fabs"
+      ],
+      "tailwinds": ["Every new fab funded by CHIPS Act or India Semiconductor Mission money is a multi-billion dollar equipment order, and India has almost no domestic equipment or materials suppliers."]
+    },
+    {
+      "id": "osat-packaging-test",
+      "label": "OSAT, packaging & test",
+      "description": "Outsourced assembly, packaging and testing of finished dies, including the advanced packaging now bottlenecking AI chips; India's entry point into semiconductors.",
+      "examples": [
+        "ASE Technology — largest outsourced assembly and test provider",
+        "Micron — memory assembly and test plant in Sanand, Gujarat",
+        "CG Semi — OSAT joint venture of Murugappa Group in Sanand"
+      ],
+      "tailwinds": ["CoWoS and other advanced packaging capacity is the binding constraint on AI chip supply, and OSAT is where India's subsidies are landing first."]
+    },
+    {
+      "id": "analog-power-rf",
+      "label": "Analog, power & RF",
+      "description": "Power management, silicon carbide and gallium nitride devices, RF front-ends and mixed-signal chips for EVs, chargers, telecom and industrial equipment.",
+      "examples": [
+        "Texas Instruments — analog and embedded processors",
+        "Infineon — power semiconductors for automotive and industrial",
+        "Navitas — gallium nitride and silicon carbide power chips"
+      ],
+      "tailwinds": ["EV traction inverters and data centre power delivery are moving to silicon carbide and GaN, and India's EV and solar growth creates a large power-device import bill to replace."]
+    },
+    {
+      "id": "memory-storage",
+      "label": "Memory & storage",
+      "description": "DRAM, NAND flash and high-bandwidth memory, a cyclical commodity market with three major players and an AI-driven premium tier.",
+      "examples": [
+        "Micron — DRAM, NAND and HBM",
+        "SK hynix — leading supplier of HBM for NVIDIA GPUs",
+        "Sandisk — NAND flash and SSDs, spun out of Western Digital"
+      ],
+      "tailwinds": ["High-bandwidth memory for AI accelerators sells at multiples of commodity DRAM prices and is sold out through 2026."]
+    },
+    {
+      "id": "photonics-optical-interconnect",
+      "label": "Photonics & optical interconnect",
+      "description": "Lasers, transceivers, co-packaged optics and optical computing that move data between chips and racks in AI data centres.",
+      "examples": [
+        "Coherent — lasers and optical transceivers for data centres",
+        "Ayar Labs — optical I/O chiplets for AI systems",
+        "Lightmatter — photonic interconnect for AI chips"
+      ],
+      "tailwinds": ["Copper cannot carry the bandwidth needed between GPUs at scale, and NVIDIA announced co-packaged optics switches for 2026, pulling the whole supply chain forward."]
+    },
+    {
+      "id": "chip-design-services",
+      "label": "Chip design services & outsourcing",
+      "description": "Outsourced RTL design, verification, physical design and embedded software, a services-heavy business concentrated in India where a fifth of the world's chip design engineers work.",
+      "examples": [
+        "Tata Elxsi — design and engineering services including semiconductor design",
+        "eInfochips — ASIC design and embedded services, owned by Arrow",
+        "Sasken — semiconductor and embedded software services from Bangalore"
+      ],
+      "tailwinds": ["Every hyperscaler and automaker designing custom silicon needs verification and physical design capacity they cannot hire, and India's Design Linked Incentive scheme funds domestic teams."]
+    },
+    {
+      "id": "test-yield-manufacturing-analytics",
+      "label": "Test, yield & manufacturing analytics",
+      "description": "Automated test equipment, in-chip telemetry, defect inspection and the data platforms fabs use to raise yield.",
+      "examples": [
+        "Teradyne — automated test equipment for semiconductors",
+        "PDF Solutions — yield and manufacturing analytics for fabs",
+        "proteanTecs — in-chip monitoring for reliability and performance"
+      ],
+      "tailwinds": ["Advanced nodes and chiplet packaging multiply failure modes, and a one percent yield gain at a leading-edge fab is worth hundreds of millions of dollars a year."]
+    },
+    {
+      "id": "fpga-mcu-embedded",
+      "label": "FPGAs, MCUs & embedded processors",
+      "description": "Programmable logic and microcontrollers that go into industrial, automotive and consumer devices, sold in volume through distributors.",
+      "examples": [
+        "AMD — Xilinx FPGAs and adaptive SoCs",
+        "Espressif — Wi-Fi and Bluetooth microcontrollers used in most smart home devices",
+        "Microchip — microcontrollers and analog for embedded systems"
+      ],
+      "tailwinds": ["Edge AI is pushing neural accelerators into sub-USD 5 microcontrollers, and Chinese MCU vendors are forcing price cuts on Western incumbents."]
+    },
+    {
+      "id": "displays-image-sensors-optoelectronics",
+      "label": "Displays, image sensors & optoelectronics",
+      "description": "OLED and microLED panels, camera sensors and LEDs, concentrated in Korea, Japan, Taiwan and China with India starting display fab efforts.",
+      "examples": [
+        "Sony — image sensors used in most smartphone cameras",
+        "Samsung Display — OLED panels for phones and laptops",
+        "ams OSRAM — LEDs and optical sensors"
+      ],
+      "tailwinds": ["AR glasses and automotive cabins are the next display volume drivers, and India's ISM includes a display fab scheme that has yet to attract a large anchor investor."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Hyperscalers, smartphone and automotive OEMs and defence primes committing billions in multi-year supply agreements and custom silicon programmes.",
+    "b2b-mid-market": "Industrial equipment makers, EV and drone companies and mid-size electronics brands buying chips through distributors and design services from outsourcing firms.",
+    "b2b-smb": "Hardware startups buying development kits, small-volume parts and design services, with little pricing power and long qualification cycles.",
+    "b2c": "Rare here: consumers buy finished devices, not chips; the exception is enthusiasts buying GPUs and dev boards at retail.",
+    "b2b2c": "Device brands whose products carry the chip vendor's brand, like Intel Inside or NVIDIA RTX, and platform vendors like Qualcomm powering many consumer brands.",
+    "prosumer": "Engineers and researchers buying FPGAs, dev boards, EDA licences and cloud GPU time individually.",
+    "government": "Ministries of electronics, defence and space agencies funding fabs, OSATs and strategic chip programmes through ISM, CHIPS Act and DARPA-style contracts.",
+    "marketplace": "Component distributors like Arrow and Digi-Key, IP marketplaces and multi-project wafer shuttle services that pool small design runs."
+  }
+}

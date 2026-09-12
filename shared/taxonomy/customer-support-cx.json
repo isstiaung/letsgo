@@ -1,0 +1,160 @@
+{
+  "id": "customer-support-cx",
+  "label": "Customer support & CX",
+  "description": "Software, AI agents and outsourced labour that handle customer questions, complaints, onboarding, retention and feedback across chat, voice, email and in person.",
+  "examples": [
+    "Zendesk — helpdesk and ticketing suite",
+    "Sierra — AI customer service agents for large consumer brands",
+    "Freshworks — Freshdesk support software founded in Chennai"
+  ],
+  "tailwinds": [
+    "Klarna reported its AI assistant handling the work of 700 agents in 2024, and Sierra and Decagon raised at multi-billion valuations on per-resolution pricing, so buyers now expect support software to replace labour rather than organise it.",
+    "The global contact-centre outsourcing industry employs several million people, with over a million in India and the Philippines, and is the largest single labour pool exposed to voice and chat automation.",
+    "Sub-second speech-to-speech models made phone-quality voice agents viable in 2025, opening the majority of support volume that never went through chat."
+  ],
+  "tags": ["fast-moving", "ai-native", "services-heavy", "india-strong"],
+  "subsectors": [
+    {
+      "id": "helpdesk-ticketing",
+      "label": "Helpdesk & ticketing",
+      "description": "Shared inboxes, ticket routing, SLAs and macros, the system of record for support teams and the incumbents AI agents plug into.",
+      "examples": [
+        "Zendesk — ticketing and omnichannel support suite",
+        "Freshdesk — helpdesk for mid-market and SMB",
+        "Help Scout — shared inbox and knowledge base for small teams"
+      ],
+      "tailwinds": ["Incumbents moved to per-resolution AI add-ons priced above USD 1 per ticket, giving challengers room to bundle AI resolution into the base seat."]
+    },
+    {
+      "id": "ai-support-agents-chatbots",
+      "label": "AI support agents & chatbots",
+      "description": "LLM agents that resolve chat and email tickets end to end, take actions in backend systems and escalate to humans.",
+      "examples": [
+        "Sierra — conversational AI agents for enterprise customer service",
+        "Decagon — AI agents for support at companies like Notion and Duolingo",
+        "Yellow.ai — enterprise conversational AI from Bangalore"
+      ],
+      "tailwinds": ["Tool calling lets agents issue refunds and change bookings rather than deflect, which is why buyers now accept per-resolution pricing tied to labour savings."]
+    },
+    {
+      "id": "contact-center-ccaas",
+      "label": "Contact centre & CCaaS",
+      "description": "Cloud telephony, IVR, agent desktops, queueing and workforce management for voice-heavy operations.",
+      "examples": [
+        "Genesys — cloud contact centre platform",
+        "Five9 — CCaaS for mid-market and enterprise",
+        "Exotel — cloud telephony and contact centre from Bangalore"
+      ],
+      "tailwinds": ["On-premise Avaya and Cisco contact centres are reaching end of life, and TRAI's DLT and spam rules in India force telephony vendors to rebuild compliance layers."]
+    },
+    {
+      "id": "ai-voice-agents",
+      "label": "AI voice agents",
+      "description": "Real-time phone agents for inbound support, outbound reminders and collections, built on speech models and telephony infrastructure.",
+      "examples": [
+        "PolyAI — voice assistants for enterprise contact centres",
+        "Vapi — developer platform for building voice agents",
+        "Skit.ai — voice AI for collections and customer service from Bangalore"
+      ],
+      "tailwinds": ["Voice agent cost fell below USD 0.10 per minute in 2025, under the loaded cost of an Indian BPO agent, for the first time."]
+    },
+    {
+      "id": "agent-assist-quality-coaching",
+      "label": "Agent assist, QA & coaching",
+      "description": "Real-time suggestions, auto-QA scoring of every interaction, and coaching workflows for human agents and team leads.",
+      "examples": [
+        "Cresta — real-time agent assist and coaching",
+        "Observe.AI — conversation intelligence for contact centres, founded in Bangalore",
+        "MaestroQA — quality assurance and coaching for support teams"
+      ],
+      "tailwinds": ["LLMs can score 100 percent of calls against rubrics, replacing the 1-2 percent sample that QA teams could manually review."]
+    },
+    {
+      "id": "customer-success-retention",
+      "label": "Customer success & retention",
+      "description": "Health scoring, renewal management, onboarding playbooks and expansion tracking for B2B SaaS account teams.",
+      "examples": [
+        "Gainsight — customer success platform, founded in Hyderabad and now owned by Vista",
+        "ChurnZero — customer success software for subscription businesses",
+        "Vitally — customer success for B2B SaaS teams"
+      ],
+      "tailwinds": ["Net revenue retention became the key SaaS valuation metric after 2022, and leaner CS teams need automation to cover more accounts per manager."]
+    },
+    {
+      "id": "voice-of-customer-surveys",
+      "label": "Voice of customer & surveys",
+      "description": "NPS and CSAT surveys, review and ticket text analytics and experience management programmes.",
+      "examples": [
+        "Qualtrics — experience management and survey platform",
+        "Medallia — customer and employee experience management",
+        "Chattermill — AI analysis of customer feedback and support conversations"
+      ],
+      "tailwinds": ["LLMs extract themes from every ticket, review and call transcript, making surveys with single-digit response rates a weaker source of insight than the existing conversation data."]
+    },
+    {
+      "id": "knowledge-base-self-service",
+      "label": "Knowledge base & self-service",
+      "description": "Help centres, product documentation, in-app guides and community forums that deflect tickets and feed AI agents.",
+      "examples": [
+        "Document360 — knowledge base software from Kovai.co in Chennai",
+        "Guru — internal knowledge and AI answers for support and sales teams",
+        "Khoros — online communities and social customer care"
+      ],
+      "tailwinds": ["AI agent accuracy depends on knowledge base quality, so companies are funding documentation rewrites they neglected for a decade."]
+    },
+    {
+      "id": "bpo-outsourced-support",
+      "label": "BPO & outsourced support",
+      "description": "Third-party contact centres and moderation teams in India, the Philippines and Latin America, a large services business now hybridising with AI.",
+      "examples": [
+        "Teleperformance — largest global contact-centre outsourcer",
+        "TaskUs — outsourced support and content moderation for tech companies",
+        "iEnergizer — Indian BPO serving gaming, healthcare and e-commerce clients"
+      ],
+      "tailwinds": ["Clients are demanding outcome-based contracts and AI-augmented seats, forcing BPOs to buy or build automation rather than add headcount."]
+    },
+    {
+      "id": "field-service-management",
+      "label": "Field service management",
+      "description": "Scheduling, dispatch, mobile work orders and parts for technicians who service equipment at customer sites.",
+      "examples": [
+        "ServiceMax — field service management, now part of PTC",
+        "Salesforce Field Service — dispatch and mobile workforce management",
+        "Zuper — field service management from Chennai"
+      ],
+      "tailwinds": ["Connected equipment reports faults before customers call, shifting field service from reactive dispatch to predictive scheduling."]
+    },
+    {
+      "id": "returns-warranty-post-purchase",
+      "label": "Returns, warranty & post-purchase",
+      "description": "Order tracking, returns portals, warranty registration and claims for retailers and manufacturers, a high-volume driver of support tickets.",
+      "examples": [
+        "Loop Returns — returns and exchanges for Shopify brands",
+        "AfterShip — shipment tracking and returns platform",
+        "ClickPost — logistics intelligence and returns for Indian e-commerce"
+      ],
+      "tailwinds": ["Return rates on online apparel run 20-30 percent and Indian e-commerce cash-on-delivery returns make post-purchase automation a margin issue rather than a support nicety."]
+    },
+    {
+      "id": "reviews-reputation-management",
+      "label": "Reviews & reputation management",
+      "description": "Collecting, responding to and syndicating reviews across Google, marketplaces and app stores for multi-location and consumer businesses.",
+      "examples": [
+        "Birdeye — reviews, messaging and listings for local businesses",
+        "Trustpilot — consumer review platform",
+        "Bazaarvoice — product reviews and user-generated content for retailers"
+      ],
+      "tailwinds": ["LLM shopping assistants summarise reviews to make recommendations, so review volume and quality now directly affect whether a product is surfaced at all."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Heads of customer service at telcos, banks, airlines, retailers and consumer tech companies with thousands of agents, buying CCaaS and AI agents with 12-month pilots and BPO partners in the loop.",
+    "b2b-mid-market": "Support and CX leaders at 50-500 agent operations and B2B SaaS companies buying Zendesk, Intercom, Freshdesk and AI add-ons on annual contracts.",
+    "b2b-smb": "Small online stores and service businesses with one to five support staff buying shared inboxes and WhatsApp tools on monthly plans.",
+    "b2c": "Rare here: consumers are served by, not customers of, this software; the exception is consumer complaint and warranty-claim apps.",
+    "b2b2c": "E-commerce platforms, telecom operators and BPOs bundling support tooling for their merchants and clients.",
+    "prosumer": "Rare here: solo founders and creators using free tiers of helpdesk and chatbot tools before hiring support staff.",
+    "government": "Citizen helplines, tax and benefits call centres and 1930-style fraud lines buying CCaaS, IVR and multilingual voice bots through tenders.",
+    "marketplace": "Platforms matching companies with freelance or gig support agents and moderators, plus review and Q&A marketplaces."
+  }
+}

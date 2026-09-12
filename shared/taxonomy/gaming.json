@@ -1,0 +1,113 @@
+{
+  "id": "gaming",
+  "label": "Gaming",
+  "description": "Video game studios, engines, platforms, esports, monetization and backend infrastructure, plus the outsourcing, compliance and trust and safety services the industry depends on.",
+  "examples": [
+    "Roblox — user-generated game platform with over 100 million daily users",
+    "Krafton — publisher of PUBG and Battlegrounds Mobile India",
+    "Unity — game engine used by most mobile games",
+    "Nazara Technologies — listed Indian gaming and esports holding company"
+  ],
+  "tailwinds": [
+    "The April 2025 ruling in Epic v. Apple lets US developers link to external payment pages, letting mobile games route purchases around the 30 percent App Store fee",
+    "Nintendo's Switch 2 launched in June 2025 with the fastest console sales start ever, and PC gaming's Steam passed 40 million concurrent users",
+    "India's 2025 online gaming law banned real-money games but explicitly promotes esports and casual games, redirecting capital toward ad-supported and IAP titles"
+  ],
+  "tags": ["winner-take-most", "fast-moving", "consumer-scale", "global"],
+  "subsectors": [
+    {
+      "id": "mobile-game-studios",
+      "label": "Mobile game studios",
+      "description": "Free-to-play studios monetizing through in-app purchases and ads across casual, mid-core and hyper-casual genres. Operated by a few large publishers and thousands of small studios.",
+      "examples": ["Supercell — Clash of Clans and Brawl Stars developer", "Gametion — Indian studio behind Ludo King with over 1 billion downloads", "Dream Games — Turkish puzzle studio behind Royal Match"],
+      "tailwinds": ["Royal Match and Monopoly Go each exceeded USD 1 billion in annual revenue in 2024, showing casual puzzle titles can still break out despite rising user acquisition costs"]
+    },
+    {
+      "id": "pc-console-premium-games",
+      "label": "PC, console & premium games",
+      "description": "Paid and live-service games for PC and consoles, from AAA publishers to solo indies, and the digital storefronts that sell them. Operated by publishers, platform holders and indie studios.",
+      "examples": ["Valve — Steam store and Half-Life developer", "Larian Studios — Baldur's Gate 3 developer", "Nintendo — console maker and first-party publisher"],
+      "tailwinds": ["Indie hits like Balatro, Palworld and Schedule I sold millions of copies in 2024-25 with small teams, while AAA budgets passed USD 200 million per title"]
+    },
+    {
+      "id": "game-engines-dev-tools",
+      "label": "Game engines & development tools",
+      "description": "Engines, rendering, asset pipelines, version control and build systems. Operated by two dominant engine vendors, an open-source challenger and tooling startups.",
+      "examples": ["Unity — engine for most mobile and indie games", "Epic Games — Unreal Engine and Fortnite", "Godot — open-source game engine gaining share after Unity's pricing controversy"],
+      "tailwinds": ["Unity's 2023 runtime fee and its 2024 reversal pushed thousands of studios to evaluate Godot and Unreal, loosening engine lock-in for the first time in a decade"]
+    },
+    {
+      "id": "ugc-platforms-creator-economies",
+      "label": "UGC platforms & creator economies",
+      "description": "Platforms where players build and monetize games and experiences inside a shared world. Operated by Roblox, Epic's Fortnite ecosystem and Minecraft.",
+      "examples": ["Roblox — UGC platform paying creators over USD 900 million a year", "Fortnite Creative and UEFN — Epic's creator toolset with engagement-based payouts", "Minecraft — Microsoft-owned sandbox with a marketplace for creator content"],
+      "tailwinds": ["Roblox passed 100 million daily active users in 2025 and raised its creator revenue share, making UGC the largest entry point for new game developers"]
+    },
+    {
+      "id": "esports-competitive-gaming",
+      "label": "Esports & competitive gaming",
+      "description": "Tournaments, teams, leagues, broadcasts and sponsorship around competitive play. Operated by tournament organizers, team orgs and publisher-run leagues.",
+      "examples": ["Nodwin Gaming — Indian esports tournament organizer owned by Nazara", "ESL FACEIT Group — Saudi-owned tournament and platform operator", "S8UL — Indian esports and content organization"],
+      "tailwinds": ["The Esports World Cup in Riyadh offered over USD 70 million in prizes in 2025 and India's gaming law formally recognizes esports as a sport"]
+    },
+    {
+      "id": "live-ops-monetization-analytics",
+      "label": "Live ops, monetization & analytics",
+      "description": "In-game economy tuning, ad mediation, web shops, attribution and player analytics. Operated by ad networks, analytics vendors and payment platforms.",
+      "examples": ["AppsFlyer — mobile attribution and marketing analytics", "Xsolla — payments and web shops for game developers", "Unity LevelPlay — ad mediation for mobile games"],
+      "tailwinds": ["After Epic v. Apple, mobile publishers like Supercell and Scopely pushed players to direct-to-consumer web shops that avoid the 30 percent platform fee"]
+    },
+    {
+      "id": "game-backend-infrastructure",
+      "label": "Game backend & multiplayer infrastructure",
+      "description": "Matchmaking, server hosting, player accounts, leaderboards and networking for multiplayer games. Operated by cloud vendors and specialist backend-as-a-service companies.",
+      "examples": ["Photon — multiplayer networking engine", "PlayFab — Microsoft's backend services for games", "Hathora — multiplayer server hosting"],
+      "tailwinds": ["Cross-platform play became standard for new multiplayer titles after Fortnite and Call of Duty, requiring unified accounts and server orchestration across consoles, PC and mobile"]
+    },
+    {
+      "id": "ai-content-generation-npcs",
+      "label": "AI content generation & NPCs",
+      "description": "Generative tools for art, 3D assets, dialogue, voices and dynamic non-player characters. Operated by AI-native startups and features inside major engines.",
+      "examples": ["Inworld AI — AI-driven characters and NPC dialogue", "Scenario — generative art tools trained on a studio's own style", "Kaedim — turns 2D concept art into 3D models"],
+      "tailwinds": ["Over 30,000 game industry layoffs in 2023-24 pushed studios to adopt AI asset and QA tools to ship with smaller teams, despite backlash from artists and voice actors"]
+    },
+    {
+      "id": "gaming-community-social-creators",
+      "label": "Gaming community, social & creators",
+      "description": "Streaming, clips, chat communities and creator tools around games. Operated by streaming platforms, chat apps and regional creator platforms.",
+      "examples": ["Discord — chat platform used by most gaming communities", "Twitch — Amazon-owned game streaming", "Rooter — Indian game streaming and esports content platform"],
+      "tailwinds": ["YouTube overtook Twitch in gaming watch time and Indian gaming creators on Rooter and Loco monetize BGMI streams with ad and brand deals rather than subscriptions"]
+    },
+    {
+      "id": "real-money-gaming-compliance",
+      "label": "Real-money gaming & compliance",
+      "description": "Rummy, poker, fantasy and skill-based cash games, and the age verification, KYC and responsible-gaming tooling regulators demand. Operated by RMG platforms, now largely pivoting in India, and compliance vendors.",
+      "examples": ["Games24x7 — RummyCircle and My11Circle operator", "WinZO — Indian social gaming platform that ran cash contests", "Zupee — ludo-based real-money games"],
+      "tailwinds": ["India's 2025 law made offering real-money games a criminal offence, forcing operators with over 300 million combined users to pivot to free-to-play, ads and international markets"]
+    },
+    {
+      "id": "game-services-outsourcing",
+      "label": "Game services & outsourcing",
+      "description": "Art production, QA testing, localization, porting and co-development delivered by external studios. Operated by global services groups with large India, Philippines and Eastern Europe teams.",
+      "examples": ["Keywords Studios — largest game services group, acquired by EQT in 2024", "Lakshya Digital — Indian art outsourcing studio owned by Keywords", "Virtuos — co-development and porting studio"],
+      "tailwinds": ["After the 2023-24 layoffs, publishers shifted to variable-cost outsourcing, and Keywords Studios was taken private for GBP 2.1 billion in 2024"]
+    },
+    {
+      "id": "player-support-trust-safety",
+      "label": "Player support, trust & safety",
+      "description": "Voice and text moderation, anti-cheat, age assurance, fraud prevention and player support. Operated by specialist vendors and platform-level tools.",
+      "examples": ["Modulate — ToxMod voice chat moderation used by Call of Duty", "Easy Anti-Cheat — Epic-owned anti-cheat system", "Helpshift — in-game player support and ticketing"],
+      "tailwinds": ["The UK Online Safety Act came into force in 2025 with age assurance duties for games with chat, and the EU Digital Services Act applies similar rules to large platforms"]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Publishers and platform holders like Krafton, Tencent, Microsoft and Sony buying engines, backend, outsourcing and trust and safety at scale.",
+    "b2b-mid-market": "Studios with 50 to 500 people shipping live-service titles and buying analytics, ad mediation, localization and QA services.",
+    "b2b-smb": "Indie studios and solo developers on Unity, Godot or Roblox who use free tiers and pay only when a title earns revenue.",
+    "b2c": "Players buying games, in-app purchases, battle passes and hardware, with India's 500 million-plus mobile gamers mostly monetized through ads.",
+    "b2b2c": "Reaching players through app stores, Steam, console storefronts and telecom bundles that control distribution and take 12 to 30 percent.",
+    "prosumer": "Streamers, modders, Roblox creators and semi-pro esports players who buy creation tools, capture hardware and analytics for income.",
+    "government": "Rare here: regulators like MeitY in India and Ofcom in the UK set online gaming and safety rules, and Saudi Arabia's PIF is a major esports investor.",
+    "marketplace": "Storefronts, in-game item and skin markets, UGC asset stores and creator marketplaces that take a cut of each transaction."
+  }
+}

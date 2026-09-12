@@ -1,0 +1,184 @@
+{
+  "id": "materials-chemicals-resources",
+  "label": "Materials, chemicals, mining, water & waste",
+  "description": "The physical inputs economy: specialty chemicals, chemical distribution, mining and critical minerals, materials R&D, water treatment, waste and recycling, plastics and packaging, steel and metals, cement, EHS compliance and commodity trading.",
+  "examples": [
+    "BASF — largest chemical company with 100,000+ products",
+    "Redwood Materials — battery recycling and cathode materials, founded by Tesla co-founder JB Straubel",
+    "Recykal — Indian digital marketplace for waste collection and EPR compliance"
+  ],
+  "tailwinds": [
+    "The EU's Carbon Border Adjustment Mechanism starts charging importers of steel, cement, aluminium and fertilizer from January 2026, and the EU Packaging Regulation applies from August 2026, both forcing exporters to measure and cut embedded emissions.",
+    "China restricted exports of gallium, germanium, graphite and rare earths between 2023 and 2025, the US DoD took a $400M stake in MP Materials in July 2025 and India launched a Rs 16,300 crore Critical Mineral Mission, so supply-chain diversification has government money behind it.",
+    "AI materials discovery got serious funding: Google DeepMind's GNoME predicted 2.2M crystals in 2023, and Periodic Labs raised a $300M seed round in 2025 to run autonomous chemistry labs."
+  ],
+  "tags": ["capital-intensive", "regulated", "hardware", "long-sales-cycle"],
+  "subsectors": [
+    {
+      "id": "specialty-chemicals-manufacturing",
+      "label": "Specialty chemicals manufacturing",
+      "description": "Agrochemical intermediates, fluorochemicals, pharma intermediates, coatings and performance additives. India built a large China-plus-one export base; margins depend on process know-how and environmental permits.",
+      "examples": [
+        "SRF — Indian fluorochemicals and specialty chemicals maker",
+        "Navin Fluorine — Indian fluorine chemistry contract manufacturer",
+        "Dow — US commodity and specialty chemicals producer"
+      ],
+      "tailwinds": [
+        "Europe shut chemical capacity in 2023-25 on high gas prices (BASF cut Ludwigshafen), and Indian specialty chemical exports roughly doubled from 2019 to 2024 as buyers diversified from China."
+      ]
+    },
+    {
+      "id": "chemicals-distribution-marketplaces",
+      "label": "Chemicals distribution and procurement marketplaces",
+      "description": "Distributors that blend, repackage and deliver chemicals to thousands of small buyers, and digital marketplaces for sourcing and export. Distribution is 10%+ of the chemicals market and almost entirely offline.",
+      "examples": [
+        "Brenntag — largest chemical distributor with 17,000 employees",
+        "Elchemy — Indian chemical export marketplace with quality and logistics handled in-house",
+        "Knowde — online marketplace and product data platform for specialty ingredients"
+      ],
+      "tailwinds": [
+        "Brenntag and Univar (taken private by Apollo in 2023) are digitizing order capture, and India's chemical exports of $30B+ a year still run on brokers and email."
+      ]
+    },
+    {
+      "id": "mining-exploration-operations",
+      "label": "Mining exploration and operations",
+      "description": "Finding, permitting and extracting ore, plus the automation, geoscience and fleet software mines run on. Majors, juniors and state miners; 10-15 year timelines from discovery to production.",
+      "examples": [
+        "KoBold Metals — AI-driven exploration company that found the Mingomba copper deposit in Zambia, $537M raise in 2025",
+        "Vedanta — Indian diversified miner across zinc, aluminium and oil",
+        "Seequent — Bentley-owned geoscience modeling software used by most mines"
+      ],
+      "tailwinds": [
+        "Copper demand from grids, EVs and data centers is projected to outstrip supply by 2030 (IEA) and permitting reforms (US FAST-41, India's 2023 Mines Act amendment allowing private critical-mineral exploration) are opening new projects."
+      ]
+    },
+    {
+      "id": "critical-minerals-battery-materials",
+      "label": "Critical minerals and battery materials",
+      "description": "Lithium, nickel, cobalt, graphite and rare earths, plus cathode, anode and recycling plants. Prices are volatile and governments now co-invest to break Chinese processing dominance.",
+      "examples": [
+        "Albemarle — largest lithium producer",
+        "MP Materials — US rare earth miner and magnet maker with DoD equity and price floor since July 2025",
+        "Lohum — Indian battery recycling and materials company"
+      ],
+      "tailwinds": [
+        "India's Battery Waste Management Rules (2022) mandate recycled-content targets from 2027-28 and the EU Battery Regulation requires recycled cobalt, lithium and nickel from 2031, guaranteeing demand for recovered materials."
+      ]
+    },
+    {
+      "id": "ai-materials-discovery-rd",
+      "label": "AI materials discovery and R&D",
+      "description": "Computational and autonomous-lab approaches to find new catalysts, electrolytes, alloys and formulations. Startups sell to chemical and materials companies or develop their own products.",
+      "examples": [
+        "Citrine Informatics — materials informatics platform used by Panasonic and Michelin",
+        "Periodic Labs — autonomous AI-driven materials lab founded by ex-OpenAI and DeepMind researchers",
+        "Orbital Materials — AI models for designing carbon capture and battery materials"
+      ],
+      "tailwinds": [
+        "Microsoft and PNNL used AI to screen 32M candidates and synthesize a new battery electrolyte in months in 2024, a process that historically took a decade."
+      ]
+    },
+    {
+      "id": "water-treatment-monitoring",
+      "label": "Water treatment, utilities and monitoring",
+      "description": "Desalination, industrial wastewater, municipal treatment, smart meters and water-quality sensors. Utilities and industrial plants buy from engineering firms and equipment makers.",
+      "examples": [
+        "Xylem — water technology company with pumps, treatment and smart meters, acquired Evoqua for $7.5B in 2023",
+        "VA Tech Wabag — Indian water and wastewater engineering company",
+        "Gradiant — industrial water treatment unicorn serving semiconductor and pharma plants"
+      ],
+      "tailwinds": [
+        "The EPA's Lead and Copper Rule Improvements (October 2024) require replacing all US lead pipes within 10 years, India's Jal Jeevan Mission connected 150M rural households to piped water by 2025, and data centers now consume enough water to need on-site treatment."
+      ]
+    },
+    {
+      "id": "waste-management-recycling",
+      "label": "Waste management and recycling",
+      "description": "Collection, landfill, material recovery facilities and recycling of paper, metals, e-waste and organics. Route-density businesses consolidated by a few large players, plus AI sorting and digital collection startups.",
+      "examples": [
+        "Waste Management — largest North American waste company, acquired Stericycle for $7.2B in 2024",
+        "AMP Robotics — AI sorting robots for recycling facilities",
+        "Attero — Indian e-waste and lithium-ion battery recycler"
+      ],
+      "tailwinds": [
+        "India's E-Waste Rules 2022 and Plastic EPR rules force producers to buy certified recycling credits, and the EPA's landfill methane rules and state EPR laws (Oregon, California, Colorado from 2025) do the same in the US."
+      ]
+    },
+    {
+      "id": "plastics-packaging-circularity",
+      "label": "Plastics, packaging and circularity",
+      "description": "Flexible and rigid packaging makers, chemical and mechanical recycling, and reuse systems. Regulation on recycled content is rewriting the economics.",
+      "examples": [
+        "Amcor — global packaging maker merging with Berry Global in 2025",
+        "UFlex — Indian flexible packaging and films company",
+        "PureCycle — polypropylene recycling using a Procter & Gamble-developed process"
+      ],
+      "tailwinds": [
+        "The EU Packaging and Packaging Waste Regulation (in force February 2025, applying from August 2026) mandates recycled-content minimums and recyclability by design, and India's 2022 EPR rules require 30%+ recycled plastic by 2025-26."
+      ]
+    },
+    {
+      "id": "metals-steel-low-carbon",
+      "label": "Metals, steel and low-carbon production",
+      "description": "Steel, aluminium and copper producers, metals service centers and the green-steel startups building hydrogen or electrolytic plants. Heavily exposed to CBAM and tariffs.",
+      "examples": [
+        "JSW Steel — largest Indian steelmaker by capacity",
+        "Stegra — Swedish green-steel company building a hydrogen-based plant in Boden",
+        "Reibus — US online marketplace for industrial metals"
+      ],
+      "tailwinds": [
+        "CBAM charges for steel and aluminium begin in 2026 and US Section 232 tariffs rose to 50% in June 2025, so buyers in both blocs are paying premiums for verified low-carbon or domestic metal."
+      ]
+    },
+    {
+      "id": "cement-construction-materials",
+      "label": "Cement and construction materials",
+      "description": "Cement, aggregates, ready-mix and building materials distribution. Cement is 8% of global CO2 and India is the second-largest producer, with Adani and UltraTech consolidating.",
+      "examples": [
+        "UltraTech Cement — India's largest cement maker with 150M+ tonnes capacity",
+        "Infra.Market — Indian construction materials marketplace and manufacturer",
+        "Sublime Systems — electrochemical low-carbon cement startup with a Microsoft offtake deal"
+      ],
+      "tailwinds": [
+        "India's cement demand grows 7-8% a year on housing and infrastructure capex, and Adani's acquisitions of Ambuja, ACC, Sanghi and Penna (2022-24) turned a fragmented industry into a two-player race."
+      ]
+    },
+    {
+      "id": "ehs-regulatory-compliance",
+      "label": "EHS, chemical regulatory and product compliance",
+      "description": "Safety data sheets, REACH and TSCA registration, PFAS tracking, emissions reporting and workplace safety software for manufacturers. Mandatory, unglamorous, sticky.",
+      "examples": [
+        "Sphera — EHS, product stewardship and sustainability software owned by Blackstone",
+        "Enhesa — global regulatory intelligence for chemical and EHS compliance",
+        "VelocityEHS — workplace safety and chemical management software"
+      ],
+      "tailwinds": [
+        "The EU's proposed universal PFAS restriction (2023 onward), the EPA's 2024 PFAS drinking-water limits and TSCA reporting rule, and CSRD sustainability reporting all land on the same compliance teams between 2024 and 2027."
+      ]
+    },
+    {
+      "id": "commodities-trading-risk",
+      "label": "Commodities trading, risk and logistics",
+      "description": "Physical trading houses and the CTRM software, price data and logistics tracking they use. Opaque, relationship-driven, with enormous working-capital needs.",
+      "examples": [
+        "Trafigura — one of the largest independent commodity traders, earned $7B+ in 2023",
+        "Eka Software — Bengaluru-founded commodity trading and risk management platform",
+        "Open Mineral — digital marketplace for metal concentrates trading"
+      ],
+      "tailwinds": [
+        "Post-2022 volatility in energy and metals produced record trader profits and forced mid-size traders to replace spreadsheets with CTRM systems, while CBAM adds an emissions data field to every physical trade."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Chemical majors, miners, steelmakers, utilities and waste companies buying equipment, software and feedstock in procurement cycles measured in years.",
+    "b2b-mid-market": "Regional chemical distributors, mid-size manufacturers, recyclers and municipal water utilities buying compliance, treatment and trading tools.",
+    "b2b-smb": "Small formulators, scrap dealers, packaging converters and industrial buyers who purchase through distributors and marketplaces like Moglix, Elchemy or Reibus.",
+    "b2c": "Rare here: consumers touch the category only through household waste collection, water filters and recycled-content packaging.",
+    "b2b2c": "Brands that meet EPR and recycled-content obligations by paying recyclers and collection platforms that engage households and waste pickers.",
+    "prosumer": "Rare here: individual scrap collectors and small waste aggregators in India who use apps like Recykal to sell into formal recycling.",
+    "government": "A dominant buyer and rule-maker: municipal water and waste contracts, national critical-mineral programs, EPA and CPCB regulation, and CBAM enforcement.",
+    "marketplace": "B2B marketplaces for chemicals (Elchemy, Knowde), metals (Reibus, Open Mineral), waste (Recykal) and construction materials (Infra.Market) are taking share from brokers."
+  }
+}

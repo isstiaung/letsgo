@@ -1,0 +1,113 @@
+{
+  "id": "media-entertainment-creators",
+  "label": "Media, entertainment & creator economy",
+  "description": "Streaming video, film and TV production, news and publishing, short-video platforms, creator monetization and tools, influencer marketing, live events, ad tech and the rights and royalties back office.",
+  "examples": [
+    "Netflix — global subscription streaming with an ad tier",
+    "JioStar — merged Reliance-Disney media company holding IPL and Hotstar",
+    "Patreon — membership platform paying creators over USD 1 billion a year",
+    "Substack — paid newsletter platform with over 5 million paid subscriptions"
+  ],
+  "tailwinds": [
+    "The November 2024 JioStar merger created an Indian media company with over 100 channels and 500 million viewers, reshaping ad pricing and content commissioning",
+    "Google's AI Overviews and chatbots cut referral traffic to publishers by 20 to 40 percent in 2025, forcing news and media companies to sell licensing deals and direct subscriptions",
+    "Video generation models like Veo 3 and Sora and voice models from ElevenLabs cut production costs for ads, explainers and localization by an order of magnitude"
+  ],
+  "tags": ["consumer-scale", "winner-take-most", "fast-moving", "global"],
+  "subsectors": [
+    {
+      "id": "streaming-video-ott",
+      "label": "Streaming video & OTT",
+      "description": "Subscription and ad-supported video platforms and the content they commission. Operated by global streamers, broadcaster-owned services and regional platforms.",
+      "examples": ["Netflix — subscription streaming in 190 countries", "JioHotstar — Indian streaming service with IPL and Disney content", "Zee5 — Zee Entertainment's streaming service"],
+      "tailwinds": ["Netflix's ad tier reached over 90 million monthly users by 2025, and every major streamer now runs ads, moving the industry from pure subscription to hybrid monetization"]
+    },
+    {
+      "id": "creator-monetization-platforms",
+      "label": "Creator monetization platforms",
+      "description": "Memberships, paid newsletters, courses, tipping and storefronts that let creators earn directly from audiences. Operated by platform startups and features inside YouTube, Instagram and X.",
+      "examples": ["Patreon — memberships and paid communities for creators", "Kajabi — courses, memberships and coaching for creator businesses", "Beehiiv — newsletter platform with ads and paid subscriptions"],
+      "tailwinds": ["YouTube paid creators over USD 70 billion between 2021 and 2024, and Substack, Patreon and Beehiiv together pass several billion dollars a year directly to creators"]
+    },
+    {
+      "id": "creator-tools-production",
+      "label": "Creator tools & production software",
+      "description": "Video editing, remote recording, thumbnails, captions and AI clipping built for solo creators and small teams. Operated by consumer software companies and AI-native startups.",
+      "examples": ["CapCut — ByteDance's mobile and desktop video editor", "Descript — text-based video and audio editing", "Riverside — remote high-quality podcast and video recording"],
+      "tailwinds": ["AI clipping tools like Opus Clip turn long videos into dozens of Shorts and Reels automatically, and CapCut has over 300 million monthly users"]
+    },
+    {
+      "id": "talent-management-mcns",
+      "label": "Talent management & creator agencies",
+      "description": "Managers, multi-channel networks and agencies that handle brand deals, production and business operations for creators. Operated by talent management firms and creator-founded holding companies.",
+      "examples": ["Night — talent management company representing MrBeast and other top YouTubers", "Collective Artists Network — Indian talent management for celebrities and creators", "Whalar — creator agency and talent management"],
+      "tailwinds": ["Top creators now build holding companies, with Beast Industries raising capital at a USD 5 billion valuation in 2025, and mid-tier creators need agencies to handle a rising volume of brand deals"]
+    },
+    {
+      "id": "influencer-marketing-brand-deals",
+      "label": "Influencer marketing & brand deals",
+      "description": "Discovery, campaign management, payments and measurement for brands working with creators. Operated by influencer marketing SaaS, agencies and affiliate networks.",
+      "examples": ["CreatorIQ — enterprise influencer marketing platform", "Qoruz — Indian influencer discovery and campaign platform", "impact.com — partnership and affiliate management"],
+      "tailwinds": ["Global influencer marketing spend passed USD 30 billion in 2025 and India's ASCI and the FTC now require disclosure, creating compliance demand around every paid post"]
+    },
+    {
+      "id": "film-tv-production-studios",
+      "label": "Film & TV production studios",
+      "description": "Development, financing, production and distribution of films and series for theatres and streamers. Operated by legacy studios, independents and streamer-owned production arms.",
+      "examples": ["Yash Raj Films — Indian film studio and distributor", "A24 — independent US film and TV studio", "Blumhouse — low-budget horror studio with high hit rates"],
+      "tailwinds": ["Streamers cut original content budgets by 10 to 20 percent after 2023, so studios now finance through pre-sales, tax credits from over 40 US states and international co-productions"]
+    },
+    {
+      "id": "news-publishing-newsletters",
+      "label": "News, publishing & newsletters",
+      "description": "Digital newspapers, magazines, news aggregators and subscription newsletters. Operated by legacy publishers, digital-native outlets and individual journalists.",
+      "examples": ["The New York Times — over 11 million digital subscribers", "The Ken — Indian subscription business journalism", "Inshorts — Indian short-form news aggregator app"],
+      "tailwinds": ["Google's AI Overviews cut search referrals to many publishers by over 30 percent in 2025, and News Corp, Axel Springer and the FT signed licensing deals with OpenAI worth tens of millions each"]
+    },
+    {
+      "id": "ad-tech-media-monetization",
+      "label": "Ad tech & media monetization",
+      "description": "Programmatic buying and selling, connected TV advertising, ad servers and measurement for publishers and streamers. Operated by demand and supply side platforms and measurement firms.",
+      "examples": ["The Trade Desk — demand-side platform for programmatic and CTV", "Magnite — supply-side platform for publishers and streamers", "Mediaocean — ad buying and billing workflow for agencies"],
+      "tailwinds": ["Connected TV became the fastest growing ad channel with Netflix, Amazon and Disney all selling programmatic inventory, and CTV ad spend passed USD 30 billion in the US"]
+    },
+    {
+      "id": "short-video-social-platforms",
+      "label": "Short video & social platforms",
+      "description": "Feed-based short video and social apps that dominate attention and creator discovery. Operated by global tech companies and Indian regional-language platforms.",
+      "examples": ["TikTok — short video platform with over 1 billion users outside China", "ShareChat and Moj — Indian regional-language social and short video apps", "YouTube Shorts — over 70 billion daily views"],
+      "tailwinds": ["Since TikTok's 2020 ban in India, Instagram Reels and YouTube Shorts absorbed short video attention, and Reels now drives over half of time spent on Instagram"]
+    },
+    {
+      "id": "ai-generated-media-synthetic",
+      "label": "AI-generated media & synthetic content",
+      "description": "Text-to-video, avatars, dubbing, voice cloning and AI localization for ads, explainers and entertainment. Operated by AI-native startups and features in Adobe and Google products.",
+      "examples": ["Runway — generative video models for filmmakers", "Synthesia — AI avatar videos for corporate content", "HeyGen — AI video translation and avatar generation"],
+      "tailwinds": ["Google's Veo 3 added synchronized audio to generated video in 2025 and Runway signed deals with Lionsgate and AMC, moving generative video from demos into production pipelines"]
+    },
+    {
+      "id": "live-events-ticketing-experiences",
+      "label": "Live events, ticketing & experiences",
+      "description": "Concerts, comedy, festivals and immersive experiences, plus ticketing and event discovery. Operated by promoters, ticketing platforms and experience companies.",
+      "examples": ["Live Nation — concert promoter and owner of Ticketmaster", "District by Zomato — events and ticketing after acquiring Paytm Insider for Rs 2,048 crore", "Fever — experiences discovery and Candlelight concerts"],
+      "tailwinds": ["Coldplay's 2025 Ahmedabad shows drew over 100,000 people per night and Zomato's Rs 2,048 crore Insider purchase signalled Indian live entertainment is a scaled category"]
+    },
+    {
+      "id": "rights-licensing-royalties",
+      "label": "Rights, licensing & royalties back office",
+      "description": "Content identification, rights management, royalty calculation, AI training licensing and anti-piracy. Operated by content ID vendors, rights management software and licensing intermediaries.",
+      "examples": ["Vobile — content protection and monetization for studios", "Pex — audio and video identification and licensing", "Rightsline — rights and royalties management for media companies"],
+      "tailwinds": ["AI training data deals such as Reddit's USD 60 million a year with Google and licensing lawsuits by the New York Times and Getty made rights tracking a revenue function, not a cost center"]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Streamers, broadcasters, studios, news groups and large advertisers and their agencies buying ad tech, rights management and production tools.",
+    "b2b-mid-market": "Production houses, digital publishers, regional channels, talent agencies and brands running influencer programs in-house.",
+    "b2b-smb": "Small production companies, podcast networks, local news sites and boutique agencies that buy editing, distribution and monetization tools.",
+    "b2c": "Viewers, readers, fans and subscribers paying for streaming, newsletters, memberships and tickets, or watching free with ads.",
+    "b2b2c": "Reaching audiences through platforms like YouTube, Instagram and JioHotstar, telecom bundles and creators who own the relationship.",
+    "prosumer": "The core of the creator economy: individual creators, podcasters, newsletter writers and streamers buying tools and platforms to earn a living.",
+    "government": "Public broadcasters, film incentive programs, censor boards and regulators like MIB in India and the FTC in the US.",
+    "marketplace": "Influencer marketplaces, stock media and licensing exchanges, ticketing platforms and creator-to-brand matchmaking services."
+  }
+}

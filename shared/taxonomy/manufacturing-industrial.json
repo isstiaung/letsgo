@@ -1,0 +1,160 @@
+{
+  "id": "manufacturing-industrial",
+  "label": "Manufacturing & industrial",
+  "description": "The plants, machines, supply chains and software that make physical goods, from discrete assembly and process industries to the distributors and contract manufacturers that serve them.",
+  "examples": [
+    "Siemens — industrial automation, PLM and MES software",
+    "Xometry — on-demand manufacturing marketplace for machined and 3D-printed parts",
+    "Zetwerk — contract manufacturing marketplace and precision components from Bangalore"
+  ],
+  "tailwinds": [
+    "US tariffs, the CHIPS and IRA subsidies and China-plus-one sourcing tripled US factory construction spending between 2021 and 2024 and pushed Apple to assemble a growing share of iPhones in India.",
+    "India's Production Linked Incentive schemes across 14 sectors and the 2025 Electronics Component Manufacturing Scheme are subsidising new plants that need software, automation and skilled staff from day one.",
+    "The US expects over two million unfilled manufacturing jobs by 2030 as experienced workers retire, so plants are buying tools that capture know-how and reduce labour per unit."
+  ],
+  "tags": ["capital-intensive", "fragmented", "long-sales-cycle", "india-strong"],
+  "subsectors": [
+    {
+      "id": "mes-shop-floor-execution",
+      "label": "MES & shop floor execution",
+      "description": "Work orders, production tracking, traceability and operator instructions on the floor, ranging from heavyweight MES to no-code frontline apps.",
+      "examples": [
+        "Siemens Opcenter — manufacturing execution system for large plants",
+        "Tulip — no-code frontline operations apps for factories",
+        "Katana — cloud manufacturing ERP and MES for small manufacturers"
+      ],
+      "tailwinds": ["Most small and mid-size plants still track production on paper and whiteboards, and tablets plus no-code tools have dropped the cost of digitising a line below a single operator's annual salary."]
+    },
+    {
+      "id": "plm-cad-engineering",
+      "label": "PLM, CAD & engineering",
+      "description": "Product design, simulation, bill of materials and engineering change management, a mature market dominated by Siemens, Dassault, PTC and Autodesk.",
+      "examples": [
+        "Dassault Systemes — SolidWorks and 3DEXPERIENCE for design and PLM",
+        "PTC — Windchill PLM and Onshape cloud CAD",
+        "Autodesk — Fusion cloud CAD, CAM and PLM"
+      ],
+      "tailwinds": ["Generative and AI-assisted design tools plus cloud CAD are the first credible challenge to 30-year-old desktop CAD workflows."]
+    },
+    {
+      "id": "industrial-iot-condition-monitoring",
+      "label": "Industrial IoT & condition monitoring",
+      "description": "Sensors, gateways and analytics that read machine vibration, temperature and energy to predict failures and track OEE.",
+      "examples": [
+        "Augury — machine health monitoring with vibration sensors and AI",
+        "Samsara — connected operations platform for equipment and fleets",
+        "Infinite Uptime — predictive maintenance sensors and analytics from Pune"
+      ],
+      "tailwinds": ["Wireless sensor kits now cost under USD 500 per machine and cellular backhaul removes the need for plant IT to touch the network."]
+    },
+    {
+      "id": "maintenance-cmms-eam",
+      "label": "Maintenance, CMMS & EAM",
+      "description": "Work orders, preventive maintenance schedules, spare parts inventory and asset registers for maintenance teams.",
+      "examples": [
+        "MaintainX — mobile-first CMMS for frontline maintenance teams",
+        "IBM Maximo — enterprise asset management for heavy industry and utilities",
+        "Limble — CMMS for small and mid-size facilities"
+      ],
+      "tailwinds": ["Mobile CMMS adoption among technicians who never used desktop software is unlocking the long tail of plants that ran maintenance on clipboards."]
+    },
+    {
+      "id": "quality-management-qms",
+      "label": "Quality management & QMS",
+      "description": "Inspection, non-conformance, CAPA, supplier quality and document control for regulated and precision manufacturing.",
+      "examples": [
+        "ETQ — quality management system, now part of Hexagon",
+        "MasterControl — QMS for life sciences and regulated manufacturers",
+        "Qualityze — cloud QMS for mid-size manufacturers"
+      ],
+      "tailwinds": ["Machine vision inspection has become cheap enough to replace manual sampling, and automotive and aerospace customers now require digital traceability from tier-two suppliers."]
+    },
+    {
+      "id": "supply-chain-planning-procurement",
+      "label": "Supply chain planning & procurement",
+      "description": "Demand forecasting, inventory optimisation, supplier management and industrial procurement across multi-tier supply chains.",
+      "examples": [
+        "o9 Solutions — integrated business planning platform with major India operations",
+        "Kinaxis — supply chain planning and concurrent scenario modelling",
+        "Moglix — B2B industrial procurement and supply chain platform from Noida"
+      ],
+      "tailwinds": ["Tariff volatility and the pandemic-era shortages made multi-sourcing and scenario planning board-level priorities, funding replacements of spreadsheet-based planning."]
+    },
+    {
+      "id": "on-demand-contract-manufacturing",
+      "label": "On-demand & contract manufacturing",
+      "description": "Marketplaces and networks that quote, source and deliver machined, moulded, cast and fabricated parts from distributed supplier bases.",
+      "examples": [
+        "Xometry — instant quoting marketplace for custom parts",
+        "Protolabs — rapid prototyping and low-volume production",
+        "Zetwerk — managed contract manufacturing network across India"
+      ],
+      "tailwinds": ["AI quoting from CAD files removed the days-long RFQ cycle, and buyers reshoring from China need new supplier networks quickly."]
+    },
+    {
+      "id": "erp-for-manufacturers",
+      "label": "ERP for manufacturers",
+      "description": "Order management, costing, inventory, scheduling and financials for discrete and process manufacturers, from SAP down to small-plant ERPs.",
+      "examples": [
+        "Epicor — ERP for mid-market manufacturers and distributors",
+        "Infor — industry-specific cloud ERP",
+        "SAP S/4HANA — ERP standard at large manufacturers"
+      ],
+      "tailwinds": ["SAP ECC mainstream maintenance ends in 2027, forcing tens of thousands of manufacturers into migrations that integrators cannot staff."]
+    },
+    {
+      "id": "industrial-automation-plc-scada",
+      "label": "Industrial automation, PLC & SCADA",
+      "description": "Controllers, drives, HMIs and supervisory software that run machines and lines, sold by a handful of incumbent automation vendors and their integrators.",
+      "examples": [
+        "Rockwell Automation — Allen-Bradley PLCs and factory automation",
+        "Inductive Automation — Ignition SCADA and HMI platform",
+        "Beckhoff — PC-based control and EtherCAT automation"
+      ],
+      "tailwinds": ["Software-defined and virtual PLCs running on standard hardware are loosening the hardware lock-in that defined the automation market for forty years."]
+    },
+    {
+      "id": "ehs-safety-compliance",
+      "label": "EHS, safety & compliance",
+      "description": "Incident reporting, permits to work, chemical inventories, emissions tracking and OSHA or factory-act compliance.",
+      "examples": [
+        "Intelex — EHS and quality management software",
+        "VelocityEHS — environment, health and safety software",
+        "Cority — EHS and occupational health platform"
+      ],
+      "tailwinds": ["EU CSRD and India's BRSR reporting require plant-level emissions and safety data that most manufacturers still collect in spreadsheets."]
+    },
+    {
+      "id": "additive-manufacturing-3d-printing",
+      "label": "Additive manufacturing & 3D printing",
+      "description": "Industrial 3D printers, materials and service bureaus for prototypes, tooling and low-volume end parts.",
+      "examples": [
+        "Formlabs — desktop resin and SLS printers for professionals",
+        "EOS — industrial metal and polymer laser sintering systems",
+        "Imaginarium — 3D printing service bureau in Mumbai"
+      ],
+      "tailwinds": ["Metal and polymer printing costs dropped enough for aerospace and medical parts to be printed in production volumes, and defence supply chains fund it for spare parts."]
+    },
+    {
+      "id": "industrial-distribution-mro",
+      "label": "Industrial distribution & MRO supplies",
+      "description": "Distributors and marketplaces for tools, fasteners, bearings, safety gear and maintenance supplies, a large low-margin business built on catalogues and branches.",
+      "examples": [
+        "Grainger — industrial MRO distributor",
+        "Fastenal — fasteners and industrial supplies with on-site vending",
+        "IndiaMART — B2B marketplace connecting Indian industrial buyers and suppliers"
+      ],
+      "tailwinds": ["Procurement teams are consolidating thousands of MRO suppliers onto digital punch-out catalogues, and Amazon Business is pressuring distributor margins."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Plant managers, COOs and CIOs at automotive, aerospace, pharma, chemicals and FMCG manufacturers buying multi-plant rollouts through integrators over 12-24 months.",
+    "b2b-mid-market": "Owners and operations heads of 100-1,000 employee component makers and job shops that supply the large OEMs and must meet their traceability and quality demands.",
+    "b2b-smb": "Small job shops, fabricators and MSMEs in industrial clusters with under 100 staff, price-sensitive, often buying through a local integrator or distributor.",
+    "b2c": "Rare here: hobbyist makers buying desktop 3D printers and tools; the industry is otherwise entirely business-to-business.",
+    "b2b2c": "Machine builders and automation OEMs embedding software and sensors that their manufacturing customers use, plus distributors bundling tools for their accounts.",
+    "prosumer": "Engineers and makers paying for CAD, simulation and prototyping services individually before their employer standardises.",
+    "government": "Defence production units, PSUs, ordnance factories and state industrial development boards procuring equipment, software and skilling through tenders.",
+    "marketplace": "Parts sourcing marketplaces like Xometry and Zetwerk, MRO marketplaces like IndiaMART and Moglix, and used-machinery exchanges."
+  }
+}

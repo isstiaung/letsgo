@@ -23,6 +23,7 @@ crons = ["*/15 * * * *"]
 
 [vars]
 ALLOWED_EMAILS = "founder@example.com,cofounder@example.com"
+FOUNDER_NAMES = "founder@example.com:Asha,cofounder@example.com:Rohan"
 # Cloudflare Access. Set ACCESS_TEAM_DOMAIN (e.g. "myteam.cloudflareaccess.com") and ACCESS_AUD
 # (the Access application's Audience tag) as secrets or vars once the Access app exists.
 # HARNESS_SERVICE_TOKEN_ID is the Client ID of the Access service token the harness uses.

@@ -1,0 +1,113 @@
+{
+  "id": "fashion-beauty",
+  "label": "Fashion & beauty",
+  "description": "Apparel, footwear, accessories, jewelry, eyewear and cosmetics brands and retailers, plus the manufacturing, design tools, salons, resale and compliance infrastructure around them.",
+  "examples": [
+    "Nykaa — Indian beauty and fashion retailer, online and in stores",
+    "Inditex — parent of Zara with a two-week design-to-shelf cycle",
+    "Lenskart — Indian eyewear brand with manufacturing and 2,000+ stores",
+    "Shein — ultra-fast fashion selling direct from Chinese factories"
+  ],
+  "tailwinds": [
+    "Trent's Zudio grew to over 700 stores by 2025 selling apparel at Rs 300 to 1,000, proving value fashion can scale profitably in India",
+    "The EU's Ecodesign regulation will require a digital product passport for textiles around 2027 and France passed a law penalizing ultra-fast fashion in 2024-25",
+    "Lab-grown diamond prices fell over 80 percent since 2018, reshaping jewelry margins and enabling brands like Giva and BlueStone to sell diamond jewelry under Rs 20,000"
+  ],
+  "tags": ["consumer-scale", "fast-moving", "fragmented", "global"],
+  "subsectors": [
+    {
+      "id": "apparel-brands-fast-fashion",
+      "label": "Apparel brands & fast fashion",
+      "description": "Clothing brands from value fast fashion to premium, sold through own stores, marketplaces and wholesale. Operated by global retailers, Indian conglomerates and D2C labels.",
+      "examples": ["Zudio — Trent's value fashion chain", "Shein — ultra-fast fashion with thousands of new styles daily", "Uniqlo — basics-focused Japanese apparel retailer"],
+      "tailwinds": ["Shein and Temu lost their US duty-free advantage in 2025, giving domestic value retailers like Zudio, Primark and Old Navy a price reprieve"]
+    },
+    {
+      "id": "beauty-cosmetics-brands",
+      "label": "Beauty & cosmetics brands",
+      "description": "Makeup, skincare, fragrance and haircare brands across mass, masstige and prestige tiers. Operated by beauty conglomerates, celebrity brands and digital-first challengers.",
+      "examples": ["Sugar Cosmetics — Indian makeup brand for younger consumers", "e.l.f. Beauty — affordable cosmetics that gained the most US market share 2022-24", "Rare Beauty — Selena Gomez's makeup brand sold through Sephora"],
+      "tailwinds": ["Korean and Japanese beauty imports to India and the US grew over 50 percent in 2024, and India's cosmetics rules now allow imports with home-country approval"]
+    },
+    {
+      "id": "fashion-beauty-ecommerce-retail",
+      "label": "Fashion & beauty e-commerce & retail",
+      "description": "Multi-brand retailers and marketplaces specializing in fashion and beauty, online and in stores. Operated by vertical marketplaces and specialty chains.",
+      "examples": ["Myntra — Flipkart's fashion marketplace", "Sephora — LVMH-owned prestige beauty retailer", "Zalando — European fashion marketplace"],
+      "tailwinds": ["Myntra and Nykaa launched 30-minute to 4-hour fashion delivery in 2025, bringing quick commerce speed to apparel and beauty"]
+    },
+    {
+      "id": "eyewear-jewelry-accessories",
+      "label": "Eyewear, jewelry & accessories",
+      "description": "Prescription eyewear, fine and fashion jewelry, watches and bags with vertical integration into manufacturing and stores. Operated by vertically integrated brands and jewelry chains.",
+      "examples": ["Lenskart — eyewear brand with own factory and stores", "CaratLane — Tata-owned online-first jewelry brand", "Mejuri — direct-to-consumer fine jewelry"],
+      "tailwinds": ["Lab-grown diamonds fell to under 10 percent of mined diamond prices, letting new jewelry brands offer diamond pieces at fashion-jewelry price points"]
+    },
+    {
+      "id": "textile-manufacturing-sourcing",
+      "label": "Textile manufacturing & sourcing",
+      "description": "Spinning, weaving, dyeing, garment factories and the sourcing agents connecting brands to them. Operated by large exporters, thousands of small units and sourcing intermediaries.",
+      "examples": ["Shahi Exports — India's largest apparel exporter", "Arvind — denim and textile manufacturer", "Li & Fung — sourcing agent connecting brands to Asian factories"],
+      "tailwinds": ["Political unrest in Bangladesh in 2024 and US tariff policy pushed brands to move orders to India, Vietnam and Cambodia"]
+    },
+    {
+      "id": "design-product-development-plm",
+      "label": "Design, 3D sampling & PLM",
+      "description": "Digital pattern making, 3D garment simulation, product lifecycle management and AI-generated designs. Operated by design software vendors and PLM suites.",
+      "examples": ["CLO 3D — 3D garment design and simulation", "Browzwear — 3D fashion design used by large brands", "Centric PLM — product lifecycle management for fashion"],
+      "tailwinds": ["3D sampling cuts physical samples by 50 percent or more per style, and brands like PVH and Nike mandated it for suppliers after pandemic-era travel restrictions"]
+    },
+    {
+      "id": "salons-spas-beauty-services",
+      "label": "Salons, spas & beauty services",
+      "description": "Hair, skin, nail and spa services at chains, independents and at home, plus the booking and management software they use. Operated by salon chains, home-service platforms and vertical SaaS.",
+      "examples": ["Urban Company — at-home salon and beauty services in India", "Zenoti — salon and spa management software", "Fresha — free booking software for salons that monetizes through payments"],
+      "tailwinds": ["Urban Company's 2025 IPO and profitability showed at-home beauty services can be a scaled business in India, with beauty its largest category"]
+    },
+    {
+      "id": "resale-rental-circular-fashion",
+      "label": "Resale, rental & circular fashion",
+      "description": "Secondhand marketplaces, luxury authentication, clothing rental and repair. Operated by peer-to-peer platforms, managed marketplaces and rental subscriptions.",
+      "examples": ["Vinted — European peer-to-peer secondhand marketplace, profitable since 2023", "The RealReal — authenticated luxury consignment", "Rent the Runway — designer clothing rental subscription"],
+      "tailwinds": ["Vinted became profitable in 2023 and reached over 100 million users, and the EU will ban destruction of unsold textiles from 2026 under the Ecodesign regulation"]
+    },
+    {
+      "id": "virtual-try-on-fit-sizing",
+      "label": "Virtual try-on, fit & sizing",
+      "description": "AR try-on for makeup and eyewear, body scanning, size recommendation and generative product imagery. Operated by AR vendors, fit-tech startups and platform features.",
+      "examples": ["Perfect Corp — AR try-on for beauty and eyewear used by L'Oreal and Estee Lauder", "True Fit — size and fit recommendations for apparel retailers", "Bold Metrics — body measurement prediction for sizing"],
+      "tailwinds": ["Online apparel return rates run 20 to 30 percent with size the leading reason, and Google and Amazon shipped generative virtual try-on for apparel in 2024-25"]
+    },
+    {
+      "id": "creator-affiliate-commerce",
+      "label": "Creator & affiliate commerce",
+      "description": "Influencer storefronts, affiliate links, creator-led collections and the platforms that track commissions. Operated by affiliate networks and creator commerce startups.",
+      "examples": ["LTK — creator affiliate platform for fashion and beauty", "Wishlink — Indian creator affiliate commerce platform", "ShopMy — creator storefronts and brand collaboration tools"],
+      "tailwinds": ["Fashion and beauty account for the majority of influencer marketing spend, which passed USD 30 billion globally in 2025, with Instagram and YouTube adding native affiliate tools"]
+    },
+    {
+      "id": "sustainability-traceability-compliance",
+      "label": "Sustainability, traceability & compliance",
+      "description": "Supply chain traceability, chemical and labor compliance, digital product passports and EPR for textiles. Operated by traceability SaaS, auditors and standards bodies.",
+      "examples": ["TrusTrace — supply chain traceability for fashion brands", "Worldly — hosts the Higg Index sustainability assessments", "Retraced — supply chain transparency and compliance platform"],
+      "tailwinds": ["The EU digital product passport for textiles expected around 2027 and France's textile EPR scheme force brands to document every tier of their supply chain"]
+    },
+    {
+      "id": "wholesale-b2b-fashion",
+      "label": "Wholesale & B2B fashion",
+      "description": "Digital showrooms, wholesale ordering between brands and retailers, and manufacturing marketplaces for small brands. Operated by B2B platforms and trade shows.",
+      "examples": ["Joor — wholesale platform connecting fashion brands and retailers", "NuOrder — Lightspeed's B2B wholesale ordering platform", "Fashinza — Indian manufacturing marketplace for apparel brands"],
+      "tailwinds": ["Independent multi-brand retailers moved buying online after trade shows shrank post-2020, and Joor now processes over USD 20 billion in wholesale orders a year"]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Global brands and retailers like Inditex, H&M, L'Oreal, Nykaa and Reliance Retail buying PLM, traceability, try-on and sourcing at scale.",
+    "b2b-mid-market": "Brands with 50 to 500 stores or Rs 100 to 1,000 crore revenue, large exporters and salon chains buying software and services.",
+    "b2b-smb": "Boutiques, small garment units, independent salons and small D2C labels that buy wholesale platforms, booking tools and affiliate access.",
+    "b2c": "Shoppers, especially women 18 to 40, buying apparel, beauty and jewelry online and in stores, with high return rates and strong trend sensitivity.",
+    "b2b2c": "Reaching shoppers through marketplaces, salons, creators and retailers who control discovery and the point of sale.",
+    "prosumer": "Stylists, makeup artists and creators buying professional products, booking tools and affiliate platforms to run their own businesses.",
+    "government": "Rare here: textile ministries running PLI and export schemes, and EU and Indian regulators setting product passport and labelling rules.",
+    "marketplace": "Fashion and beauty marketplaces, resale platforms, wholesale platforms and salon booking marketplaces taking commission on transactions."
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "id": "sales-marketing-tech",
+  "label": "Sales & marketing tech",
+  "description": "Software and data that help companies find, reach, convert and retain customers, from CRM and outbound tooling to advertising, messaging and attribution.",
+  "examples": [
+    "Salesforce — CRM platform for sales, service and marketing",
+    "HubSpot — CRM and marketing automation for small and mid-size companies",
+    "MoEngage — customer engagement and push messaging platform from Bangalore"
+  ],
+  "tailwinds": [
+    "Apple's App Tracking Transparency and browser cookie restrictions broke third-party targeting, making first-party data, server-side tracking and owned channels the base of every marketing stack.",
+    "AI SDR products collapsed the cost of a personalised outbound email to near zero, which is destroying reply rates and creating demand for better targeting and channels beyond email.",
+    "Google's AI Overviews and chat assistants are cutting organic click-through on informational searches, pushing budgets toward brand, creator and AI-search visibility."
+  ],
+  "tags": ["fast-moving", "fragmented", "global", "india-strong"],
+  "subsectors": [
+    {
+      "id": "crm-sales-execution",
+      "label": "CRM & sales execution",
+      "description": "Systems of record for accounts, contacts, pipeline and forecasting, plus the sales engagement layers on top.",
+      "examples": [
+        "Salesforce — Sales Cloud CRM",
+        "Pipedrive — pipeline-focused CRM for small sales teams",
+        "Attio — flexible, data-model-first CRM for startups"
+      ],
+      "tailwinds": ["CRMs that agents can populate from email, calls and calendar automatically remove the data-entry tax that made rep adoption the perennial CRM failure mode."]
+    },
+    {
+      "id": "sales-intelligence-data-enrichment",
+      "label": "Sales intelligence & data enrichment",
+      "description": "Contact and company databases, intent signals and enrichment APIs used for prospecting and lead routing.",
+      "examples": [
+        "ZoomInfo — B2B contact and company database",
+        "Apollo.io — prospecting database with built-in sequencing",
+        "Clay — spreadsheet-style enrichment across dozens of data providers"
+      ],
+      "tailwinds": ["Waterfall enrichment across many providers plus LLM research agents made static databases like ZoomInfo replaceable, and buyers are shifting to pay-per-credit tools."]
+    },
+    {
+      "id": "outbound-ai-sdr",
+      "label": "Outbound & AI SDRs",
+      "description": "Email and LinkedIn sequencing, deliverability infrastructure and autonomous AI agents that research and message prospects.",
+      "examples": [
+        "Outreach — sales engagement platform for outbound teams",
+        "11x — AI SDR that researches, writes and sends outreach",
+        "Instantly — cold email infrastructure and deliverability"
+      ],
+      "tailwinds": ["Google and Yahoo's 2024 bulk sender rules and rising spam filtering make deliverability the real bottleneck rather than volume."]
+    },
+    {
+      "id": "conversation-intelligence-revenue-ops",
+      "label": "Conversation intelligence & revenue ops",
+      "description": "Call recording, deal risk analysis, forecasting and coaching from sales conversations, sold to sales leaders and RevOps.",
+      "examples": [
+        "Gong — revenue intelligence from calls and emails",
+        "Clari — revenue forecasting and pipeline inspection",
+        "Avoma — meeting assistant and conversation intelligence for sales teams"
+      ],
+      "tailwinds": ["Every sales call is now recorded and transcribed by default, so the value moved from capture to acting on it inside the CRM and forecasting."]
+    },
+    {
+      "id": "marketing-automation-customer-engagement",
+      "label": "Marketing automation & customer engagement",
+      "description": "Email, push, in-app and SMS campaigns, journeys and lifecycle marketing for B2C apps and e-commerce.",
+      "examples": [
+        "Braze — cross-channel customer engagement for consumer brands",
+        "Klaviyo — email and SMS marketing for e-commerce",
+        "CleverTap — mobile engagement and retention platform from Mumbai"
+      ],
+      "tailwinds": ["WhatsApp Business API adoption in India, Brazil and Southeast Asia made messaging the highest-open-rate channel, and Meta's per-message pricing changes reshuffle costs every year."]
+    },
+    {
+      "id": "advertising-adtech-measurement",
+      "label": "Advertising, adtech & measurement",
+      "description": "Ad buying platforms, mobile measurement partners, creative automation and retail media networks.",
+      "examples": [
+        "The Trade Desk — independent demand-side platform for programmatic advertising",
+        "AppsFlyer — mobile attribution and measurement",
+        "InMobi — mobile advertising platform from Bangalore"
+      ],
+      "tailwinds": ["Retail media from Amazon, Walmart and Flipkart is the fastest-growing ad segment, and every retailer with first-party purchase data now wants to sell ads against it."]
+    },
+    {
+      "id": "seo-content-ai-search-visibility",
+      "label": "SEO, content & AI search visibility",
+      "description": "Keyword research, content generation, technical SEO and the new field of tracking how brands appear in LLM answers.",
+      "examples": [
+        "Semrush — SEO, content and competitive research",
+        "Jasper — AI content generation for marketing teams",
+        "Profound — tracks and optimises brand visibility in AI answer engines"
+      ],
+      "tailwinds": ["ChatGPT, Perplexity and Google AI Mode now answer a meaningful share of product research queries, and brands have no established playbook or tooling for showing up in them."]
+    },
+    {
+      "id": "attribution-marketing-analytics",
+      "label": "Attribution & marketing analytics",
+      "description": "Multi-touch attribution, marketing mix modelling and ROI dashboards that tell finance which spend works.",
+      "examples": [
+        "Northbeam — attribution and media mix modelling for e-commerce",
+        "Triple Whale — analytics for Shopify brands",
+        "Rockerbox — marketing measurement and attribution"
+      ],
+      "tailwinds": ["Loss of user-level tracking pushed brands back to statistical media mix models, which open-source tools from Meta and Google made cheap to run."]
+    },
+    {
+      "id": "creator-influencer-affiliate",
+      "label": "Creator, influencer & affiliate",
+      "description": "Discovering, contracting, paying and measuring creators and affiliates, a fragmented market with lots of agencies.",
+      "examples": [
+        "impact.com — partnership and affiliate management platform",
+        "CreatorIQ — influencer marketing platform for large brands",
+        "Grin — creator management for e-commerce brands"
+      ],
+      "tailwinds": ["Creator marketing spend passed USD 30 billion globally and Indian brands now allocate double-digit percentages of digital budgets to creators with no standard measurement."]
+    },
+    {
+      "id": "abm-events-demand-generation",
+      "label": "ABM, events & demand generation",
+      "description": "Account-based marketing, intent data, webinars and conference software for B2B demand teams.",
+      "examples": [
+        "6sense — account intelligence and intent data for ABM",
+        "Demandbase — account-based marketing and advertising",
+        "Goldcast — B2B webinar and event platform"
+      ],
+      "tailwinds": ["B2B buyers do most research before contacting sales, so identifying in-market accounts from anonymous signals is the main lever demand teams have left."]
+    },
+    {
+      "id": "cpq-commissions-sales-comp",
+      "label": "CPQ, commissions & sales compensation",
+      "description": "Quoting, pricing approval, contract handoff and incentive compensation calculation, unglamorous plumbing between sales and finance.",
+      "examples": [
+        "DealHub — CPQ and quote-to-revenue platform",
+        "CaptivateIQ — sales commission management",
+        "Everstage — sales commissions and incentive platform from Chennai"
+      ],
+      "tailwinds": ["Usage-based and hybrid pricing at SaaS companies broke spreadsheet commission plans, and ASC 606 requires commission expenses to be capitalised and tracked."]
+    },
+    {
+      "id": "conversational-messaging-whatsapp",
+      "label": "Conversational messaging & WhatsApp commerce",
+      "description": "WhatsApp, RCS and SMS business messaging platforms and chat-based selling, especially strong in India and emerging markets.",
+      "examples": [
+        "Gupshup — conversational messaging platform from Mumbai and San Francisco",
+        "Wati — WhatsApp Business API platform for SMBs",
+        "Bird — omnichannel messaging and communications platform"
+      ],
+      "tailwinds": ["WhatsApp has over 500 million Indian users and Meta's push into business messaging, payments and RCS makes chat the default commerce channel for SMBs there."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "CMOs, CROs and RevOps leaders at companies with large sales floors or consumer brands with eight-figure media budgets, buying Salesforce, Adobe and Braze with agencies and integrators.",
+    "b2b-mid-market": "Heads of sales and marketing at 100-2,000 employee companies assembling HubSpot, Gong, 6sense and enrichment tools on annual contracts.",
+    "b2b-smb": "Founders and small sales teams buying Apollo, Pipedrive, Klaviyo and WhatsApp tools on monthly plans, with high churn and low willingness to pay.",
+    "b2c": "Rare here: consumers are the target of these tools, not the buyer; the exception is creators buying growth and monetisation tools.",
+    "b2b2c": "E-commerce platforms, payment providers and telcos bundling marketing, messaging and loyalty tools for the merchants on their platforms.",
+    "prosumer": "Solo marketers, freelance SDRs, creators and agencies of one paying personally for SEO, content and outreach tools.",
+    "government": "Rare here: tourism boards and public campaigns buy advertising and communications tools through agencies rather than software.",
+    "marketplace": "Ad exchanges, creator and affiliate marketplaces, and lead-generation marketplaces that match buyers with vendors."
+  }
+}

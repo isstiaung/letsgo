@@ -1,0 +1,184 @@
+{
+  "id": "professional-services",
+  "label": "Professional services (accounting, consulting, agencies)",
+  "description": "Firms that sell expertise by the hour or project (accountants, tax advisors, auditors, consultants, lawyers, agencies, recruiters, engineers, outsourcers) and the software that runs and increasingly replaces their work.",
+  "examples": [
+    "Deloitte — largest professional services firm with $67B revenue across audit, tax, consulting",
+    "Karbon — practice management software for accounting firms",
+    "ClearTax — Indian tax filing and GST compliance platform for individuals and businesses"
+  ],
+  "tailwinds": [
+    "The US lost 340,000 accountants between 2019 and 2023 and 75% of CPAs are near retirement age (AICPA), so firms cannot hire their way out and are paying for automation.",
+    "Private equity bought into top-30 US accounting firms for the first time (Baker Tilly, Grant Thornton, Citrin Cooperman in 2024-25), and Arizona's alternative business structure let KPMG open a law firm in February 2025.",
+    "Every billable-hour business is being repriced by AI: Harvey, Fieldguide and DataSnipper sell tools that do junior associate and audit staff work at a fraction of the cost."
+  ],
+  "tags": ["services-heavy", "fragmented", "ai-native", "global"],
+  "subsectors": [
+    {
+      "id": "accounting-bookkeeping-firms",
+      "label": "Accounting and bookkeeping firms",
+      "description": "Outsourced bookkeeping, month-end close, CFO services and compliance for businesses. Tech-enabled firms compete with 40,000+ local CPA practices and offshore providers.",
+      "examples": [
+        "Pilot — outsourced bookkeeping and tax for startups",
+        "Zeni — AI-assisted bookkeeping and finance for venture-backed companies",
+        "Baker Tilly — top-10 US accounting firm, took PE investment from Hellman & Friedman in 2024"
+      ],
+      "tailwinds": [
+        "Bench's sudden shutdown in December 2024 stranded 35,000 SMB clients overnight and showed that tech-enabled bookkeeping has real demand but needs sustainable unit economics."
+      ]
+    },
+    {
+      "id": "tax-preparation-advisory",
+      "label": "Tax preparation and advisory",
+      "description": "Individual and business tax filing, planning, GST/VAT compliance and cross-border tax. Seasonal, regulated, with a growing gap between DIY software and expensive CPA advice.",
+      "examples": [
+        "H&R Block — 9,000+ tax offices plus DIY software",
+        "TaxBuddy — Indian assisted tax filing and notice-response service",
+        "Taxfyle — marketplace connecting individuals and firms with licensed tax pros"
+      ],
+      "tailwinds": [
+        "The IRS ended its free Direct File program after the 2025 season and India's new income tax act (2025) rewrote the filing framework from 2026, both reopening the filing market."
+      ]
+    },
+    {
+      "id": "audit-assurance-technology",
+      "label": "Audit, assurance and controls technology",
+      "description": "Financial statement audits, SOC 2 and internal controls, plus software that extracts and tests evidence. Regulators (PCAOB, NFRA) set standards; Big 4 and mid-tier firms perform the work.",
+      "examples": [
+        "DataSnipper — Excel plug-in that automates audit evidence matching, used by all Big 4",
+        "Fieldguide — AI platform for advisory and audit engagements at CPA firms",
+        "AuditBoard — internal audit, risk and compliance software for enterprises"
+      ],
+      "tailwinds": [
+        "The PCAOB's 2024 quality control standard (QC 1000) and India's NFRA inspections since 2022 raised documentation requirements just as audit staffing collapsed, forcing firms to buy evidence-automation tools."
+      ]
+    },
+    {
+      "id": "management-strategy-consulting",
+      "label": "Management and strategy consulting",
+      "description": "Strategy, operations and transformation projects sold to executives, plus expert networks and freelance consultant marketplaces that unbundle the model.",
+      "examples": [
+        "McKinsey & Company — strategy consulting with 45,000 employees",
+        "AlphaSights — expert network connecting investors and consultants to industry experts",
+        "Catalant — marketplace for independent consultants on enterprise projects"
+      ],
+      "tailwinds": [
+        "McKinsey, Accenture and PwC cut or froze headcount in 2023-25 for the first time in decades, and PE-backed boutique consultancies are hiring the alumni, fragmenting a once-concentrated market."
+      ]
+    },
+    {
+      "id": "marketing-creative-agencies",
+      "label": "Marketing, creative and digital agencies",
+      "description": "Brand, performance marketing, content, PR and web agencies from holding companies to freelancers. Retainers and project fees; margin depends on utilization.",
+      "examples": [
+        "Publicis Groupe — largest ad holding company by market cap, heavy on data via Epsilon and Sapient",
+        "Schbang — Mumbai digital agency with 1,000+ staff",
+        "Jellyfish — performance marketing agency owned by Brandtech Group"
+      ],
+      "tailwinds": [
+        "Omnicom's acquisition of IPG (announced December 2024, closed 2025) created the largest ad group and set off client reviews, while generative AI is cutting creative production costs that agencies used to bill for."
+      ]
+    },
+    {
+      "id": "legal-services-legaltech",
+      "label": "Legal services and legal tech",
+      "description": "Law firms, alternative legal providers, document services for individuals and SMBs, and AI tools for drafting and review. Regulated by bar rules on ownership and practice.",
+      "examples": [
+        "Harvey — AI assistant for law firms, valued at $5B+ in 2025",
+        "Clio — practice management for small and mid-size law firms",
+        "VakilSearch — Indian online legal, company registration and compliance service"
+      ],
+      "tailwinds": [
+        "Arizona (2021) and Utah allow non-lawyer ownership of law firms and KPMG received an Arizona law license in 2025, opening a path for Big 4 and PE money into US legal services."
+      ]
+    },
+    {
+      "id": "recruiting-hr-consulting-staffing",
+      "label": "Recruiting, HR consulting and staffing firms",
+      "description": "Executive search, contingent recruiting, temp staffing and HR advisory. Fees are a percentage of salary or markup on hours; volume tracks hiring cycles.",
+      "examples": [
+        "Randstad — largest global staffing firm",
+        "Korn Ferry — executive search and organizational consulting",
+        "TeamLease — Indian staffing company with 300,000+ associates on payroll"
+      ],
+      "tailwinds": [
+        "India's four labour codes took effect in November 2025 and formalize contract labor and fixed-term employment, while US white-collar hiring slowed to decade lows, pushing staffing firms toward compliance services and blue-collar volume."
+      ]
+    },
+    {
+      "id": "practice-management-firm-software",
+      "label": "Practice management software for firms",
+      "description": "Workflow, client portals, document collection, e-signature and billing for accounting, tax and legal practices. Sold per seat to firms of 2-200 people.",
+      "examples": [
+        "TaxDome — all-in-one practice management for tax and accounting firms",
+        "Canopy — tax resolution and practice management software",
+        "Financial Cents — workflow software for small bookkeeping firms"
+      ],
+      "tailwinds": [
+        "Client document collection and follow-up eats 20-30% of firm staff time, and AI tools now read, categorize and chase documents, which is why practice-management vendors all added AI assistants in 2024-25."
+      ]
+    },
+    {
+      "id": "psa-time-billing-resource-management",
+      "label": "PSA, time tracking and resource management",
+      "description": "Professional services automation: project accounting, utilization, time and expense, and invoicing for consultancies, agencies and IT services firms. The back office of billable work.",
+      "examples": [
+        "Kantata — PSA platform formed from Mavenlink and Kimble",
+        "Certinia — Salesforce-native PSA and services ERP",
+        "Productive — agency management software for time, budgets and profitability"
+      ],
+      "tailwinds": [
+        "Clients increasingly demand fixed-fee and outcome-based pricing, so firms need real-time margin visibility per project, which spreadsheets and timesheets do not give them."
+      ]
+    },
+    {
+      "id": "engineering-architecture-services",
+      "label": "Engineering, architecture and technical consulting",
+      "description": "Design and engineering services for infrastructure, buildings and industrial projects, plus the project-controls software they run on. Long contracts, often government-funded.",
+      "examples": [
+        "AECOM — global infrastructure engineering and consulting firm",
+        "L&T Technology Services — Indian engineering R&D services provider",
+        "Deltek — ERP and project accounting for architecture and engineering firms"
+      ],
+      "tailwinds": [
+        "The US Infrastructure Investment and Jobs Act ($1.2T, 2021) and India's Rs 11 lakh crore capex budget for FY25 created a multi-year design backlog that AECOM and Jacobs report at record levels."
+      ]
+    },
+    {
+      "id": "outsourcing-offshore-delivery",
+      "label": "Outsourcing and offshore delivery",
+      "description": "BPO and KPO providers doing finance, HR, customer support and analytics for global clients, mostly from India and the Philippines. Labor arbitrage that AI is now compressing.",
+      "examples": [
+        "Genpact — business process services firm born from GE, 125,000 employees",
+        "EXL — analytics and operations outsourcing for insurance and healthcare",
+        "WNS — India-based BPO for finance, procurement and customer experience"
+      ],
+      "tailwinds": [
+        "Global capability centers in India passed 1,700 in 2024 as multinationals insource what they used to outsource, while AI agents let BPOs pitch outcome-based pricing instead of headcount."
+      ]
+    },
+    {
+      "id": "compliance-corporate-secretarial",
+      "label": "Compliance, entity management and corporate secretarial",
+      "description": "Company formation, registered agent, annual filings, board minutes, licenses and beneficial-ownership reporting. Boring, recurring, regulated in every jurisdiction.",
+      "examples": [
+        "CSC (Corporation Service Company) — registered agent and entity management for 90% of the Fortune 500",
+        "Stripe Atlas — startup incorporation and compliance service",
+        "IndiaFilings — Indian online company registration, GST and ROC filing service"
+      ],
+      "tailwinds": [
+        "India's MCA21 v3 portal made every ROC filing digital and India has 1.7M+ active companies with mandatory annual filings, while the US Corporate Transparency Act's beneficial-ownership reporting rules flipped on and off through 2024-25."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Big 4 and top-100 firms, ad holding companies, global law firms and BPO giants buying AI, PSA and compliance tooling for tens of thousands of staff.",
+    "b2b-mid-market": "Regional CPA firms, 50-500 person agencies and law firms, and mid-size consultancies buying practice management, PSA and talent tools.",
+    "b2b-smb": "Solo CPAs, boutique agencies, small law offices and independent consultants, plus the millions of small businesses that buy their services.",
+    "b2c": "Individuals paying for tax filing, wills, immigration paperwork or a lawyer, usually once a year or at a life event.",
+    "b2b2c": "Banks, payroll providers and fintechs that bundle tax filing, bookkeeping or legal documents into their own products.",
+    "prosumer": "Freelance consultants, fractional CFOs and independent tax preparers who buy firm-grade software as individuals.",
+    "government": "A large services buyer (consulting and engineering contracts) and the regulator (PCAOB, SEC, ICAI, bar councils) that dictates how the work must be documented.",
+    "marketplace": "Expert networks (AlphaSights, GLG), consultant marketplaces (Catalant) and tax-pro marketplaces (Taxfyle) match expertise to demand for a cut."
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "hr-recruiting-future-of-work",
+  "label": "HR, recruiting & the future of work",
+  "description": "Software and services for hiring, paying, managing and supporting employees and contractors: HRIS, payroll, recruiting, assessment, staffing, background checks, benefits, workforce management, immigration and freelance platforms.",
+  "examples": [
+    "Workday — HR and finance suite for large enterprises",
+    "Deel — global payroll and employer-of-record for international hiring",
+    "Darwinbox — Indian HR platform used by over 900 enterprises across Asia",
+    "Greenhouse — applicant tracking system for structured hiring"
+  ],
+  "tailwinds": [
+    "India's four labour codes took effect in November 2025, changing wage definitions, gratuity and gig worker coverage for every employer and forcing payroll and compliance updates",
+    "The US imposed a USD 100,000 fee on new H-1B petitions in September 2025 and the EU Pay Transparency Directive must be transposed by June 2026, both landing on HR and legal teams",
+    "AI-assisted applications flooded job postings, with LinkedIn reporting a 45 percent rise in applications per role, so employers now buy AI screening and interviewing to cope"
+  ],
+  "tags": ["fragmented", "global", "ai-native", "long-sales-cycle"],
+  "subsectors": [
+    {
+      "id": "core-hris-hcm",
+      "label": "Core HRIS & HCM",
+      "description": "The system of record for employees: profiles, org charts, leave, documents and workflows, often bundled with payroll. Operated by enterprise suites and modern all-in-one platforms.",
+      "examples": ["Workday — enterprise HCM", "Darwinbox — HR platform for Indian and Asian enterprises", "Rippling — HR, IT and finance platform for mid-size companies"],
+      "tailwinds": ["Rippling and Deel's 2025 espionage lawsuit and their expansion into HRIS showed payroll-first players attacking the system of record, while Darwinbox raised over USD 140 million to challenge SAP and Oracle in Asia"]
+    },
+    {
+      "id": "payroll-global-eor-contractors",
+      "label": "Payroll, global EOR & contractor management",
+      "description": "Running payroll across countries, employing workers through employer-of-record entities and paying contractors compliantly. Operated by global payroll platforms and EOR providers.",
+      "examples": ["Deel — EOR and payroll in over 150 countries", "Remote — global employment platform", "Skuad — Indian global payroll and EOR provider"],
+      "tailwinds": ["Deel passed USD 1 billion in annual revenue in 2025, and remote hiring from India by US and European companies stayed elevated after 2020 with EOR as the default legal wrapper"]
+    },
+    {
+      "id": "applicant-tracking-recruiting-software",
+      "label": "Applicant tracking & recruiting software",
+      "description": "ATS, interview scheduling, structured hiring and recruiting analytics for talent teams. Operated by ATS vendors from SMB to enterprise.",
+      "examples": ["Greenhouse — structured hiring ATS", "Ashby — ATS with built-in analytics for growth companies", "Zoho Recruit — ATS bundled with Zoho's suite, popular with Indian SMBs"],
+      "tailwinds": ["Application volume per job roughly doubled in 2024-25 due to AI-written resumes and easy-apply, making screening automation a core ATS feature rather than an add-on"]
+    },
+    {
+      "id": "sourcing-job-boards-talent-marketplaces",
+      "label": "Sourcing, job boards & talent marketplaces",
+      "description": "Where candidates are found: job boards, professional networks, sourcing tools and curated talent pools. Operated by large networks, regional job sites and niche marketplaces.",
+      "examples": ["LinkedIn — professional network and recruiter tooling", "Naukri — largest Indian job board, owned by Info Edge", "Indeed — job aggregator and sponsored listings"],
+      "tailwinds": ["LinkedIn's Hiring Assistant and Indeed's AI matching launched in 2024-25, pushing sourcing from keyword search toward agent-driven outreach"]
+    },
+    {
+      "id": "ai-interviewing-assessment",
+      "label": "AI interviewing & assessment",
+      "description": "Automated screening calls, coding tests, video interviews and skills assessments that rank candidates. Operated by assessment vendors and AI-native interviewing startups.",
+      "examples": ["HireVue — video interviewing and assessments", "Mercor — AI interviews and talent marketplace that reached a USD 10 billion valuation in 2025", "HackerRank — coding assessments and technical interviews"],
+      "tailwinds": ["Mercor's rise to a USD 10 billion valuation in 2025 on AI-conducted interviews, and NYC's Local Law 144 requiring bias audits of automated hiring tools, both mark AI screening as mainstream and regulated"]
+    },
+    {
+      "id": "staffing-agencies-rpo",
+      "label": "Staffing agencies & RPO",
+      "description": "Temporary staffing, contract-to-hire and outsourced recruiting delivered as a service. Operated by global staffing groups and Indian staffing companies with hundreds of thousands of associates.",
+      "examples": ["Randstad — largest global staffing company", "TeamLease — Indian staffing company with over 300,000 associates", "Quess Corp — Indian business services and staffing group"],
+      "tailwinds": ["India's 2025 labour codes and fixed-term employment rules formalized contract staffing, and Quess, TeamLease and Adecco all use AI to cut recruiter cost per hire"]
+    },
+    {
+      "id": "background-checks-onboarding",
+      "label": "Background checks, verification & onboarding",
+      "description": "Identity, criminal, education and employment verification plus digital onboarding paperwork. Operated by screening companies and verification APIs.",
+      "examples": ["Checkr — background checks via API for gig platforms and employers", "AuthBridge — Indian background verification and KYC", "First Advantage — global background screening, owner of Sterling"],
+      "tailwinds": ["Fake credentials and AI-generated resumes, including North Korean operatives caught working at US firms in 2024-25, pushed employers to verify identity at interview, not just at offer"]
+    },
+    {
+      "id": "benefits-insurance-perks",
+      "label": "Benefits, insurance & perks",
+      "description": "Group health insurance, benefits administration, wellness stipends and perks platforms. Operated by insurtech brokers, PEOs and benefits SaaS.",
+      "examples": ["Plum — Indian group health insurance and benefits for startups and SMEs", "Gusto — payroll and benefits for US small businesses", "Justworks — PEO providing benefits and compliance for small employers"],
+      "tailwinds": ["Indian group health premiums rose 15 to 25 percent a year after 2021, and only about 15 percent of Indian SMEs offer employee health cover, leaving room for digital brokers"]
+    },
+    {
+      "id": "performance-compensation-pay-equity",
+      "label": "Performance, compensation & pay equity",
+      "description": "Reviews, goals, engagement surveys, compensation benchmarking and pay equity analysis. Operated by performance SaaS vendors and compensation data companies.",
+      "examples": ["Lattice — performance and engagement platform", "Pave — compensation benchmarking and planning", "Syndio — pay equity analytics for large employers"],
+      "tailwinds": ["The EU Pay Transparency Directive requires employers to publish pay ranges and report gender pay gaps by June 2026, and several US states already mandate salary ranges in job posts"]
+    },
+    {
+      "id": "workforce-management-frontline",
+      "label": "Workforce management & frontline scheduling",
+      "description": "Shift scheduling, time and attendance, labor forecasting and communication for hourly and deskless workers. Operated by WFM suites and frontline-focused apps.",
+      "examples": ["UKG — workforce management and HR for large hourly workforces", "Deputy — scheduling and time tracking for shift-based businesses", "Betterplace — Indian frontline workforce management and onboarding platform"],
+      "tailwinds": ["Predictive scheduling laws in New York, Oregon, Chicago and Los Angeles fine employers for last-minute shift changes, and 80 percent of the global workforce is deskless"]
+    },
+    {
+      "id": "immigration-legal-hr-compliance",
+      "label": "Immigration, legal & HR compliance",
+      "description": "Work visas, global mobility, labor law compliance, policy management and employment litigation risk. Operated by immigration law firms, mobility software and compliance vendors.",
+      "examples": ["Fragomen — largest immigration law firm", "Envoy Global — immigration case management platform for employers", "Boundless — immigration services for individuals and employers"],
+      "tailwinds": ["The USD 100,000 H-1B fee from September 2025 and India's new labour codes both hit in the same quarter, forcing employers to re-plan hiring locations and update compliance systems"]
+    },
+    {
+      "id": "freelance-gig-platforms-flexible-work",
+      "label": "Freelance, gig & flexible work platforms",
+      "description": "Marketplaces for freelancers, fractional executives, on-demand shifts and project-based expert work. Operated by freelance marketplaces, staffing apps and expert networks.",
+      "examples": ["Upwork — freelance marketplace for knowledge work", "Toptal — vetted network of freelance developers and finance experts", "Awign — Indian gig work platform for surveys, audits and last-mile tasks"],
+      "tailwinds": ["Over 60 million Americans did freelance work in 2024 and AI labs now hire hundreds of thousands of contract experts for data labelling and evaluation through platforms like Mercor and Scale"]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "CHROs and talent acquisition heads at companies with 5,000-plus employees like Infosys, Walmart and Accenture running multi-year suite deals through procurement.",
+    "b2b-mid-market": "HR teams at 200 to 5,000 person companies choosing all-in-one platforms like Rippling, Keka or HiBob and buying ATS, benefits and background checks separately.",
+    "b2b-smb": "Founders and office managers at companies under 200 people buying payroll, group insurance and a job board subscription with little HR staff.",
+    "b2c": "Job seekers and employees paying for resume tools, interview prep, upskilling and immigration help, usually price-sensitive and episodic.",
+    "b2b2c": "Reaching employees through employers who provide benefits, financial wellness, learning and mobility services as part of compensation.",
+    "prosumer": "Independent recruiters, freelancers and fractional executives buying sourcing tools, marketplaces and invoicing to run a solo practice.",
+    "government": "Labour ministries, EPFO, US Department of Labor and immigration authorities as regulators, and public sector employers running large recruitment exams.",
+    "marketplace": "Job boards, freelance marketplaces, staffing marketplaces and talent networks matching candidates and contractors with employers."
+  }
+}

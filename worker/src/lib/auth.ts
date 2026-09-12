@@ -10,6 +10,10 @@ function allowedEmails(env: Env) {
   return env.ALLOWED_EMAILS.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
 }
 
+function nameFor(env: Env, email: string) {
+  const m = (env.FOUNDER_NAMES ?? "").split(",").map((p) => p.split(":")).find((p) => p[0]?.trim().toLowerCase() === email);
+  return m?.[1]?.trim() || nameFromEmail(email);
+}
 function nameFromEmail(email: string) {
   const local = email.split("@")[0] ?? email;
   const first = local.split(/[._-]/)[0] ?? local;
@@ -20,10 +24,14 @@ function nameFromEmail(email: string) {
 async function ensureUsers(env: Env) {
   const db = makeDb(env.DB);
   const rows = await db.select().from(schema.users);
-  const have = new Set(rows.map((r) => r.email.toLowerCase()));
+  const have = new Map(rows.map((r) => [r.email.toLowerCase(), r]));
   for (const email of allowedEmails(env)) {
-    if (!have.has(email)) {
-      await db.insert(schema.users).values({ id: uid(), email, name: nameFromEmail(email) }).onConflictDoNothing();
+    const existing = have.get(email);
+    if (existing && existing.name !== nameFor(env, email)) {
+      await db.update(schema.users).set({ name: nameFor(env, email) }).where(eq(schema.users.id, existing.id));
+    }
+    if (!existing) {
+      await db.insert(schema.users).values({ id: uid(), email, name: nameFor(env, email) }).onConflictDoNothing();
     }
   }
   return db.select().from(schema.users);
@@ -36,8 +44,9 @@ async function principalFromRequest(c: Context<{ Bindings: Env; Variables: any }
   // Local dev: bypass Access.
   if (env.DEV_USER_EMAIL) {
     if (auth && env.DEV_HARNESS_SECRET && auth === `Bearer ${env.DEV_HARNESS_SECRET}`) return { kind: "harness" };
-    const email = env.DEV_USER_EMAIL.toLowerCase();
-    return { kind: "user", id: "", email, name: nameFromEmail(email) };
+    // x-dev-user lets local tests act as either founder without restarting the worker.
+    const email = (c.req.header("x-dev-user") || env.DEV_USER_EMAIL).toLowerCase();
+    return { kind: "user", id: "", email, name: nameFor(env, email) };
   }
 
   const jwt = c.req.header("cf-access-jwt-assertion");
@@ -53,7 +62,7 @@ async function principalFromRequest(c: Context<{ Bindings: Env; Variables: any }
     const cn = typeof payload.common_name === "string" ? payload.common_name : null;
     if (email) {
       if (!allowedEmails(env).includes(email)) return null;
-      return { kind: "user", id: "", email, name: nameFromEmail(email) };
+      return { kind: "user", id: "", email, name: nameFor(env, email) };
     }
     if (cn && env.HARNESS_SERVICE_TOKEN_ID && cn === env.HARNESS_SERVICE_TOKEN_ID) return { kind: "harness" };
     return null;

@@ -1,0 +1,121 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ChevronDown, ChevronRight, Lightbulb } from "lucide-react";
+import type { MatchNode } from "@letsgo/shared";
+import { CUSTOMER_TYPE_LABEL } from "@letsgo/shared";
+import { Page } from "@/components/Layout";
+import { FounderDots } from "@/components/FounderDots";
+import { useMatches, useMe } from "@/lib/hooks";
+import { cn } from "@/lib/utils";
+import { NewIdeaDialog } from "@/pages/Ideas";
+
+export function Matches() {
+  const q = useMatches();
+  const me = useMe();
+  const [tab, setTab] = useState<"matches" | "disagreements">("matches");
+  const tree = q.data?.tree ?? [];
+  const dis = q.data?.disagreements ?? [];
+  return (
+    <Page title="Matches" subtitle="Everything you both said yes to, top to bottom." wide>
+      <div className="flex gap-2 mb-4">
+        <button className="chip" data-on={tab === "matches"} onClick={() => setTab("matches")}>Matches</button>
+        <button className="chip" data-on={tab === "disagreements"} onClick={() => setTab("disagreements")}>Disagreements {dis.length > 0 && `· ${dis.length}`}</button>
+      </div>
+      {q.isLoading && <p className="text-sm text-ink-3">Loading…</p>}
+      {tab === "matches" && (tree.length === 0 ? <p className="text-sm text-ink-3">No mutual matches yet. Both of you need to say yes to the same industry.</p> : <div className="space-y-3">{tree.map((n) => <IndustryBlock key={n.id} n={n} />)}</div>)}
+      {tab === "disagreements" && (
+        dis.length === 0 ? <p className="text-sm text-ink-3">No one-sided swipes yet.</p> : (
+          <div className="space-y-2">
+            <p className="text-xs text-ink-3 mb-2">One of you said yes, the other no. Worth a conversation.</p>
+            {dis.map((n) => (
+              <div key={n.id} className="surface p-3 flex items-start gap-3">
+                <FounderDots mine={n.mine} theirs={n.theirs} className="mt-1.5" />
+                <div className="min-w-0">
+                  <div className="font-medium">{n.label}</div>
+                  <div className="text-xs text-ink-3">{n.kind}{n.industry_id && n.kind !== "industry" ? ` · ${n.industry_id.replace("ind:", "")}` : ""}</div>
+                  {(n.mine_note || n.theirs_note) && (
+                    <div className="mt-1.5 text-xs space-y-0.5">
+                      {n.mine_note && <div><span className="text-me">{me.data?.me.name}:</span> {n.mine_note}</div>}
+                      {n.theirs_note && <div><span className="text-[#8a5f00] dark:text-them">{me.data?.other?.name}:</span> {n.theirs_note}</div>}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )
+      )}
+    </Page>
+  );
+}
+
+function IndustryBlock({ n }: { n: MatchNode }) {
+  const [open, setOpen] = useState(true);
+  const subs = n.children.filter((c) => c.kind === "subsector");
+  const custs = n.children.filter((c) => c.kind === "customer");
+  return (
+    <div className="surface p-4">
+      <button className="flex items-center gap-2 w-full text-left" onClick={() => setOpen((v) => !v)}>
+        {open ? <ChevronDown size={16} className="text-ink-3" /> : <ChevronRight size={16} className="text-ink-3" />}
+        <span className="h-2.5 w-2.5 rounded-full bg-l1" />
+        <span className="display text-lg font-semibold">{n.label}</span>
+        <FounderDots mine={n.mine} theirs={n.theirs} className="ml-auto" />
+      </button>
+      {open && (
+        <div className="mt-3 md:grid md:grid-cols-[1fr_220px] md:gap-6">
+          <div className="space-y-2">
+            {subs.length === 0 && <p className="text-xs text-ink-3">No sub-sectors matched yet.</p>}
+            {subs.map((s) => <SubsectorRow key={s.id} s={s} />)}
+          </div>
+          <div className="mt-4 md:mt-0">
+            <div className="text-xs text-ink-3 mb-1">Customer types you both liked</div>
+            {custs.length === 0 ? <p className="text-xs text-ink-3">None yet.</p> : <div className="flex flex-wrap gap-1.5">{custs.map((c) => <span key={c.id} className="rounded-full border border-line bg-paper px-2 py-0.5 text-xs">{c.label}</span>)}</div>}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SubsectorRow({ s }: { s: MatchNode }) {
+  const paths = s.children.filter((c) => c.kind === "path");
+  const [open, setOpen] = useState(paths.length > 0);
+  return (
+    <div className="rounded-xl border border-line bg-paper/60 p-3">
+      <button className="flex items-center gap-2 w-full text-left" onClick={() => setOpen((v) => !v)}>
+        <span className="h-2 w-2 rounded-full bg-l2" />
+        <span className="font-medium text-sm">{s.label}</span>
+        <FounderDots mine={s.mine} theirs={s.theirs} className="ml-auto" />
+      </button>
+      {(s.mine_note || s.theirs_note) && <div className="text-xs text-ink-3 mt-1 pl-4">{[s.mine_note, s.theirs_note].filter(Boolean).join(" · ")}</div>}
+      {open && paths.length > 0 && (
+        <div className="mt-2 space-y-2 pl-1">
+          {paths.map((p) => (
+            <div key={p.id}>
+              <div className="text-xs text-ink-2 mb-1">{CUSTOMER_TYPE_LABEL[String(p.meta.customer_type)] ?? p.label} · {p.children.length} of {p.children.length + (p.idea_count ? 0 : 0)} matched cards</div>
+              <div className="space-y-1">
+                {p.children.length === 0 && <div className="text-xs text-ink-3">No mutual yes on this deck yet.</div>}
+                {p.children.map((o) => <OpportunityRow key={o.id} o={o} />)}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function OpportunityRow({ o }: { o: MatchNode }) {
+  return (
+    <div className={cn("rounded-lg bg-card border border-line px-3 py-2 flex items-center gap-2")}>
+      <span className="h-2 w-2 rounded-full bg-l3 shrink-0" />
+      <div className="min-w-0 flex-1">
+        <div className="text-sm font-medium truncate">{o.label}</div>
+        <div className="text-xs text-ink-3 truncate">{String(o.meta.who ?? "")}</div>
+      </div>
+      <FounderDots mine={o.mine} theirs={o.theirs} />
+      {o.idea_count > 0 && <Link to={`/ideas?node=${encodeURIComponent(o.id)}`} className="text-xs text-me flex items-center gap-1"><Lightbulb size={12} /> {o.idea_count}</Link>}
+      <NewIdeaDialog nodeId={o.id} nodeLabel={o.label} />
+    </div>
+  );
+}

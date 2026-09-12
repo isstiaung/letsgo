@@ -1,0 +1,189 @@
+{
+  "id": "defense-public-safety",
+  "label": "Defense & public safety",
+  "description": "Equipping and supporting militaries, police, emergency responders and border agencies: weapons and platforms, autonomy, intelligence software, cybersecurity, dispatch and response systems, training, procurement compliance and private security.",
+  "examples": [
+    "Anduril — venture-backed defense company building autonomous drones, counter-UAS and the Lattice software platform",
+    "Bharat Electronics — Indian state-owned maker of radars, electronic warfare and communication systems",
+    "Axon — body cameras, Tasers and evidence software used by most US police departments"
+  ],
+  "tailwinds": [
+    "Ukraine showed that $500 FPV drones can destroy $5M tanks, and NATO members plus India are shifting budgets toward cheap, attritable, software-heavy systems built by non-traditional vendors.",
+    "India's defence budget is ~6.8 lakh crore rupees with a 75% domestic-procurement mandate for capital spending, and defence exports grew 10x since 2016 under Make in India and iDEX.",
+    "The US DoD's Replicator initiative, Other Transaction Authorities and software-acquisition pathways let startups win production contracts in years rather than decades."
+  ],
+  "tags": [
+    "regulated",
+    "capital-intensive",
+    "long-sales-cycle",
+    "hardware"
+  ],
+  "subsectors": [
+    {
+      "id": "defense-primes-platforms",
+      "label": "Defense primes & major platforms",
+      "description": "Aircraft, ships, tanks, missiles and integrated systems built by large primes and state-owned enterprises under multi-decade programs.",
+      "examples": [
+        "Lockheed Martin — largest defense contractor, maker of the F-35",
+        "Hindustan Aeronautics — Indian state-owned aircraft maker building Tejas fighters",
+        "L&T Defence — private Indian maker of artillery, submarines and missile launchers"
+      ],
+      "tailwinds": [
+        "Global defence spending passed $2.4 trillion in 2024 and Indian private primes now win major programs previously reserved for public-sector units."
+      ]
+    },
+    {
+      "id": "autonomous-systems-defense-tech",
+      "label": "Autonomous systems & new defense tech",
+      "description": "Venture-backed companies building unmanned aircraft, ground and sea vehicles, loitering munitions and the AI that controls them.",
+      "examples": [
+        "Shield AI — autonomy software and V-BAT drones",
+        "Helsing — European AI defence company building strike drones and software",
+        "NewSpace Research and Technologies — Bangalore maker of swarm drones for the Indian Air Force"
+      ],
+      "tailwinds": [
+        "The Indian Army's Emergency Procurement rounds and the US Replicator program are buying thousands of drones on 12-18 month timelines."
+      ]
+    },
+    {
+      "id": "drones-counter-uas",
+      "label": "Tactical drones & counter-UAS",
+      "description": "Surveillance and attack drones for tactical units, and the radar, jamming, directed-energy and interceptor systems to defeat them.",
+      "examples": [
+        "Dedrone — drone detection and mitigation, acquired by Axon",
+        "Epirus — high-power microwave counter-drone systems",
+        "Zen Technologies — Indian anti-drone systems and combat simulators"
+      ],
+      "tailwinds": [
+        "Every army, airport and stadium now needs counter-drone capability after mass drone attacks in Ukraine, the Red Sea and on Saudi oil facilities."
+      ]
+    },
+    {
+      "id": "c4isr-intelligence-software",
+      "label": "C4ISR, intelligence & data software",
+      "description": "Command-and-control, sensor fusion, targeting, geospatial and open-source intelligence software for militaries and agencies.",
+      "examples": [
+        "Palantir — Gotham and Maven data platforms used by US and allied militaries",
+        "Vannevar Labs — open-source intelligence products for the DoD",
+        "Govini — defence acquisition and supply chain analytics"
+      ],
+      "tailwinds": [
+        "The US Army's $10B enterprise agreement with Palantir in 2025 signalled that software is bought as a program of record, not a pilot."
+      ]
+    },
+    {
+      "id": "munitions-electronics-components",
+      "label": "Munitions, electronics & components",
+      "description": "Explosives, missiles, ammunition, radar and electronic warfare components, and the specialised supply chain behind them.",
+      "examples": [
+        "Solar Industries — Indian explosives maker expanding into ammunition and drones",
+        "Bharat Dynamics — Indian state-owned missile manufacturer",
+        "Rheinmetall — German ammunition and vehicle maker scaling output for Europe"
+      ],
+      "tailwinds": [
+        "Western 155mm shell production is being multiplied several times over, and India's ordnance factories were corporatised in 2021, opening component supply to private firms."
+      ]
+    },
+    {
+      "id": "cybersecurity-national-security",
+      "label": "Cybersecurity for defense & critical infrastructure",
+      "description": "Threat intelligence, OT and ICS security, secure communications and cyber operations sold to militaries, agencies and utilities.",
+      "examples": [
+        "Dragos — industrial control system cybersecurity",
+        "Booz Allen Hamilton — largest cyber contractor to the US government",
+        "CrowdStrike — endpoint security with a large government business"
+      ],
+      "tailwinds": [
+        "Volt Typhoon intrusions into US utilities and CERT-In's 2022 six-hour incident-reporting rule have made OT security a mandated purchase."
+      ]
+    },
+    {
+      "id": "law-enforcement-technology",
+      "label": "Law enforcement technology",
+      "description": "Body cameras, evidence management, licence-plate readers, records systems and investigative analytics for police forces.",
+      "examples": [
+        "Flock Safety — licence-plate reader cameras sold to cities and HOAs",
+        "Mark43 — cloud records and dispatch for police departments",
+        "Staqu — Indian facial recognition and video analytics used by state police"
+      ],
+      "tailwinds": [
+        "US body-camera mandates and India's new criminal codes (BNSS, 2024) requiring video recording of searches create evidence-storage and workflow demand."
+      ]
+    },
+    {
+      "id": "emergency-response-disaster-management",
+      "label": "Emergency response, 911 & disaster management",
+      "description": "Computer-aided dispatch, next-generation 911, mass notification, wildfire detection and EMS records for police, fire and emergency management agencies.",
+      "examples": [
+        "RapidSOS — device-location and data platform feeding 911 centres",
+        "Motorola Solutions — public-safety radios, dispatch and video",
+        "Pano AI — camera-based wildfire detection for utilities and fire agencies"
+      ],
+      "tailwinds": [
+        "The US NG911 transition and India's consolidated 112 number are replacing analogue call centres with IP-based systems, while wildfire and flood losses are funding early-detection tools."
+      ]
+    },
+    {
+      "id": "border-maritime-security",
+      "label": "Border, maritime & coastal security",
+      "description": "Surveillance towers, uncrewed surface vessels, coastal radar, biometrics and screening for borders, ports and coast guards.",
+      "examples": [
+        "Saildrone — uncrewed surface vessels for ocean surveillance",
+        "Sagar Defence Engineering — Pune maker of autonomous boats for the Indian Navy",
+        "Ocean Infinity — robotic marine survey and search operations"
+      ],
+      "tailwinds": [
+        "The Indian Navy and Coast Guard are procuring autonomous vessels after the 2008 Mumbai attacks exposed coastal gaps, and US CBP is expanding autonomous surveillance towers."
+      ]
+    },
+    {
+      "id": "training-simulation-personnel",
+      "label": "Training, simulation & personnel",
+      "description": "Simulators, synthetic training environments, augmented-reality trainers and recruiting, health and readiness tools for service members.",
+      "examples": [
+        "Bohemia Interactive Simulations — VBS simulation software used by 60+ militaries",
+        "Red 6 — augmented-reality air combat training",
+        "CAE — military flight and mission training systems"
+      ],
+      "tailwinds": [
+        "Live ammunition and flight hours cost thousands per hour, and militaries are mandating synthetic training as a share of readiness requirements."
+      ]
+    },
+    {
+      "id": "defense-procurement-compliance",
+      "label": "Defense procurement, compliance & supply chain",
+      "description": "CMMC and ITAR compliance, software accreditation, supply chain risk and contract management for companies selling to defence.",
+      "examples": [
+        "Second Front Systems — Game Warden platform for getting software accredited on DoD networks",
+        "Exiger — supply chain risk management for government contractors",
+        "Summit 7 — CMMC compliance services for defense suppliers"
+      ],
+      "tailwinds": [
+        "CMMC 2.0 became a contract requirement in 2025 for 200,000+ US defence suppliers, and India's DAP 2020 offset and indigenous-content rules require auditable supply chains."
+      ]
+    },
+    {
+      "id": "private-security-guarding",
+      "label": "Private security & guarding",
+      "description": "Manned guarding, alarm monitoring, cash logistics and facility security; a labour-heavy industry larger than public police in both India and the US.",
+      "examples": [
+        "SIS — Indian security services company with 250,000+ guards",
+        "Allied Universal — largest private security firm in North America",
+        "ADT — residential and commercial alarm monitoring"
+      ],
+      "tailwinds": [
+        "India's PSARA licensing rules and rising guard wages push operators toward remote video monitoring and workforce software."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Defense primes, state-owned enterprises, large utilities and critical-infrastructure operators, and national security contractors.",
+    "b2b-mid-market": "Tier-2 defense suppliers, regional security companies, mid-size airports and stadium or campus operators.",
+    "b2b-smb": "Small machine shops and electronics firms entering defense supply chains, local security agencies and private investigators.",
+    "b2c": "Rare here: home security and personal safety apps are the only meaningful consumer purchases.",
+    "b2b2c": "Insurers, telcos and HOAs bundling home security, alarm monitoring or safety alerts for their customers.",
+    "prosumer": "Rare here: individual first responders, reservists and hobbyist drone or radio operators buying their own gear.",
+    "government": "Ministries of defence, armed forces, DRDO and DARPA, police forces, fire departments, 911 centres and border agencies as the dominant buyers.",
+    "marketplace": "Rare here: procurement portals like GeM and SAM.gov, and platforms matching security guards to sites."
+  }
+}

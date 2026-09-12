@@ -3,6 +3,7 @@ export interface Env {
   ARTIFACTS: R2Bucket;
   ASSETS: Fetcher;
   ALLOWED_EMAILS: string;
+  FOUNDER_NAMES?: string;
   ACCESS_TEAM_DOMAIN: string;
   ACCESS_AUD: string;
   HARNESS_SERVICE_TOKEN_ID: string;

@@ -1,0 +1,113 @@
+{
+  "id": "travel-hospitality",
+  "label": "Travel & hospitality",
+  "description": "Airlines, hotels, short-term rentals, online travel agencies, tours, ground transport and the distribution, corporate travel, fintech, staffing and visa services that support travel.",
+  "examples": [
+    "Booking Holdings — owner of Booking.com, Agoda and Priceline",
+    "MakeMyTrip — largest Indian online travel agency",
+    "Airbnb — short-term rental marketplace",
+    "IndiGo — India's largest airline with over 60 percent domestic share"
+  ],
+  "tailwinds": [
+    "IndiGo and Air India have over 1,000 aircraft on order and India is building or expanding more than 50 airports, with domestic air passengers passing 160 million a year",
+    "International tourist arrivals exceeded 2019 levels in 2024 at about 1.4 billion trips, and travel is now the largest discretionary spend category for households under 40",
+    "OpenAI, Google and Booking all launched agentic trip planning and booking in 2025, changing how travel inventory gets discovered and sold"
+  ],
+  "tags": ["consumer-scale", "services-heavy", "global", "india-strong"],
+  "subsectors": [
+    {
+      "id": "online-travel-agencies-metasearch",
+      "label": "Online travel agencies & metasearch",
+      "description": "Consumer booking sites and apps for flights, hotels, trains and buses, plus metasearch that sends traffic to them. Operated by a few global OTAs and strong regional players.",
+      "examples": ["MakeMyTrip — flights, hotels and holidays for Indian travellers", "Ixigo — train, bus and flight booking for tier 2 and 3 India, listed in 2024", "Skyscanner — flight metasearch"],
+      "tailwinds": ["Ixigo's 2024 IPO and Confirmtkt growth showed that train-first booking for non-metro India is a large, profitable niche the global OTAs ignore"]
+    },
+    {
+      "id": "hotel-operations-pms-revenue",
+      "label": "Hotel operations, PMS & revenue management",
+      "description": "Property management systems, channel managers, revenue management and guest messaging for hotels. Operated by legacy PMS vendors and cloud-native challengers.",
+      "examples": ["Oracle OPERA — dominant PMS at large hotel chains", "Mews — cloud property management system for hotels", "eZee — Indian hotel PMS and channel manager owned by Yanolja"],
+      "tailwinds": ["Marriott, Hyatt and others began replacing 20-year-old on-premise PMS systems with cloud platforms in 2024-25, opening RFPs worth hundreds of millions"]
+    },
+    {
+      "id": "short-term-rentals-vacation-homes",
+      "label": "Short-term rentals & vacation homes",
+      "description": "Homes and villas rented by the night, and the property managers and software that run them. Operated by Airbnb and Vrbo, professional managers and PMS vendors.",
+      "examples": ["Airbnb — short-term rental marketplace", "Guesty — property management software for short-term rental operators", "StayVista — managed luxury villas in India"],
+      "tailwinds": ["New York's Local Law 18 in 2023 and Barcelona's 2028 ban on tourist apartments pushed supply toward professionally managed and licensed inventory"]
+    },
+    {
+      "id": "airlines-airports-aviation-services",
+      "label": "Airlines, airports & aviation services",
+      "description": "Passenger airlines, airport operators, ground handling, in-flight retail and airline IT. Operated by carriers, airport concessionaires and aviation IT vendors.",
+      "examples": ["IndiGo — low-cost carrier with the largest Airbus order book", "Navitaire — Amadeus passenger service system used by low-cost carriers", "Swissport — airport ground handling and cargo services"],
+      "tailwinds": ["Adani Airports and GMR now operate India's busiest airports as private concessions, and non-aeronautical revenue targets drive investment in retail, parking and passenger tech"]
+    },
+    {
+      "id": "budget-hotels-chains-aggregators",
+      "label": "Budget hotels & branded aggregators",
+      "description": "Franchised and leased budget and mid-scale hotels under a common brand and tech stack. Operated by aggregator chains and traditional budget chains.",
+      "examples": ["OYO — budget hotel franchisor that bought Motel 6 parent G6 Hospitality in 2024", "Treebo — Indian branded budget hotel chain", "FabHotels — asset-light budget hotel brand in India"],
+      "tailwinds": ["OYO's USD 525 million acquisition of G6 Hospitality in 2024 moved it into the US economy segment, and India's mid-scale supply is still largely unbranded independents"]
+    },
+    {
+      "id": "corporate-travel-expense",
+      "label": "Corporate travel & expense",
+      "description": "Managed travel booking, policy compliance, expense reporting and corporate cards. Operated by travel management companies and travel-and-expense SaaS.",
+      "examples": ["Navan — corporate travel and expense platform", "SAP Concur — travel and expense management incumbent", "Itilite — Indian corporate travel and expense platform"],
+      "tailwinds": ["Business travel spending passed its 2019 peak in 2024 at about USD 1.5 trillion globally, while companies demand carbon reporting for every trip"]
+    },
+    {
+      "id": "ground-transport-intercity-mobility",
+      "label": "Ground transport & intercity mobility",
+      "description": "Intercity buses, car rentals, self-drive, airport transfers and rail ticketing. Operated by ride-hailing companies, bus aggregators and rental platforms.",
+      "examples": ["redBus — Indian intercity bus booking, owned by MakeMyTrip", "Zoomcar — self-drive car rental in India", "FlixBus — intercity bus network across Europe and the US"],
+      "tailwinds": ["Indian state transport corporations began selling seats through private apps and India's e-bus tenders under PM e-Bus Sewa added thousands of buses to intercity routes"]
+    },
+    {
+      "id": "tours-activities-experiences",
+      "label": "Tours, activities & experiences",
+      "description": "Bookable tours, attractions, events and local experiences, the fastest growing travel segment. Operated by experience marketplaces and local operators.",
+      "examples": ["GetYourGuide — tours and attractions marketplace", "Headout — last-minute experiences booking, founded by Indians in the US", "Thrillophilia — Indian tours and activities platform"],
+      "tailwinds": ["Experiences remain the least digitized travel segment with under 30 percent booked online, and Viator and GetYourGuide both surpassed USD 1 billion in annual bookings"]
+    },
+    {
+      "id": "travel-fintech-insurance-forex",
+      "label": "Travel fintech, insurance & forex",
+      "description": "Travel credit cards, zero-forex accounts, travel insurance, price freeze products and instalment payments for trips. Operated by neobanks, insurers and OTAs.",
+      "examples": ["Scapia — Indian travel credit card with zero forex markup", "Niyo — Indian forex cards and travel accounts", "Hopper — price prediction and travel fintech products"],
+      "tailwinds": ["India's 20 percent tax collected at source on overseas spending above Rs 7 lakh and outbound trips crossing 30 million a year made forex products a competitive battleground for banks"]
+    },
+    {
+      "id": "distribution-gds-connectivity",
+      "label": "Distribution, GDS & B2B connectivity",
+      "description": "Global distribution systems, NDC connections, bed banks and APIs that move inventory between suppliers and sellers. Operated by GDS incumbents, B2B travel wholesalers and API startups.",
+      "examples": ["Amadeus — global distribution system and airline IT", "TBO Tek — Indian B2B travel distribution platform, listed in 2024", "Duffel — API for selling flights and hotels in any app"],
+      "tailwinds": ["American Airlines and Lufthansa Group pulled fares from legacy GDS channels to push NDC direct connections, forcing agencies to rebuild their booking pipes"]
+    },
+    {
+      "id": "hospitality-staffing-procurement-back-office",
+      "label": "Hospitality staffing, procurement & back office",
+      "description": "Housekeeping and F&B staffing, labor scheduling, procurement of supplies and hotel accounting. Operated by staffing marketplaces, procurement platforms and hotel back-office SaaS.",
+      "examples": ["BirchStreet — procure-to-pay platform for hotels", "Instawork — on-demand hospitality staffing marketplace", "Unifocus — workforce management for hotels"],
+      "tailwinds": ["US hotels report over 70 percent still short-staffed after 2020, and housekeeping labor is the largest controllable cost in a hotel P&L"]
+    },
+    {
+      "id": "visas-documentation-travel-compliance",
+      "label": "Visas, documentation & travel compliance",
+      "description": "Visa processing, e-visa and travel authorization applications, passport services and traveller documentation checks. Operated by outsourced visa centers, visa startups and airline document-check vendors.",
+      "examples": ["VFS Global — outsourced visa application centers for governments", "Atlys — Indian visa application platform", "Sherpa — travel document and visa requirements API for airlines and OTAs"],
+      "tailwinds": ["The EU's ETIAS travel authorization is scheduled to begin in late 2026 and US and Schengen visa appointment backlogs for Indians stretched to months, creating demand for processing services"]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Airlines, hotel chains like Marriott and IHCL, airport operators, GDS companies and large corporates with managed travel programs.",
+    "b2b-mid-market": "Regional hotel groups, tour operators, bus fleet operators and mid-size companies running travel and expense for hundreds of employees.",
+    "b2b-smb": "Independent hotels, homestay owners, travel agents, small tour operators and guesthouses that buy PMS, channel managers and booking tools.",
+    "b2c": "Leisure and business travellers booking flights, stays and experiences, with Indian outbound travel and tier 2 domestic travel growing fastest.",
+    "b2b2c": "Reaching travellers through OTAs, banks, airlines and employers that bundle travel into cards, loyalty programs or corporate policies.",
+    "prosumer": "Hosts running a few Airbnb units, independent travel advisors and travel creators who buy their own software and distribution.",
+    "government": "Tourism boards, state transport corporations, airport authorities, immigration departments outsourcing visa processing and ministries funding destination marketing.",
+    "marketplace": "OTAs, Airbnb, experience platforms and B2B bed banks that match supply and demand and take a commission per booking."
+  }
+}

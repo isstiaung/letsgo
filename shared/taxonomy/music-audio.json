@@ -1,0 +1,113 @@
+{
+  "id": "music-audio",
+  "label": "Music & audio",
+  "description": "Music streaming, labels and distribution, creation tools, podcasts, audiobooks and audio series, live music, rights and royalties, sync licensing, voice AI and music education.",
+  "examples": [
+    "Spotify — largest music streaming service with over 260 million paid subscribers",
+    "Universal Music Group — largest record label group",
+    "Pocket FM — Indian audio series platform with over USD 200 million annual revenue",
+    "Suno — generative AI music creation app"
+  ],
+  "tailwinds": [
+    "Spotify raised prices twice in two years and turned profitable in 2024, proving streaming can make money and freeing labels to renegotiate royalty terms",
+    "Major labels sued Suno and Udio in June 2024 and then began settling with licensing deals in 2025, setting the terms for AI-generated music at scale",
+    "Independent and self-released artists took over 30 percent of streaming revenue by 2024 through distributors like DistroKid, weakening the label gatekeeping model"
+  ],
+  "tags": ["winner-take-most", "consumer-scale", "global", "india-strong"],
+  "subsectors": [
+    {
+      "id": "streaming-services",
+      "label": "Music streaming services",
+      "description": "Subscription and ad-supported streaming apps and their recommendation, playlist and social features. Operated by global platforms and regional services with local catalogs.",
+      "examples": ["Spotify — global streaming with podcasts and audiobooks", "JioSaavn — Indian streaming service owned by Reliance", "YouTube Music — Google's streaming service bundled with YouTube Premium"],
+      "tailwinds": ["India has over 200 million music streaming users but under 10 million paid subscribers, so pricing, bundling and ad monetization remain unsolved"]
+    },
+    {
+      "id": "labels-distribution-independent",
+      "label": "Labels, distribution & independent artists",
+      "description": "Record labels, digital distributors and artist services that get music onto platforms and market it. Operated by the three majors, indie labels and DIY distributors.",
+      "examples": ["Universal Music Group — largest label group", "DistroKid — flat-fee distribution for independent artists", "Believe — French digital distributor and label services group"],
+      "tailwinds": ["Over 100,000 tracks are uploaded to streaming platforms every day and Spotify stopped paying royalties on songs under 1,000 annual streams in 2024, changing distributor economics"]
+    },
+    {
+      "id": "music-creation-production-tools",
+      "label": "Music creation & production tools",
+      "description": "Digital audio workstations, sample libraries, plugins, mastering and AI generation. Operated by software companies and AI-native startups.",
+      "examples": ["Ableton — Live digital audio workstation", "Splice — sample library and plugin rental subscription", "Suno — text-to-song generation"],
+      "tailwinds": ["Suno reported over 12 million users within a year of launch and Universal and Warner signed licensed AI music deals in 2025, making generative tools a mainstream part of production"]
+    },
+    {
+      "id": "podcasts-spoken-audio",
+      "label": "Podcasts & spoken audio",
+      "description": "Podcast networks, hosting, ad sales and video podcasts. Operated by streaming platforms, podcast networks and hosting companies.",
+      "examples": ["Acast — podcast hosting and ad marketplace", "Wondery — Amazon-owned podcast network", "Kuku FM — Indian audio content app"],
+      "tailwinds": ["YouTube became the most used podcast platform in the US in 2024, making video the default format and pulling ad dollars toward YouTube's ad system"]
+    },
+    {
+      "id": "audiobooks-audio-series",
+      "label": "Audiobooks & audio series",
+      "description": "Narrated books and serialized fiction in audio, including microdrama-style audio series in Indian languages. Operated by Audible, Indian audio series apps and publishers.",
+      "examples": ["Audible — Amazon's audiobook service", "Pocket FM — serialized audio fiction in Hindi and other languages", "Storytel — Swedish audiobook subscription service"],
+      "tailwinds": ["Pocket FM passed USD 200 million in annual revenue by 2025 with AI-narrated series, and Spotify added audiobooks to Premium in 2023"]
+    },
+    {
+      "id": "live-music-touring-ticketing",
+      "label": "Live music, touring & ticketing",
+      "description": "Concerts, festivals, venues, artist booking and ticketing. Operated by promoters, ticketing platforms and venue operators.",
+      "examples": ["Live Nation — largest concert promoter and Ticketmaster owner", "BookMyShow — Indian ticketing and live entertainment promoter", "DICE — mobile-first ticketing with fan-to-fan resale"],
+      "tailwinds": ["International touring came to India at scale in 2024-25 with Coldplay, Ed Sheeran and Dua Lipa, and the US Department of Justice sued Live Nation in 2024 over ticketing dominance"]
+    },
+    {
+      "id": "rights-royalties-publishing",
+      "label": "Rights, royalties & publishing back office",
+      "description": "Music publishing, performance rights collection, royalty accounting and metadata. Operated by publishers, collection societies and royalty tech companies.",
+      "examples": ["Kobalt — independent music publisher and rights administrator", "Songtrust — global royalty collection for songwriters", "IPRS — Indian performing rights society for composers and publishers"],
+      "tailwinds": ["IPRS collections in India grew more than fivefold since 2018 as streaming and broadcast licensing formalized, and the US MLC now distributes over USD 1 billion a year in mechanical royalties"]
+    },
+    {
+      "id": "catalog-investing-music-fintech",
+      "label": "Catalog investing & music fintech",
+      "description": "Buying song catalogs, royalty advances and revenue-based financing for artists. Operated by investment funds, royalty marketplaces and fintech lenders.",
+      "examples": ["Hipgnosis Songs Fund — catalog acquirer bought by Blackstone in 2024", "Duetti — buys catalogs from independent artists", "beatBread — advances against streaming royalties"],
+      "tailwinds": ["Blackstone took Hipgnosis private for USD 1.6 billion in 2024 and Sony paid over USD 600 million for Queen's catalog, establishing catalogs as a private-equity asset class"]
+    },
+    {
+      "id": "fan-engagement-merch-superfans",
+      "label": "Fan engagement, merch & superfans",
+      "description": "Artist communities, merch, direct sales, fan clubs and superfan tiers. Operated by fan platform companies and label-run apps.",
+      "examples": ["Bandcamp — direct music and merch sales from artists to fans", "Weverse — HYBE's fan community and commerce app", "Patreon — memberships used by musicians for exclusive content"],
+      "tailwinds": ["Universal and Spotify both said in 2024-25 that superfan monetization is the next growth lever, and HYBE's Weverse shows fan apps can earn more per fan than streaming"]
+    },
+    {
+      "id": "sync-licensing-production-music",
+      "label": "Sync licensing & production music",
+      "description": "Licensing music for video, ads, games and creator content, including royalty-free subscription libraries. Operated by production music companies and sync agencies.",
+      "examples": ["Epidemic Sound — royalty-free music subscription for creators", "Artlist — music and sound effects licensing for video makers", "Songtradr — music licensing platform that acquired Bandcamp"],
+      "tailwinds": ["Creators upload hundreds of millions of videos a month needing cleared music, and Epidemic Sound passed EUR 100 million in annual revenue on subscriptions"]
+    },
+    {
+      "id": "voice-ai-audio-generation",
+      "label": "Voice AI & audio generation",
+      "description": "Text-to-speech, voice cloning, dubbing and audio generation for media, apps and accessibility. Operated by AI-native companies and cloud providers.",
+      "examples": ["ElevenLabs — voice synthesis and dubbing, valued at USD 3.3 billion in 2025", "Murf AI — Indian text-to-speech studio for business content", "Resemble AI — voice cloning with deepfake detection"],
+      "tailwinds": ["ElevenLabs reached a USD 3.3 billion valuation in January 2025 and Pocket FM, Audible and YouTube all adopted AI narration and dubbing for localization"]
+    },
+    {
+      "id": "music-education-lessons",
+      "label": "Music education & lessons",
+      "description": "Instrument learning apps, online lessons, music schools and exam boards. Operated by app companies, lesson marketplaces and school chains.",
+      "examples": ["Yousician — app for learning guitar, piano and singing", "Simply Piano — JoyTunes' piano learning app", "Artium Academy — Indian online music school with celebrity faculty"],
+      "tailwinds": ["Interest in learning instruments spiked after 2020 and India's NEP 2020 pushed schools to add arts education, though most teaching still happens through unorganized local tutors"]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Major labels, streaming platforms, broadcasters and large media companies buying rights tech, distribution and AI voice tooling.",
+    "b2b-mid-market": "Indie labels, publishers, podcast networks and production music companies with dozens of staff.",
+    "b2b-smb": "Recording studios, small venues, music schools and boutique agencies that buy booking, licensing and production software.",
+    "b2c": "Listeners paying for streaming, audiobooks, concerts and lessons, with India's audience huge but mostly ad-supported.",
+    "b2b2c": "Reaching listeners through telecom bundles like Jio and Airtel, hardware makers, and creators who license music for their videos.",
+    "prosumer": "The core of this industry: independent artists, producers, podcasters and DJs who pay for DAWs, distribution, samples and promotion tools.",
+    "government": "Rare here: public broadcasters, arts councils and copyright offices, plus performing rights regulation in each country.",
+    "marketplace": "Beat and sample marketplaces, sync licensing platforms, ticket resale and session musician marketplaces."
+  }
+}

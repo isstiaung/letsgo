@@ -1,0 +1,36 @@
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import "./index.css";
+import { Layout } from "./components/Layout";
+import { Overview } from "./pages/Overview";
+import { Swipe } from "./pages/Swipe";
+import { Matches } from "./pages/Matches";
+import { Ideas } from "./pages/Ideas";
+import { Idea } from "./pages/Idea";
+import { Shortlist } from "./pages/Shortlist";
+import { Profile } from "./pages/Profile";
+import { Health } from "./pages/Health";
+
+const qc = new QueryClient({ defaultOptions: { queries: { staleTime: 10_000, retry: 1 } } });
+const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      { path: "/", element: <Overview /> },
+      { path: "/swipe/:deckId", element: <Swipe /> },
+      { path: "/matches", element: <Matches /> },
+      { path: "/ideas", element: <Ideas /> },
+      { path: "/ideas/:id", element: <Idea /> },
+      { path: "/shortlist", element: <Shortlist /> },
+      { path: "/profile", element: <Profile /> },
+      { path: "/health", element: <Health /> },
+    ],
+  },
+]);
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <React.StrictMode>
+    <QueryClientProvider client={qc}><RouterProvider router={router} /></QueryClientProvider>
+  </React.StrictMode>,
+);

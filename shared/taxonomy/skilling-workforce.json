@@ -1,0 +1,113 @@
+{
+  "id": "skilling-workforce",
+  "label": "Skilling & workforce development",
+  "description": "Training working-age people for jobs: bootcamps, corporate learning, vocational and blue-collar training, apprenticeships, certification, healthcare workforce pipelines, migration skilling and government programs.",
+  "examples": [
+    "Guild — employer-paid education and career programs for frontline workers at Walmart and Chipotle",
+    "Multiverse — UK apprenticeship provider that places apprentices at employers",
+    "Scaler — Indian software engineering upskilling program",
+    "Pluralsight — technology skills platform for enterprises"
+  ],
+  "tailwinds": [
+    "India's 2025 budget committed Rs 60,000 crore to upgrade 1,000 ITIs and the PM Internship Scheme aims to place 10 million youth in top 500 companies over five years",
+    "Germany's Skilled Immigration Act, Japan's target of 820,000 specified skilled workers by 2029 and nursing shortages in the US and UK created formal pipelines for trained Indian workers",
+    "The World Economic Forum estimates 39 percent of core job skills will change by 2030, and entry-level software hiring fell sharply in 2024-25 as AI tools absorbed junior work"
+  ],
+  "tags": ["services-heavy", "fragmented", "india-strong", "long-sales-cycle"],
+  "subsectors": [
+    {
+      "id": "tech-bootcamps-upskilling",
+      "label": "Tech bootcamps & upskilling",
+      "description": "Intensive software, data and AI programs for career switchers and working engineers, often with outcome-linked pricing. Operated by online bootcamps and cohort-based course companies.",
+      "examples": ["Scaler — software engineering and data science programs", "Masai School — pay-after-placement coding bootcamp in India", "Springboard — mentor-led online bootcamps with job guarantees"],
+      "tailwinds": ["Entry-level software job postings fell over 30 percent from 2022 peaks and income-share models strained, pushing bootcamps toward AI skills and mid-career upskilling"]
+    },
+    {
+      "id": "corporate-learning-platforms",
+      "label": "Corporate learning & L&D platforms",
+      "description": "LMS, learning experience platforms, content libraries and skills tracking sold to HR and L&D teams. Operated by enterprise SaaS vendors and content providers.",
+      "examples": ["Docebo — enterprise learning management platform", "Disprz — Indian skilling platform for frontline and corporate workforces", "LinkedIn Learning — video course library sold to enterprises"],
+      "tailwinds": ["Most large enterprises announced company-wide AI training mandates in 2024-25, with firms like PwC, Accenture and Infosys each committing to train over 100,000 employees"]
+    },
+    {
+      "id": "blue-collar-vocational-training",
+      "label": "Blue-collar & vocational training",
+      "description": "Training for drivers, electricians, welders, retail, hospitality and manufacturing roles, often linked to placement. Operated by training providers, ITIs and employer-linked academies.",
+      "examples": ["LabourNet — Indian vocational training and livelihood services", "Skill-Lync — engineering skills training for mechanical and electrical graduates", "Generation — nonprofit training and placement for entry-level roles"],
+      "tailwinds": ["India's ITI upgrade scheme will modernize 1,000 industrial training institutes with industry partners, and electronics manufacturing plants from Foxconn and Tata need hundreds of thousands of trained operators"]
+    },
+    {
+      "id": "apprenticeships-earn-and-learn",
+      "label": "Apprenticeships & earn-and-learn",
+      "description": "Structured programs where workers are employed and trained simultaneously, often with degree credit. Operated by apprenticeship providers, staffing firms and universities.",
+      "examples": ["Multiverse — professional apprenticeships in the UK and US", "TeamLease Degree Apprenticeship — Indian apprenticeship programs linked to degrees", "Apprenti — registered tech apprenticeships in the US"],
+      "tailwinds": ["India's National Apprenticeship Promotion Scheme reimburses employers for stipends and the 2024 budget added a Rs 5,000 monthly internship allowance, making earn-and-learn cheaper for employers"]
+    },
+    {
+      "id": "certification-assessment-credentialing",
+      "label": "Certification, assessment & credentialing",
+      "description": "Skills tests, proctored exams, digital badges and industry certifications. Operated by testing companies, certification bodies and assessment SaaS.",
+      "examples": ["Pearson VUE — proctored certification exams", "Mercer Mettl — Indian online assessment and proctoring platform", "Credly — digital credentials and badges owned by Pearson"],
+      "tailwinds": ["Walmart, IBM, Google and about half of US states dropped degree requirements for many roles between 2021 and 2024, making verified skills credentials the substitute"]
+    },
+    {
+      "id": "employer-education-benefits",
+      "label": "Employer-paid education benefits",
+      "description": "Tuition assistance, debt-free degrees and career programs offered by employers to retain frontline staff. Operated by benefit administrators and their university networks.",
+      "examples": ["Guild — education benefits for Walmart, Target and Chipotle employees", "InStride — employer-sponsored degrees with university partners", "EdAssist — Bright Horizons' tuition assistance administration"],
+      "tailwinds": ["US Section 127 lets employers pay USD 5,250 per year in tax-free education benefits, and frontline turnover above 60 percent makes retention programs pay for themselves"]
+    },
+    {
+      "id": "healthcare-workforce-training",
+      "label": "Healthcare workforce training",
+      "description": "Training nurses, medical assistants, phlebotomists and allied health workers, and preparing foreign nurses for licensing. Operated by online career schools, nursing colleges and hospital-linked academies.",
+      "examples": ["Stepful — online training for medical assistants and other allied health roles", "Chamberlain University — largest US nursing school", "Apollo Medskills — Indian healthcare skilling arm of Apollo Hospitals"],
+      "tailwinds": ["The US needs about 200,000 new nurses a year through 2031 and the NHS and German hospitals actively recruit Indian nurses, who must pass NCLEX or OET plus language exams"]
+    },
+    {
+      "id": "international-mobility-migration-skilling",
+      "label": "International mobility & migration skilling",
+      "description": "Training, language prep, credential recognition and placement of workers into overseas jobs. Operated by government skilling agencies, migration startups and recruitment firms.",
+      "examples": ["NSDC International — trains and places Indian workers in the Gulf, Japan and Europe", "BorderPlus — prepares Indian nurses for German hospitals", "Fragomen — immigration law firm handling employer-sponsored work visas"],
+      "tailwinds": ["India signed migration and mobility agreements with Germany, Japan, Australia and several Gulf states, and Germany alone targets 400,000 skilled immigrants a year"]
+    },
+    {
+      "id": "gig-blue-collar-job-matching",
+      "label": "Gig & blue-collar job matching",
+      "description": "Hiring platforms for delivery riders, drivers, retail staff, factory workers and hourly shifts, with onboarding and light training. Operated by job platforms and gig staffing marketplaces.",
+      "examples": ["Apna — Indian jobs platform for blue and grey-collar workers", "Vahan — hires delivery and warehouse workers for Zomato, Swiggy and Flipkart", "Instawork — hourly shift marketplace for hospitality and warehousing"],
+      "tailwinds": ["NITI Aayog projects India's gig workforce growing from 7.7 million in 2020 to 23.5 million by 2030, and the 2025 labour codes formally recognize gig workers for social security"]
+    },
+    {
+      "id": "government-skilling-program-delivery",
+      "label": "Government skilling program delivery",
+      "description": "Training providers that run publicly funded programs like PMKVY, DDU-GKY and WIOA, plus the assessment and payment infrastructure behind them. Operated by training partners, NGOs and program management units.",
+      "examples": ["NIIT Foundation — runs government-funded skilling centers in India", "Centum Learning — training partner for PMKVY and corporate programs", "Aptech — computer training franchise that runs public skilling contracts"],
+      "tailwinds": ["PMKVY 4.0 and the Skill India Digital platform shifted payment to outcome-linked disbursement, and the PM Internship Scheme routes stipends directly through employers"]
+    },
+    {
+      "id": "skills-intelligence-workforce-planning",
+      "label": "Skills intelligence & workforce planning",
+      "description": "Skills taxonomies, labor market data and internal talent marketplaces used to plan reskilling. Operated by labor data vendors and talent intelligence platforms.",
+      "examples": ["Lightcast — labor market and skills data from job postings", "Eightfold — AI talent intelligence for hiring and internal mobility", "TechWolf — infers employee skills from work data for enterprises"],
+      "tailwinds": ["The EU AI Act and skills-based hiring mandates in US states require employers to document skills-based decisions, and CHROs at large companies now report skills inventories to boards"]
+    },
+    {
+      "id": "career-services-placement",
+      "label": "Career services & campus placement",
+      "description": "Campus recruiting platforms, internship marketplaces and placement operations for colleges and training providers. Operated by placement software vendors and student career networks.",
+      "examples": ["Superset — campus placement automation used by Indian colleges", "Handshake — US college career network and recruiting platform", "Internshala — Indian internship and fresher jobs platform"],
+      "tailwinds": ["India produces about 1.5 million engineering graduates a year with under half placed through campus, and the PM Internship Scheme adds a new placement channel through top companies"]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Large employers like Walmart, Infosys, Tata and hospital chains buying reskilling, apprenticeships and education benefits for tens of thousands of workers.",
+    "b2b-mid-market": "Companies with 500 to 5,000 employees, manufacturing plants, hospitals and colleges buying L&D platforms, placement tools and assessment.",
+    "b2b-smb": "Small training centers, franchised ITIs, staffing agencies and local employers hiring a few dozen trained workers a year.",
+    "b2c": "Individual learners paying for bootcamps, certifications and overseas job preparation, often financed through loans or pay-after-placement.",
+    "b2b2c": "Reaching workers through employers, universities, staffing firms and government schemes that pay for or mandate the training.",
+    "prosumer": "Working professionals paying out of pocket for AI, cloud and management upskilling, and independent trainers building their own programs.",
+    "government": "The largest funder here: NSDC, state skill missions, PMKVY, US Department of Labor WIOA, UK apprenticeship levy and foreign labor ministries.",
+    "marketplace": "Job and gig matching platforms, tutor and trainer marketplaces and apprenticeship exchanges matching workers with employers and training slots."
+  }
+}

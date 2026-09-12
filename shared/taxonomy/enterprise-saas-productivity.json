@@ -1,0 +1,160 @@
+{
+  "id": "enterprise-saas-productivity",
+  "label": "Enterprise SaaS & productivity",
+  "description": "Horizontal software that runs the internal operations of companies: documents, communication, projects, HR, finance, procurement, IT and the automation between them.",
+  "examples": [
+    "Microsoft 365 — productivity suite bundling Office, Teams and Copilot",
+    "Zoho — suite of 50+ business apps built from Chennai",
+    "Notion — docs, wikis and project management with an AI layer"
+  ],
+  "tailwinds": [
+    "Microsoft bundling Copilot into Microsoft 365 and Salesforce charging per agent conversation are breaking per-seat pricing across the category, opening room for outcome-priced challengers.",
+    "The average mid-size company runs over 100 SaaS applications, and finance teams cutting spend in 2023-2025 have made consolidation and shelfware detection a purchasing priority.",
+    "Zoho and Freshworks proved India can build global horizontal SaaS, and Indian companies formalising under GST now number over 1.4 crore registrations."
+  ],
+  "tags": ["fast-moving", "winner-take-most", "global", "india-strong"],
+  "subsectors": [
+    {
+      "id": "docs-knowledge-management",
+      "label": "Docs & knowledge management",
+      "description": "Documents, wikis, internal knowledge bases and enterprise search that make company information findable.",
+      "examples": [
+        "Notion — docs, wikis and databases",
+        "Atlassian Confluence — team wiki tied to Jira",
+        "Glean — enterprise search and AI assistant across work apps"
+      ],
+      "tailwinds": ["Company-wide AI assistants need permission-aware indexes of every document, so knowledge management shifted from a wiki problem to a retrieval infrastructure problem."]
+    },
+    {
+      "id": "project-work-management",
+      "label": "Project & work management",
+      "description": "Task tracking, roadmaps, sprint planning and portfolio management for teams from engineering to marketing.",
+      "examples": [
+        "Atlassian Jira — issue tracking for software teams",
+        "Linear — fast issue tracking for product and engineering teams",
+        "monday.com — visual work management for non-technical teams"
+      ],
+      "tailwinds": ["Agents that create, triage and close tickets themselves require work management tools to expose APIs and agent-friendly workflows rather than human-only UIs."]
+    },
+    {
+      "id": "communication-collaboration",
+      "label": "Communication & collaboration",
+      "description": "Chat, video meetings, async video and whiteboards, a consolidated market anchored by Microsoft and Slack.",
+      "examples": [
+        "Slack — team messaging, now part of Salesforce",
+        "Zoom — video meetings and phone",
+        "Loom — async screen recording, now part of Atlassian"
+      ],
+      "tailwinds": ["Real-time translation and meeting summarisation are now commodity model capabilities, letting new entrants compete on workflow rather than call quality."]
+    },
+    {
+      "id": "hr-payroll-hcm",
+      "label": "HR, payroll & HCM",
+      "description": "Employee records, payroll, benefits, attendance, performance and global hiring, with strong country-specific compliance moats.",
+      "examples": [
+        "Rippling — HR, payroll, IT and spend in one system",
+        "Darwinbox — HCM platform from Hyderabad serving Asia",
+        "Deel — global payroll and employer-of-record"
+      ],
+      "tailwinds": ["India's four Labour Codes and state-level rules change statutory deductions and leave calculations, forcing payroll re-implementations for millions of employers."]
+    },
+    {
+      "id": "finance-erp-accounting",
+      "label": "Finance, ERP & accounting",
+      "description": "General ledger, invoicing, tax filing, close management and full ERP for companies of every size.",
+      "examples": [
+        "Oracle NetSuite — cloud ERP for mid-market companies",
+        "Tally — desktop accounting used by millions of Indian businesses",
+        "Zoho Books — cloud accounting with GST compliance"
+      ],
+      "tailwinds": ["SAP ends mainstream maintenance for ECC in 2027 and India's mandatory e-invoicing threshold keeps falling, pushing both large and small companies to replace accounting systems."]
+    },
+    {
+      "id": "spend-procurement-expenses",
+      "label": "Spend, procurement & expenses",
+      "description": "Corporate cards, expense reports, purchase orders, vendor onboarding, accounts payable and travel booking.",
+      "examples": [
+        "Coupa — enterprise procure-to-pay and spend management",
+        "Ramp — corporate cards and spend management with AI-driven finance automation",
+        "Happay — expense and travel management for Indian enterprises"
+      ],
+      "tailwinds": ["Card interchange plus SaaS subscription lets spend platforms be cheaper than incumbents while LLMs auto-code receipts and invoices that used to need manual review."]
+    },
+    {
+      "id": "it-service-management-asset-management",
+      "label": "IT service & asset management",
+      "description": "Helpdesk tickets, device provisioning, software asset tracking and IT workflows for internal IT teams.",
+      "examples": [
+        "ServiceNow — enterprise IT service and workflow platform",
+        "Freshservice — ITSM for mid-market from Freshworks",
+        "Atera — remote monitoring and IT management for small IT teams and MSPs"
+      ],
+      "tailwinds": ["Password resets and access requests, the bulk of IT tickets, are now fully resolvable by agents, threatening ServiceNow's per-seat pricing at the low end."]
+    },
+    {
+      "id": "workflow-automation-low-code",
+      "label": "Workflow automation & low-code",
+      "description": "Integration platforms, no-code app builders and process automation that connect SaaS tools without engineers.",
+      "examples": [
+        "Zapier — no-code automation across thousands of apps",
+        "Workato — enterprise integration and automation platform",
+        "n8n — open-source, self-hostable workflow automation"
+      ],
+      "tailwinds": ["LLM steps inside workflows let business users automate judgement-based tasks like classification and drafting that rule-based automation could never handle."]
+    },
+    {
+      "id": "meetings-scheduling-ai-notetakers",
+      "label": "Meetings, scheduling & AI notetakers",
+      "description": "Calendar scheduling, meeting recording, transcription and action-item extraction.",
+      "examples": [
+        "Calendly — scheduling links and routing",
+        "Fireflies.ai — meeting transcription and notes bot",
+        "Otter.ai — real-time transcription and meeting summaries"
+      ],
+      "tailwinds": ["Zoom, Teams and Google now ship free native summaries, forcing standalone notetakers to move into CRM updates, coaching and cross-meeting memory."]
+    },
+    {
+      "id": "saas-management-spend-optimization",
+      "label": "SaaS management & spend optimisation",
+      "description": "Discovering, licensing, renewing and offboarding the hundreds of apps a company uses, sold to IT and finance.",
+      "examples": [
+        "Zluri — SaaS management and access governance from Bangalore",
+        "Vendr — SaaS buying and renewal negotiation",
+        "BetterCloud — SaaS operations and automated offboarding"
+      ],
+      "tailwinds": ["Finance-led SaaS audits in 2023-2025 found 20-30 percent shelfware at typical companies, funding tools that pay for themselves in one renewal cycle."]
+    },
+    {
+      "id": "enterprise-ai-assistants-agents",
+      "label": "Enterprise AI assistants & agents",
+      "description": "Company-wide copilots, agent builders and AI employees that answer questions and execute tasks across internal systems.",
+      "examples": [
+        "Microsoft 365 Copilot — AI assistant across Office apps and Graph data",
+        "Glean — work AI assistant and agent platform",
+        "Moveworks — AI agent for employee IT and HR support, acquired by ServiceNow"
+      ],
+      "tailwinds": ["Model reliability crossed the threshold where agents can complete multi-step tasks in ERP and HR systems, and ServiceNow paid nearly USD 3 billion for Moveworks to own that layer."]
+    },
+    {
+      "id": "learning-training-lms",
+      "label": "Learning, training & LMS",
+      "description": "Compliance training, onboarding, skills development and course platforms for employees, an unglamorous but mandatory purchase.",
+      "examples": [
+        "Docebo — learning management system for enterprises",
+        "360Learning — collaborative learning platform",
+        "Disprz — skilling and LMS platform from Chennai for frontline and enterprise workforces"
+      ],
+      "tailwinds": ["AI upskilling mandates from boards and mandatory compliance training under new privacy and safety laws are pushing companies to refresh LMS content every quarter rather than yearly."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "CIOs and heads of HR, finance and IT at companies with over 5,000 employees buying suites from Microsoft, SAP, Workday and ServiceNow through multi-year enterprise agreements.",
+    "b2b-mid-market": "Operations, finance and people leaders at 200-5,000 employee companies who buy best-of-breed tools per function and want them integrated.",
+    "b2b-smb": "Owner-operators and office managers at companies under 200 people who buy bundled suites like Zoho or Google Workspace on card and churn on price.",
+    "b2c": "Rare here: individuals use free tiers of Notion, Google Docs and Zoom; paying individuals are prosumers.",
+    "b2b2c": "Banks, telcos and payroll providers bundling accounting, HR or productivity software for their small business customers.",
+    "prosumer": "Freelancers, consultants and small teams paying personally for Notion, Calendly, Otter and similar tools before their company standardises.",
+    "government": "Ministries, PSUs and local bodies buying ERP, HRMS and collaboration suites via tenders, often requiring data residency and on-premise options.",
+    "marketplace": "App marketplaces inside Slack, Microsoft, Salesforce and Zoho where most add-on distribution happens, plus SaaS resale platforms."
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "id": "robotics-automation",
+  "label": "Robotics & automation",
+  "description": "Physical robots and the software that controls them, from industrial arms and warehouse fleets to humanoids, drones, surgical systems and software robots that automate back-office work.",
+  "examples": [
+    "Fanuc — industrial robot arms and CNC controllers",
+    "Figure AI — humanoid robots for warehouse and manufacturing labour",
+    "GreyOrange — warehouse robotics founded in Gurugram"
+  ],
+  "tailwinds": [
+    "Vision-language-action models trained on demonstration data made general-purpose manipulation learnable rather than hand-programmed, and Figure, Physical Intelligence and Skild raised billions on that thesis in 2024-2025.",
+    "Amazon crossed one million deployed robots in 2025 and warehouse labour shortages in the US, Japan and Europe make robots-as-a-service cheaper than the workers they replace.",
+    "India installs under 10,000 industrial robots a year against China's roughly 280,000, so a robot-density catch-up under PLI-funded factories is a decade-long demand curve."
+  ],
+  "tags": ["capital-intensive", "hardware", "fast-moving", "long-sales-cycle"],
+  "subsectors": [
+    {
+      "id": "industrial-arms-cobots",
+      "label": "Industrial arms & cobots",
+      "description": "Six-axis and SCARA arms for welding, painting, assembly and palletising, plus collaborative robots safe to work next to people.",
+      "examples": [
+        "ABB — industrial robots and automation",
+        "Universal Robots — collaborative robot arms, owned by Teradyne",
+        "KUKA — industrial robots for automotive and general industry"
+      ],
+      "tailwinds": ["Chinese arm makers cut prices by half, and no-code programming lets small shops deploy cobots without a system integrator."]
+    },
+    {
+      "id": "warehouse-fulfillment-robotics",
+      "label": "Warehouse & fulfilment robotics",
+      "description": "Goods-to-person systems, autonomous mobile robots, picking arms and cube storage for e-commerce and retail distribution centres.",
+      "examples": [
+        "Symbotic — automated case handling systems for Walmart and other retailers",
+        "Locus Robotics — collaborative picking robots sold as a service",
+        "Addverb — warehouse robots and fixed automation from Noida"
+      ],
+      "tailwinds": ["Same-day delivery expectations force dense urban fulfilment, and RaaS pricing moved the purchase from capex to opex approvals."]
+    },
+    {
+      "id": "humanoids-general-purpose",
+      "label": "Humanoids & general-purpose robots",
+      "description": "Bipedal and wheeled robots with arms intended to do many tasks in existing human environments, currently in pilots at logistics and automotive sites.",
+      "examples": [
+        "Figure AI — humanoid robots piloted with BMW",
+        "Agility Robotics — Digit humanoid for warehouse tote handling",
+        "Unitree — low-cost humanoids and quadrupeds from China"
+      ],
+      "tailwinds": ["Unitree sells a humanoid for under USD 20,000, collapsing hardware cost, while Tesla Optimus and Figure attract capital for the software problem."]
+    },
+    {
+      "id": "robot-foundation-models-software",
+      "label": "Robot foundation models & software",
+      "description": "Learned control policies, simulation, fleet software and developer tools that let robots generalise and be managed at scale.",
+      "examples": [
+        "Physical Intelligence — general-purpose robot foundation models",
+        "NVIDIA Isaac — simulation and robotics development platform",
+        "Foxglove — observability and visualisation for robotics data"
+      ],
+      "tailwinds": ["Open models like pi-zero and open datasets like Open X-Embodiment let startups train manipulation policies without owning a robot factory."]
+    },
+    {
+      "id": "autonomous-mobile-service-robots",
+      "label": "Mobile & service robots",
+      "description": "AMRs for factory logistics, cleaning, hospital delivery, restaurants and sidewalks, sold to operators outside the warehouse.",
+      "examples": [
+        "MiR — autonomous mobile robots for internal logistics, owned by Teradyne",
+        "Ati Motors — industrial autonomous tuggers and forklifts from Bangalore",
+        "Serve Robotics — sidewalk delivery robots for Uber Eats"
+      ],
+      "tailwinds": ["Lidar and depth camera costs fell below USD 500, and hospitality and hospital labour shortages make delivery and cleaning robots pay back within two years."]
+    },
+    {
+      "id": "drones-aerial-robotics",
+      "label": "Drones & aerial robotics",
+      "description": "Commercial and defence drones for inspection, mapping, delivery, agriculture and surveillance, plus the software to operate fleets.",
+      "examples": [
+        "Skydio — autonomous drones for inspection and public safety",
+        "Zipline — drone delivery of medical supplies and consumer goods",
+        "ideaForge — Indian drone manufacturer for defence and enterprise"
+      ],
+      "tailwinds": ["India banned drone imports and launched a drone PLI in 2022, and US restrictions on DJI created a protected domestic market for Skydio-class vendors."]
+    },
+    {
+      "id": "surgical-medical-robotics",
+      "label": "Surgical & medical robotics",
+      "description": "Robot-assisted surgery, orthopaedic and hospital logistics robots, sold to hospitals with long clinical validation cycles.",
+      "examples": [
+        "Intuitive Surgical — da Vinci surgical robots",
+        "CMR Surgical — modular Versius surgical robot",
+        "SS Innovations — SSi Mantra surgical robot made in India at a fraction of da Vinci's price"
+      ],
+      "tailwinds": ["Intuitive's core patents expired, and Indian and Chinese systems priced under USD 1 million are opening tier-two hospitals that could never afford da Vinci."]
+    },
+    {
+      "id": "agricultural-robotics",
+      "label": "Agricultural robotics",
+      "description": "Autonomous tractors, weeding and spraying robots and harvesting machines for farms facing labour shortages.",
+      "examples": [
+        "Carbon Robotics — laser weeding robots",
+        "Monarch Tractor — electric autonomous tractor",
+        "Niqo Robotics — AI spot-spraying robots from Bangalore"
+      ],
+      "tailwinds": ["Herbicide resistance and bans on common chemicals make mechanical and precision weeding economical, and farm labour costs in the US and Europe keep rising."]
+    },
+    {
+      "id": "rpa-intelligent-automation",
+      "label": "RPA & intelligent automation",
+      "description": "Software robots that automate repetitive back-office tasks in ERP, banking and insurance systems, now merging with LLM agents.",
+      "examples": [
+        "UiPath — robotic process automation and agentic automation platform",
+        "Automation Anywhere — RPA and AI agents for enterprise processes",
+        "Microsoft Power Automate — RPA and workflow automation bundled with Microsoft 365"
+      ],
+      "tailwinds": ["LLM agents can handle unstructured documents and exceptions that broke rule-based bots, reviving stalled RPA programmes at banks and insurers."]
+    },
+    {
+      "id": "robot-components-actuators-sensors",
+      "label": "Robot components, actuators & sensors",
+      "description": "Gearboxes, motors, grippers, lidar, cameras and force sensors that every robot builder buys, a supplier-dominated corner with few startups.",
+      "examples": [
+        "Harmonic Drive — strain wave gears used in most robot joints",
+        "Ouster — digital lidar sensors",
+        "Schunk — grippers and end-of-arm tooling"
+      ],
+      "tailwinds": ["Humanoid programmes need tens of thousands of low-cost actuators, and China's dominance in gears and motors is pushing Western and Indian buyers to seek alternative suppliers."]
+    },
+    {
+      "id": "autonomous-vehicles",
+      "label": "Autonomous vehicles",
+      "description": "Self-driving software and sensor stacks for robotaxis, trucks and off-road vehicles in mining and ports.",
+      "examples": [
+        "Waymo — robotaxi service operating in multiple US cities",
+        "Kodiak Robotics — autonomous trucking",
+        "Minus Zero — autonomous driving software startup from Bangalore"
+      ],
+      "tailwinds": ["Waymo passed hundreds of thousands of paid rides a week in 2025, proving unit economics, while trucking fleets face driver shortages and hours-of-service limits."]
+    },
+    {
+      "id": "robotics-integration-raas-services",
+      "label": "Robotics integration & RaaS services",
+      "description": "System integrators, financing and managed fleet operators that deploy and maintain robots for customers who cannot run them in-house.",
+      "examples": [
+        "Formant — cloud fleet management and remote operations for robot deployments",
+        "Vention — modular automation hardware and design-to-deploy platform",
+        "Rapid Robotics — robots-as-a-service for machine tending"
+      ],
+      "tailwinds": ["Most mid-size factories lack robotics engineers, and RaaS contracts with remote teleoperation fallback let them adopt automation without hiring."]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Automotive OEMs, Amazon-scale logistics operators, hospital chains and defence primes running multi-year pilots and buying hundreds of units through integrators.",
+    "b2b-mid-market": "Regional 3PLs, contract manufacturers and hospital groups adopting a handful of cobots, AMRs or surgical systems with RaaS or lease financing.",
+    "b2b-smb": "Job shops, restaurants and farms buying one or two cobots, cleaning or spraying robots, usually needing a local integrator and financing.",
+    "b2c": "Consumer robots like robot vacuums, lawn mowers and pool cleaners from iRobot, Ecovacs and Roborock, a large but hardware-margin market.",
+    "b2b2c": "Delivery platforms, retailers and hospitals deploying robots that end customers interact with but never buy.",
+    "prosumer": "Hobbyists, researchers and small labs buying Unitree quadrupeds, desktop arms and drone kits.",
+    "government": "Defence ministries, police, municipal bodies and public hospitals procuring drones, bomb disposal robots and surgical systems under indigenisation rules.",
+    "marketplace": "Rare here: used-robot exchanges and integrator matching platforms exist but most robots are sold direct or through distributors."
+  }
+}

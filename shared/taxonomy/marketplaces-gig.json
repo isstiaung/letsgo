@@ -1,0 +1,184 @@
+{
+  "id": "marketplaces-gig",
+  "label": "Marketplaces & gig economy",
+  "description": "Two-sided platforms that match supply and demand and take a cut: rides, delivery, freelance and shift work, B2B wholesale, resale, rentals, plus the worker fintech, compliance and infrastructure that gig platforms run on.",
+  "examples": [
+    "Uber — ride-hailing and delivery platform with 170M monthly users, profitable since 2023",
+    "Swiggy — Indian food delivery and quick commerce, public since November 2024",
+    "Faire — wholesale marketplace connecting independent retailers with brands"
+  ],
+  "tailwinds": [
+    "Gig work got a legal framework: India's labour codes (effective November 2025) and Karnataka's 2025 gig worker law mandate social security contributions, the EU Platform Work Directive must be transposed by December 2026, and NYC set delivery minimum pay at $21.44 an hour.",
+    "Quick commerce (Blinkit, Zepto, Instamart) went from niche to 10%+ of Indian e-grocery in two years, spawning a dark-store logistics and gig-delivery layer that did not exist in 2022.",
+    "Marketplace infrastructure (Stripe Connect, Mirakl, Sharetribe, Nash) reduced the cost of launching a compliant multi-vendor marketplace from years of engineering to weeks."
+  ],
+  "tags": ["winner-take-most", "consumer-scale", "india-strong", "regulated"],
+  "subsectors": [
+    {
+      "id": "ride-hailing-mobility",
+      "label": "Ride-hailing and mobility",
+      "description": "Cars, bikes, autos and scooters on demand, plus intercity and airport rides. Regulated city by city; India has a fast-moving multi-player market including open-network options.",
+      "examples": [
+        "Rapido — Indian bike-taxi and auto platform, unicorn in 2024",
+        "Namma Yatri — driver-owned open-network auto app built on Beckn protocol",
+        "inDrive — ride-hailing where riders and drivers negotiate fares, strong in emerging markets"
+      ],
+      "tailwinds": [
+        "Waymo crossed 250,000 paid robotaxi rides a week in 2025 and Uber now lists Waymo and other AV partners in its app, reshaping the driver-supply side of ride-hailing."
+      ]
+    },
+    {
+      "id": "food-grocery-quick-commerce",
+      "label": "Food delivery, grocery and quick commerce",
+      "description": "Restaurant delivery, grocery delivery and 10-minute dark-store commerce. High-frequency, low-margin, extremely capital-intensive in the growth phase.",
+      "examples": [
+        "Zepto — Indian 10-minute grocery delivery with 900+ dark stores",
+        "DoorDash — US food delivery leader with 60%+ share, expanding into grocery",
+        "Instacart — grocery delivery marketplace, public since 2023"
+      ],
+      "tailwinds": [
+        "Blinkit surpassed Zomato's food delivery business by GMV in 2025, proving quick commerce is not a pandemic artifact but a permanent retail channel in dense Indian cities."
+      ]
+    },
+    {
+      "id": "freelance-talent-marketplaces",
+      "label": "Freelance and talent marketplaces",
+      "description": "Platforms for hiring designers, developers, writers and consultants by the project or hour. Take rates of 10-20%; AI is compressing demand for commodity writing and design.",
+      "examples": [
+        "Upwork — freelance marketplace with $4B annual gross services volume",
+        "Toptal — vetted top-3% freelance network for engineering and finance",
+        "Contra — commission-free freelance platform with portfolio pages"
+      ],
+      "tailwinds": [
+        "Upwork reported AI-related job posts growing 70%+ year over year in 2024 while writing and translation gigs declined, splitting the market into AI-augmented and AI-replaced work."
+      ]
+    },
+    {
+      "id": "shift-work-blue-collar-staffing",
+      "label": "Shift work and blue-collar staffing platforms",
+      "description": "Apps that fill hourly shifts in warehouses, hospitality, events and retail, and job boards for blue-collar workers. Compete with temp agencies on speed and price.",
+      "examples": [
+        "Instawork — flexible staffing marketplace for hospitality and light industrial",
+        "Traba — light-industrial shift marketplace with worker reliability scoring",
+        "Apna — Indian blue-collar and grey-collar job platform with 50M+ users"
+      ],
+      "tailwinds": [
+        "US warehouse and hospitality turnover runs above 60% a year and Indian frontline hiring formalized under the 2025 labour codes, so employers need same-day, compliant fill rather than agency contracts."
+      ]
+    },
+    {
+      "id": "b2b-wholesale-procurement-marketplaces",
+      "label": "B2B wholesale and procurement marketplaces",
+      "description": "Platforms where retailers, manufacturers and contractors buy inventory, raw materials and industrial goods, often with embedded credit. India has several large players.",
+      "examples": [
+        "Udaan — Indian B2B marketplace for kirana stores and small retailers",
+        "Moglix — Indian industrial supplies and MRO procurement marketplace",
+        "Faire — wholesale marketplace with net-60 terms for independent retailers"
+      ],
+      "tailwinds": [
+        "ONDC and GST e-invoicing gave Indian B2B marketplaces standardized catalogs and invoice data, and Faire's net-60 terms showed that embedded credit, not discovery, is the real product."
+      ]
+    },
+    {
+      "id": "resale-recommerce-c2c",
+      "label": "Resale, recommerce and C2C",
+      "description": "Peer-to-peer selling of clothes, electronics, cars and collectibles, plus managed recommerce where the platform inspects and refurbishes. Trust and shipping economics decide winners.",
+      "examples": [
+        "Vinted — European secondhand fashion marketplace, profitable with 100M+ users",
+        "OLX — classifieds marketplace strong in India, Brazil and Eastern Europe",
+        "Cashify — Indian used-phone buyback and resale platform"
+      ],
+      "tailwinds": [
+        "The EU's 2024 ban on destroying unsold apparel and France's anti-fast-fashion bill made resale part of brands' compliance, and Vinted's profit in 2023-24 proved C2C fashion can make money."
+      ]
+    },
+    {
+      "id": "rental-sharing-marketplaces",
+      "label": "Rental and sharing marketplaces",
+      "description": "Short-term rental of homes, cars, tools, storage and equipment. Asset-light platforms where insurance and trust are the product.",
+      "examples": [
+        "Airbnb — 8M+ listings, expanding into services and experiences in 2025",
+        "Turo — peer-to-peer car rental marketplace",
+        "Neighbor — peer-to-peer storage in garages and driveways"
+      ],
+      "tailwinds": [
+        "New York, Barcelona and other cities restricted short-term rentals in 2023-24, pushing hosts and platforms into mid-term stays, experiences and non-housing rentals."
+      ]
+    },
+    {
+      "id": "last-mile-delivery-logistics-networks",
+      "label": "Last-mile delivery and gig logistics",
+      "description": "Networks of gig riders and small fleets delivering parcels, food and groceries for merchants and platforms. Operates behind the consumer apps.",
+      "examples": [
+        "Shadowfax — Indian crowdsourced last-mile delivery for e-commerce and food",
+        "Porter — intra-city trucks and two-wheeler delivery marketplace in India",
+        "Gopuff — vertically integrated instant delivery in the US"
+      ],
+      "tailwinds": [
+        "Quick commerce and same-day e-commerce require riders within 2 km of every order, and platforms are outsourcing this to shared fleets rather than each building their own."
+      ]
+    },
+    {
+      "id": "gig-worker-fintech-benefits",
+      "label": "Gig worker fintech and benefits",
+      "description": "Instant payouts, earnings-based credit, insurance and portable benefits for platform workers. Sold to workers directly or through the platforms that employ them.",
+      "examples": [
+        "Stride — health insurance and benefits marketplace for independent workers, partnered with Uber and DoorDash",
+        "KarmaLife — Indian earned-income advances for gig workers via platform integrations",
+        "Wingspan — payouts, benefits and tax tooling for contractor workforces"
+      ],
+      "tailwinds": [
+        "India's Social Security Code requires aggregators to contribute 1-2% of revenue toward gig worker welfare from 2025, creating a mandated pool that benefits providers will administer."
+      ]
+    },
+    {
+      "id": "worker-classification-compliance-payouts",
+      "label": "Worker classification, compliance and payouts",
+      "description": "Contractor onboarding, 1099/TDS reporting, background checks, insurance and payout rails for platforms with thousands of independent workers. Legal risk is the product.",
+      "examples": [
+        "Checkr — background checks for Uber, Instacart and other gig platforms",
+        "Deel — global contractor and employer-of-record compliance",
+        "Everee — payroll and same-day pay for 1099 and hourly workforces"
+      ],
+      "tailwinds": [
+        "The US Department of Labor's 2024 contractor rule was rescinded in 2025 and states keep diverging (California AB5, Massachusetts settlements), so platforms buy compliance rather than track it themselves."
+      ]
+    },
+    {
+      "id": "marketplace-infrastructure-tooling",
+      "label": "Marketplace infrastructure and tooling",
+      "description": "Payments splitting, seller onboarding, dispute handling, delivery orchestration and marketplace-in-a-box software for companies launching multi-vendor platforms.",
+      "examples": [
+        "Stripe Connect — split payments and payouts for marketplaces",
+        "Mirakl — enterprise marketplace platform used by retailers like Macy's and Decathlon",
+        "Nash — delivery orchestration layer routing orders across DoorDash, Uber and local fleets"
+      ],
+      "tailwinds": [
+        "Retailers from Walmart to Nykaa opened third-party marketplaces in 2022-25 to expand assortment without inventory, and each needs onboarding, payments and returns infrastructure."
+      ]
+    },
+    {
+      "id": "trust-safety-fraud-for-marketplaces",
+      "label": "Trust, safety and fraud for marketplaces",
+      "description": "Identity verification, fraud detection, ratings integrity and dispute resolution for platforms where strangers transact. Losses from fake listings and account takeover are direct P&L.",
+      "examples": [
+        "Sift — fraud and abuse detection for marketplaces and fintechs",
+        "Persona — identity verification for seller and driver onboarding",
+        "Forter — e-commerce fraud prevention with chargeback guarantee"
+      ],
+      "tailwinds": [
+        "Generative AI made fake listings, reviews and IDs cheap in 2023-25, and the FTC's 2024 fake-review rule fines platforms up to $51,744 per violation."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "The platforms themselves (Uber, DoorDash, Swiggy, Amazon) and large retailers launching marketplaces, buying fraud, payouts, staffing and logistics infrastructure.",
+    "b2b-mid-market": "Regional delivery fleets, staffing platforms, DTC brands selling on marketplaces and mid-size retailers adding third-party sellers.",
+    "b2b-smb": "Kirana stores, independent retailers, restaurants and small logistics operators who buy or sell through Udaan, Faire, Moglix and shift platforms.",
+    "b2c": "Riders, diners, shoppers and renters transacting through consumer marketplaces, and resale sellers clearing closets.",
+    "b2b2c": "Platforms that distribute fintech and benefits to their workers (Uber offering Stride insurance, Swiggy offering KarmaLife advances).",
+    "prosumer": "Full-time gig workers, power sellers on resale sites and superhosts who run multi-listing businesses and pay for tools, insurance and analytics.",
+    "government": "Labor ministries, city transport regulators and welfare boards that license platforms, set minimum pay and now collect gig-worker cess in India.",
+    "marketplace": "This is the category: every subsector is a marketplace, and the infrastructure players sell picks and shovels to new ones."
+  }
+}

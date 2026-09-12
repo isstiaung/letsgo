@@ -1,0 +1,184 @@
+{
+  "id": "home-local-services",
+  "label": "Home & local services",
+  "description": "Services performed at or for the home by local businesses: cleaning, repairs, HVAC, plumbing, electrical, remodeling, moving, pest and lawn, security, plus the marketplaces, software, financing and labor supply behind them.",
+  "examples": [
+    "ServiceTitan — operating software for HVAC, plumbing and electrical contractors, public since December 2024",
+    "Urban Company — Indian home services platform for cleaning, beauty and repairs, listed in September 2025",
+    "Angi — US home services marketplace spun out of IAC in 2025"
+  ],
+  "tailwinds": [
+    "US homeowners locked into sub-4% mortgages are staying put and renovating instead of moving, and the median US home is now over 40 years old, so repair and remodel spend stays high even as home sales slump.",
+    "Private equity has rolled up hundreds of HVAC, plumbing and electrical businesses since 2020 (Apex, Wrench Group, Redwood), creating buyers who standardize on software and pay for lead generation.",
+    "The US construction and trades workforce is short by roughly 500,000 workers and the median plumber is over 50, so labor supply, not demand, limits most local service businesses."
+  ],
+  "tags": ["fragmented", "services-heavy", "india-strong", "us-strong"],
+  "subsectors": [
+    {
+      "id": "home-services-marketplaces",
+      "label": "Home services marketplaces and lead generation",
+      "description": "Platforms that match homeowners with pros, monetized by leads, bookings or subscriptions. Lead-gen (Angi, Thumbtack) sells contractor attention; full-stack (Urban Company) employs or trains the workers.",
+      "examples": [
+        "Thumbtack — US marketplace where pros pay per lead across 500 categories",
+        "Urban Company — full-stack home services with trained, uniformed partners in India, UAE and Singapore",
+        "TaskRabbit — IKEA-owned marketplace for assembly, moving help and handyman tasks"
+      ],
+      "tailwinds": [
+        "Google Local Services Ads (guaranteed-badge pay-per-lead) expanded to nearly every home category by 2024, squeezing lead-gen marketplaces and rewarding pros with strong reviews and licensing data."
+      ]
+    },
+    {
+      "id": "field-service-management-software",
+      "label": "Field service management software",
+      "description": "Scheduling, dispatch, quoting, invoicing, payments and marketing for trades businesses. ServiceTitan for larger shops; Jobber and Housecall Pro for one-to-ten-truck operators.",
+      "examples": [
+        "Jobber — small-contractor operations software with 250,000+ users",
+        "Housecall Pro — mobile-first software for home service businesses with embedded payments",
+        "ServiceTitan — enterprise-grade platform for residential contractors, $770M+ revenue"
+      ],
+      "tailwinds": [
+        "ServiceTitan's IPO showed payments and financing attach can exceed subscription revenue, and every FSM vendor is now adding AI phone answering (e.g. Jobber and Housecall Pro's AI receptionists in 2024-25)."
+      ]
+    },
+    {
+      "id": "hvac-plumbing-electrical-contractors",
+      "label": "HVAC, plumbing and electrical contractors",
+      "description": "The core trades businesses themselves: emergency repair, installs and maintenance contracts. Local brands, high ticket, heavily consolidated by PE in the US since 2020.",
+      "examples": [
+        "Apex Service Partners — PE-backed roll-up of 100+ HVAC and plumbing companies",
+        "Wrench Group — multi-brand residential HVAC and plumbing platform backed by Leonard Green",
+        "ARS/Rescue Rooter — national residential HVAC and plumbing brand"
+      ],
+      "tailwinds": [
+        "The EPA's HFC phase-down replaced R-410A with A2L refrigerants for new systems from January 2025, forcing equipment turnover, technician retraining and a spike in replacement pricing."
+      ]
+    },
+    {
+      "id": "cleaning-recurring-home-care",
+      "label": "Cleaning and recurring home maintenance",
+      "description": "House cleaning, laundry, gutter and window cleaning, and subscription home upkeep. Low ticket, high frequency, worker retention is the entire business.",
+      "examples": [
+        "Homeaglow — US cleaning marketplace using a membership pricing model",
+        "Molly Maid — Neighborly-owned residential cleaning franchise",
+        "Broomees — Indian domestic-help placement and cleaning service"
+      ],
+      "tailwinds": [
+        "US dual-income households with kids passed 65% and India's urban domestic-help market is formalizing under state gig-worker laws (Karnataka 2025), both pushing cleaning from cash to platforms."
+      ]
+    },
+    {
+      "id": "home-warranty-repair-plans",
+      "label": "Home warranty and repair plans",
+      "description": "Annual contracts covering appliance and system breakdowns, plus subscription home maintenance memberships. Insurance-like economics with contractor networks.",
+      "examples": [
+        "Frontdoor — parent of American Home Shield, 2M+ home warranty contracts",
+        "Super — subscription home care and repair plan for homeowners",
+        "Onsitego — Indian device and appliance protection and repair plans"
+      ],
+      "tailwinds": [
+        "Frontdoor's 2024 launch of on-demand repair for non-members and its acquisition of 2-10 Home Buyers Warranty signal that warranty companies are becoming the contractor network for everyone."
+      ]
+    },
+    {
+      "id": "remodeling-interiors-design-build",
+      "label": "Remodeling, interiors and design-build",
+      "description": "Kitchens, bathrooms, whole-home renovations and modular interiors. Sold via designers, contractors and tech-enabled firms that quote fixed prices and manage subcontractors.",
+      "examples": [
+        "Block Renovation — fixed-price bathroom and kitchen renovations with vetted contractors",
+        "Livspace — Indian home interiors platform with showrooms and in-house designers",
+        "Houzz — home design community and Houzz Pro software for remodelers"
+      ],
+      "tailwinds": [
+        "US remodeling spend held near $500B a year through 2024-25 as existing-home sales fell to 30-year lows, and Indian interiors formalized with Livspace and HomeLane taking share from local carpenters."
+      ]
+    },
+    {
+      "id": "moving-storage-junk-removal",
+      "label": "Moving, storage and junk removal",
+      "description": "Local and long-distance moving, self-storage, valet storage and junk hauling. Labor and truck logistics businesses with sharp seasonality.",
+      "examples": [
+        "Porter — Indian intra-city trucks and packers-and-movers app",
+        "Bellhop — tech-enabled US moving company with vetted crews",
+        "Neighbor — peer-to-peer storage marketplace for garages and driveways"
+      ],
+      "tailwinds": [
+        "US self-storage rents fell 10%+ from 2023 peaks after an overbuild, pushing operators to bundle moving, valet pickup and insurance to defend revenue."
+      ]
+    },
+    {
+      "id": "pest-lawn-outdoor",
+      "label": "Pest control, lawn and outdoor",
+      "description": "Recurring pest treatment, lawn care, tree service, landscaping and pool maintenance. Subscription-like revenue and route density economics, consolidated by Rollins, Rentokil and BrightView.",
+      "examples": [
+        "Rollins — parent of Orkin, $3B+ pest control revenue",
+        "TruGreen — largest US lawn care service",
+        "Sunday — DTC soil-tested lawn fertilizer subscriptions"
+      ],
+      "tailwinds": [
+        "Rentokil's $6.7B Terminix acquisition (2022) and Rollins's continued tuck-ins mean local pest and lawn companies have ready buyers at 8-12x EBITDA, which fuels new-business formation."
+      ]
+    },
+    {
+      "id": "home-security-smart-home",
+      "label": "Home security and smart home",
+      "description": "Alarm monitoring, cameras, locks and smart devices, sold as hardware plus monitoring subscriptions. Professional installers (ADT, Vivint) versus DIY (SimpliSafe, Ring).",
+      "examples": [
+        "ADT — 6M+ monitored security subscribers, partly owned by Google",
+        "SimpliSafe — DIY security systems with optional monitoring",
+        "Vivint — smart home and security installer owned by NRG"
+      ],
+      "tailwinds": [
+        "The Matter standard (2022 onward) and Ring, Nest and Apple Home interoperability lowered installer lock-in, while insurers now discount premiums for monitored water and fire sensors."
+      ]
+    },
+    {
+      "id": "trades-labor-supply-training",
+      "label": "Trades labor supply and training",
+      "description": "Recruiting, apprenticeships, training and staffing for plumbers, electricians, HVAC techs and cleaners. The bottleneck for the whole industry.",
+      "examples": [
+        "Interplay Learning — VR and simulation training for HVAC, electrical and plumbing techs",
+        "Workrise — staffing platform for skilled trades and energy workers",
+        "Skill India / NSDC — India's national vocational skilling body funding trades certification"
+      ],
+      "tailwinds": [
+        "Federal Pell Grants for short-term workforce programs passed in 2025 (Workforce Pell), and trade school enrollment rose 16% in 2023 while four-year college enrollment fell."
+      ]
+    },
+    {
+      "id": "home-services-financing-payments",
+      "label": "Home services financing and payments",
+      "description": "Consumer financing for $5,000-50,000 repairs and installs, embedded at the point of quote, plus contractor payment processing. Attached inside FSM software and offered by fintechs.",
+      "examples": [
+        "Wisetack — embedded consumer financing for home services, integrated into Jobber and Housecall Pro",
+        "Hearth — financing and quoting tools for contractors",
+        "Sunlight Financial — solar and home improvement loans through installers"
+      ],
+      "tailwinds": [
+        "Heat pumps, solar and battery installs pushed the average financed home job above $15,000, and buy-now-pay-later at the kitchen table converts far better than a homeowner going to a bank."
+      ]
+    },
+    {
+      "id": "local-business-discovery-reviews",
+      "label": "Local business discovery and reviews",
+      "description": "Where homeowners find and vet local pros: reviews, directories, classifieds and neighborhood recommendations. Advertising-funded, dominated by Google.",
+      "examples": [
+        "Yelp — local business reviews with home services as its largest ad category",
+        "Justdial — Indian local search and listings, owned by Reliance",
+        "Nextdoor — neighborhood recommendations that drive local service referrals"
+      ],
+      "tailwinds": [
+        "Google's Local Services Ads and AI Overviews now capture the first screen of every 'plumber near me' search, so review platforms are racing to become booking layers rather than directories."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "PE-backed trades platforms (Apex, Wrench Group), franchisors like Neighborly, Frontdoor, ADT and Rollins buying software, financing and lead flow at scale.",
+    "b2b-mid-market": "Multi-truck contractors with $5-50M revenue, regional cleaning and pest companies, and interiors firms buying FSM software, payments and marketing.",
+    "b2b-smb": "The heart of the category: one-to-five-person plumbers, electricians, cleaners and handymen paying $50-300 a month for scheduling, invoicing and leads.",
+    "b2c": "Homeowners and renters booking one-off repairs, recurring cleaning, remodels and security, usually under time pressure when something breaks.",
+    "b2b2c": "Home warranty firms, insurers, property managers and retailers (Best Buy, Home Depot) that route their customers to contractor networks.",
+    "prosumer": "Solo pros and side-hustle handymen who get work through marketplaces and pay for reviews, quoting apps and insurance.",
+    "government": "Rare here: municipal permitting and licensing boards, and skilling programs like NSDC and Workforce Pell that fund trades training.",
+    "marketplace": "Central to the category: Thumbtack, Angi, Urban Company, TaskRabbit and Neighbor all match homeowners with local supply."
+  }
+}

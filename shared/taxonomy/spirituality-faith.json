@@ -1,0 +1,184 @@
+{
+  "id": "spirituality-faith",
+  "label": "Spirituality, faith & rituals",
+  "description": "Religious institutions, pilgrimage, prayer and meditation apps, astrology, rituals and puja services, religious goods, faith-based giving and finance, retreats, and death and grief services.",
+  "examples": [
+    "Hallow — Catholic prayer and meditation app that hit number one on the US App Store during Lent 2024",
+    "Sri Mandir — Indian app for online puja, darshan and temple offerings with 40M+ downloads",
+    "Astrotalk — Indian astrology consultation marketplace with Rs 650 crore+ revenue and profitable"
+  ],
+  "tailwinds": [
+    "India's religious economy scaled visibly: 16 crore visitors to Ayodhya in 2024, 66 crore at the 2025 Maha Kumbh, and temple and pilgrimage apps raised institutional rounds (AppsForBharat $20M in 2025).",
+    "US church membership fell below 50% and the religiously unaffiliated reached 29% (Pew 2024), moving spending from institutions to apps, retreats, astrology and wellness formats.",
+    "Saudi Arabia's Vision 2030 targets 30M Umrah pilgrims a year and digitized the entire process through Nusuk, making religious travel one of the largest growing tourism segments."
+  ],
+  "tags": ["consumer-scale", "india-strong", "fragmented", "services-heavy"],
+  "subsectors": [
+    {
+      "id": "prayer-devotional-apps",
+      "label": "Prayer and devotional apps",
+      "description": "Scripture, guided prayer, audio content and daily rituals for a specific faith. Subscription-funded in the West; ad and micro-transaction funded in India.",
+      "examples": [
+        "YouVersion Bible App — Life.Church's free Bible app with 500M+ installs",
+        "Muslim Pro — prayer times, Quran and Qibla app with 150M+ downloads",
+        "Vama — Indian devotional app for online puja and astrology"
+      ],
+      "tailwinds": [
+        "Hallow raised $50M in 2023 and outranked Netflix on the App Store during Lent 2024, proving faith apps can reach the top of consumer subscription charts."
+      ]
+    },
+    {
+      "id": "meditation-mindfulness-secular-spirituality",
+      "label": "Meditation, mindfulness and secular spirituality",
+      "description": "Calm, Headspace and their descendants, plus teacher-led traditions (Isha, Art of Living, Vipassana) that run apps, courses and centers.",
+      "examples": [
+        "Calm — meditation and sleep app with 4M+ paying subscribers",
+        "Insight Timer — free meditation library with 25M users and teacher payouts",
+        "Isha Foundation — Sadhguru's organization running Inner Engineering courses and the Sadhguru app"
+      ],
+      "tailwinds": [
+        "Employers and insurers now reimburse meditation apps (Calm and Headspace both sell to 3,000+ employers), turning consumer subscriptions into B2B contracts."
+      ]
+    },
+    {
+      "id": "astrology-divination",
+      "label": "Astrology and divination",
+      "description": "Horoscopes, birth charts, tarot and live astrologer consultations. India's marketplaces are profitable at scale; Western apps monetize via subscription and social virality.",
+      "examples": [
+        "Astrotalk — live chat and call marketplace with 40,000+ astrologers",
+        "Co-Star — AI-generated astrology app popular with Gen Z in the US",
+        "AstroSage — Indian astrology content and kundli-matching service"
+      ],
+      "tailwinds": [
+        "Astrotalk grew revenue 2x a year to profitability by 2024 on per-minute astrologer billing, a model now being copied for tarot, numerology and vastu."
+      ]
+    },
+    {
+      "id": "temple-pilgrimage-online-rituals",
+      "label": "Temples, pilgrimage and online rituals",
+      "description": "Temple darshan booking, prasad delivery, online puja, pilgrimage packages and the digital layer for large temples and pilgrimage sites. Trusts, states and startups all operate here.",
+      "examples": [
+        "Sri Mandir — AppsForBharat's platform for online puja and temple offerings",
+        "IRCTC — runs Bharat Gaurav pilgrimage trains and Char Dham travel packages",
+        "Nusuk — Saudi Arabia's official Hajj and Umrah booking platform"
+      ],
+      "tailwinds": [
+        "Tirupati, Vaishno Devi and Kashi Vishwanath moved darshan slots, donations and prasad to online booking, and India's 2024-25 temple tourism infrastructure spend created millions of first-time digital pilgrims."
+      ]
+    },
+    {
+      "id": "church-congregation-management",
+      "label": "Church and congregation management software",
+      "description": "Member databases, giving, volunteer scheduling, sermon streaming and child check-in for churches, mosques, synagogues and temples. Pushpay and Planning Center lead in the US.",
+      "examples": [
+        "Planning Center — church management suite with 60,000+ church customers",
+        "Subsplash — church app, streaming and giving platform",
+        "Pushpay — giving and church management, taken private in 2023"
+      ],
+      "tailwinds": [
+        "Half of US churches stream services since 2020 and 60% of donations are now digital (Pushpay 2024), so even small congregations buy software they resisted for decades."
+      ]
+    },
+    {
+      "id": "religious-giving-crowdfunding",
+      "label": "Religious giving, tithing and crowdfunding",
+      "description": "Payments and fundraising for congregations, zakat, temple donations and faith-based causes. Take rates on donations; trust and tax receipts matter.",
+      "examples": [
+        "Tithe.ly — online giving and church apps",
+        "LaunchGood — Muslim crowdfunding platform that has raised $500M+",
+        "Givelify — mobile giving app for churches and nonprofits"
+      ],
+      "tailwinds": [
+        "Zakat alone is estimated at $200B+ a year globally and is moving from cash to platforms, while India's 80G tax-deductible donations require digital receipts."
+      ]
+    },
+    {
+      "id": "religious-goods-commerce",
+      "label": "Religious goods and modest commerce",
+      "description": "Puja items, idols, prayer beads, religious books, modest fashion and festival goods sold online and in specialty retail. Large, fragmented, brand-light.",
+      "examples": [
+        "Modanisa — Turkish modest fashion e-commerce shipping to 140 countries",
+        "Rudra Centre — Mumbai-based rudraksha and gemstone retailer",
+        "Lifeway — Southern Baptist publisher and retailer of Christian books and curriculum"
+      ],
+      "tailwinds": [
+        "Amazon and Flipkart added dedicated puja and festival stores for Diwali and Navratri, and Indian D2C brands now sell Rs 500 crore+ of puja kits and idols online each festival season."
+      ]
+    },
+    {
+      "id": "retreats-ashrams-faith-travel",
+      "label": "Retreats, ashrams and faith travel",
+      "description": "Meditation retreats, ashram stays, yoga teacher trainings and organized religious tours. Booking platforms plus operators with real estate.",
+      "examples": [
+        "BookRetreats — marketplace for yoga and wellness retreats",
+        "Retreat Guru — booking software and marketplace for retreat centers",
+        "Dhamma.org — Vipassana centers offering free 10-day courses worldwide"
+      ],
+      "tailwinds": [
+        "Wellness tourism passed $800B globally (GWI 2024) and Indian ashrams like Rishikesh's and Isha's report multi-month waitlists, with booking still largely by email and phone."
+      ]
+    },
+    {
+      "id": "religious-education-community",
+      "label": "Religious education and community",
+      "description": "Online seminaries, Quran and Torah study, Sunday school curriculum, youth programs and faith-based social networks.",
+      "examples": [
+        "Sefaria — free digital library of Jewish texts with interlinked commentary",
+        "Bayyinah — Arabic and Quran education institute with online courses",
+        "Alpha — church-run introductory Christianity course used in 100+ countries"
+      ],
+      "tailwinds": [
+        "Seminary enrollment in the US fell 20%+ since 2010 while online religious course completions rose, pushing denominations to license digital curriculum."
+      ]
+    },
+    {
+      "id": "faith-based-finance-halal-ethical",
+      "label": "Faith-based finance",
+      "description": "Halal investing, Islamic banking products, Christian values funds and faith-screened financial planning. Regulated like any financial product plus religious certification.",
+      "examples": [
+        "Wahed — halal robo-advisor and investing app with 300,000+ customers",
+        "Zoya — halal stock screening app",
+        "Inspire Investing — biblically screened ETFs with $2B+ assets"
+      ],
+      "tailwinds": [
+        "Islamic finance assets passed $4T in 2023 and UK, Malaysia and UAE regulators created dedicated fintech sandboxes for sharia-compliant products."
+      ]
+    },
+    {
+      "id": "death-funeral-grief",
+      "label": "Death, funeral and grief services",
+      "description": "Funeral logistics, cremation, last rites, memorial pages, grief support and estate settlement. Culturally specific, urgent, and traditionally offline.",
+      "examples": [
+        "Anthyesti — Indian funeral service company managing last rites and cremation logistics",
+        "Titan Casket — DTC caskets sold online and through Costco",
+        "Empathy — after-loss support app distributed through life insurers"
+      ],
+      "tailwinds": [
+        "US cremation rates passed 60% (NFDA 2024) and direct-cremation startups undercut funeral homes by thousands of dollars, while India's urban families increasingly outsource rites they no longer know how to perform."
+      ]
+    },
+    {
+      "id": "ritual-services-priests-marketplaces",
+      "label": "Ritual services and priest marketplaces",
+      "description": "Booking priests, pandits, imams and officiants for weddings, housewarmings, funerals and festivals, plus kit delivery. Small ticket, high trust, mostly WhatsApp-run today.",
+      "examples": [
+        "SmartPuja — Bengaluru-based pandit booking and puja samagri delivery",
+        "Utsav — Indian app for temple darshan, puja booking and religious content",
+        "Vama — online puja with live-streamed rituals performed by temple priests"
+      ],
+      "tailwinds": [
+        "Urban Indian households moving cities lose their family priest, and online puja platforms reported 3-5x order growth during 2023-24 festival seasons."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Rare here: large temple trusts (Tirupati, Shirdi), denominations, Saudi and Indian religious ministries, and insurers distributing grief and estate products.",
+    "b2b-mid-market": "Multi-site churches, mosque networks, retreat centers, pilgrimage tour operators and religious publishers buying giving, management and booking software.",
+    "b2b-smb": "Single congregations, independent priests and astrologers, small puja shops and yoga studios.",
+    "b2c": "Believers and seekers paying for prayer apps, astrology consults, online pujas, retreats, religious goods and funeral services.",
+    "b2b2c": "Employers and insurers offering meditation, grief support or chaplaincy benefits, and temples providing services through platforms like Sri Mandir.",
+    "prosumer": "Astrologers, priests, meditation teachers and faith influencers who earn on platforms and buy tools to run their practice.",
+    "government": "Temple endowment departments, Saudi's Hajj ministry, waqf boards and state tourism bodies that run or digitize pilgrimages.",
+    "marketplace": "Astrologer, priest and retreat marketplaces (Astrotalk, SmartPuja, BookRetreats) are the most proven monetization model in the category."
+  }
+}
