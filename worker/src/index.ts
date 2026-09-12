@@ -26,7 +26,9 @@ root.route("/api", api);
 root.get("/api/*", (c) => c.json({ error: "not found" }, 404));
 // Public share page for link previews: /share and /share/* carry the OG tags and image. Access has a Bypass
 // application for this path; the Worker serves only these static files without a founder check.
-root.get("/share", (c) => c.env.ASSETS.fetch(new Request(new URL("/share/index.html", c.req.url), c.req.raw)));
+// Serve the directory form directly so a crawler never has to follow a redirect.
+root.get("/share", (c) => c.env.ASSETS.fetch(new Request(new URL("/share/", c.req.url), c.req.raw)));
+root.get("/share/", (c) => c.env.ASSETS.fetch(c.req.raw));
 root.get("/share/*", (c) => c.env.ASSETS.fetch(c.req.raw));
 // The SPA itself is only served to an authenticated founder, so nothing is public before Access is configured.
 root.get("*", assetAuth, (c) => c.env.ASSETS.fetch(c.req.raw));
