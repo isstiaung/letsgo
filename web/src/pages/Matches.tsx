@@ -6,7 +6,6 @@ import { CUSTOMER_TYPE_LABEL } from "@letsgo/shared";
 import { Page } from "@/components/Layout";
 import { FounderDots } from "@/components/FounderDots";
 import { useMatches, useMe } from "@/lib/hooks";
-import { cn } from "@/lib/utils";
 import { NewIdeaDialog } from "@/pages/Ideas";
 
 export function Matches() {
@@ -92,7 +91,7 @@ function SubsectorRow({ s }: { s: MatchNode }) {
         <div className="mt-2 space-y-2 pl-1">
           {paths.map((p) => (
             <div key={p.id}>
-              <div className="text-xs text-ink-2 mb-1">{CUSTOMER_TYPE_LABEL[String(p.meta.customer_type)] ?? p.label} · {p.children.length} of {p.children.length + (p.idea_count ? 0 : 0)} matched cards</div>
+              <div className="text-xs text-ink-2 mb-1">{CUSTOMER_TYPE_LABEL[String(p.meta.customer_type)] ?? p.label} · {p.children.length} matched card{p.children.length === 1 ? "" : "s"}</div>
               <div className="space-y-1">
                 {p.children.length === 0 && <div className="text-xs text-ink-3">No mutual yes on this deck yet.</div>}
                 {p.children.map((o) => <OpportunityRow key={o.id} o={o} />)}
@@ -107,15 +106,22 @@ function SubsectorRow({ s }: { s: MatchNode }) {
 
 function OpportunityRow({ o }: { o: MatchNode }) {
   return (
-    <div className={cn("rounded-lg bg-card border border-line px-3 py-2 flex items-center gap-2")}>
-      <span className="h-2 w-2 rounded-full bg-l3 shrink-0" />
-      <div className="min-w-0 flex-1">
-        <div className="text-sm font-medium truncate">{o.label}</div>
-        <div className="text-xs text-ink-3 truncate">{String(o.meta.who ?? "")}</div>
+    <div className="rounded-lg bg-card border border-line px-3 py-2">
+      <div className="flex items-start gap-2">
+        <span className="h-2 w-2 rounded-full bg-l3 shrink-0 mt-1.5" />
+        <div className="min-w-0 flex-1">
+          <div className="text-sm font-medium leading-snug">{o.label}</div>
+          <div className="text-xs text-ink-3 line-clamp-2">{String(o.meta.who ?? "")}</div>
+        </div>
       </div>
-      <FounderDots mine={o.mine} theirs={o.theirs} />
-      {o.idea_count > 0 && <Link to={`/ideas?node=${encodeURIComponent(o.id)}`} className="text-xs text-me flex items-center gap-1"><Lightbulb size={12} /> {o.idea_count}</Link>}
-      <NewIdeaDialog nodeId={o.id} nodeLabel={o.label} />
+      <div className="flex items-center gap-2 mt-2 pl-4">
+        <FounderDots mine={o.mine} theirs={o.theirs} />
+        {(o.mine_note || o.theirs_note) && <span className="text-[11px] text-ink-3 truncate">{[o.mine_note, o.theirs_note].filter(Boolean).join(" · ")}</span>}
+        <span className="ml-auto flex items-center gap-2">
+          {o.idea_count > 0 && <Link to={`/ideas?node=${encodeURIComponent(o.id)}`} className="text-xs text-me flex items-center gap-1"><Lightbulb size={12} /> {o.idea_count} idea{o.idea_count === 1 ? "" : "s"}</Link>}
+          <NewIdeaDialog nodeId={o.id} nodeLabel={o.label} />
+        </span>
+      </div>
     </div>
   );
 }

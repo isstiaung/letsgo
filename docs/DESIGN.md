@@ -128,21 +128,36 @@ consume a run slot.
 
 ## 3. Data model
 
+D1 tables (`worker/migrations/0001_init.sql`, Drizzle schema in `worker/src/db/schema.ts`):
+
 ```
-users      id, name, token
-nodes      id, level, kind, parent_id, label, description, meta(json), created_by, generated(bool)
-swipes     user_id, node_id, direction, note, updated_at        -- unique (user_id, node_id)
-ideas      id, node_id, title, body, author_id, status, locked_at, created_at, updated_at
-idea_scores idea_id, user_id, discretionary, excitement, comment, updated_at
-jobs       id, kind, payload(json), status, locked_at, error, created_at, finished_at   -- kind: generate_deck
-reports    id, idea_id, version, markdown, scores(json), sources(json), model, run_id, created_at
-runs       id, started_at, finished_at, ideas_processed, errors(json)
+users        id, email, name
+profiles     user_id, answers(json)                      -- Level 0 founder profile
+nodes        id, level, kind, parent_id, industry_id, label, description, meta(json), sort, generated, job_id, hidden
+swipes       user_id, node_id, direction(yes|no|super), note   -- PK (user_id, node_id)
+jobs         id, kind(generate_deck), payload(json), status, locked_at, error, result(json)
+ideas        id, node_id, title, body, author_id, status, locked_at, error
+idea_scores  idea_id, user_id, discretionary, excitement, comment   -- the two human dimensions
+reports      id, idea_id, version, markdown, scores(json), sources(json), model, run_id, artifact_key
+runs         id, started_at, finished_at, summary(json)
 ```
 
-- **Matches are a view**: nodes where both users' latest swipe is right or up.
+Node ids are stable, human-readable keys derived from the taxonomy:
+
+| kind | id | parent |
+|---|---|---|
+| industry | `ind:<slug>` | none |
+| subsector | `sub:<slug>/<sub>` | industry |
+| customer | `cust:<slug>/<type>` | industry |
+| path | `path:<slug>/<sub>/<type>` | subsector (customer type in `meta.customer_type`) |
+| opportunity | `opp:<uuid>` | path |
+
+- **Matches are a view**: a node is matched when both users' latest swipe on it is yes or super.
+  A *path* is matched when its sub-sector and its customer type are both matched.
 - **Reports are append-only versions.** Editing an idea or pressing "re-analyse" queues a new version.
 - **Idea status** is a small state machine: `draft → queued → analysing → analysed | failed`.
-  `analysing` carries a `locked_at`; the harness reclaims anything locked for > 30 min.
+  `analysing` carries a `locked_at`; the harness and a Worker cron reclaim anything locked > 30 min.
+- **Deck jobs** follow `queued → running → done | failed` with the same lock rule.
 
 ## 4. Where things run
 
@@ -164,14 +179,16 @@ laptop harness ──► same Worker, /api/harness/* with a bearer secret
 - **Auth**: put the subdomain behind Cloudflare Access (Zero Trust, free up to 50 users) with two
   allowed emails. No auth code in the app. The user id comes from the `Cf-Access-Authenticated-User-Email`
   header.
-- **Harness ↔ Cloudflare**: the harness never touches D1 or R2 directly. It calls a small set of
-  routes on the Worker, exempted from Access via an Access service token or a bypass policy on
-  `/api/harness/*`, authenticated with a bearer secret:
-  - `POST /api/harness/claim` — claim up to N queued ideas, returns the context bundles
-  - `POST /api/harness/report` — submit a report for an idea (markdown + scores + sources)
-  - `POST /api/harness/fail` — mark an idea failed with an error
-  - `POST /api/harness/run` — open/close a run row
-  - evidence and transcripts go to R2 via a presigned-style upload route on the Worker
+- **Harness ↔ Cloudflare**: the harness never touches D1 or R2 directly. It calls the Worker's
+  `/api/harness/*` routes through Access with a service token (the Worker verifies the token's
+  JWT and matches its Client ID):
+  - `POST runs`, `PATCH runs/:id` — open and close a run row
+  - `POST jobs/claim` — claim queued deck jobs, returns the industry brief, matched pairs, notes, profiles
+  - `POST jobs/:id/complete` / `fail` — write the generated cards as nodes, or record the error
+  - `POST ideas/claim` — claim up to 5 queued ideas, returns the full context bundle
+  - `POST ideas/:id/report` / `fail` — store report v(n+1), or record the error
+  - `PUT artifacts/:key` — raw `claude -p` transcript to R2
+  Every claim accepts `peek: true` (used by `npm run dry`) to return bundles without locking.
   This keeps the schema and all write logic in one place, and the laptop holds one secret.
 - **Scheduling on the laptop**: `launchd`, not cron. launchd runs missed jobs after wake.
 - **Free plan headroom**: Workers 100k requests/day, D1 5M row reads and 100k row writes/day,
@@ -193,9 +210,10 @@ Hourly loop:
    - siblings: the latest report of every other idea on the *same L3 card* (they are solving the
      same problem, so the report must say how this one differs), and titles only of ideas on other
      cards in the same path (cousins)
-4. Run `claude -p` with the Fable model, a fixed system prompt (the report template), the bundle,
-   and web tools enabled so it can pull data. Ask for markdown with a fenced JSON block at the
-   top holding the scores; validate that block with zod. One retry on invalid output.
+4. Run `claude -p` with the Fable model, the report template as system prompt, the bundle as the
+   user message, `--tools WebSearch,WebFetch` so it can pull data, and `--json-schema` so the
+   output is a structured `{markdown, scores, sources}` object. Validate with zod; one retry on
+   invalid output with the validation error appended.
 5. Insert `reports` row (version = previous + 1), set `analysed`. On failure, set `failed` with the error.
 6. Write a `runs` row so the dashboard can show harness health.
 

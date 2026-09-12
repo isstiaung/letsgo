@@ -146,12 +146,13 @@ async function ideaJobs(runId: string) {
 
 async function main() {
   mkdirSync(cfg.outDir, { recursive: true });
+  // One run at a time. The lock holds the PID; a lock whose process is gone is stale.
   const lock = resolve(cfg.outDir, "run.lock");
   try {
-    const prev = readFileSync(lock, "utf8");
-    if (Date.now() - Number(prev) < cfg.timeoutMs * 2) { log("another run is in progress, exiting"); return; }
-  } catch { /* no lock */ }
-  writeFileSync(lock, String(Date.now()));
+    const pid = Number(readFileSync(lock, "utf8"));
+    if (pid > 0) { process.kill(pid, 0); log(`run ${pid} is in progress, exiting`); return; }
+  } catch { /* no lock, or the process is gone */ }
+  writeFileSync(lock, String(process.pid));
   const started = Date.now();
   log(`run start · ${cfg.url} · ${cfg.model}${cfg.dry ? " · DRY" : ""}`);
   const { id: runId } = cfg.dry ? { id: "dry" } : await call<{ id: string }>("/runs");
@@ -165,7 +166,7 @@ async function main() {
   } finally {
     summary.seconds = Math.round((Date.now() - started) / 1000);
     if (!cfg.dry) await call(`/runs/${runId}`, { summary }, "PATCH").catch(() => {});
-    writeFileSync(lock, "0");
+    writeFileSync(lock, "");
     log("run done", JSON.stringify(summary));
   }
 }

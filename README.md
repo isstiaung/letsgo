@@ -38,4 +38,9 @@ npm run harness        # one harness run against production (needs harness/.env)
 
 ## Status
 
-Greenfield. Design settled; build in progress. See the commit log.
+Built and deployed. Remaining by hand: the Cloudflare Access application and its three secrets
+(docs/SETUP.md, "Cloudflare Access"), then `harness/.env` and `npm -w harness run install:launchd`
+on the laptop.
+
+Verified end to end locally on 2026-09-12: industries → sub-sector/customer decks → generate button →
+harness deck job (42 opportunity cards for 4 paths) → mutual card match → idea → analyse → report.
