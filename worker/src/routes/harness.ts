@@ -92,14 +92,21 @@ harness.post("/jobs/:id/complete", async (c) => {
     .where(eq(schema.nodes.kind, "opportunity"))
     .groupBy(schema.nodes.parent_id);
   const hasCards = new Set(existingCounts.filter((r) => Number(r.n) > 0).map((r) => r.parent_id));
+  const subIds = [...new Set(payload.pairs.map((p) => p.subsector_id))];
+  const subs = subIds.length ? await db.select().from(schema.nodes).where(inArray(schema.nodes.id, subIds)) : [];
+  const pathIdFor = (subsectorId: string, ct: string) => `path:${industrySlug(payload.industry_id)}/${subsectorId.replace(/^sub:[^/]+\//, "")}/${ct}`;
+  // Every allowed pair already has cards: a duplicate or replayed job. Nothing to write, but it is not a failure.
+  if (payload.pairs.every((p) => hasCards.has(pathIdFor(p.subsector_id, p.customer_type)))) {
+    await db.update(schema.jobs).set({ status: "done", finished_at: nowIso(), result: JSON.stringify({ inserted: 0, skipped: payload.pairs.length, model: body.data.model, note: "already generated" }) }).where(eq(schema.jobs.id, job.id));
+    return c.json({ ok: true, inserted: 0, skipped: payload.pairs.length });
+  }
   const writes: any[] = [];
   let inserted = 0, skipped = 0;
   for (const p of body.data.output.paths) {
     if (!allowed.has(`${p.subsector_id}|${p.customer_type}`)) { skipped++; continue; }
-    const subShort = p.subsector_id.replace(/^sub:[^/]+\//, "");
-    const pathId = `path:${industrySlug(payload.industry_id)}/${subShort}/${p.customer_type}`;
+    const pathId = pathIdFor(p.subsector_id, p.customer_type);
     if (hasCards.has(pathId)) { skipped++; continue; } // a duplicate job for the same industry: keep the first deck
-    const sub = await db.select().from(schema.nodes).where(eq(schema.nodes.id, p.subsector_id)).get();
+    const sub = subs.find((x) => x.id === p.subsector_id);
     writes.push(db
       .insert(schema.nodes)
       .values({
@@ -108,7 +115,7 @@ harness.post("/jobs/:id/complete", async (c) => {
         kind: "path",
         parent_id: p.subsector_id,
         industry_id: payload.industry_id,
-        label: `${sub?.label ?? subShort} × ${CUSTOMER_TYPE_LABEL[p.customer_type] ?? p.customer_type}`,
+        label: `${sub?.label ?? p.subsector_id} × ${CUSTOMER_TYPE_LABEL[p.customer_type] ?? p.customer_type}`,
         description: "",
         meta: JSON.stringify({ customer_type: p.customer_type }),
         generated: 1,
@@ -134,8 +141,8 @@ harness.post("/jobs/:id/complete", async (c) => {
     }
   }
   if (inserted === 0) return c.json({ error: `no cards inserted: ${skipped} path(s) skipped (unknown pair or already generated)` }, 422);
-  // One batch so a deck never lands half-written.
-  await db.batch(writes as [any, ...any[]]);
+  // Batched so a deck lands whole; chunked to stay under D1's per-batch size.
+  for (let i = 0; i < writes.length; i += 40) await db.batch(writes.slice(i, i + 40) as [any, ...any[]]);
   await db
     .update(schema.jobs)
     .set({ status: "done", finished_at: nowIso(), result: JSON.stringify({ inserted, skipped, model: body.data.model, artifact_key: body.data.artifact_key ?? null }) })
@@ -147,9 +154,13 @@ harness.post("/jobs/:id/fail", async (c) => {
   const body = FailInput.safeParse(await c.req.json());
   if (!body.success) return c.json({ error: body.error.flatten() }, 400);
   const db = makeDb(c.env.DB);
+  const job = await db.select({ status: schema.jobs.status }).from(schema.jobs).where(eq(schema.jobs.id, c.req.param("id"))).get();
+  if (!job) return c.json({ error: "not found" }, 404);
+  // A late or duplicate failure report must never undo a job that has since completed or been reclaimed.
+  if (job.status !== "running") return c.json({ ok: true, ignored: `job is ${job.status}` });
   await db.delete(schema.nodes).where(and(eq(schema.nodes.job_id, c.req.param("id")), eq(schema.nodes.kind, "opportunity")));
   await db.delete(schema.nodes).where(and(eq(schema.nodes.job_id, c.req.param("id")), eq(schema.nodes.kind, "path")));
-  await db.update(schema.jobs).set({ status: "failed", error: body.data.error.slice(0, 4000), finished_at: nowIso() }).where(eq(schema.jobs.id, c.req.param("id")));
+  await db.update(schema.jobs).set({ status: "failed", error: body.data.error.slice(0, 4000), finished_at: nowIso() }).where(and(eq(schema.jobs.id, c.req.param("id")), eq(schema.jobs.status, "running")));
   return c.json({ ok: true });
 });
 
@@ -241,7 +252,11 @@ harness.post("/ideas/:id/fail", async (c) => {
   const body = FailInput.safeParse(await c.req.json());
   if (!body.success) return c.json({ error: body.error.flatten() }, 400);
   const db = makeDb(c.env.DB);
-  await db.update(schema.ideas).set({ status: "failed", locked_at: null, error: body.data.error.slice(0, 4000), updated_at: nowIso() }).where(eq(schema.ideas.id, c.req.param("id")));
+  const idea = await db.select({ status: schema.ideas.status }).from(schema.ideas).where(eq(schema.ideas.id, c.req.param("id"))).get();
+  if (!idea) return c.json({ error: "not found" }, 404);
+  // Only an idea still being analysed by this run can be failed; a re-analyse request in the meantime wins.
+  if (idea.status !== "analysing") return c.json({ ok: true, ignored: `idea is ${idea.status}` });
+  await db.update(schema.ideas).set({ status: "failed", locked_at: null, error: body.data.error.slice(0, 4000), updated_at: nowIso() }).where(and(eq(schema.ideas.id, c.req.param("id")), eq(schema.ideas.status, "analysing")));
   return c.json({ ok: true });
 });
 

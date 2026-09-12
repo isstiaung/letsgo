@@ -30,7 +30,8 @@ Signed in. Nothing else.
 ## What does not exist
 
 - No profile history. Saving replaces the previous answers.
-- No way to see your cofounder's profile before they save one; the chip is disabled until they do.
+- Your cofounder's tab opens before they have saved anything, but only shows "They haven't filled theirs in yet."
+- The 1 to 5 scale can be changed but not cleared once set.
 
 ## Made a mistake?
 

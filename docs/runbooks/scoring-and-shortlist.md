@@ -26,7 +26,7 @@ Plus an optional comment.
 
 ## Blind
 
-You don't see your cofounder's scores or comment until you've saved at least one score yourself. The page says "… has scored; theirs shows once you do." when that's the case. The server enforces this; the Shortlist and the Ideas list hide their numbers too.
+You don't see your cofounder's scores or comment until you've saved a **Discretionary** score yourself. If they have already scored, the page says "… has scored; theirs shows once you give a discretionary score." The server enforces this; the Shortlist hides their number too.
 
 ## The shortlist
 

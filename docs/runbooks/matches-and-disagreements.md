@@ -31,4 +31,4 @@ Cards where one of you hasn't swiped yet are not disagreements; they're pending,
 ## Looks like a bug but isn't
 
 - An industry that was matched disappears from Matches: one of you undid the yes. The decks under it are hidden, not deleted.
-- The tree shows a path with zero cards: the deck job that generates cards hasn't run yet, or failed. See [Opportunity decks](./opportunity-decks.md).
+- A path shows "0 matched cards" and "No mutual yes on this deck yet.": the cards exist, you just haven't both said yes to the same one. A path never appears at all before its deck job has succeeded. See [Opportunity decks](./opportunity-decks.md).

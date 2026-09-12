@@ -28,8 +28,8 @@ export function Idea() {
   useEffect(() => { if (q.data && !editing) { setTitle(q.data.title); setBody(q.data.body); } }, [q.data, editing]);
 
   const save = useMutation({ mutationFn: () => api(`/ideas/${id}`, { method: "PATCH", json: { title, body } }), onSuccess: () => { setEditing(false); inv("idea", "ideas"); } });
-  const analyse = useMutation({ mutationFn: () => api(`/ideas/${id}/analyse`, { method: "POST" }), onSuccess: () => inv("idea", "ideas", "health") });
-  const del = useMutation({ mutationFn: () => api(`/ideas/${id}`, { method: "DELETE" }), onSuccess: () => { inv("ideas", "matches", "shortlist"); nav("/ideas"); } });
+  const analyse = useMutation({ mutationFn: () => api(`/ideas/${id}/analyse`, { method: "POST" }), onSuccess: () => inv("idea", "ideas", "health", "shortlist") });
+  const del = useMutation({ mutationFn: () => api(`/ideas/${id}`, { method: "DELETE" }), onSuccess: () => { inv("ideas", "matches", "shortlist", "opportunities", "node"); nav("/ideas"); } });
 
   if (q.isLoading) return <div className="p-6 text-sm text-ink-3">Loading…</div>;
   if (q.isError || !q.data) return <div className="p-6 text-sm text-no">Not found.</div>;
@@ -73,7 +73,7 @@ export function Idea() {
               )}
               {(idea.status === "queued" || idea.status === "analysing") && <span className="text-xs text-ink-2 flex items-center gap-1"><Loader2 size={12} className="animate-spin" /> {idea.status === "queued" ? "Queued for the next hourly run." : "Being analysed now."}</span>}
               {idea.status === "failed" && <span className="text-xs text-no">{idea.error}</span>}
-              {isAuthor && <Button variant="ghost" size="sm" className="ml-auto text-no" onClick={() => { if (confirm("Delete this idea and its reports?")) del.mutate(); }}><Trash2 size={14} /></Button>}
+              {isAuthor && <Button variant="ghost" size="sm" className="ml-auto text-no" aria-label="Delete idea" onClick={() => { if (confirm("Delete this idea and its reports?")) del.mutate(); }}><Trash2 size={14} aria-hidden="true" /></Button>}
             </div>
             {analyse.isError && <p className="text-sm text-no mt-2">{(analyse.error as Error).message}</p>}
           </>
@@ -146,7 +146,7 @@ function Scorecard({ idea, report }: { idea: any; report: any }) {
         })}
       </div>
       <div className="mt-4 pt-4 border-t border-line">
-        <div className="text-xs text-ink-3 mb-2">Your scores. Claude never fills these in. {!bothScored && theirs?.discretionary ? `${me.data?.other?.name} has scored; theirs shows once you do.` : ""}</div>
+        <div className="text-xs text-ink-3 mb-2">Your scores. Claude never fills these in. {!bothScored && idea.theirs_scored ? `${me.data?.other?.name} has scored; theirs shows once you give a discretionary score.` : ""}</div>
         <div className="grid gap-3 md:grid-cols-2">
           {HUMAN_SCORE_DIMENSIONS.map((h) => {
             const val = h.id === "discretionary" ? d : x, set = h.id === "discretionary" ? setD : setX;

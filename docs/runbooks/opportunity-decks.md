@@ -29,7 +29,7 @@ The Swipe tab shows, under each industry's card, one of these lines:
 
 ### Step 2: the button
 
-One press is enough; it doesn't matter who. It queues one job carrying every new matched pair. Pressing it twice is refused with "a job is already pending for this industry".
+One press is enough; it doesn't matter who. It queues one job carrying every new matched pair. Pressing it twice is refused with "a job is already pending for this industry". Out of sequence it is refused with "both founders must finish this industry's deck first" or "nothing new to generate"; the button is hidden in those states anyway.
 
 ### Step 3: waiting
 

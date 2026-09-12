@@ -283,15 +283,20 @@ export async function opportunityIndex(db: Db, me: U, other: U | null) {
           const sub = byId.get(p.parent_id!);
           const custId = custNodeId(p.industry_id, p.meta.customer_type);
           const unlocked = !!sub && matched(sw, sub.id, me.id, other?.id) && matched(sw, custId, me.id, other?.id);
-          const cards = (cardsByPath.get(p.id) ?? []).map((c) => ({
-            ...c,
-            mine: swipeOf(c.id, me.id)?.direction ?? null,
-            theirs: swipeOf(c.id, other?.id)?.direction ?? null,
-            mine_note: swipeOf(c.id, me.id)?.note ?? null,
-            theirs_note: swipeOf(c.id, other?.id)?.note ?? null,
-            matched: matched(sw, c.id, me.id, other?.id),
-            idea_count: ideaCounts.get(c.id) ?? 0,
-          }));
+          // Blind: the other founder's answer on a card is only exposed once I have swiped it myself.
+          const cards = (cardsByPath.get(p.id) ?? []).map((c) => {
+            const mine = swipeOf(c.id, me.id);
+            const theirs = mine ? swipeOf(c.id, other?.id) : undefined;
+            return {
+              ...c,
+              mine: mine?.direction ?? null,
+              theirs: theirs?.direction ?? null,
+              mine_note: mine?.note ?? null,
+              theirs_note: theirs?.note ?? null,
+              matched: matched(sw, c.id, me.id, other?.id),
+              idea_count: ideaCounts.get(c.id) ?? 0,
+            };
+          });
           return {
             id: p.id,
             deck_id: `l3:${p.id}`,
@@ -302,7 +307,7 @@ export async function opportunityIndex(db: Db, me: U, other: U | null) {
             unlocked,
             total: cards.length,
             mine_done: cards.filter((c) => c.mine).length,
-            theirs_done: cards.filter((c) => c.theirs).length,
+            theirs_done: other ? cards.filter((c) => sw.get(c.id)?.has(other.id)).length : 0,
             matched: cards.filter((c) => c.matched).length,
             cards,
           };
@@ -329,11 +334,14 @@ export async function nodeDetail(db: Db, nodeId: string, me: U, other: U | null)
   const ideas = node.kind === "opportunity"
     ? await db.select({ id: schema.ideas.id, title: schema.ideas.title, status: schema.ideas.status, author_id: schema.ideas.author_id }).from(schema.ideas).where(eq(schema.ideas.node_id, nodeId))
     : [];
+  const mine = sw.get(node.id)?.get(me.id) ?? null;
   return {
     ...node,
     path,
-    mine: sw.get(node.id)?.get(me.id) ?? null,
-    theirs: other ? (sw.get(node.id)?.get(other.id) ?? null) : null,
+    mine,
+    // Blind: hidden until I have swiped this card.
+    theirs: mine && other ? (sw.get(node.id)?.get(other.id) ?? null) : null,
+    theirs_swiped: !!other && !!sw.get(node.id)?.has(other.id),
     matched: matched(sw, node.id, me.id, other?.id),
     ideas,
   };

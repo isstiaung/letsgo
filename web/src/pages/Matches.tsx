@@ -64,8 +64,8 @@ function IndustryBlock({ n }: { n: MatchNode }) {
   const custs = n.children.filter((c) => c.kind === "customer");
   return (
     <div className="surface p-4">
-      <button className="flex items-center gap-2 w-full text-left" onClick={() => setOpen((v) => !v)}>
-        {open ? <ChevronDown size={16} className="text-ink-3" /> : <ChevronRight size={16} className="text-ink-3" />}
+      <button className="flex items-center gap-2 w-full text-left" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        {open ? <ChevronDown size={16} className="text-ink-3" aria-hidden="true" /> : <ChevronRight size={16} className="text-ink-3" aria-hidden="true" />}
         <span className="h-2.5 w-2.5 rounded-full bg-l1" aria-hidden="true" />
         <span className="display text-lg font-semibold">{n.label}</span>
         <FounderDots mine={n.mine} theirs={n.theirs} className="ml-auto" />

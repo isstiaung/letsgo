@@ -14,7 +14,7 @@ order: 3
 | An industry's **sub-sectors and customer types** (about 20 cards) | You both said yes to that industry. |
 | An **opportunity deck** (8 to 12 cards per sub-sector × customer type) | Generated after you both finished the industry's deck and one of you pressed **Generate decks**. See [Opportunity decks](./opportunity-decks.md). |
 
-The **Swipe** tab lists every deck you can currently open, with a blue bar for your progress and an amber bar for your cofounder's. The dark **Keep swiping** card at the top jumps to the first deck you haven't finished. Opening a deck that isn't unlocked yet shows "This deck unlocks when you both say yes to its parent."
+The **Swipe** tab lists every deck you can currently open, with a blue bar for your progress and an amber bar for your cofounder's. The dark **Keep swiping** card at the top jumps to the first deck you haven't finished. Opening a deck that isn't unlocked yet shows the reason ("both founders must say yes to this industry first" or "this deck is not unlocked yet") and "This deck unlocks when you both say yes to its parent."
 
 ## Swiping a card
 
@@ -30,11 +30,11 @@ Three answers:
 
 Super yes counts as a yes for matching. Use it to signal strength; the analysis sees the difference and the dot gets a ring.
 
-**Notes.** The speech-bubble button opens a one-line note box under the card. It's optional. Write it before you swipe; it's sent with that swipe and cleared for the next card. Notes go into the founder-fit section of reports and show up on the card's detail view, so a reason ("my mum runs a clinic") is more useful than a rating.
+**Notes.** The speech-bubble button opens a note box under the card (up to 500 characters). It's optional. Write it before you swipe; it's sent with that swipe and cleared for the next card. A note can't be edited afterwards; undo and swipe again. Notes go into the founder-fit section of reports and show up on the card's detail view, so a reason ("my mum runs a clinic") is more useful than a rating.
 
-**Undo.** The curved arrow puts the last card back on top and deletes that swipe. It works once per card in that session; after you leave the deck, undo isn't available. To change an older swipe, see below.
+**Undo.** The curved arrow puts the last card back on top and deletes that swipe. Press it repeatedly to step back through every card you swiped in this visit. Once you leave the deck the history is gone. To change an older swipe, see below.
 
-**Progress.** "12 of 56" and "44 left" at the top. The deck is finished when every card has an answer; there is no "skip" or "later". A finished deck shows "Deck finished".
+**Progress.** "12 of 56" and "44 left" at the top. The deck is finished when every card has an answer; there is no "skip" or "later". A finished deck shows "Deck finished" and "Matches show up as soon as your cofounder finishes too."
 
 ## Blind swiping
 

@@ -14,7 +14,9 @@ api.route("/", new Hono<{ Bindings: Env; Variables: any }>().use("*", requireUse
 
 // Founders can read harness transcripts from R2. Behind the same auth as everything else.
 api.get("/artifacts/:key{.+}", requireUser, async (c) => {
-  const obj = await c.env.ARTIFACTS.get(c.req.param("key") ?? "");
+  const key = c.req.param("key") ?? "";
+  if (!key.startsWith("runs/")) return c.text("not found", 404);
+  const obj = await c.env.ARTIFACTS.get(key);
   if (!obj) return c.text("not found", 404);
   return new Response(obj.body, { headers: { "content-type": obj.httpMetadata?.contentType ?? "application/octet-stream" } });
 });

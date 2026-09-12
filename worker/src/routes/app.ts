@@ -96,12 +96,13 @@ app.post("/industries/:id/generate", async (c) => {
 });
 
 /* ---------- ideas ---------- */
-/** Blind scoring: the other founder's scores are only revealed once you have scored yourself. */
+/** Blind scoring: the other founder's scores are only revealed once you have given a discretionary score yourself. The UI mirrors this rule. */
 function blind<T extends { user_id: string; discretionary: number | null; excitement: number | null }>(scores: T[], meId: string): T[] {
   const mine = scores.find((s) => s.user_id === meId);
-  const iScored = !!mine && (mine.discretionary != null || mine.excitement != null);
+  const iScored = !!mine && mine.discretionary != null;
   return scores.filter((s) => s.user_id === meId || iScored);
 }
+const theirsScored = (scores: { user_id: string; discretionary: number | null }[], meId: string) => scores.some((s) => s.user_id !== meId && s.discretionary != null);
 
 async function ideaView(db: ReturnType<typeof makeDb>, id: string, meId: string) {
   const idea = await db.select().from(schema.ideas).where(eq(schema.ideas.id, id)).get();
@@ -128,6 +129,7 @@ async function ideaView(db: ReturnType<typeof makeDb>, id: string, meId: string)
     path,
     reports: reps.map((r) => ({ ...r, scores: j(r.scores, {}), sources: j(r.sources, []) })),
     scores: blind(scores, meId),
+    theirs_scored: theirsScored(scores, meId),
   };
 }
 

@@ -35,7 +35,7 @@ export function CardDetail({ nodeId, onClose }: { nodeId: string | null; onClose
                 <div className="mt-4 pt-4 border-t border-line">
                   <div className="flex items-center gap-2 text-sm">
                     <FounderDots mine={d.mine?.direction ?? null} theirs={d.theirs?.direction ?? null} size="md" />
-                    <span className="text-ink-2">{d.matched ? "You both said yes." : d.mine && d.theirs ? "Not a match." : d.mine ? `Waiting for ${me.data?.other?.name ?? "your cofounder"}.` : "You haven't swiped this yet."}</span>
+                    <span className="text-ink-2">{d.matched ? "You both said yes." : d.mine && d.theirs ? "Not a match." : d.mine ? `Waiting for ${me.data?.other?.name ?? "your cofounder"}.` : d.theirs_swiped ? `${me.data?.other?.name ?? "Your cofounder"} has swiped this. Theirs shows once you do.` : "Neither of you has swiped this yet."}</span>
                   </div>
                   <ul className="mt-2 space-y-1 text-sm">
                     <SwipeLine name={me.data?.me.name ?? "You"} color="bg-me" s={d.mine} />

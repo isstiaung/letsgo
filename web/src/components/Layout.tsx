@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { NavLink, Outlet, Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { NavLink, Outlet, Link, useLocation } from "react-router-dom";
 import { Layers, Heart, Lightbulb, ListOrdered, UserRound, Activity, Sparkles, CircleHelp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useMe } from "@/lib/hooks";
@@ -18,8 +18,15 @@ const secondary = [
   { to: "/health", label: "Harness", icon: Activity },
 ];
 
+/** The Swipe tab covers "/" and every "/swipe/*" deck route. */
+function useIsActive() {
+  const { pathname } = useLocation();
+  return (to: string, isActive: boolean) => isActive || (to === "/" && pathname.startsWith("/swipe"));
+}
+
 export function Layout() {
   const me = useMe();
+  const active = useIsActive();
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[220px_1fr]">
       <a href="#main" className="skip-link">Skip to content</a>
@@ -41,10 +48,10 @@ export function Layout() {
       <main id="main" className="pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-8 min-w-0">
         <Outlet />
       </main>
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-line bg-card/95 backdrop-blur pb-[env(safe-area-inset-bottom)]" aria-label="Primary">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-line bg-card/95 backdrop-blur pb-[env(safe-area-inset-bottom)]" aria-label="Primary">
         <div className="grid grid-cols-5">
           {tabs.map((t) => (
-            <NavLink key={t.to} to={t.to} end={t.to === "/"} className={({ isActive }) => cn("flex flex-col items-center gap-0.5 py-2 text-[10px] focus-visible:outline-none focus-visible:bg-paper", isActive ? "text-ink font-medium" : "text-ink-3")}>
+            <NavLink key={t.to} to={t.to} end={t.to === "/"} className={({ isActive }) => cn("flex flex-col items-center gap-0.5 py-2 text-[10px] focus-visible:outline-none focus-visible:bg-paper", active(t.to, isActive) ? "text-ink font-medium" : "text-ink-3")}>
               <t.icon size={20} aria-hidden="true" /> {t.label}
             </NavLink>
           ))}
@@ -55,8 +62,9 @@ export function Layout() {
 }
 
 function SideLink({ to, label, icon: Icon }: { to: string; label: string; icon: any }) {
+  const active = useIsActive();
   return (
-    <NavLink to={to} end={to === "/"} className={({ isActive }) => cn("flex items-center gap-3 rounded-lg px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me", isActive ? "bg-ink text-paper" : "text-ink-2 hover:bg-paper")}>
+    <NavLink to={to} end={to === "/"} className={({ isActive }) => cn("flex items-center gap-3 rounded-lg px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me", active(to, isActive) ? "bg-ink text-paper" : "text-ink-2 hover:bg-paper")}>
       <Icon size={18} aria-hidden="true" /> {label}
     </NavLink>
   );
@@ -66,6 +74,14 @@ function SideLink({ to, label, icon: Icon }: { to: string; label: string; icon: 
 function AccountMenu() {
   const me = useMe();
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const h = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, [open]);
   return (
     <div className="relative md:hidden">
       <button onClick={() => setOpen((v) => !v)} aria-haspopup="menu" aria-expanded={open} aria-label="Account menu" className="h-9 w-9 rounded-full bg-me text-white display font-semibold text-sm flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
@@ -74,7 +90,7 @@ function AccountMenu() {
       {open && (
         <>
           <div className="fixed inset-0 z-30" onClick={() => setOpen(false)} aria-hidden="true" />
-          <div role="menu" className="absolute right-0 top-11 z-40 surface p-1.5 w-48">
+          <div role="menu" className="absolute right-0 top-11 z-50 surface p-1.5 w-48">
             {secondary.map((t) => (
               <Link key={t.to} to={t.to} role="menuitem" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-paper focus-visible:outline-none focus-visible:bg-paper">
                 <t.icon size={16} aria-hidden="true" /> {t.label}

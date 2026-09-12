@@ -17,7 +17,8 @@ export function Swipe() {
   const [history, setHistory] = useState<CardView[]>([]);
   const [toast, setToast] = useState<string | null>(null);
   const [inFlight, setInFlight] = useState<Set<string>>(new Set());
-  useEffect(() => { if (q.data) setCards(q.data.cards); }, [q.data]);
+  // Seed from the server, but never resurrect a card that is mid-flight or already swiped in this session.
+  useEffect(() => { if (q.data) setCards(q.data.cards.filter((c) => !inFlight.has(c.id) && !history.some((h) => h.id === c.id))); }, [q.data]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 2200); return () => clearTimeout(t); }, [toast]);
 
   const onSwipe = async (card: CardView, d: SwipeDirection, note: string | null) => {

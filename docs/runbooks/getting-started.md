@@ -12,7 +12,7 @@ order: 1
 2. The Cloudflare Access page asks for an email. Enter the address that was allowed for you. Only two addresses work.
 3. Enter the six-digit code from the email. You stay signed in for a month.
 
-There is no password and no account to create. If the page shows "That account does not have access", the address you typed is not one of the two allowed ones.
+There is no password and no account to create. If Access refuses the address after the code, it is not one of the two allowed ones.
 
 ## What you see
 
@@ -30,7 +30,7 @@ Three more pages live behind the round avatar button at the top right on a phone
 
 ## The dots
 
-Two dots appear next to almost everything. Blue is you. Amber is your cofounder. The legend at the top of each page spells it out:
+Two dots appear next to almost everything. Blue is you. Amber is your cofounder. The legend on the Swipe, Matches and Opportunities pages spells it out:
 
 - filled dot: said yes
 - filled dot with a ring: said super yes

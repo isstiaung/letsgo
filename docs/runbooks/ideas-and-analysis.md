@@ -13,7 +13,7 @@ An opportunity card with both dots filled. Ideas cannot be written anywhere else
 ## Writing an idea
 
 1. Find the card on **Matches** or **Opportunities** and press **+ Idea**, or open the card's detail view and press **+ Idea** there.
-2. Fill in **Title** and **The idea**. The analysis works only from this text plus the card and your profiles, so say what you'd build, for whom, why they'd pay, and how you'd reach them.
+2. Fill in **Title** and **The idea**. The title is required to save; the text can be added later but must exist before Analyse. Limits are 200 characters for the title and 20,000 for the text. The analysis works only from this text plus the card and your profiles, so say what you'd build, for whom, why they'd pay, and how you'd reach them.
 3. Press **Save draft**.
 
 Saving makes a **draft**. Nothing is analysed until you press Analyse. Either founder can edit any idea afterwards with **Edit** on the idea page; only the author sees the delete button.
@@ -22,7 +22,7 @@ Saving makes a **draft**. Nothing is analysed until you press Analyse. Either fo
 
 On the idea page press **Analyse**. The status goes to **queued** with "Queued for the next hourly run." The harness on the laptop claims it within the hour, the status shows **analysing** ("Being analysed now."), and about eight minutes later the report appears and the status becomes **analysed**.
 
-An idea with an empty body can't be analysed ("write the idea before analysing").
+An idea with an empty body can't be analysed ("write the idea before analysing"). While an idea is queued or analysing the button is hidden and a second request is refused ("already queued").
 
 ## Status meanings
 
@@ -45,7 +45,7 @@ Every report has the same eleven sections in the same order: the idea restated, 
 ## Versions and re-analysis
 
 - **Re-analyse** on an analysed or failed idea queues a new version. The previous report is kept; a version picker appears when there are two or more.
-- Editing the text does not re-analyse automatically. Press **Re-analyse** after editing if you want the report to reflect it.
+- Editing the text does not re-analyse automatically. Press **Re-analyse** after editing if you want the report to reflect it. Editing while an idea is queued or analysing is allowed but the in-flight report uses the text as it was when the run picked it up.
 - The new version is told about the old one and asked to update it, noting what changed at the top of section 1.
 
 ## Sibling ideas
@@ -54,7 +54,7 @@ Ideas on the same card are siblings. A report is given the siblings' latest repo
 
 ## Deleting
 
-The trash icon on the idea page, author only, after a confirmation "Delete this idea and its reports?". It removes the idea, every report version, and both founders' scores. This cannot be undone.
+The trash icon on the idea page, author only, after a confirmation "Delete this idea and its reports?". It removes the idea, every report version, and both founders' scores. This cannot be undone. Deleting an idea that is being analysed throws that run's result away.
 
 ## What does not exist
 

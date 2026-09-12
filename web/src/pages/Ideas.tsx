@@ -53,7 +53,7 @@ export function Ideas() {
             <li key={i.id}>
               <Link to={`/ideas/${i.id}`} className="surface p-4 block hover:border-ink-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me">
                 <div className="flex items-start gap-2">
-                  <span className={cn("h-2 w-2 rounded-full mt-2 shrink-0", mine ? "bg-me" : "bg-them")} title={`by ${i.author_name}`} aria-label={`by ${i.author_name}`} />
+                  <span className={cn("h-2 w-2 rounded-full mt-2 shrink-0", mine ? "bg-me" : "bg-them")} title={`by ${i.author_name}`} aria-hidden="true" /><span className="sr-only">by {i.author_name}</span>
                   <span className="font-medium leading-snug flex-1 min-w-0">{i.title}</span>
                   <Badge tone={statusTone[i.status]} className="shrink-0 mt-0.5" title={statusHelp[i.status]}>{i.status}</Badge>
                 </div>
