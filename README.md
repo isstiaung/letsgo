@@ -9,6 +9,24 @@ A two-founder tool for narrowing from "what are we interested in" to "which idea
 
 Live at `letsgo.example.com`, behind Cloudflare Access.
 
+## Screenshots
+
+| Overview | Swipe an industry | Swipe an opportunity card |
+|---|---|---|
+| ![Overview](docs/screenshots/overview.png) | ![Industries deck](docs/screenshots/swipe-industries.png) | ![Opportunity deck](docs/screenshots/swipe-opportunities.png) |
+
+| Matches | Idea and report | Scorecard |
+|---|---|---|
+| ![Matches](docs/screenshots/matches.png) | ![Idea report](docs/screenshots/idea-report.png) | ![Scorecard](docs/screenshots/idea-scorecard.png) |
+
+| Shortlist | Founder profile | Dark mode |
+|---|---|---|
+| ![Shortlist](docs/screenshots/shortlist.png) | ![Profile](docs/screenshots/profile.png) | ![Dark](docs/screenshots/swipe-dark.png) |
+
+Desktop: [matches](docs/screenshots/desktop-matches.png), [idea with report](docs/screenshots/desktop-idea.png).
+
+The report shown is a real run against a test idea on the local database.
+
 ## Docs
 
 - [docs/DESIGN.md](docs/DESIGN.md) — the funnel, swipe rules, data model, hosting, harness, scorecard, decisions.
