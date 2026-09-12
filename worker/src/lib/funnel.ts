@@ -3,6 +3,10 @@ import { POSITIVE_SWIPES, CUSTOMER_TYPE_LABEL, type SwipeDirection, type DeckSum
 import { schema, j, type Db } from "../db";
 
 type U = { id: string; email: string; name: string };
+
+/** Industry node ids are "ind:<slug>"; customer-type node ids are "cust:<slug>/<type>". */
+export const industrySlug = (industryId: string | null) => (industryId ?? "").replace(/^ind:/, "");
+export const custNodeId = (industryId: string | null, customerType: unknown) => `cust:${industrySlug(industryId)}/${String(customerType)}`;
 type SwipeMap = Map<string, Map<string, { direction: SwipeDirection; note: string | null }>>; // node -> user -> swipe
 
 export function rowToNode(r: typeof schema.nodes.$inferSelect): NodeRow {
@@ -125,7 +129,7 @@ export async function listDecks(db: Db, me: U, other: U | null): Promise<DeckSum
   }
   for (const p of structure.filter((n) => n.kind === "path")) {
     const sub = byId.get(p.parent_id!);
-    const custId = `cust:${p.industry_id}/${p.meta.customer_type}`;
+    const custId = custNodeId(p.industry_id, p.meta.customer_type);
     if (!sub || !matched(sw, sub.id, me.id, other?.id) || !matched(sw, custId, me.id, other?.id)) continue;
     const ids = oppByPath.get(p.id) ?? [];
     if (!ids.length && !oppCounts.get(p.id)) continue;
@@ -217,7 +221,7 @@ export async function matchTree(db: Db, me: U, other: U | null): Promise<{ tree:
     m.children = kids
       .filter((k) => {
         if (k.kind === "path") {
-          const custId = `cust:${k.industry_id}/${k.meta.customer_type}`;
+          const custId = custNodeId(k.industry_id, k.meta.customer_type);
           return isMatched(byIdNode(k.parent_id!)) && matched(sw, custId, me.id, other?.id);
         }
         return isMatched(k);

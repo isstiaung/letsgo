@@ -36,7 +36,7 @@ app.put("/profile", async (c) => {
 });
 
 app.get("/decks", async (c) => c.json(await listDecks(makeDb(c.env.DB), c.get("user"), c.get("other"))));
-app.get("/decks/:id/cards", async (c) => c.json(await deckCards(makeDb(c.env.DB), c.req.param("id"), c.get("user"), c.get("other"))));
+app.get("/deck-cards", async (c) => c.json(await deckCards(makeDb(c.env.DB), c.req.query("id") ?? "l1", c.get("user"), c.get("other"))));
 
 app.post("/swipes", async (c) => {
   const body = SwipeInput.safeParse(await c.req.json());

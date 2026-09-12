@@ -3,7 +3,7 @@ import { and, desc, eq, inArray, lt, sql } from "drizzle-orm";
 import { DeckComplete, FailInput, ReportSubmit, MAX_IDEAS_PER_RUN, LOCK_STALE_MINUTES, CUSTOMER_TYPE_LABEL } from "@letsgo/shared";
 import type { Env } from "../env";
 import { makeDb, schema, j, uid, nowIso } from "../db";
-import { loadSwipes } from "../lib/funnel";
+import { custNodeId, industrySlug, loadSwipes } from "../lib/funnel";
 
 export const harness = new Hono<{ Bindings: Env }>();
 
@@ -50,7 +50,7 @@ harness.post("/jobs/claim", async (c) => {
     const payload = j<{ industry_id: string; pairs: { subsector_id: string; customer_type: string }[] }>(job.payload, { industry_id: "", pairs: [] });
     const ind = await db.select().from(schema.nodes).where(eq(schema.nodes.id, payload.industry_id)).get();
     const subIds = [...new Set(payload.pairs.map((p) => p.subsector_id))];
-    const custIds = [...new Set(payload.pairs.map((p) => `cust:${payload.industry_id}/${p.customer_type}`))];
+    const custIds = [...new Set(payload.pairs.map((p) => custNodeId(payload.industry_id, p.customer_type)))];
     const [subs, custs, sw] = await Promise.all([
       subIds.length ? db.select().from(schema.nodes).where(inArray(schema.nodes.id, subIds)) : [],
       custIds.length ? db.select().from(schema.nodes).where(inArray(schema.nodes.id, custIds)) : [],
@@ -62,7 +62,7 @@ harness.post("/jobs/claim", async (c) => {
       industry: { ...nodeLite(ind), notes: notes(payload.industry_id) },
       pairs: payload.pairs.map((p) => {
         const s = subs.find((x) => x.id === p.subsector_id);
-        const cu = custs.find((x) => x.id === `cust:${payload.industry_id}/${p.customer_type}`);
+        const cu = custs.find((x) => x.id === custNodeId(payload.industry_id, p.customer_type));
         return {
           subsector_id: p.subsector_id,
           customer_type: p.customer_type,
@@ -89,7 +89,7 @@ harness.post("/jobs/:id/complete", async (c) => {
   for (const p of body.data.output.paths) {
     if (!allowed.has(`${p.subsector_id}|${p.customer_type}`)) continue;
     const subShort = p.subsector_id.replace(/^sub:[^/]+\//, "");
-    const pathId = `path:${payload.industry_id}/${subShort}/${p.customer_type}`;
+    const pathId = `path:${industrySlug(payload.industry_id)}/${subShort}/${p.customer_type}`;
     const sub = await db.select().from(schema.nodes).where(eq(schema.nodes.id, p.subsector_id)).get();
     await db
       .insert(schema.nodes)
@@ -162,7 +162,7 @@ harness.post("/ideas/claim", async (c) => {
     const sub = path?.parent_id ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, path.parent_id)).get() : undefined;
     const ind = sub?.industry_id ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, sub.industry_id)).get() : undefined;
     const ct = String(j<any>(path?.meta, {}).customer_type ?? "");
-    const cust = ind ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, `cust:${ind.id}/${ct}`)).get() : undefined;
+    const cust = ind ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, custNodeId(ind.id, ct))).get() : undefined;
 
     const siblingsRows = await db.select().from(schema.ideas).where(and(eq(schema.ideas.node_id, idea.node_id), sql`${schema.ideas.id} != ${idea.id}`));
     const siblings = [];
