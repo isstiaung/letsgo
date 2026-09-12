@@ -273,12 +273,17 @@ flags "these three are the same idea", and suggests which two to validate next.
 
 ## 6. Dashboard views
 
-1. **Swipe** — one deck at a time, with a deck picker showing what's unlocked and what's finished
-2. **Matches** — the tree of mutual matches, idea count per node, per-level progress for each person
-3. **Disagreements** — one-sided likes, with both people's notes
-4. **Idea page** — text, edit, status badge, latest report, version history, re-analyse button, reactions
-5. **Shortlist** — all analysed ideas ranked by score, filterable by industry/customer/geo
-6. **Harness health** — last run, queue depth, failures
+1. **Overview** (home) — keep-swiping prompt, every deck with both founders' progress bars, the
+   generate button per industry, idea counts by status
+2. **Swipe** — one deck at a time: drag or buttons, optional note, undo, keyboard arrows on desktop
+3. **Matches** — the tree of mutual matches down to opportunity cards, with idea counts and the
+   "write an idea" button on each matched card; a Disagreements tab for one-sided swipes with notes
+4. **Ideas** and **Idea page** — text, edit, Analyse / Re-analyse, status, scorecard with Claude's
+   seven dimensions and both founders' two, report with version picker and sources
+5. **Shortlist** — every analysed idea ranked; sort by blend, Claude average, either founder's
+   discretionary, or any single Claude dimension
+6. **Profile** — both founder profiles side by side
+7. **Harness** — queue depth, last runs, deck jobs, failed ideas with errors
 
 ## 7. Decisions made
 
@@ -300,11 +305,20 @@ flags "these three are the same idea", and suggests which two to validate next.
 - Harness tools: `claude -p` with web search and fetch; the harness itself calls structured
   sources (HN Algolia first) and puts the results in the bundle. Add sources as reports need them.
 
-## 8. Build order
+## 8. Build order (done 2026-09-12)
 
-1. Schema + seed script (Claude generates the L0/L1/L2 taxonomy as JSON, you edit it by hand, load into D1)
-2. Swipe view + matches view
-3. Idea creation on a match
-4. Harness with the v1 report template, run by hand
-5. launchd plist, Worker cron for stale locks, harness health view
-6. Disagreements view, `generate_deck` job type + L3 decks, shortlist
+1. Schema + seed script; taxonomy generated as JSON, hand-editable, loaded into D1 ✓
+2. Swipe view + matches view ✓
+3. Idea creation on a matched L3 card ✓
+4. Harness with the report template, deck generation, run by hand ✓
+5. launchd plist, Worker cron for stale locks, harness health view ✓
+6. Disagreements view, generate_deck job + L3 decks, shortlist ✓
+
+Still by hand: Cloudflare Access app + secrets, harness `.env`, launchd install (docs/SETUP.md).
+
+## 9. Ideas for later
+
+- Portfolio job: weekly comparison across analysed ideas (ranking, clusters, "these are the same idea").
+- More structured sources in the harness: YC directory, Product Hunt, Reddit, job postings.
+- Custom industry cards added from the UI (the data model already allows `created_by`).
+- Push notification when a match happens or a report lands.

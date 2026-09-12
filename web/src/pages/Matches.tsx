@@ -118,7 +118,7 @@ function OpportunityRow({ o }: { o: MatchNode }) {
         <FounderDots mine={o.mine} theirs={o.theirs} />
         {(o.mine_note || o.theirs_note) && <span className="text-[11px] text-ink-3 truncate">{[o.mine_note, o.theirs_note].filter(Boolean).join(" · ")}</span>}
         <span className="ml-auto flex items-center gap-2">
-          {o.idea_count > 0 && <Link to={`/ideas?node=${encodeURIComponent(o.id)}`} className="text-xs text-me flex items-center gap-1"><Lightbulb size={12} /> {o.idea_count} idea{o.idea_count === 1 ? "" : "s"}</Link>}
+          {o.idea_count > 0 && <Link to={`/ideas?node=${encodeURIComponent(o.id)}`} className="text-xs text-me flex items-center gap-1 whitespace-nowrap"><Lightbulb size={12} /> {o.idea_count} idea{o.idea_count === 1 ? "" : "s"}</Link>}
           <NewIdeaDialog nodeId={o.id} nodeLabel={o.label} />
         </span>
       </div>
