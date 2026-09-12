@@ -20,14 +20,14 @@ export function CardBody({ card, compact }: { card: CardView; compact?: boolean 
       </div>
       <h2 className={cn("display font-semibold leading-tight", compact ? "text-xl" : "text-2xl md:text-3xl")}>{card.label}</h2>
       {card.kind === "opportunity" ? (
-        <div className="mt-4 space-y-3 text-sm leading-relaxed overflow-y-auto no-scrollbar">
+        <div className="card-scroll mt-4 space-y-3 text-sm leading-relaxed">
           <Row k="Who" v={meta.who} />
           <Row k="Today" v={meta.today} />
           <Row k="What changed" v={meta.changed} />
           {meta.adjacent?.length > 0 && <Row k="Adjacent" v={meta.adjacent.join(" · ")} />}
         </div>
       ) : (
-        <div className="mt-3 space-y-3 text-sm leading-relaxed overflow-y-auto no-scrollbar">
+        <div className="card-scroll mt-3 space-y-3 text-sm leading-relaxed">
           <p className="text-ink-2">{card.description}</p>
           {meta.examples?.length > 0 && (
             <div>
@@ -43,7 +43,7 @@ export function CardBody({ card, compact }: { card: CardView; compact?: boolean 
           )}
         </div>
       )}
-      {meta.tags?.length > 0 && <div className="mt-auto pt-3 flex flex-wrap gap-1">{meta.tags.map((t: string) => <Badge key={t}>{t}</Badge>)}</div>}
+      {meta.tags?.length > 0 && <div className="shrink-0 pt-3 flex flex-wrap gap-1">{meta.tags.map((t: string) => <Badge key={t}>{t}</Badge>)}</div>}
     </div>
   );
 }
@@ -135,9 +135,9 @@ export function SwipeDeck({ cards, total, onSwipe, onUndo, canUndo, busy }: {
         <div className="h-1.5 flex-1 mx-3 rounded-full bg-line overflow-hidden"><div className="h-full bg-ink transition-all" style={{ width: `${total ? (done / total) * 100 : 0}%` }} /></div>
         <span>{cards.length} left</span>
       </div>
-      <div className="relative h-[62dvh] min-h-[420px] max-h-[640px]">
+      <div className="relative h-[60dvh] min-h-[420px] max-h-[640px] mb-6">
         {stack.map((c, i) => (
-          <div key={c.id} className="swipe-card absolute inset-0 p-5 md:p-7 pointer-events-none" style={{ transform: `translateY(${(i + 1) * 10}px) scale(${1 - (i + 1) * 0.04})`, opacity: 1 - (i + 1) * 0.25, zIndex: 5 - i }}>
+          <div key={c.id} className="swipe-card absolute inset-0 p-5 md:p-7 pointer-events-none" style={{ transform: `translateY(${(i + 1) * 16}px) scale(${1 - (i + 1) * 0.045})`, opacity: 1 - (i + 1) * 0.15, zIndex: 5 - i }}>
             <CardBody card={c} />
           </div>
         ))}

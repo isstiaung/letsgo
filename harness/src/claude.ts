@@ -48,8 +48,12 @@ export async function runClaude(opts: { prompt: string; system: string; schema?:
   const logPath = resolve(cfg.outDir, "logs", `${new Date().toISOString().replace(/[:.]/g, "-")}-${opts.label}.json`);
   mkdirSync(resolve(cfg.outDir, "logs"), { recursive: true });
   writeFileSync(logPath, raw);
+  // `--output-format json` emits either one result object or an array of messages ending in a `type: "result"` entry.
   let parsed: any = null;
-  try { parsed = JSON.parse(raw); } catch { /* keep raw */ }
+  try {
+    const j = JSON.parse(raw);
+    parsed = Array.isArray(j) ? [...j].reverse().find((m: any) => m?.type === "result") ?? null : j;
+  } catch { /* keep raw */ }
   if (parsed?.is_error) throw new Error(`claude error: ${String(parsed.result ?? "").slice(0, 500)}`);
   const text = typeof parsed?.result === "string" ? parsed.result : raw;
   let structured = parsed?.structured_output ?? null;

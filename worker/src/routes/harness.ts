@@ -34,7 +34,9 @@ harness.patch("/runs/:id", async (c) => {
 /* ---------- deck jobs ---------- */
 harness.post("/jobs/claim", async (c) => {
   const db = makeDb(c.env.DB);
-  const max = Number((await c.req.json().catch(() => ({}))).max ?? 3);
+  const body = await c.req.json().catch(() => ({}));
+  const max = Number(body.max ?? 3);
+  const peek = !!body.peek; // dry runs read the bundle without locking
   const candidates = await db
     .select()
     .from(schema.jobs)
@@ -44,7 +46,7 @@ harness.post("/jobs/claim", async (c) => {
   const fs = await founders(db);
   const out = [];
   for (const job of candidates) {
-    await db.update(schema.jobs).set({ status: "running", locked_at: nowIso() }).where(eq(schema.jobs.id, job.id));
+    if (!peek) await db.update(schema.jobs).set({ status: "running", locked_at: nowIso() }).where(eq(schema.jobs.id, job.id));
     const payload = j<{ industry_id: string; pairs: { subsector_id: string; customer_type: string }[] }>(job.payload, { industry_id: "", pairs: [] });
     const ind = await db.select().from(schema.nodes).where(eq(schema.nodes.id, payload.industry_id)).get();
     const subIds = [...new Set(payload.pairs.map((p) => p.subsector_id))];
@@ -140,7 +142,9 @@ harness.post("/jobs/:id/fail", async (c) => {
 /* ---------- ideas ---------- */
 harness.post("/ideas/claim", async (c) => {
   const db = makeDb(c.env.DB);
-  const max = Math.min(Number((await c.req.json().catch(() => ({}))).max ?? MAX_IDEAS_PER_RUN), MAX_IDEAS_PER_RUN);
+  const body = await c.req.json().catch(() => ({}));
+  const max = Math.min(Number(body.max ?? MAX_IDEAS_PER_RUN), MAX_IDEAS_PER_RUN);
+  const peek = !!body.peek;
   const candidates = await db
     .select()
     .from(schema.ideas)
@@ -152,7 +156,7 @@ harness.post("/ideas/claim", async (c) => {
   const notes = (nodeId: string) => fs.map((f) => ({ founder: f.name, direction: sw.get(nodeId)?.get(f.id)?.direction ?? null, note: sw.get(nodeId)?.get(f.id)?.note ?? null })).filter((n) => n.direction);
   const out = [];
   for (const idea of candidates) {
-    await db.update(schema.ideas).set({ status: "analysing", locked_at: nowIso() }).where(eq(schema.ideas.id, idea.id));
+    if (!peek) await db.update(schema.ideas).set({ status: "analysing", locked_at: nowIso() }).where(eq(schema.ideas.id, idea.id));
     const opp = await db.select().from(schema.nodes).where(eq(schema.nodes.id, idea.node_id)).get();
     const path = opp?.parent_id ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, opp.parent_id)).get() : undefined;
     const sub = path?.parent_id ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, path.parent_id)).get() : undefined;

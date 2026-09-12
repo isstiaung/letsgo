@@ -19,7 +19,7 @@ const profileText = (f: { name: string; profile: Record<string, any> }) => {
 const notesText = (n: { founder: string; direction: string | null; note: string | null }[]) => (n?.length ? n.map((x) => `${x.founder}: ${x.direction}${x.note ? ` — "${x.note}"` : ""}`).join("; ") : "none");
 
 async function deckJobs(runId: string) {
-  const jobs = await call<any[]>("/jobs/claim", { max: cfg.maxDeckJobs });
+  const jobs = await call<any[]>("/jobs/claim", { max: cfg.maxDeckJobs, peek: cfg.dry });
   log(`${jobs.length} deck job(s)`);
   let done = 0, failed = 0;
   for (const job of jobs) {
@@ -75,7 +75,7 @@ async function deckJobs(runId: string) {
 }
 
 async function ideaJobs(runId: string) {
-  const ideas = await call<any[]>("/ideas/claim", { max: cfg.maxIdeas });
+  const ideas = await call<any[]>("/ideas/claim", { max: cfg.maxIdeas, peek: cfg.dry });
   log(`${ideas.length} idea(s)`);
   let done = 0, failed = 0;
   for (const idea of ideas) {
