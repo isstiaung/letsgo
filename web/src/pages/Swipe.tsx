@@ -16,27 +16,40 @@ export function Swipe() {
   const [cards, setCards] = useState<CardView[]>([]);
   const [history, setHistory] = useState<CardView[]>([]);
   const [toast, setToast] = useState<string | null>(null);
+  const [inFlight, setInFlight] = useState<Set<string>>(new Set());
   useEffect(() => { if (q.data) setCards(q.data.cards); }, [q.data]);
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 2200); return () => clearTimeout(t); }, [toast]);
 
   const onSwipe = async (card: CardView, d: SwipeDirection, note: string | null) => {
+    if (inFlight.has(card.id)) return;
+    setInFlight((f) => new Set(f).add(card.id));
     setCards((cs) => cs.filter((c) => c.id !== card.id));
     setHistory((h) => [...h, card]);
     try {
       const r = await swipe.mutateAsync({ node_id: card.id, direction: d, note });
       if (r.matched) setToast(`You both said yes to ${card.label}`);
     } catch (e) {
-      setCards((cs) => [card, ...cs]);
+      // Put the card back and forget it from history so Undo cannot duplicate it.
+      setHistory((h) => h.filter((c) => c.id !== card.id));
+      setCards((cs) => (cs.some((c) => c.id === card.id) ? cs : [card, ...cs]));
       setToast((e as Error).message);
+    } finally {
+      setInFlight((f) => { const n = new Set(f); n.delete(card.id); return n; });
     }
   };
   const undo = async () => {
     const last = history[history.length - 1];
-    if (!last) return;
+    if (!last || inFlight.has(last.id)) return;
     setHistory((h) => h.slice(0, -1));
-    await api(`/swipes/${encodeURIComponent(last.id)}`, { method: "DELETE" });
-    setCards((cs) => [last, ...cs]);
-    qc.invalidateQueries({ queryKey: ["decks"] });
+    try {
+      await api(`/swipes/${encodeURIComponent(last.id)}`, { method: "DELETE" });
+      setCards((cs) => (cs.some((c) => c.id === last.id) ? cs : [last, ...cs]));
+      qc.invalidateQueries({ queryKey: ["decks"] });
+      qc.invalidateQueries({ queryKey: ["matches"] });
+    } catch (e) {
+      setHistory((h) => [...h, last]);
+      setToast((e as Error).message);
+    }
   };
 
   return (
@@ -47,7 +60,8 @@ export function Swipe() {
       </div>
       {q.isLoading && <div className="swipe-card h-[62dvh] min-h-[420px] animate-pulse" />}
       {q.isError && <p className="text-sm text-no">{(q.error as Error).message}</p>}
-      {q.data && <SwipeDeck cards={cards} total={q.data.total} onSwipe={onSwipe} onUndo={undo} canUndo={history.length > 0} busy={swipe.isPending} />}
+      {q.isError && (q.error as any)?.status === 403 && <p className="text-sm text-ink-3 mt-1">This deck unlocks when you both say yes to its parent.</p>}
+      {q.data && <SwipeDeck cards={cards} total={q.data.total} onSwipe={onSwipe} onUndo={undo} canUndo={history.length > 0 && !inFlight.has(history[history.length - 1]?.id ?? "")} />}
       <AnimatePresence>
         {toast && (
           <motion.div initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }} className="fixed bottom-24 md:bottom-8 inset-x-0 flex justify-center z-40 pointer-events-none">

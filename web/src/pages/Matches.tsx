@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown, ChevronRight, Lightbulb } from "lucide-react";
 import type { MatchNode } from "@letsgo/shared";
@@ -17,8 +17,8 @@ export function Matches() {
   return (
     <Page title="Matches" subtitle="Everything you both said yes to, top to bottom." wide>
       <div className="flex gap-2 mb-4">
-        <button className="chip" data-on={tab === "matches"} onClick={() => setTab("matches")}>Matches</button>
-        <button className="chip" data-on={tab === "disagreements"} onClick={() => setTab("disagreements")}>Disagreements {dis.length > 0 && `· ${dis.length}`}</button>
+        <button className="chip" data-on={tab === "matches"} aria-pressed={tab === "matches"} onClick={() => setTab("matches")}>Matches</button>
+        <button className="chip" data-on={tab === "disagreements"} aria-pressed={tab === "disagreements"} onClick={() => setTab("disagreements")}>Disagreements {dis.length > 0 && `· ${dis.length}`}</button>
       </div>
       {q.isLoading && <p className="text-sm text-ink-3">Loading…</p>}
       {tab === "matches" && (tree.length === 0 ? <p className="text-sm text-ink-3">No mutual matches yet. Both of you need to say yes to the same industry.</p> : <div className="space-y-3">{tree.map((n) => <IndustryBlock key={n.id} n={n} />)}</div>)}
@@ -79,9 +79,11 @@ function IndustryBlock({ n }: { n: MatchNode }) {
 function SubsectorRow({ s }: { s: MatchNode }) {
   const paths = s.children.filter((c) => c.kind === "path");
   const [open, setOpen] = useState(paths.length > 0);
+  useEffect(() => { if (paths.length > 0) setOpen(true); }, [paths.length]);
   return (
     <div className="rounded-xl border border-line bg-paper/60 p-3">
-      <button className="flex items-center gap-2 w-full text-left" onClick={() => setOpen((v) => !v)}>
+      <button className="flex items-center gap-2 w-full text-left" aria-expanded={open} onClick={() => setOpen((v) => !v)} disabled={paths.length === 0}>
+        {paths.length > 0 ? (open ? <ChevronDown size={14} className="text-ink-3" /> : <ChevronRight size={14} className="text-ink-3" />) : <span className="w-3.5" />}
         <span className="h-2 w-2 rounded-full bg-l2" />
         <span className="font-medium text-sm">{s.label}</span>
         <FounderDots mine={s.mine} theirs={s.theirs} className="ml-auto" />

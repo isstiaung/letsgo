@@ -34,7 +34,7 @@ export function Layout() {
           </div>
         )}
       </aside>
-      <main className="pb-20 md:pb-8 min-w-0">
+      <main className="pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-8 min-w-0">
         <Outlet />
       </main>
       <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-line bg-card/95 backdrop-blur pb-[env(safe-area-inset-bottom)]">

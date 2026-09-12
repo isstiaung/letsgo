@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { sql } from "drizzle-orm";
 import type { Env } from "./env";
-import { authMiddleware, requireHarness, requireUser } from "./lib/auth";
+import { assetAuth, authMiddleware, requireHarness, requireUser } from "./lib/auth";
 import { app as appRoutes } from "./routes/app";
 import { harness as harnessRoutes } from "./routes/harness";
 import { makeDb, schema } from "./db";
@@ -23,7 +23,7 @@ const root = new Hono<{ Bindings: Env; Variables: any }>();
 root.route("/api", api);
 root.get("/api/*", (c) => c.json({ error: "not found" }, 404));
 // The SPA itself is only served to an authenticated founder, so nothing is public before Access is configured.
-root.get("*", authMiddleware, requireUser, (c) => c.env.ASSETS.fetch(c.req.raw));
+root.get("*", assetAuth, (c) => c.env.ASSETS.fetch(c.req.raw));
 
 export default {
   fetch: root.fetch,

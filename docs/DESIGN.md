@@ -156,8 +156,15 @@ Node ids are stable, human-readable keys derived from the taxonomy:
   A *path* is matched when its sub-sector and its customer type are both matched.
 - **Reports are append-only versions.** Editing an idea or pressing "re-analyse" queues a new version.
 - **Idea status** is a small state machine: `draft → queued → analysing → analysed | failed`.
-  `analysing` carries a `locked_at`; the harness and a Worker cron reclaim anything locked > 30 min.
-- **Deck jobs** follow `queued → running → done | failed` with the same lock rule.
+  `analysing` carries a `locked_at`; the harness and a Worker cron reclaim anything locked > 60 min.
+  The harness claims one item at a time, right before working on it, so the lock is never older
+  than one item's worst case (two attempts × 25 min).
+- **Deck jobs** follow `queued → running → done | failed` with the same lock rule. A deck is written
+  in one D1 batch; a failed job deletes anything it wrote, so the generate button always comes back.
+- **Reports and deck completions are conditional** on the item still being `analysing` / `running`,
+  so a duplicate or late result is rejected with 409 instead of creating a second version.
+- **Blind scoring is enforced server-side**: the API omits the other founder's scores from an idea
+  and the shortlist until you have scored it yourself.
 
 ## 4. Where things run
 
@@ -200,8 +207,9 @@ laptop harness ──► same Worker, /api/harness/* with a bearer secret
 
 Hourly loop:
 
-1. `SELECT ideas WHERE status='queued' OR (status='analysing' AND locked_at < now-30m)` — cap at N per run.
-2. Mark `analysing`, set `locked_at`.
+1. Replay anything parked in `harness/out/pending/` from a run whose result never reached the Worker.
+2. Claim one queued deck job or idea at a time (stale locks > 60 min count as queued), up to 3 decks
+   and 5 ideas per run. Claiming marks it `running` / `analysing` and sets `locked_at`.
 3. Build the context bundle:
    - idea title + body
    - the full match path with each node's description
@@ -214,8 +222,12 @@ Hourly loop:
    user message, `--tools WebSearch,WebFetch` so it can pull data, and `--json-schema` so the
    output is a structured `{markdown, scores, sources}` object. Validate with zod; one retry on
    invalid output with the validation error appended.
-5. Insert `reports` row (version = previous + 1), set `analysed`. On failure, set `failed` with the error.
-6. Write a `runs` row so the dashboard can show harness health.
+5. Post the result. Network or 5xx failures are retried three times, then parked in `out/pending/`
+   for the next run; a 4xx marks the item failed with the Worker's reason. On success the Worker
+   inserts `reports` (version = previous + 1) and sets `analysed`.
+6. A rate-limit or usage-limit error from `claude` stops the run without failing the item, so it is
+   picked up next hour. Each `claude -p` call is capped by `--max-budget-usd` and a wall clock.
+7. Write a `runs` row so the dashboard can show harness health.
 
 ### Report template (fixed sections, always in this order)
 

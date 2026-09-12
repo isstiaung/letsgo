@@ -59,14 +59,17 @@ export async function opportunityCounts(db: Db) {
   return new Map(rows.map((r) => [r.parent_id ?? "", Number(r.n)]));
 }
 
-export function gateFor(industryId: string, structure: NodeRow[], sw: SwipeMap, me: U, other: U | null, pendingJobIndustries: Set<string>) {
+export function gateFor(industryId: string, structure: NodeRow[], sw: SwipeMap, me: U, other: U | null, pendingJobIndustries: Set<string>, oppCounts?: Map<string, number>) {
   const l2 = structure.filter((n) => n.industry_id === industryId && (n.kind === "subsector" || n.kind === "customer"));
   const doneBy = (uid: string) => l2.every((n) => sw.get(n.id)?.has(uid));
   const both_finished = !!other && l2.length > 0 && doneBy(me.id) && doneBy(other.id);
   const subs = l2.filter((n) => n.kind === "subsector" && matched(sw, n.id, me.id, other?.id));
   const custs = l2.filter((n) => n.kind === "customer" && matched(sw, n.id, me.id, other?.id));
+  // A path only counts as generated once it has cards, so a failed job never hides the button for good.
   const existing = new Set(
-    structure.filter((n) => n.kind === "path" && n.industry_id === industryId).map((n) => `${n.parent_id}|${n.meta.customer_type}`),
+    structure
+      .filter((n) => n.kind === "path" && n.industry_id === industryId && (!oppCounts || (oppCounts.get(n.id) ?? 0) > 0))
+      .map((n) => `${n.parent_id}|${n.meta.customer_type}`),
   );
   const pairs = subs.flatMap((s) => custs.map((c) => ({ subsector: s, customer: c, key: `${s.id}|${c.meta.customer_type}` })));
   const newPairs = pairs.filter((p) => !existing.has(p.key));
@@ -105,7 +108,7 @@ export async function listDecks(db: Db, me: U, other: U | null): Promise<DeckSum
   for (const ind of industries) {
     if (!matched(sw, ind.id, me.id, other?.id)) continue;
     const l2 = structure.filter((n) => n.industry_id === ind.id && (n.kind === "subsector" || n.kind === "customer"));
-    const g = gateFor(ind.id, structure, sw, me, other, pending);
+    const g = gateFor(ind.id, structure, sw, me, other, pending, oppCounts);
     decks.push({
       id: `l2:${ind.id}`,
       level: 2,
@@ -156,9 +159,13 @@ function breadcrumbs(n: NodeRow, byId: Map<string, NodeRow>) {
   return out;
 }
 
+export class DeckLocked extends Error {}
+
+/** Cards for one deck. Throws DeckLocked if the deck has not been unlocked by a mutual match, so nobody can swipe ahead. */
 export async function deckCards(db: Db, deckId: string, me: U, other: U | null): Promise<{ cards: CardView[]; total: number; title: string }> {
   const structure = await loadStructure(db);
   const byId = new Map(structure.map((n) => [n.id, n]));
+  const both = await loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[]);
   let pool: NodeRow[] = [];
   let title = "";
   if (deckId === "l1") {
@@ -166,10 +173,16 @@ export async function deckCards(db: Db, deckId: string, me: U, other: U | null):
     title = "Industries";
   } else if (deckId.startsWith("l2:")) {
     const ind = deckId.slice(3);
+    if (!matched(both, ind, me.id, other?.id)) throw new DeckLocked("both founders must say yes to this industry first");
     pool = structure.filter((n) => n.industry_id === ind && (n.kind === "subsector" || n.kind === "customer"));
     title = byId.get(ind)?.label ?? ind;
   } else if (deckId.startsWith("l3:")) {
     const pathId = deckId.slice(3);
+    const pathNode = byId.get(pathId);
+    const subNode = pathNode ? byId.get(pathNode.parent_id ?? "") : undefined;
+    if (!pathNode || !subNode || !matched(both, subNode.id, me.id, other?.id) || !matched(both, custNodeId(pathNode.industry_id, pathNode.meta.customer_type), me.id, other?.id)) {
+      throw new DeckLocked("this deck is not unlocked yet");
+    }
     const rows = await db
       .select()
       .from(schema.nodes)
@@ -180,9 +193,7 @@ export async function deckCards(db: Db, deckId: string, me: U, other: U | null):
     const path = byId.get(pathId);
     title = path ? `${byId.get(path.parent_id!)?.label ?? ""} × ${CUSTOMER_TYPE_LABEL[String(path.meta.customer_type)] ?? ""}` : "Opportunities";
   }
-  const sw = await loadSwipes(db, [me.id]);
-  // Sub-sectors first, then customer types, then by sort. Shuffle within L1 deterministically per user so both don't anchor on order.
-  const cards = pool.filter((n) => !sw.get(n.id)?.has(me.id)).map((n) => ({ ...n, path: breadcrumbs(n, byId) }));
+  const cards = pool.filter((n) => !both.get(n.id)?.has(me.id)).map((n) => ({ ...n, path: breadcrumbs(n, byId) }));
   return { cards, total: pool.length, title };
 }
 
@@ -215,22 +226,21 @@ export async function matchTree(db: Db, me: U, other: U | null): Promise<{ tree:
     byParent.get(k)!.push(n);
   }
   const isMatched = (n: NodeRow) => matched(sw, n.id, me.id, other?.id);
+  const byIdMap = new Map(all.map((n) => [n.id, n]));
   const build = (n: NodeRow): MatchNode => {
     const m = toMatch(n);
     const kids = byParent.get(n.id) ?? [];
     m.children = kids
       .filter((k) => {
         if (k.kind === "path") {
-          const custId = custNodeId(k.industry_id, k.meta.customer_type);
-          return isMatched(byIdNode(k.parent_id!)) && matched(sw, custId, me.id, other?.id);
+          const sub = byIdMap.get(k.parent_id ?? "");
+          return !!sub && isMatched(sub) && matched(sw, custNodeId(k.industry_id, k.meta.customer_type), me.id, other?.id);
         }
         return isMatched(k);
       })
       .map(build);
     return m;
   };
-  const byIdMap = new Map(all.map((n) => [n.id, n]));
-  const byIdNode = (id: string) => byIdMap.get(id)!;
   // customers hang off industry; we show them as a flat list under the industry too.
   const tree = all.filter((n) => n.kind === "industry" && isMatched(n)).map(build);
 

@@ -17,6 +17,7 @@ export const cfg = {
   maxIdeas: Number(env("MAX_IDEAS", "5")),
   maxDeckJobs: Number(env("MAX_DECK_JOBS", "3")),
   timeoutMs: Number(env("CLAUDE_TIMEOUT_MIN", "25")) * 60_000,
+  maxBudgetUsd: Number(env("CLAUDE_MAX_BUDGET_USD", "8")),
   outDir: resolve(ROOT, "out"),
   promptsDir: resolve(ROOT, "prompts"),
   dry: process.argv.includes("--dry"),

@@ -1,13 +1,60 @@
-import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { readFileSync, mkdirSync, writeFileSync, readdirSync, unlinkSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { DeckOutput, ReportSubmit } from "@letsgo/shared";
 import { cfg } from "./config";
 import { call, putArtifact } from "./client";
-import { runClaude } from "./claude";
-import { deckSchema, reportSchema } from "./schemas";
+import { ClaudeError, runClaude } from "./claude";
+import { deckSchemaFor, reportSchema } from "./schemas";
 import { formatSignals, signalsFor } from "./sources";
 
 const log = (...a: unknown[]) => console.log(new Date().toISOString().slice(11, 19), ...a);
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const pendingDir = () => resolve(cfg.outDir, "pending");
+const SIBLING_REPORT_CAP = 4000;
+
+/**
+ * Post a finished result to the Worker. Network/5xx failures are retried, then parked in out/pending
+ * so the next run replays them instead of paying for the generation again. A 4xx means the Worker
+ * rejected the content; that is returned to the caller to mark the item failed.
+ */
+async function postResult(kind: "deck" | "report", id: string, path: string, body: unknown): Promise<{ ok: true; res: any } | { ok: false; rejected: string }> {
+  let lastErr = "";
+  for (let i = 0; i < 3; i++) {
+    try {
+      return { ok: true, res: await call(path, body) };
+    } catch (e) {
+      lastErr = (e as Error).message;
+      const m = lastErr.match(/→ (\d{3})/);
+      const status = m ? Number(m[1]) : 0;
+      if (status >= 400 && status < 500) return { ok: false, rejected: lastErr };
+      log(`  post failed (${i + 1}/3): ${lastErr.slice(0, 160)}`);
+      await sleep(3000 * (i + 1));
+    }
+  }
+  mkdirSync(pendingDir(), { recursive: true });
+  writeFileSync(resolve(pendingDir(), `${kind}-${id}.json`), JSON.stringify({ kind, id, path, body }));
+  log(`  parked in out/pending for replay next run`);
+  return { ok: true, res: { parked: true } };
+}
+
+async function replayPending() {
+  if (!existsSync(pendingDir())) return;
+  for (const f of readdirSync(pendingDir()).filter((x) => x.endsWith(".json"))) {
+    const file = resolve(pendingDir(), f);
+    const { path, body, kind, id } = JSON.parse(readFileSync(file, "utf8"));
+    try {
+      await call(path, body);
+      log(`replayed ${kind} ${id}`);
+      unlinkSync(file);
+    } catch (e) {
+      const msg = (e as Error).message;
+      if (/→ 4\d\d/.test(msg)) { log(`replay of ${kind} ${id} rejected, dropping: ${msg.slice(0, 160)}`); unlinkSync(file); }
+      else log(`replay of ${kind} ${id} still failing: ${msg.slice(0, 160)}`);
+    }
+  }
+}
+
+class RateLimited extends Error {}
 const prompt = (name: string) => readFileSync(resolve(cfg.promptsDir, `${name}.md`), "utf8");
 const profileText = (f: { name: string; profile: Record<string, any> }) => {
   const lines = Object.entries(f.profile ?? {}).map(([k, v]: [string, any]) => {
@@ -19,10 +66,13 @@ const profileText = (f: { name: string; profile: Record<string, any> }) => {
 const notesText = (n: { founder: string; direction: string | null; note: string | null }[]) => (n?.length ? n.map((x) => `${x.founder}: ${x.direction}${x.note ? ` — "${x.note}"` : ""}`).join("; ") : "none");
 
 async function deckJobs(runId: string) {
-  const jobs = await call<any[]>("/jobs/claim", { max: cfg.maxDeckJobs, peek: cfg.dry });
-  log(`${jobs.length} deck job(s)`);
-  let done = 0, failed = 0;
-  for (const job of jobs) {
+  let done = 0, failed = 0, seen = 0;
+  // Claim one at a time so the lock is taken right before the work starts, not minutes earlier.
+  while (seen < cfg.maxDeckJobs) {
+    const jobs = await call<any[]>("/jobs/claim", { max: 1, peek: cfg.dry });
+    if (!jobs.length) break;
+    seen++;
+    const job = jobs[0];
     const ind = job.industry;
     log(`deck job ${job.id} · ${ind.label} · ${job.pairs.length} path(s)`);
     const user = [
@@ -46,18 +96,20 @@ async function deckJobs(runId: string) {
         `  Founder swipes: ${notesText(p.customer.notes)}`,
       ].join("\n")),
     ].join("\n");
-    if (cfg.dry) { log(user.slice(0, 1500)); continue; }
+    if (cfg.dry) { log(user.slice(0, 1500)); if (seen >= 1) break; continue; }
+    const schema = deckSchemaFor([...new Set<string>(job.pairs.map((p: any) => String(p.subsector_id)))], [...new Set<string>(job.pairs.map((p: any) => String(p.customer_type)))]);
     try {
       let output: DeckOutput | null = null, lastErr = "";
       for (let attempt = 1; attempt <= 2 && !output; attempt++) {
-        const r = await runClaude({ prompt: attempt === 1 ? user : `${user}\n\nYour previous output was invalid: ${lastErr}. Output valid JSON matching the schema.`, system: prompt("deck"), schema: deckSchema, label: `deck-${job.id.slice(0, 8)}` });
+        const r = await runClaude({ prompt: attempt === 1 ? user : `${user}\n\nYour previous output was invalid: ${lastErr}. Output valid JSON matching the schema.`, system: prompt("deck"), schema, label: `deck-${job.id.slice(0, 8)}` });
         const parsed = DeckOutput.safeParse(r.structured);
         if (parsed.success) {
           output = parsed.data;
           const key = `runs/${runId}/deck-${job.id}.json`;
           await putArtifact(key, r.raw).catch((e) => log("artifact upload failed", e.message));
-          const res = await call(`/jobs/${job.id}/complete`, { output, model: cfg.model, artifact_key: key });
-          log(`  ✓ ${res.inserted} cards · ${((r.duration_ms ?? 0) / 1000).toFixed(0)}s · $${r.cost_usd?.toFixed(2) ?? "?"}`);
+          const posted = await postResult("deck", job.id, `/jobs/${job.id}/complete`, { output, model: cfg.model, artifact_key: key });
+          if (!posted.ok) throw new Error(`worker rejected deck: ${posted.rejected}`);
+          log(`  ✓ ${posted.res.inserted ?? "parked"} cards · ${((r.duration_ms ?? 0) / 1000).toFixed(0)}s · $${r.cost_usd?.toFixed(2) ?? "?"}`);
           done++;
         } else {
           lastErr = JSON.stringify(parsed.error.flatten().fieldErrors).slice(0, 800);
@@ -66,6 +118,7 @@ async function deckJobs(runId: string) {
       }
       if (!output) throw new Error(`invalid deck output after 2 attempts: ${lastErr}`);
     } catch (e) {
+      if (e instanceof ClaudeError && e.rateLimited) { log(`  rate limited, leaving job for the next run: ${e.message.slice(0, 160)}`); throw new RateLimited(e.message); }
       failed++;
       log(`  ✗ ${(e as Error).message.slice(0, 300)}`);
       await call(`/jobs/${job.id}/fail`, { error: (e as Error).message }).catch(() => {});
@@ -75,13 +128,16 @@ async function deckJobs(runId: string) {
 }
 
 async function ideaJobs(runId: string) {
-  const ideas = await call<any[]>("/ideas/claim", { max: cfg.maxIdeas, peek: cfg.dry });
-  log(`${ideas.length} idea(s)`);
-  let done = 0, failed = 0;
-  for (const idea of ideas) {
+  let done = 0, failed = 0, seen = 0;
+  while (seen < cfg.maxIdeas) {
+    const ideas = await call<any[]>("/ideas/claim", { max: 1, peek: cfg.dry });
+    if (!ideas.length) break;
+    seen++;
+    const idea = ideas[0];
     log(`idea ${idea.id} · ${idea.title}`);
     const p = idea.path;
     const signals = await signalsFor([idea.title, idea.opportunity?.label, p.subsector?.label].filter(Boolean));
+    const cap = (t: string | null) => (t && t.length > SIBLING_REPORT_CAP ? t.slice(0, SIBLING_REPORT_CAP) + "\n…(truncated)" : t);
     const user = [
       `# Idea: ${idea.title}`,
       `Written by ${idea.author}.`,
@@ -106,7 +162,7 @@ async function ideaJobs(runId: string) {
       ...idea.founders.map(profileText),
       "",
       `# Sibling ideas on the same opportunity card (${idea.siblings.length})`,
-      ...idea.siblings.map((s: any) => `## ${s.title}\n${s.body}\n${s.latest_report ? `### Their latest report\n${s.latest_report}` : "(no report yet)"}`),
+      ...idea.siblings.map((s: any) => `## ${s.title}\n${s.body}\n${s.latest_report ? `### Their latest report (excerpt)\n${cap(s.latest_report)}` : "(no report yet)"}`),
       "",
       `# Other ideas in the same path: ${idea.cousins.length ? idea.cousins.join("; ") : "none"}`,
       "",
@@ -115,7 +171,7 @@ async function ideaJobs(runId: string) {
       "",
       idea.previous_report ? `# Previous version of this report (v${idea.previous_report.version}) — update it, note what changed\n${idea.previous_report.markdown}` : "",
     ].join("\n");
-    if (cfg.dry) { log(user.slice(0, 2000)); continue; }
+    if (cfg.dry) { log(user.slice(0, 2000)); break; }
     try {
       let submit: ReportSubmit | null = null, lastErr = "";
       for (let attempt = 1; attempt <= 2 && !submit; attempt++) {
@@ -126,8 +182,9 @@ async function ideaJobs(runId: string) {
           submit = parsed.data;
           const key = `runs/${runId}/report-${idea.id}.json`;
           await putArtifact(key, r.raw).catch((e) => log("artifact upload failed", e.message));
-          const res = await call(`/ideas/${idea.id}/report`, { ...submit, artifact_key: key });
-          log(`  ✓ v${res.version} · ${((r.duration_ms ?? 0) / 1000).toFixed(0)}s · $${r.cost_usd?.toFixed(2) ?? "?"}`);
+          const posted = await postResult("report", idea.id, `/ideas/${idea.id}/report`, { ...submit, artifact_key: key });
+          if (!posted.ok) throw new Error(`worker rejected report: ${posted.rejected}`);
+          log(`  ✓ v${posted.res.version ?? "?"} · ${((r.duration_ms ?? 0) / 1000).toFixed(0)}s · $${r.cost_usd?.toFixed(2) ?? "?"}`);
           done++;
         } else {
           lastErr = JSON.stringify(parsed.error.flatten().fieldErrors).slice(0, 800);
@@ -136,6 +193,7 @@ async function ideaJobs(runId: string) {
       }
       if (!submit) throw new Error(`invalid report output after 2 attempts: ${lastErr}`);
     } catch (e) {
+      if (e instanceof ClaudeError && e.rateLimited) { log(`  rate limited, leaving idea for the next run: ${e.message.slice(0, 160)}`); throw new RateLimited(e.message); }
       failed++;
       log(`  ✗ ${(e as Error).message.slice(0, 300)}`);
       await call(`/ideas/${idea.id}/fail`, { error: (e as Error).message }).catch(() => {});
@@ -155,17 +213,19 @@ async function main() {
   writeFileSync(lock, String(process.pid));
   const started = Date.now();
   log(`run start · ${cfg.url} · ${cfg.model}${cfg.dry ? " · DRY" : ""}`);
-  const { id: runId } = cfg.dry ? { id: "dry" } : await call<{ id: string }>("/runs");
   const summary: Record<string, unknown> = {};
+  let runId = "dry";
   try {
+    if (!cfg.dry) { await replayPending(); runId = (await call<{ id: string }>("/runs")).id; }
     summary.decks = await deckJobs(runId);
     summary.ideas = await ideaJobs(runId);
   } catch (e) {
     summary.error = (e as Error).message;
+    if (e instanceof RateLimited) summary.stopped = "rate limited";
     log("run error", (e as Error).message);
   } finally {
     summary.seconds = Math.round((Date.now() - started) / 1000);
-    if (!cfg.dry) await call(`/runs/${runId}`, { summary }, "PATCH").catch(() => {});
+    if (!cfg.dry && runId !== "dry") await call(`/runs/${runId}`, { summary }, "PATCH").catch(() => {});
     writeFileSync(lock, "");
     log("run done", JSON.stringify(summary));
   }

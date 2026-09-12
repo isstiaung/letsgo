@@ -62,6 +62,16 @@ with 4 matched paths took about 6 minutes and produced 42 cards; one idea report
 $2 and $4 respectively), which is informational under a subscription. With the 5-ideas-per-run
 cap, a busy hour is under an hour of laptop time.
 
+Every `claude -p` call is capped by `CLAUDE_MAX_BUDGET_USD` (default 8) and `CLAUDE_TIMEOUT_MIN`.
+If Claude reports a rate or usage limit, the run stops and leaves the item queued for the next hour.
+If the Worker is unreachable when a result is ready, the result is parked in `harness/out/pending/`
+and replayed at the start of the next run, so a generation is never paid for twice.
+
+Transcripts in `harness/out/logs/` and in R2 under `runs/<run id>/` contain the full prompt: both
+founder profiles, swipe notes, idea text, and every page fetched. No secrets are in them, and the
+subprocess only receives PATH, HOME and locale variables, never the Access token. They are readable
+only by the two founders via the app's `/api/artifacts/` route.
+
 The harness needs `claude` on the PATH of the logged-in user (the installer captures the current PATH) and an active Claude subscription. It runs `claude -p` with `--tools WebSearch,WebFetch`, no MCP servers, no settings from this repo, in a scratch cwd, so nothing from your other projects leaks into the analysis.
 
 ## Local development

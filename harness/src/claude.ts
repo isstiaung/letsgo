@@ -3,6 +3,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { cfg } from "./config";
 
+/** A failure of the claude process itself, as opposed to invalid output. */
+export class ClaudeError extends Error {
+  get rateLimited() { return /rate.?limit|usage.?limit|overloaded|too many requests|quota/i.test(this.message); }
+}
+
 export interface ClaudeResult {
   raw: string;
   text: string;
@@ -33,15 +38,19 @@ export async function runClaude(opts: { prompt: string; system: string; schema?:
     "--setting-sources", "",
   ];
   if (opts.schema) args.push("--json-schema", JSON.stringify(opts.schema));
+  if (cfg.maxBudgetUsd > 0) args.push("--max-budget-usd", String(cfg.maxBudgetUsd));
+  // Only what the CLI needs. Keeps the Access secret and any stray API key out of the subprocess.
+  const env: Record<string, string> = {};
+  for (const k of ["PATH", "HOME", "USER", "SHELL", "TMPDIR", "LANG", "LC_ALL", "TERM"]) if (process.env[k]) env[k] = process.env[k]!;
   const started = Date.now();
   const raw = await new Promise<string>((res, rej) => {
-    const child = spawn(cfg.claudeBin, args, { cwd, env: { ...process.env, CLAUDECODE: "" }, stdio: ["pipe", "pipe", "pipe"] });
+    const child = spawn(cfg.claudeBin, args, { cwd, env, stdio: ["pipe", "pipe", "pipe"] });
     let out = "", err = "";
     child.stdout.on("data", (d) => (out += d));
     child.stderr.on("data", (d) => (err += d));
     const t = setTimeout(() => { child.kill("SIGKILL"); rej(new Error(`claude timed out after ${cfg.timeoutMs / 60000} min`)); }, cfg.timeoutMs);
     child.on("error", (e) => { clearTimeout(t); rej(e); });
-    child.on("close", (code) => { clearTimeout(t); code === 0 ? res(out) : rej(new Error(`claude exited ${code}: ${err.slice(-2000) || out.slice(-2000)}`)); });
+    child.on("close", (code) => { clearTimeout(t); code === 0 ? res(out) : rej(new ClaudeError(`claude exited ${code}: ${err.slice(-2000) || out.slice(-2000)}`)); });
     child.stdin.write(opts.prompt);
     child.stdin.end();
   });
@@ -54,7 +63,7 @@ export async function runClaude(opts: { prompt: string; system: string; schema?:
     const j = JSON.parse(raw);
     parsed = Array.isArray(j) ? [...j].reverse().find((m: any) => m?.type === "result") ?? null : j;
   } catch { /* keep raw */ }
-  if (parsed?.is_error) throw new Error(`claude error: ${String(parsed.result ?? "").slice(0, 500)}`);
+  if (parsed?.is_error) throw new ClaudeError(`claude error: ${String(parsed.result ?? "").slice(0, 500)}`);
   const text = typeof parsed?.result === "string" ? parsed.result : raw;
   let structured = parsed?.structured_output ?? null;
   if (!structured && opts.schema) structured = extractJson(text);

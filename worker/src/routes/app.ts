@@ -3,7 +3,7 @@ import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { IdeaInput, IdeaScoreInput, IdeaUpdate, ProfileInput, SwipeInput, CLAUDE_SCORE_DIMENSIONS } from "@letsgo/shared";
 import type { Env } from "../env";
 import { makeDb, schema, j, uid, nowIso } from "../db";
-import { deckCards, gateFor, listDecks, loadStructure, loadSwipes, matchTree, matched, pendingJobIndustries } from "../lib/funnel";
+import { DeckLocked, deckCards, gateFor, listDecks, loadStructure, loadSwipes, matchTree, matched, opportunityCounts, pendingJobIndustries } from "../lib/funnel";
 
 type Vars = { user: { id: string; email: string; name: string }; other: { id: string; email: string; name: string } | null };
 export const app = new Hono<{ Bindings: Env; Variables: Vars }>();
@@ -36,15 +36,22 @@ app.put("/profile", async (c) => {
 });
 
 app.get("/decks", async (c) => c.json(await listDecks(makeDb(c.env.DB), c.get("user"), c.get("other"))));
-app.get("/deck-cards", async (c) => c.json(await deckCards(makeDb(c.env.DB), c.req.query("id") ?? "l1", c.get("user"), c.get("other"))));
+app.get("/deck-cards", async (c) => {
+  try {
+    return c.json(await deckCards(makeDb(c.env.DB), c.req.query("id") ?? "l1", c.get("user"), c.get("other")));
+  } catch (e) {
+    if (e instanceof DeckLocked) return c.json({ error: e.message }, 403);
+    throw e;
+  }
+});
 
 app.post("/swipes", async (c) => {
   const body = SwipeInput.safeParse(await c.req.json());
   if (!body.success) return c.json({ error: body.error.flatten() }, 400);
   const db = makeDb(c.env.DB);
   const me = c.get("user");
-  const node = await db.select({ id: schema.nodes.id }).from(schema.nodes).where(eq(schema.nodes.id, body.data.node_id)).get();
-  if (!node) return c.json({ error: "no such node" }, 404);
+  const node = await db.select({ id: schema.nodes.id, kind: schema.nodes.kind, hidden: schema.nodes.hidden }).from(schema.nodes).where(eq(schema.nodes.id, body.data.node_id)).get();
+  if (!node || node.hidden || node.kind === "path") return c.json({ error: "not a swipeable card" }, 404);
   await db
     .insert(schema.swipes)
     .values({ user_id: me.id, node_id: body.data.node_id, direction: body.data.direction, note: body.data.note ?? null, updated_at: nowIso() })
@@ -67,8 +74,8 @@ app.post("/industries/:id/generate", async (c) => {
   const db = makeDb(c.env.DB);
   const me = c.get("user"), other = c.get("other");
   const industryId = c.req.param("id");
-  const [structure, sw, pending] = await Promise.all([loadStructure(db), loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[]), pendingJobIndustries(db)]);
-  const g = gateFor(industryId, structure, sw, me, other, pending);
+  const [structure, sw, pending, oppCounts] = await Promise.all([loadStructure(db), loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[]), pendingJobIndustries(db), opportunityCounts(db)]);
+  const g = gateFor(industryId, structure, sw, me, other, pending, oppCounts);
   if (!g.both_finished) return c.json({ error: "both founders must finish this industry's deck first" }, 409);
   if (g.pending_job) return c.json({ error: "a job is already pending for this industry" }, 409);
   if (!g.newPairs.length) return c.json({ error: "nothing new to generate" }, 409);
@@ -84,7 +91,14 @@ app.post("/industries/:id/generate", async (c) => {
 });
 
 /* ---------- ideas ---------- */
-async function ideaView(db: ReturnType<typeof makeDb>, id: string) {
+/** Blind scoring: the other founder's scores are only revealed once you have scored yourself. */
+function blind<T extends { user_id: string; discretionary: number | null; excitement: number | null }>(scores: T[], meId: string): T[] {
+  const mine = scores.find((s) => s.user_id === meId);
+  const iScored = !!mine && (mine.discretionary != null || mine.excitement != null);
+  return scores.filter((s) => s.user_id === meId || iScored);
+}
+
+async function ideaView(db: ReturnType<typeof makeDb>, id: string, meId: string) {
   const idea = await db.select().from(schema.ideas).where(eq(schema.ideas.id, id)).get();
   if (!idea) return null;
   const [node, reps, scores] = await Promise.all([
@@ -106,7 +120,7 @@ async function ideaView(db: ReturnType<typeof makeDb>, id: string) {
     node: node ? { id: node.id, label: node.label, description: node.description, meta: j(node.meta, {}), kind: node.kind } : null,
     path,
     reports: reps.map((r) => ({ ...r, scores: j(r.scores, {}), sources: j(r.sources, []) })),
-    scores,
+    scores: blind(scores, meId),
   };
 }
 
@@ -132,18 +146,20 @@ app.post("/ideas", async (c) => {
   if (!matched(sw, node.id, me.id, other?.id)) return c.json({ error: "both founders must say yes to this card first" }, 409);
   const id = uid();
   await db.insert(schema.ideas).values({ id, node_id: node.id, title: body.data.title, body: body.data.body, author_id: me.id, status: "draft" });
-  return c.json(await ideaView(db, id));
+  return c.json(await ideaView(db, id, me.id));
 });
 app.get("/ideas/:id", async (c) => {
-  const v = await ideaView(makeDb(c.env.DB), c.req.param("id"));
+  const v = await ideaView(makeDb(c.env.DB), c.req.param("id"), c.get("user").id);
   return v ? c.json(v) : c.json({ error: "not found" }, 404);
 });
 app.patch("/ideas/:id", async (c) => {
   const body = IdeaUpdate.safeParse(await c.req.json());
   if (!body.success) return c.json({ error: body.error.flatten() }, 400);
   const db = makeDb(c.env.DB);
+  const exists = await db.select({ id: schema.ideas.id }).from(schema.ideas).where(eq(schema.ideas.id, c.req.param("id"))).get();
+  if (!exists) return c.json({ error: "not found" }, 404);
   await db.update(schema.ideas).set({ ...body.data, updated_at: nowIso() }).where(eq(schema.ideas.id, c.req.param("id")));
-  return c.json(await ideaView(db, c.req.param("id")));
+  return c.json(await ideaView(db, c.req.param("id"), c.get("user").id));
 });
 app.post("/ideas/:id/analyse", async (c) => {
   const db = makeDb(c.env.DB);
@@ -152,19 +168,21 @@ app.post("/ideas/:id/analyse", async (c) => {
   if (idea.status === "analysing" || idea.status === "queued") return c.json({ error: "already queued" }, 409);
   if (!idea.body.trim()) return c.json({ error: "write the idea before analysing" }, 400);
   await db.update(schema.ideas).set({ status: "queued", error: null, locked_at: null, updated_at: nowIso() }).where(eq(schema.ideas.id, idea.id));
-  return c.json(await ideaView(db, idea.id));
+  return c.json(await ideaView(db, idea.id, c.get("user").id));
 });
 app.put("/ideas/:id/score", async (c) => {
   const body = IdeaScoreInput.safeParse(await c.req.json());
   if (!body.success) return c.json({ error: body.error.flatten() }, 400);
   const db = makeDb(c.env.DB);
   const me = c.get("user");
+  const exists = await db.select({ id: schema.ideas.id }).from(schema.ideas).where(eq(schema.ideas.id, c.req.param("id"))).get();
+  if (!exists) return c.json({ error: "not found" }, 404);
   const set = { discretionary: body.data.discretionary, excitement: body.data.excitement, comment: body.data.comment ?? null, updated_at: nowIso() };
   await db
     .insert(schema.ideaScores)
     .values({ idea_id: c.req.param("id"), user_id: me.id, ...set })
     .onConflictDoUpdate({ target: [schema.ideaScores.idea_id, schema.ideaScores.user_id], set });
-  return c.json(await ideaView(db, c.req.param("id")));
+  return c.json(await ideaView(db, c.req.param("id"), me.id));
 });
 app.delete("/ideas/:id", async (c) => {
   const db = makeDb(c.env.DB);
@@ -198,7 +216,7 @@ app.get("/shortlist", async (c) => {
       const r = latest.get(i.id);
       const sc = r ? j<Record<string, { score: number }>>(r.scores, {}) : {};
       const vals = CLAUDE_SCORE_DIMENSIONS.map((d) => sc[d.id]?.score).filter((x): x is number => typeof x === "number");
-      const human = scores.filter((s) => s.idea_id === i.id);
+      const human = blind(scores.filter((s) => s.idea_id === i.id), me.id);
       return {
         id: i.id,
         title: i.title,

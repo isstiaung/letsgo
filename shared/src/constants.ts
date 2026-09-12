@@ -47,5 +47,6 @@ export const HUMAN_SCORE_DIMENSIONS = [
 ] as const;
 
 export const MAX_IDEAS_PER_RUN = 5;
-export const LOCK_STALE_MINUTES = 30;
+/** Must exceed one item's worst case: 2 attempts × CLAUDE_TIMEOUT_MIN (25). Items are claimed one at a time. */
+export const LOCK_STALE_MINUTES = 60;
 export const L3_CARDS_PER_PATH = { min: 8, max: 12 };

@@ -32,7 +32,7 @@ export function Shortlist() {
   ];
   return (
     <Page title="Shortlist" subtitle="Every analysed idea, ranked. Blend is Claude's average and both discretionary scores, equally weighted." wide>
-      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3">{opts.map((o) => <button key={o.id} className="chip whitespace-nowrap" data-on={sort === o.id} onClick={() => setSort(o.id)}>{o.label}</button>)}</div>
+      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3">{opts.map((o) => <button key={o.id} className="chip whitespace-nowrap" data-on={sort === o.id} aria-pressed={sort === o.id} onClick={() => setSort(o.id)}>{o.label}</button>)}</div>
       {rows.length === 0 && <p className="text-sm text-ink-3">Nothing analysed yet.</p>}
       <div className="space-y-2">
         {rows.map((r, i) => (

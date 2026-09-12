@@ -41,8 +41,10 @@ async function principalFromRequest(c: Context<{ Bindings: Env; Variables: any }
   const env = c.env;
   const auth = c.req.header("authorization");
 
-  // Local dev: bypass Access.
-  if (env.DEV_USER_EMAIL) {
+  // Local dev only: bypass Access. Real traffic always arrives through Cloudflare's edge, which stamps
+  // cf-ray; wrangler dev does not. So even if DEV_USER_EMAIL leaked into production vars, the bypass
+  // would never apply to a request that came through the edge.
+  if (env.DEV_USER_EMAIL && !c.req.header("cf-ray")) {
     if (auth && env.DEV_HARNESS_SECRET && auth === `Bearer ${env.DEV_HARNESS_SECRET}`) return { kind: "harness" };
     // x-dev-user lets local tests act as either founder without restarting the worker.
     const email = (c.req.header("x-dev-user") || env.DEV_USER_EMAIL).toLowerCase();
@@ -86,6 +88,13 @@ export async function authMiddleware(c: Context<{ Bindings: Env; Variables: any 
     c.set("user", null);
     c.set("other", null);
   }
+  await next();
+}
+
+/** For static assets: verify the principal is an allowed founder without touching D1. */
+export async function assetAuth(c: Context<{ Bindings: Env; Variables: any }>, next: Next) {
+  const p = await principalFromRequest(c);
+  if (!p || p.kind !== "user") return c.text("unauthorized", 401);
   await next();
 }
 

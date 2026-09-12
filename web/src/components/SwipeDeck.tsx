@@ -58,7 +58,9 @@ function Row({ k, v }: { k: string; v: string }) {
 
 const SWIPE_X = 110, SWIPE_Y = 120;
 
-function TopCard({ card, onSwipe, exitDir }: { card: CardView; onSwipe: (d: SwipeDirection) => void; exitDir: SwipeDirection | null }) {
+const exitFor = (d: SwipeDirection | null) => (d === "yes" ? { x: 600, rotate: 15, opacity: 0 } : d === "no" ? { x: -600, rotate: -15, opacity: 0 } : d === "super" ? { y: -700, opacity: 0 } : { opacity: 0 });
+
+function TopCard({ card, onSwipe }: { card: CardView; onSwipe: (d: SwipeDirection) => void }) {
   const x = useMotionValue(0), y = useMotionValue(0);
   const rotate = useTransform(x, [-250, 250], [-12, 12]);
   const yesO = useTransform(x, [30, SWIPE_X], [0, 1]);
@@ -71,7 +73,6 @@ function TopCard({ card, onSwipe, exitDir }: { card: CardView; onSwipe: (d: Swip
     if (dx > SWIPE_X || vx > 900) return onSwipe("yes");
     if (dx < -SWIPE_X || vx < -900) return onSwipe("no");
   };
-  const exit = exitDir === "yes" ? { x: 600, rotate: 15, opacity: 0 } : exitDir === "no" ? { x: -600, rotate: -15, opacity: 0 } : exitDir === "super" ? { y: -700, opacity: 0 } : { opacity: 0 };
   return (
     <motion.div
       key={card.id}
@@ -83,7 +84,7 @@ function TopCard({ card, onSwipe, exitDir }: { card: CardView; onSwipe: (d: Swip
       onDragEnd={onEnd}
       initial={{ scale: 0.96, opacity: 0.6 }}
       animate={{ scale: 1, opacity: 1 }}
-      exit={exit}
+      exit={exitFor as any}
       transition={{ type: "spring", stiffness: 380, damping: 30 }}
       whileTap={{ scale: 1.01 }}
     >
@@ -95,13 +96,12 @@ function TopCard({ card, onSwipe, exitDir }: { card: CardView; onSwipe: (d: Swip
   );
 }
 
-export function SwipeDeck({ cards, total, onSwipe, onUndo, canUndo, busy }: {
+export function SwipeDeck({ cards, total, onSwipe, onUndo, canUndo }: {
   cards: CardView[];
   total: number;
   onSwipe: (card: CardView, d: SwipeDirection, note: string | null) => Promise<void> | void;
   onUndo?: () => void;
   canUndo?: boolean;
-  busy?: boolean;
 }) {
   const [exitDir, setExitDir] = useState<SwipeDirection | null>(null);
   const [note, setNote] = useState("");
@@ -112,14 +112,14 @@ export function SwipeDeck({ cards, total, onSwipe, onUndo, canUndo, busy }: {
   useEffect(() => { if (noteOpen) noteRef.current?.focus(); }, [noteOpen]);
   const done = total - cards.length;
   const fire = async (d: SwipeDirection) => {
-    if (!top || busy) return;
+    if (!top) return;
     setExitDir(d);
     await onSwipe(top, d, note.trim() || null);
   };
   const stack = useMemo(() => cards.slice(1, 3), [cards]);
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement)?.tagName === "TEXTAREA") return;
+      if (e.repeat || (e.target as HTMLElement)?.tagName === "TEXTAREA") return;
       if (e.key === "ArrowRight") fire("yes");
       if (e.key === "ArrowLeft") fire("no");
       if (e.key === "ArrowUp") fire("super");
@@ -141,7 +141,7 @@ export function SwipeDeck({ cards, total, onSwipe, onUndo, canUndo, busy }: {
             <CardBody card={c} />
           </div>
         ))}
-        <AnimatePresence mode="popLayout">{top && <div className="absolute inset-0 z-10"><TopCard key={top.id} card={top} onSwipe={fire} exitDir={exitDir} /></div>}</AnimatePresence>
+        <AnimatePresence mode="popLayout" custom={exitDir}>{top && <div className="absolute inset-0 z-10"><TopCard key={top.id} card={top} onSwipe={fire} /></div>}</AnimatePresence>
         {!top && (
           <div className="surface absolute inset-0 flex flex-col items-center justify-center text-center p-8">
             <div className="display text-2xl font-semibold">Deck finished</div>

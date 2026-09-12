@@ -1,6 +1,7 @@
-import { CLAUDE_SCORE_DIMENSIONS, CUSTOMER_TYPES, L3_CARDS_PER_PATH } from "@letsgo/shared";
+import { CLAUDE_SCORE_DIMENSIONS, L3_CARDS_PER_PATH } from "@letsgo/shared";
 
-export const deckSchema = {
+/** Build the deck schema with the exact ids the job allows, so the model cannot echo a malformed subsector id. */
+export const deckSchemaFor = (subsectorIds: string[], customerTypes: string[]) => ({
   type: "object",
   additionalProperties: false,
   required: ["paths"],
@@ -13,8 +14,8 @@ export const deckSchema = {
         additionalProperties: false,
         required: ["subsector_id", "customer_type", "cards"],
         properties: {
-          subsector_id: { type: "string" },
-          customer_type: { type: "string", enum: CUSTOMER_TYPES.map((c) => c.id) },
+          subsector_id: { type: "string", enum: subsectorIds },
+          customer_type: { type: "string", enum: customerTypes },
           cards: {
             type: "array",
             minItems: L3_CARDS_PER_PATH.min,
@@ -37,7 +38,7 @@ export const deckSchema = {
       },
     },
   },
-};
+});
 
 const score = { type: "object", additionalProperties: false, required: ["score", "comment"], properties: { score: { type: "integer", minimum: 1, maximum: 5 }, comment: { type: "string" } } };
 export const reportSchema = {

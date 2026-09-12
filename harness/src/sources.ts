@@ -11,7 +11,7 @@ export async function hackerNews(query: string, limit = 8): Promise<Signal[]> {
     const r = await fetch(u, { signal: AbortSignal.timeout(10_000) });
     if (!r.ok) return [];
     const j: any = await r.json();
-    return (j.hits ?? []).map((h: any) => ({
+    return (j.hits ?? []).filter((h: any) => h?.title && (h.url || h.objectID)).map((h: any) => ({
       source: "Hacker News",
       title: h.title,
       url: h.url || `https://news.ycombinator.com/item?id=${h.objectID}`,

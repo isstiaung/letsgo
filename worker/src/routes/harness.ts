@@ -35,7 +35,7 @@ harness.patch("/runs/:id", async (c) => {
 harness.post("/jobs/claim", async (c) => {
   const db = makeDb(c.env.DB);
   const body = await c.req.json().catch(() => ({}));
-  const max = Number(body.max ?? 3);
+  const max = Math.max(1, Math.min(Number.isFinite(Number(body.max)) ? Number(body.max) : 1, 10));
   const peek = !!body.peek; // dry runs read the bundle without locking
   const candidates = await db
     .select()
@@ -83,15 +83,24 @@ harness.post("/jobs/:id/complete", async (c) => {
   const db = makeDb(c.env.DB);
   const job = await db.select().from(schema.jobs).where(eq(schema.jobs.id, c.req.param("id"))).get();
   if (!job) return c.json({ error: "not found" }, 404);
+  if (job.status !== "running") return c.json({ error: `job is ${job.status}, not running` }, 409);
   const payload = j<{ industry_id: string; pairs: { subsector_id: string; customer_type: string }[] }>(job.payload, { industry_id: "", pairs: [] });
   const allowed = new Set(payload.pairs.map((p) => `${p.subsector_id}|${p.customer_type}`));
-  let inserted = 0;
+  const existingCounts = await db
+    .select({ parent_id: schema.nodes.parent_id, n: sql<number>`count(*)` })
+    .from(schema.nodes)
+    .where(eq(schema.nodes.kind, "opportunity"))
+    .groupBy(schema.nodes.parent_id);
+  const hasCards = new Set(existingCounts.filter((r) => Number(r.n) > 0).map((r) => r.parent_id));
+  const writes: any[] = [];
+  let inserted = 0, skipped = 0;
   for (const p of body.data.output.paths) {
-    if (!allowed.has(`${p.subsector_id}|${p.customer_type}`)) continue;
+    if (!allowed.has(`${p.subsector_id}|${p.customer_type}`)) { skipped++; continue; }
     const subShort = p.subsector_id.replace(/^sub:[^/]+\//, "");
     const pathId = `path:${industrySlug(payload.industry_id)}/${subShort}/${p.customer_type}`;
+    if (hasCards.has(pathId)) { skipped++; continue; } // a duplicate job for the same industry: keep the first deck
     const sub = await db.select().from(schema.nodes).where(eq(schema.nodes.id, p.subsector_id)).get();
-    await db
+    writes.push(db
       .insert(schema.nodes)
       .values({
         id: pathId,
@@ -105,10 +114,10 @@ harness.post("/jobs/:id/complete", async (c) => {
         generated: 1,
         job_id: job.id,
       })
-      .onConflictDoNothing();
+      .onConflictDoNothing());
     let i = 0;
     for (const card of p.cards) {
-      await db.insert(schema.nodes).values({
+      writes.push(db.insert(schema.nodes).values({
         id: `opp:${uid()}`,
         level: 3,
         kind: "opportunity",
@@ -120,21 +129,26 @@ harness.post("/jobs/:id/complete", async (c) => {
         sort: i++,
         generated: 1,
         job_id: job.id,
-      });
+      }));
       inserted++;
     }
   }
+  if (inserted === 0) return c.json({ error: `no cards inserted: ${skipped} path(s) skipped (unknown pair or already generated)` }, 422);
+  // One batch so a deck never lands half-written.
+  await db.batch(writes as [any, ...any[]]);
   await db
     .update(schema.jobs)
-    .set({ status: "done", finished_at: nowIso(), result: JSON.stringify({ inserted, model: body.data.model, artifact_key: body.data.artifact_key ?? null }) })
+    .set({ status: "done", finished_at: nowIso(), result: JSON.stringify({ inserted, skipped, model: body.data.model, artifact_key: body.data.artifact_key ?? null }) })
     .where(eq(schema.jobs.id, job.id));
-  return c.json({ ok: true, inserted });
+  return c.json({ ok: true, inserted, skipped });
 });
 
 harness.post("/jobs/:id/fail", async (c) => {
   const body = FailInput.safeParse(await c.req.json());
   if (!body.success) return c.json({ error: body.error.flatten() }, 400);
   const db = makeDb(c.env.DB);
+  await db.delete(schema.nodes).where(and(eq(schema.nodes.job_id, c.req.param("id")), eq(schema.nodes.kind, "opportunity")));
+  await db.delete(schema.nodes).where(and(eq(schema.nodes.job_id, c.req.param("id")), eq(schema.nodes.kind, "path")));
   await db.update(schema.jobs).set({ status: "failed", error: body.data.error.slice(0, 4000), finished_at: nowIso() }).where(eq(schema.jobs.id, c.req.param("id")));
   return c.json({ ok: true });
 });
@@ -143,7 +157,7 @@ harness.post("/jobs/:id/fail", async (c) => {
 harness.post("/ideas/claim", async (c) => {
   const db = makeDb(c.env.DB);
   const body = await c.req.json().catch(() => ({}));
-  const max = Math.min(Number(body.max ?? MAX_IDEAS_PER_RUN), MAX_IDEAS_PER_RUN);
+  const max = Math.max(1, Math.min(Number.isFinite(Number(body.max)) ? Number(body.max) : 1, MAX_IDEAS_PER_RUN));
   const peek = !!body.peek;
   const candidates = await db
     .select()
@@ -204,6 +218,7 @@ harness.post("/ideas/:id/report", async (c) => {
   const id = c.req.param("id");
   const idea = await db.select().from(schema.ideas).where(eq(schema.ideas.id, id)).get();
   if (!idea) return c.json({ error: "not found" }, 404);
+  if (idea.status !== "analysing") return c.json({ error: `idea is ${idea.status}, not analysing` }, 409);
   const prev = await db.select({ v: sql<number>`coalesce(max(${schema.reports.version}), 0)` }).from(schema.reports).where(eq(schema.reports.idea_id, id)).get();
   const version = Number(prev?.v ?? 0) + 1;
   await db.insert(schema.reports).values({

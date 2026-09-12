@@ -23,7 +23,7 @@ export function Idea() {
   const [body, setBody] = useState("");
   const [editing, setEditing] = useState(false);
   const [version, setVersion] = useState<number | null>(null);
-  useEffect(() => { if (q.data) { setTitle(q.data.title); setBody(q.data.body); } }, [q.data]);
+  useEffect(() => { if (q.data && !editing) { setTitle(q.data.title); setBody(q.data.body); } }, [q.data, editing]);
 
   const save = useMutation({ mutationFn: () => api(`/ideas/${id}`, { method: "PATCH", json: { title, body } }), onSuccess: () => { setEditing(false); inv("idea", "ideas"); } });
   const analyse = useMutation({ mutationFn: () => api(`/ideas/${id}/analyse`, { method: "POST" }), onSuccess: () => inv("idea", "ideas", "health") });
@@ -130,7 +130,7 @@ function Scorecard({ idea, report }: { idea: any; report: any }) {
           const s = report.scores?.[dim.id];
           return (
             <div key={dim.id}>
-              <button className="w-full flex items-center gap-3 text-left py-1" onClick={() => setOpen(open === dim.id ? null : dim.id)}>
+              <button className="w-full flex items-center gap-3 text-left py-1" aria-expanded={open === dim.id} onClick={() => setOpen(open === dim.id ? null : dim.id)}>
                 <span className="text-sm w-32 shrink-0">{dim.label}</span>
                 <ScoreDots v={s?.score} />
                 <span className="text-xs text-ink-3 ml-auto tabular-nums">{s?.score ?? "–"}/5</span>
@@ -149,7 +149,7 @@ function Scorecard({ idea, report }: { idea: any; report: any }) {
               <div key={h.id}>
                 <div className="text-sm">{h.label}</div>
                 <div className="text-xs text-ink-3 mb-1.5">{h.hint}</div>
-                <div className="flex gap-1.5">{[1, 2, 3, 4, 5].map((i) => <button key={i} className={cn("h-9 flex-1 rounded-lg border text-sm font-medium", val === i ? "bg-me text-white border-me" : "bg-card border-line hover:border-ink-3")} onClick={() => set(val === i ? null : i)}>{i}</button>)}</div>
+                <div className="flex gap-1.5">{[1, 2, 3, 4, 5].map((i) => <button key={i} aria-pressed={val === i} aria-label={`${h.label} ${i} of 5`} className={cn("h-9 flex-1 rounded-lg border text-sm font-medium", val === i ? "bg-me text-white border-me" : "bg-card border-line hover:border-ink-3")} onClick={() => set(val === i ? null : i)}>{i}</button>)}</div>
                 {bothScored && <div className="text-xs mt-1 flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-them" />{me.data?.other?.name}: {h.id === "discretionary" ? theirs.discretionary : theirs.excitement}/5</div>}
               </div>
             );
