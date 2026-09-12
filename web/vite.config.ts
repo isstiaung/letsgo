@@ -6,6 +6,6 @@ import { fileURLToPath } from "node:url";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
-  server: { port: 5173, proxy: { "/api": "http://localhost:8787", "/artifacts": "http://localhost:8787" } },
+  server: { port: 5173, proxy: { "/api": "http://localhost:8787" } },
   build: { outDir: "dist", emptyOutDir: true },
 });

@@ -4,9 +4,9 @@ export interface Env {
   ASSETS: Fetcher;
   ALLOWED_EMAILS: string;
   FOUNDER_NAMES?: string;
-  ACCESS_TEAM_DOMAIN: string;
-  ACCESS_AUD: string;
-  HARNESS_SERVICE_TOKEN_ID: string;
+  ACCESS_TEAM_DOMAIN?: string;
+  ACCESS_AUD?: string;
+  HARNESS_SERVICE_TOKEN_ID?: string;
   DEV_USER_EMAIL?: string;
   DEV_HARNESS_SECRET?: string;
 }

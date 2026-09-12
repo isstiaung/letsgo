@@ -1,0 +1,83 @@
+# Setup
+
+Everything runs on the Cloudflare free plan plus one laptop. Steps marked **once** are done already or need doing once by hand; the rest are day-to-day.
+
+## Cloudflare (once, done)
+
+- D1 database `letsgo-db`, migrations in `worker/migrations`, applied with `npm -w worker run migrate:remote`.
+- R2 bucket `letsgo-artifacts` for harness transcripts and evidence.
+- Worker `letsgo` on `letsgo.example.com` (custom domain route in `worker/wrangler.toml`).
+- Taxonomy seeded with `npm run seed:remote`. Re-run after editing anything in `shared/taxonomy/`; it is idempotent.
+
+## Cloudflare Access (once, by hand in the dashboard)
+
+The Worker refuses every request until Access is configured, because it verifies the Access JWT itself. Nothing is exposed while you do this.
+
+1. Zero Trust → Settings → note your **team domain** (looks like `something.cloudflareaccess.com`).
+2. Zero Trust → Access → Applications → Add an application → Self-hosted.
+   - Application name: `letsgo`
+   - Application domain: `letsgo.example.com`
+   - Session duration: 1 month is fine.
+3. Policies:
+   - Policy 1, name `founders`, action **Allow**, include rule **Emails**: `founder@example.com`, `cofounder@example.com`.
+   - Policy 2, name `harness`, action **Service Auth**, include rule **Service Token**: the token from step 4.
+4. Zero Trust → Access → Service auth → Service Tokens → Create. Name it `letsgo-harness`. Copy the **Client ID** and **Client Secret** now; the secret is shown once.
+5. Back on the application, Overview tab, copy the **Application Audience (AUD) tag**.
+6. Give the Worker the three values:
+
+```
+cd worker
+wrangler secret put ACCESS_TEAM_DOMAIN        # e.g. yourteam.cloudflareaccess.com
+wrangler secret put ACCESS_AUD                # the AUD tag
+wrangler secret put HARNESS_SERVICE_TOKEN_ID  # the service token's Client ID
+```
+
+7. Open `https://letsgo.example.com`. Access asks for an email, sends a one-time code, and you're in. Your cofounder does the same with their email.
+
+Login method: Access's default is a one-time PIN by email, which needs no identity provider. Add Google or GitHub under Settings → Authentication if you'd rather.
+
+## Deploy (day to day)
+
+```
+npm run deploy          # builds web/dist, deploys the Worker with it
+```
+
+## Laptop harness
+
+```
+cd harness
+cp .env.example .env    # fill in CF_ACCESS_CLIENT_ID and CF_ACCESS_CLIENT_SECRET from step 4
+npm run dry             # prints what would be sent to claude, sends nothing
+npm run once            # one real run now
+npm run install:launchd # hourly from now on, runs once immediately, survives sleep
+```
+
+launchd rather than cron: launchd runs a missed job when the laptop wakes; cron silently skips it. Logs land in `harness/out/launchd.log`, every `claude -p` transcript in `harness/out/logs/`, and the same transcript goes to R2 under `runs/<run id>/`.
+
+To stop: `npm run uninstall:launchd`.
+
+The harness needs `claude` on the PATH of the logged-in user (the installer captures the current PATH) and an active Claude subscription. It runs `claude -p` with `--tools WebSearch,WebFetch`, no MCP servers, no settings from this repo, in a scratch cwd, so nothing from your other projects leaks into the analysis.
+
+## Local development
+
+```
+npm install
+npm run seed:local      # migrate + load taxonomy into the local D1
+npm run dev             # web on :5173 (proxied to the worker), worker on :8787
+```
+
+Local auth: `worker/.dev.vars` sets `DEV_USER_EMAIL`, and requests can carry an `x-dev-user` header to act as the other founder. The harness can talk to the local worker with `LETSGO_URL=http://localhost:8787` and `DEV_HARNESS_SECRET` matching `.dev.vars`.
+
+## Editing the taxonomy
+
+`shared/taxonomy/<industry>.json`, one file per industry. Schema is enforced by `TaxonomyIndustry` in `shared/src/schemas.ts`. Ids are stable keys: an industry `foo` with sub-sector `bar` becomes nodes `ind:foo`, `sub:foo/bar`, and `cust:foo/<customer type>`. Renaming an id creates a new node and orphans swipes on the old one, so change labels freely but keep ids.
+
+## Free plan headroom
+
+| Thing | Free limit | Expected use |
+|---|---|---|
+| Worker requests | 100k/day | a few hundred |
+| D1 reads | 5M rows/day | tens of thousands |
+| D1 writes | 100k rows/day | hundreds |
+| R2 storage | 10 GB | a few MB per run |
+| Access users | 50 | 2 |

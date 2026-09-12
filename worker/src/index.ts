@@ -12,16 +12,18 @@ api.use("*", authMiddleware);
 api.route("/harness", new Hono<{ Bindings: Env; Variables: any }>().use("*", requireHarness).route("/", harnessRoutes));
 api.route("/", new Hono<{ Bindings: Env; Variables: any }>().use("*", requireUser).route("/", appRoutes));
 
-const root = new Hono<{ Bindings: Env }>();
-root.route("/api", api);
-root.get("/api/*", (c) => c.json({ error: "not found" }, 404));
-// Artifacts served by [assets] for everything else; user-facing R2 artifact reads go through here.
-root.get("/artifacts/:key{.+}", async (c) => {
-  // Access protects this path too; the Worker still verifies for safety.
-  const obj = await c.env.ARTIFACTS.get(c.req.param("key"));
+// Founders can read harness transcripts from R2. Behind the same auth as everything else.
+api.get("/artifacts/:key{.+}", requireUser, async (c) => {
+  const obj = await c.env.ARTIFACTS.get(c.req.param("key") ?? "");
   if (!obj) return c.text("not found", 404);
   return new Response(obj.body, { headers: { "content-type": obj.httpMetadata?.contentType ?? "application/octet-stream" } });
 });
+
+const root = new Hono<{ Bindings: Env; Variables: any }>();
+root.route("/api", api);
+root.get("/api/*", (c) => c.json({ error: "not found" }, 404));
+// The SPA itself is only served to an authenticated founder, so nothing is public before Access is configured.
+root.get("*", authMiddleware, requireUser, (c) => c.env.ASSETS.fetch(c.req.raw));
 
 export default {
   fetch: root.fetch,

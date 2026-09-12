@@ -2,11 +2,13 @@ name = "letsgo"
 main = "src/index.ts"
 compatibility_date = "2025-06-01"
 compatibility_flags = ["nodejs_compat"]
+routes = [{ pattern = "letsgo.example.com", custom_domain = true }]
 
 [assets]
 directory = "../web/dist"
+binding = "ASSETS"
 not_found_handling = "single-page-application"
-run_worker_first = ["/api/*"]
+run_worker_first = true
 
 [[d1_databases]]
 binding = "DB"
@@ -24,9 +26,7 @@ crons = ["*/15 * * * *"]
 [vars]
 ALLOWED_EMAILS = "founder@example.com,cofounder@example.com"
 FOUNDER_NAMES = "founder@example.com:Asha,cofounder@example.com:Rohan"
-# Cloudflare Access. Set ACCESS_TEAM_DOMAIN (e.g. "myteam.cloudflareaccess.com") and ACCESS_AUD
-# (the Access application's Audience tag) as secrets or vars once the Access app exists.
-# HARNESS_SERVICE_TOKEN_ID is the Client ID of the Access service token the harness uses.
-ACCESS_TEAM_DOMAIN = ""
-ACCESS_AUD = ""
-HARNESS_SERVICE_TOKEN_ID = ""
+# Cloudflare Access values are secrets, set with `wrangler secret put` (see docs/SETUP.md):
+#   ACCESS_TEAM_DOMAIN        e.g. "myteam.cloudflareaccess.com"
+#   ACCESS_AUD                the Access application's Audience tag
+#   HARNESS_SERVICE_TOKEN_ID  Client ID of the Access service token the harness uses
