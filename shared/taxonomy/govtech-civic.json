@@ -12,7 +12,12 @@
     "US state and local governments still run unemployment, DMV and tax systems on COBOL mainframes that failed publicly during 2020, and a large share of the staff who maintain them retire this decade.",
     "The US FedRAMP 20x reform announced in 2025 aims to cut cloud authorisation from 18 months to weeks, lowering the barrier for small vendors to sell to federal agencies."
   ],
-  "tags": ["regulated", "long-sales-cycle", "fragmented", "services-heavy"],
+  "tags": [
+    "regulated",
+    "long-sales-cycle",
+    "fragmented",
+    "services-heavy"
+  ],
   "subsectors": [
     {
       "id": "permitting-licensing-inspections",
@@ -23,7 +28,9 @@
         "Accela — permitting and licensing platform used by large US cities",
         "Clariti — configurable permitting and licensing on Salesforce"
       ],
-      "tailwinds": ["Housing-supply politics has made permit turnaround time a mayoral campaign metric in US cities, funding replacements of decades-old systems."]
+      "tailwinds": [
+        "Housing-supply politics has made permit turnaround time a mayoral campaign metric in US cities, funding replacements of decades-old systems."
+      ]
     },
     {
       "id": "public-procurement-grants",
@@ -34,7 +41,9 @@
         "Euna Solutions — procurement, grants and budgeting software for US public agencies",
         "GovTribe — federal contract and grant opportunity intelligence for vendors"
       ],
-      "tailwinds": ["Indian central and state agencies are mandated to buy through GeM, which crossed several lakh crore rupees of annual gross merchandise value and exposes structured data on every tender."]
+      "tailwinds": [
+        "Indian central and state agencies are mandated to buy through GeM, which crossed several lakh crore rupees of annual gross merchandise value and exposes structured data on every tender."
+      ]
     },
     {
       "id": "tax-revenue-payments",
@@ -45,7 +54,9 @@
         "PayIt — digital payments and citizen wallet for state and local governments",
         "Infosys — builder and operator of India's GST Network filing platform"
       ],
-      "tailwinds": ["UPI made near-free instant payment rails available to every Indian municipality, and US agencies are under pressure to accept digital payment for fines, fees and utilities without card surcharges."]
+      "tailwinds": [
+        "UPI made near-free instant payment rails available to every Indian municipality, and US agencies are under pressure to accept digital payment for fines, fees and utilities without card surcharges."
+      ]
     },
     {
       "id": "courts-justice-corrections",
@@ -56,7 +67,9 @@
         "Journal Technologies — eCourt case management for courts and prosecutors",
         "Axon — body cameras, digital evidence management and records for police and prosecutors"
       ],
-      "tailwinds": ["India's eCourts Phase III allocated over 7,000 crore rupees to digitise court records and hearings, and video evidence volumes make manual evidence handling untenable."]
+      "tailwinds": [
+        "India's eCourts Phase III allocated over 7,000 crore rupees to digitise court records and hearings, and video evidence volumes make manual evidence handling untenable."
+      ]
     },
     {
       "id": "public-safety-emergency-response",
@@ -67,7 +80,9 @@
         "Mark43 — cloud records management and dispatch for police departments",
         "Carbyne — cloud-native 911 call handling platform"
       ],
-      "tailwinds": ["The US Next Generation 911 transition to IP-based call handling is funded state by state and replaces analog equipment installed in the 1990s."]
+      "tailwinds": [
+        "The US Next Generation 911 transition to IP-based call handling is funded state by state and replaces analog equipment installed in the 1990s."
+      ]
     },
     {
       "id": "digital-identity-public-infrastructure",
@@ -78,7 +93,9 @@
         "ID.me — identity verification for US federal and state benefits logins",
         "DigiLocker — India's government document wallet"
       ],
-      "tailwinds": ["The EU Digital Identity Wallet must be offered by every member state by 2026, and Aadhaar-style ID rollouts in the Philippines, Ethiopia and Morocco run on MOSIP."]
+      "tailwinds": [
+        "The EU Digital Identity Wallet must be offered by every member state by 2026, and Aadhaar-style ID rollouts in the Philippines, Ethiopia and Morocco run on MOSIP."
+      ]
     },
     {
       "id": "civic-engagement-communications",
@@ -89,7 +106,9 @@
         "CivicPlus — websites and 311 for small and mid-size US municipalities",
         "Zencity — resident sentiment analytics and surveys for city governments"
       ],
-      "tailwinds": ["Accessibility rules under the US ADA Title II web regulation require state and local sites to meet WCAG 2.1 by 2026-2027, forcing site rebuilds nationwide."]
+      "tailwinds": [
+        "Accessibility rules under the US ADA Title II web regulation require state and local sites to meet WCAG 2.1 by 2026-2027, forcing site rebuilds nationwide."
+      ]
     },
     {
       "id": "government-erp-hr-finance",
@@ -100,7 +119,9 @@
         "Workday — HR and finance cloud used by US states and universities",
         "Infor — public sector ERP and asset management"
       ],
-      "tailwinds": ["Oracle and SAP on-premise public sector installs are reaching end of support, forcing tens of thousands of agencies into cloud migrations funded through multi-year capital budgets."]
+      "tailwinds": [
+        "Oracle and SAP on-premise public sector installs are reaching end of support, forcing tens of thousands of agencies into cloud migrations funded through multi-year capital budgets."
+      ]
     },
     {
       "id": "benefits-social-services-delivery",
@@ -111,18 +132,9 @@
         "Propel — app that lets US SNAP recipients check balances and manage benefits",
         "Haqdarshak — helps Indian citizens discover and apply for government schemes for a fee"
       ],
-      "tailwinds": ["India moves over 6 lakh crore rupees a year through Aadhaar-linked direct benefit transfer, and US states are replacing 1980s-era eligibility systems using federal modernisation match funding."]
-    },
-    {
-      "id": "defence-national-security",
-      "label": "Defence & national security",
-      "description": "Software, drones, sensors and autonomy sold to militaries and intelligence agencies, plus the dual-use startups feeding them.",
-      "examples": [
-        "Anduril — autonomous systems and the Lattice command-and-control software for militaries",
-        "Shield AI — autonomy software and drones for defence",
-        "ideaForge — Indian drone maker supplying the armed forces"
-      ],
-      "tailwinds": ["Ukraine demonstrated that cheap drones and software-defined systems beat legacy platforms, and India's defence indigenisation lists and iDEX programme now favour domestic startups."]
+      "tailwinds": [
+        "India moves over 6 lakh crore rupees a year through Aadhaar-linked direct benefit transfer, and US states are replacing 1980s-era eligibility systems using federal modernisation match funding."
+      ]
     },
     {
       "id": "elections-voting-tech",
@@ -133,7 +145,9 @@
         "Democracy Works — TurboVote voter registration and election reminders",
         "Scytl — election management and results reporting software"
       ],
-      "tailwinds": ["Post-2020 litigation and CISA guidance pushed US counties toward paper-trail systems and audit software, replacing equipment bought before 2010."]
+      "tailwinds": [
+        "Post-2020 litigation and CISA guidance pushed US counties toward paper-trail systems and audit software, replacing equipment bought before 2010."
+      ]
     },
     {
       "id": "transit-mobility-smart-city",
@@ -144,7 +158,35 @@
         "Optibus — AI scheduling and planning software for transit agencies",
         "Via — on-demand and paratransit operations software for cities"
       ],
-      "tailwinds": ["India's PM e-Bus Sewa scheme is procuring 10,000 electric buses for cities that lack any scheduling, ticketing or fleet software."]
+      "tailwinds": [
+        "India's PM e-Bus Sewa scheme is procuring 10,000 electric buses for cities that lack any scheduling, ticketing or fleet software."
+      ]
+    },
+    {
+      "id": "gis-open-data-records",
+      "label": "GIS, open data & records",
+      "description": "Mapping platforms, open-data portals and public-records systems that every permitting, tax and utility workflow in government sits on top of.",
+      "examples": [
+        "Esri — ArcGIS mapping used by most national and local governments",
+        "Tyler Data & Insights — open-data portals for cities and states, formerly Socrata",
+        "CARTO — cloud spatial analytics on data warehouses"
+      ],
+      "tailwinds": [
+        "US state open-records laws and India's data.gov.in mandates make publication the default, and every new permitting or asset system is expected to be map-native."
+      ]
+    },
+    {
+      "id": "public-works-asset-management",
+      "label": "Public works & asset management",
+      "description": "Inventory, inspection, work orders and capital planning for roads, water, bridges, parks and fleets run by municipal public works departments.",
+      "examples": [
+        "Cartegraph — asset and work management for cities, part of OpenGov",
+        "Cityworks — GIS-centric public asset management from Trimble",
+        "Brightly — infrastructure asset management software owned by Siemens"
+      ],
+      "tailwinds": [
+        "The US Infrastructure Investment and Jobs Act ties funding to asset inventories and condition data that most small cities have never digitised."
+      ]
     }
   ],
   "customer_types": {

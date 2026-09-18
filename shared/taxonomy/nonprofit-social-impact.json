@@ -12,7 +12,12 @@
     "India's Companies Act Section 135 mandates 2 percent of profits to CSR, generating around 30,000 crore rupees a year that must be tracked, reported and audited by both companies and implementing NGOs.",
     "Donor-advised funds in the US hold over USD 250 billion and grant out more than USD 50 billion a year, moving giving onto platforms with APIs rather than cheques."
   ],
-  "tags": ["fragmented", "services-heavy", "long-sales-cycle", "global"],
+  "tags": [
+    "fragmented",
+    "services-heavy",
+    "long-sales-cycle",
+    "global"
+  ],
   "subsectors": [
     {
       "id": "fundraising-donor-crm",
@@ -23,7 +28,9 @@
         "Bloomerang — donor CRM for small and mid-size nonprofits",
         "Virtuous — responsive fundraising CRM and marketing automation"
       ],
-      "tailwinds": ["Blackbaud's 2020 breach and legacy pricing have pushed a wave of mid-size nonprofits to re-evaluate their CRM for the first time in twenty years."]
+      "tailwinds": [
+        "Blackbaud's 2020 breach and legacy pricing have pushed a wave of mid-size nonprofits to re-evaluate their CRM for the first time in twenty years."
+      ]
     },
     {
       "id": "online-giving-crowdfunding",
@@ -34,7 +41,9 @@
         "Ketto — medical and social crowdfunding in India",
         "Every.org — zero-fee donation platform and API for US nonprofits"
       ],
-      "tailwinds": ["UPI and low-cost card rails cut the cost of a small donation to near zero, making recurring micro-giving viable in India for the first time."]
+      "tailwinds": [
+        "UPI and low-cost card rails cut the cost of a small donation to near zero, making recurring micro-giving viable in India for the first time."
+      ]
     },
     {
       "id": "grant-management",
@@ -45,7 +54,9 @@
         "Instrumentl — grant discovery and tracking for nonprofits",
         "Submittable — application and review platform for grants and awards"
       ],
-      "tailwinds": ["Trust-based philanthropy and the collapse of USAID pipelines have foundations rewriting application processes, and LLMs now draft most of a first-pass grant proposal."]
+      "tailwinds": [
+        "Trust-based philanthropy and the collapse of USAID pipelines have foundations rewriting application processes, and LLMs now draft most of a first-pass grant proposal."
+      ]
     },
     {
       "id": "corporate-csr-volunteering",
@@ -56,7 +67,9 @@
         "Goodera — employee volunteering and CSR programmes for global companies from India",
         "Deed — workplace giving and volunteering software"
       ],
-      "tailwinds": ["Indian CSR spend must be reported project by project to the MCA, and multinationals are consolidating fragmented country programmes onto single platforms."]
+      "tailwinds": [
+        "Indian CSR spend must be reported project by project to the MCA, and multinationals are consolidating fragmented country programmes onto single platforms."
+      ]
     },
     {
       "id": "nonprofit-finance-accounting",
@@ -67,7 +80,9 @@
         "Aplos — fund accounting for small nonprofits and churches",
         "Blackbaud Financial Edge NXT — accounting for nonprofits and schools"
       ],
-      "tailwinds": ["Funders increasingly require grant-level financial reporting and single audits, which spreadsheet-based bookkeeping at small nonprofits cannot produce."]
+      "tailwinds": [
+        "Funders increasingly require grant-level financial reporting and single audits, which spreadsheet-based bookkeeping at small nonprofits cannot produce."
+      ]
     },
     {
       "id": "impact-measurement-reporting",
@@ -78,7 +93,9 @@
         "60 Decibels — phone-survey based customer and beneficiary impact measurement",
         "Vera Solutions — Amp Impact for impact management on Salesforce"
       ],
-      "tailwinds": ["Impact investors now manage over USD 1 trillion and require IRIS+ style metrics, and LLMs can turn field notes and survey responses into structured indicators."]
+      "tailwinds": [
+        "Impact investors now manage over USD 1 trillion and require IRIS+ style metrics, and LLMs can turn field notes and survey responses into structured indicators."
+      ]
     },
     {
       "id": "program-case-management",
@@ -89,7 +106,9 @@
         "Dimagi — CommCare mobile data collection used by frontline health workers",
         "KoboToolbox — open-source survey and field data collection for humanitarian work"
       ],
-      "tailwinds": ["Smartphone penetration among frontline workers in India and Africa is near universal, replacing paper registers that were the norm five years ago."]
+      "tailwinds": [
+        "Smartphone penetration among frontline workers in India and Africa is near universal, replacing paper registers that were the norm five years ago."
+      ]
     },
     {
       "id": "volunteer-management",
@@ -100,7 +119,9 @@
         "Golden — volunteer management and corporate volunteering platform",
         "Galaxy Digital — volunteer management software for nonprofits and volunteer centres"
       ],
-      "tailwinds": ["Corporate paid volunteering days and skills-based volunteering mandates require nonprofits to track hours and impact per corporate partner."]
+      "tailwinds": [
+        "Corporate paid volunteering days and skills-based volunteering mandates require nonprofits to track hours and impact per corporate partner."
+      ]
     },
     {
       "id": "cash-transfers-humanitarian-aid",
@@ -109,9 +130,11 @@
       "examples": [
         "GiveDirectly — direct cash transfers with randomised evaluation of outcomes",
         "World Food Programme — Building Blocks blockchain cash assistance for refugees",
-        "Taptap Send — low-cost remittances to emerging markets"
+        "Zipline — drone delivery of blood and vaccines to clinics in Rwanda, Ghana and Nigeria"
       ],
-      "tailwinds": ["Mobile money coverage across Africa and South Asia lets aid agencies deliver cash to a phone in hours instead of food shipments in weeks, and evidence favours cash over in-kind aid."]
+      "tailwinds": [
+        "Mobile money coverage across Africa and South Asia lets aid agencies deliver cash to a phone in hours instead of food shipments in weeks, and evidence favours cash over in-kind aid."
+      ]
     },
     {
       "id": "philanthropy-advisory-dafs",
@@ -122,7 +145,9 @@
         "Charityvest — donor-advised funds for individuals and workplaces",
         "Dasra — strategic philanthropy advisory and collaborative funds in India"
       ],
-      "tailwinds": ["A multi-trillion dollar generational wealth transfer is underway in the US and India's number of ultra-high-net-worth families is growing double digits a year, both with weak advisory infrastructure."]
+      "tailwinds": [
+        "A multi-trillion dollar generational wealth transfer is underway in the US and India's number of ultra-high-net-worth families is growing double digits a year, both with weak advisory infrastructure."
+      ]
     },
     {
       "id": "social-enterprise-microfinance",
@@ -133,7 +158,9 @@
         "Rang De — peer-to-peer social lending platform in India",
         "CreditAccess Grameen — large Indian microfinance lender"
       ],
-      "tailwinds": ["India's self-help group network exceeds 10 crore women and is being digitised through the NRLM, creating credit histories where none existed."]
+      "tailwinds": [
+        "India's self-help group network exceeds 10 crore women and is being digitised through the NRLM, creating credit histories where none existed."
+      ]
     },
     {
       "id": "nonprofit-compliance-transparency",
@@ -144,7 +171,22 @@
         "Charity Navigator — nonprofit ratings used by US donors",
         "Harbor Compliance — charitable registration and licensing services"
       ],
-      "tailwinds": ["India tightened FCRA rules and cancelled thousands of foreign-funding licences since 2020, making compliance a survival issue for NGOs and a data need for funders."]
+      "tailwinds": [
+        "India tightened FCRA rules and cancelled thousands of foreign-funding licences since 2020, making compliance a survival issue for NGOs and a data need for funders."
+      ]
+    },
+    {
+      "id": "advocacy-campaigns-organising",
+      "label": "Advocacy, campaigns & organising",
+      "description": "Supporter CRM, petitions, legislative tracking, SMS and relational organising tools used by advocacy groups, unions and political campaigns.",
+      "examples": [
+        "NationBuilder — websites, CRM and fundraising for campaigns and advocacy groups",
+        "Bonterra EveryAction — CRM and digital organising for nonprofits",
+        "Quorum — legislative tracking and grassroots advocacy software"
+      ],
+      "tailwinds": [
+        "Email deliverability rules and social-platform algorithm changes cut the reach of mass messaging, pushing organisers toward SMS, owned lists and relational organising."
+      ]
     }
   ],
   "customer_types": {

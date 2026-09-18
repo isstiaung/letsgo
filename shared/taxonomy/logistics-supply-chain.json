@@ -12,91 +12,181 @@
     "Tariff shifts and China-plus-one sourcing since 2018 have rerouted trade lanes through India, Vietnam and Mexico, forcing shippers to re-plan networks they had not touched in a decade.",
     "E-commerce parcel volumes in India exceed 5 billion a year and next-day delivery is now the baseline, pushing warehousing closer to cities and automation into fulfilment."
   ],
-  "tags": ["fragmented", "capital-intensive", "services-heavy", "india-strong"],
+  "tags": [
+    "fragmented",
+    "capital-intensive",
+    "services-heavy",
+    "india-strong"
+  ],
   "subsectors": [
     {
       "id": "trucking-freight-brokerage",
       "label": "Trucking & freight brokerage",
       "description": "Full-truckload and LTL road freight, digital brokerages matching shippers to carriers, and the owner-operators who run most trucks.",
-      "examples": ["C.H. Robinson — largest US freight broker", "BlackBuck — Indian trucking platform for owner-operators with tolls, fuel and loads", "Uber Freight — digital freight brokerage and managed transportation"],
-      "tailwinds": ["Indian trucking is 75% owner-operators with fewer than five trucks, and FASTag and GPS mandates give platforms digital data on every trip."]
+      "examples": [
+        "C.H. Robinson — largest US freight broker",
+        "BlackBuck — Indian trucking platform for owner-operators with tolls, fuel and loads",
+        "Uber Freight — digital freight brokerage and managed transportation"
+      ],
+      "tailwinds": [
+        "Indian trucking is 75% owner-operators with fewer than five trucks, and FASTag and GPS mandates give platforms digital data on every trip."
+      ]
     },
     {
       "id": "freight-forwarding-ocean-air",
       "label": "Freight forwarding: ocean & air",
       "description": "Booking, documentation and coordination of international shipments across carriers, ports and customs; a relationship-driven business being digitised.",
-      "examples": ["Kuehne+Nagel — one of the largest global freight forwarders", "Freightify — Indian SaaS giving forwarders instant rate quoting and booking", "DHL Global Forwarding — air and ocean forwarding arm of DHL"],
-      "tailwinds": ["Red Sea disruption and tariff volatility since 2024 mean rates change weekly, rewarding forwarders with real-time quoting over annual contracts."]
+      "examples": [
+        "Kuehne+Nagel — one of the largest global freight forwarders",
+        "Freightify — Indian SaaS giving forwarders instant rate quoting and booking",
+        "DHL Global Forwarding — air and ocean forwarding arm of DHL"
+      ],
+      "tailwinds": [
+        "Red Sea disruption and tariff volatility since 2024 mean rates change weekly, rewarding forwarders with real-time quoting over annual contracts."
+      ]
     },
     {
       "id": "last-mile-parcel-delivery",
       "label": "Last-mile & parcel delivery",
       "description": "Parcel carriers, hyperlocal delivery networks and route optimisation for e-commerce and quick commerce.",
-      "examples": ["Shadowfax — Indian crowdsourced last-mile network for e-commerce and food", "FedEx — global express parcel carrier", "Veho — US next-day parcel delivery using gig drivers"],
-      "tailwinds": ["Quick commerce grew to 10-15% of Indian e-grocery in three years, and the ONDC network lets any seller plug into shared delivery."]
+      "examples": [
+        "Shadowfax — Indian crowdsourced last-mile network for e-commerce and food",
+        "FedEx — global express parcel carrier",
+        "Veho — US next-day parcel delivery using gig drivers"
+      ],
+      "tailwinds": [
+        "Quick commerce grew to 10-15% of Indian e-grocery in three years, and the ONDC network lets any seller plug into shared delivery."
+      ]
     },
     {
       "id": "warehousing-fulfillment-3pl",
       "label": "Warehousing, fulfilment & 3PL",
       "description": "Storage, pick-pack-ship and inventory management for brands and marketplaces, run by asset-heavy 3PLs and asset-light fulfilment networks.",
-      "examples": ["GXO Logistics — largest pure-play contract logistics provider", "ShipBob — fulfilment network for e-commerce brands", "Emiza — Indian e-commerce fulfilment and warehousing"],
-      "tailwinds": ["India's Grade A warehousing supply doubled in five years post-GST as companies consolidated from state-level godowns into large hubs."]
+      "examples": [
+        "GXO Logistics — largest pure-play contract logistics provider",
+        "ShipBob — fulfilment network for e-commerce brands",
+        "Emiza — Indian e-commerce fulfilment and warehousing"
+      ],
+      "tailwinds": [
+        "India's Grade A warehousing supply doubled in five years post-GST as companies consolidated from state-level godowns into large hubs."
+      ]
     },
     {
       "id": "warehouse-automation-robotics",
       "label": "Warehouse automation & robotics",
       "description": "Autonomous mobile robots, sortation, goods-to-person systems and warehouse execution software.",
-      "examples": ["Locus Robotics — collaborative picking robots for fulfilment", "Symbotic — fully automated case-handling systems for retailers", "Addverb — Indian warehouse robotics maker backed by Reliance"],
-      "tailwinds": ["Warehouse labour turnover of 40%+ and rising wages make robots-as-a-service pay back within 18-24 months at large sites."]
+      "examples": [
+        "Locus Robotics — collaborative picking robots for fulfilment",
+        "Symbotic — fully automated case-handling systems for retailers",
+        "Addverb — Indian warehouse robotics maker backed by Reliance"
+      ],
+      "tailwinds": [
+        "Warehouse labour turnover of 40%+ and rising wages make robots-as-a-service pay back within 18-24 months at large sites."
+      ]
     },
     {
       "id": "fleet-telematics-tms",
       "label": "Fleet telematics & transport management",
       "description": "Vehicle tracking, driver safety, dispatch and transportation management systems for shippers and carriers.",
-      "examples": ["Motive — fleet management and driver safety cameras", "LocoNav — Indian fleet management and telematics platform", "project44 — shipment visibility across carriers and modes"],
-      "tailwinds": ["AIS-140 GPS mandates for Indian commercial vehicles and the US ELD mandate created a live data stream from millions of trucks."]
+      "examples": [
+        "Motive — fleet management and driver safety cameras",
+        "LocoNav — Indian fleet management and telematics platform",
+        "project44 — shipment visibility across carriers and modes"
+      ],
+      "tailwinds": [
+        "AIS-140 GPS mandates for Indian commercial vehicles and the US ELD mandate created a live data stream from millions of trucks."
+      ]
     },
     {
       "id": "supply-chain-planning-inventory",
       "label": "Supply chain planning & inventory",
       "description": "Demand forecasting, inventory optimisation, S&OP and network design for manufacturers, retailers and distributors.",
-      "examples": ["o9 Solutions — integrated planning platform with a large Bangalore engineering base", "Kinaxis — concurrent planning software", "Blue Yonder — supply chain planning and execution suite"],
-      "tailwinds": ["After 2020-22 stockouts and 2023 overstocks, boards treat inventory planning as strategic and are replacing spreadsheet-based S&OP."]
+      "examples": [
+        "o9 Solutions — integrated planning platform with a large Bangalore engineering base",
+        "Kinaxis — concurrent planning software",
+        "Blue Yonder — supply chain planning and execution suite"
+      ],
+      "tailwinds": [
+        "After 2020-22 stockouts and 2023 overstocks, boards treat inventory planning as strategic and are replacing spreadsheet-based S&OP."
+      ]
     },
     {
       "id": "procurement-sourcing-software",
       "label": "Procurement & sourcing",
       "description": "Supplier discovery, RFQs, contract management, purchase orders and spend analytics; the buying side of the supply chain.",
-      "examples": ["Coupa — spend management platform", "Zycus — Indian-origin procurement software vendor", "Zip — procurement intake and approval workflows"],
-      "tailwinds": ["Supplier-risk rules (Germany's supply chain act, EU CSDDD) and tariff exposure make supplier data a compliance need rather than a nice-to-have."]
+      "examples": [
+        "Coupa — spend management platform",
+        "Zycus — Indian-origin procurement software vendor",
+        "Zip — procurement intake and approval workflows"
+      ],
+      "tailwinds": [
+        "Supplier-risk rules (Germany's supply chain act, EU CSDDD) and tariff exposure make supplier data a compliance need rather than a nice-to-have."
+      ]
     },
     {
       "id": "customs-trade-compliance",
       "label": "Customs & trade compliance",
       "description": "Customs brokerage, HS classification, duty calculation, sanctions screening and export controls for cross-border trade.",
-      "examples": ["Descartes — global logistics and customs compliance software", "Kale Logistics — Indian provider of port and cargo community systems", "Avalara — tax and cross-border duty calculation"],
-      "tailwinds": ["US tariff changes in 2025 and India's ICEGATE and faceless assessment reforms have made classification and duty optimisation a live daily problem."]
+      "examples": [
+        "Descartes — global logistics and customs compliance software",
+        "Kale Logistics — Indian provider of port and cargo community systems",
+        "Avalara — tax and cross-border duty calculation"
+      ],
+      "tailwinds": [
+        "US tariff changes in 2025 and India's ICEGATE and faceless assessment reforms have made classification and duty optimisation a live daily problem."
+      ]
     },
     {
       "id": "cold-chain-temperature-controlled",
       "label": "Cold chain & temperature-controlled logistics",
       "description": "Refrigerated warehouses, reefer trucks and monitoring for food, pharma and vaccines.",
-      "examples": ["Lineage — world's largest temperature-controlled warehouse REIT", "Snowman Logistics — Indian cold-chain warehousing and transport", "Americold — US cold storage operator"],
-      "tailwinds": ["India wastes an estimated 30-40% of fruit and vegetables for lack of cold chain, and biologics and GLP-1s require validated 2-8C shipping."]
+      "examples": [
+        "Lineage — world's largest temperature-controlled warehouse REIT",
+        "Snowman Logistics — Indian cold-chain warehousing and transport",
+        "Americold — US cold storage operator"
+      ],
+      "tailwinds": [
+        "India wastes an estimated 30-40% of fruit and vegetables for lack of cold chain, and biologics and GLP-1s require validated 2-8C shipping."
+      ]
     },
     {
       "id": "freight-audit-payment-insurance",
       "label": "Freight audit, payment & cargo insurance",
       "description": "Invoice auditing, carrier payment, freight factoring and cargo insurance; the financial back office of moving goods.",
-      "examples": ["Cass Information Systems — freight audit and payment processing", "Loop — AI freight audit and payments", "Loadsure — embedded per-load cargo insurance"],
-      "tailwinds": ["Freight invoices have 10-20% error rates and carriers wait 30-60 days for payment, so audit and instant-pay products have measurable savings."]
+      "examples": [
+        "Cass Information Systems — freight audit and payment processing",
+        "Loop — AI freight audit and payments",
+        "Loadsure — embedded per-load cargo insurance"
+      ],
+      "tailwinds": [
+        "Freight invoices have 10-20% error rates and carriers wait 30-60 days for payment, so audit and instant-pay products have measurable savings."
+      ]
     },
     {
       "id": "ports-rail-intermodal",
       "label": "Ports, rail & intermodal",
       "description": "Container terminals, rail freight, inland container depots and multimodal parks; state-heavy and capital-intensive.",
-      "examples": ["Adani Ports — India's largest private port operator", "DP World — global port and logistics operator", "J.B. Hunt — largest US intermodal trucking and rail provider"],
-      "tailwinds": ["India's dedicated freight corridors and Sagarmala port program are shifting cargo from road to rail, and PM Gati Shakti integrates 16 ministries' logistics data."]
+      "examples": [
+        "Adani Ports — India's largest private port operator",
+        "DP World — global port and logistics operator",
+        "J.B. Hunt — largest US intermodal trucking and rail provider"
+      ],
+      "tailwinds": [
+        "India's dedicated freight corridors and Sagarmala port program are shifting cargo from road to rail, and PM Gati Shakti integrates 16 ministries' logistics data."
+      ]
+    },
+    {
+      "id": "reverse-logistics-returns",
+      "label": "Reverse logistics & returns",
+      "description": "Collecting, inspecting, refurbishing and reselling returned goods for e-commerce and retail; returns run 15-30% of online orders and higher on cash-on-delivery.",
+      "examples": [
+        "Optoro — returns management and resale platform for retailers",
+        "Happy Returns — box-free returns network owned by UPS",
+        "Blubirch — Bangalore returns processing and refurbishment for e-commerce"
+      ],
+      "tailwinds": [
+        "US retail returns exceeded $700B in 2024, and Indian marketplaces see 20-30% return-to-origin on cash-on-delivery orders, making returns handling a margin question."
+      ]
     }
   ],
   "customer_types": {

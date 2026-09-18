@@ -12,7 +12,12 @@
     "Payment models shifted: Medicare Advantage now covers over half of US beneficiaries, CMS launched the GUIDE dementia care model in July 2024, and India extended Ayushman Bharat free hospital cover to everyone over 70 in October 2024.",
     "The home care workforce is short by an estimated 1M+ workers by 2030, so anything that stretches caregiver time or lets families do more themselves has a buyer."
   ],
-  "tags": ["regulated", "services-heavy", "fragmented", "us-strong"],
+  "tags": [
+    "regulated",
+    "services-heavy",
+    "fragmented",
+    "us-strong"
+  ],
   "subsectors": [
     {
       "id": "home-care-agencies",
@@ -29,7 +34,7 @@
     },
     {
       "id": "home-care-agency-software",
-      "label": "Home care agency software and staffing",
+      "label": "Home care software and staffing",
       "description": "Scheduling, electronic visit verification, caregiver payroll, training and recruiting for home care agencies. Sold per active client per month.",
       "examples": [
         "AlayaCare — home care agency platform with scheduling, billing and clinical documentation",
@@ -42,7 +47,7 @@
     },
     {
       "id": "senior-living-operators",
-      "label": "Senior living and assisted living operators",
+      "label": "Senior and assisted living operators",
       "description": "Independent living, assisted living, memory care and continuing-care communities. Real estate plus hospitality plus care, with occupancy and labor as the key metrics.",
       "examples": [
         "Brookdale Senior Living — largest US senior living operator with 600+ communities",
@@ -55,7 +60,7 @@
     },
     {
       "id": "senior-living-nursing-home-software",
-      "label": "Senior living and skilled nursing software",
+      "label": "Senior living and nursing software",
       "description": "EHRs, medication management, billing and family engagement for assisted living and nursing homes. PointClickCare dominates skilled nursing; assisted living is more open.",
       "examples": [
         "PointClickCare — EHR and billing for 27,000+ skilled nursing and senior living facilities",
@@ -68,7 +73,7 @@
     },
     {
       "id": "medicare-value-based-primary-care",
-      "label": "Medicare and value-based senior primary care",
+      "label": "Medicare senior primary care",
       "description": "Clinics and virtual providers paid per capita to keep seniors healthy under Medicare Advantage or ACO REACH. Large exits (Oak Street to CVS, One Medical to Amazon) but shaky unit economics.",
       "examples": [
         "Oak Street Health — Medicare-focused primary care clinics acquired by CVS for $10.6B in 2023",
@@ -93,8 +98,21 @@
       ]
     },
     {
+      "id": "home-modification-mobility-equipment",
+      "label": "Home modification and mobility equipment",
+      "description": "Stairlifts, ramps, walk-in showers, grab bars, wheelchairs, walkers and hospital beds installed or delivered to the home. Local dealers and franchises, part-paid by Medicare and Medicaid waivers.",
+      "examples": [
+        "Lifeway Mobility — US stairlift and ramp installer with 30+ locations",
+        "Numotion — largest US provider of complex rehab wheelchairs",
+        "Arcatron Mobility — Indian maker of wheelchairs and bathroom safety products for seniors"
+      ],
+      "tailwinds": [
+        "Medicare Advantage plans added home-modification and bathroom-safety benefits under the 2019 supplemental benefit rules, and 77% of adults over 50 say they want to age at home (AARP 2024)."
+      ]
+    },
+    {
       "id": "family-caregiver-support-navigation",
-      "label": "Family caregiver support and care navigation",
+      "label": "Family caregiver support",
       "description": "Services that help adult children coordinate a parent's care: care managers, benefits navigation, logistics, respite and employer-sponsored caregiver support.",
       "examples": [
         "Wellthy — care concierge sold as an employee benefit",
@@ -120,7 +138,7 @@
     },
     {
       "id": "companionship-loneliness-social",
-      "label": "Companionship and social engagement",
+      "label": "Companionship and social programs",
       "description": "Paid companions, virtual senior centers, group classes and intergenerational programs to fight isolation. Often funded by Medicare Advantage supplemental benefits.",
       "examples": [
         "Papa — pairs college-age companions with seniors, reimbursed by Medicare Advantage plans",
@@ -133,7 +151,7 @@
     },
     {
       "id": "estate-financial-fraud-protection",
-      "label": "Estate planning, financial protection and elder fraud",
+      "label": "Estate planning and fraud protection",
       "description": "Wills and trusts, power of attorney, account monitoring for cognitive decline, and scam protection. Financial firms and insurers are natural distribution partners.",
       "examples": [
         "Trust & Will — online estate planning with 1M+ users",
@@ -145,8 +163,21 @@
       ]
     },
     {
+      "id": "long-term-care-insurance-funding",
+      "label": "Long-term care insurance and funding",
+      "description": "Paying for care: long-term care insurance, hybrid life policies, reverse mortgages, annuities and planning tools that model what care will cost. Insurers, banks and advisors distribute; most families still pay out of pocket.",
+      "examples": [
+        "Genworth — largest US long-term care insurer with 1M+ policies in force",
+        "Waterlily — AI planning tool that forecasts a family's care needs and costs, sold through advisors and insurers",
+        "Finance of America — largest US reverse mortgage lender"
+      ],
+      "tailwinds": [
+        "A private room in a US nursing home costs $10,000+ a month (Genworth 2024) and only 3% of adults over 50 hold long-term care insurance, so the funding gap is now a product category."
+      ]
+    },
+    {
       "id": "hospice-end-of-life-death-care",
-      "label": "Hospice, end-of-life and death care",
+      "label": "Hospice and end-of-life care",
       "description": "Hospice and palliative care providers, advance directives, funeral planning and after-death estate settlement. Growing, reimbursed by Medicare, and largely un-digitized.",
       "examples": [
         "VITAS Healthcare — largest US hospice provider, owned by Chemed",
@@ -159,7 +190,7 @@
     },
     {
       "id": "medicaid-hcbs-government-programs",
-      "label": "Medicaid, HCBS and government aging programs",
+      "label": "Medicaid and public aging programs",
       "description": "The public payer side: Medicaid home and community-based services, PACE programs, Area Agencies on Aging, and India's senior citizen schemes. Slow, compliance-heavy, but the largest source of care funding.",
       "examples": [
         "HHAeXchange — Medicaid home care EVV and billing aggregator used by state programs",

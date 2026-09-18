@@ -3,101 +3,203 @@
   "label": "Climate & sustainability",
   "description": "Companies that generate clean energy, cut or remove emissions, manage water and waste, and help other businesses measure, report and finance decarbonization.",
   "examples": [
-    "Tesla — makes electric vehicles, home batteries and grid-scale Megapack storage",
+    "Tesla — electric vehicles, Powerwall home batteries and Megapack grid storage",
     "Watershed — carbon accounting and disclosure software for large enterprises",
-    "ReNew Power — Indian renewable energy developer with 10+ GW of wind and solar",
-    "Climeworks — Swiss direct air capture plants selling carbon removal to corporate buyers"
+    "ReNew — Indian renewable energy developer with over 10 GW of wind and solar"
   ],
   "tailwinds": [
     "Solar module prices fell below USD 0.10 per watt in 2024, making new solar cheaper than running existing coal plants in most of India and the US",
     "The EU's Carbon Border Adjustment Mechanism starts charging importers for embedded carbon in steel, cement, aluminium and fertilizer from January 2026, forcing exporters to measure emissions",
     "India's target of 500 GW non-fossil capacity by 2030 requires roughly 50 GW of new capacity per year against about 25-30 GW actually added in recent years"
   ],
-  "tags": ["regulated", "capital-intensive", "hardware", "global"],
+  "tags": [
+    "regulated",
+    "capital-intensive",
+    "hardware",
+    "global"
+  ],
   "subsectors": [
     {
       "id": "carbon-accounting-esg-reporting",
       "label": "Carbon accounting & ESG reporting",
       "description": "Software that measures scope 1, 2 and 3 emissions, collects supplier data and produces regulatory disclosures. Operated by venture-backed SaaS vendors, the Big Four consultancies and ERP add-ons.",
-      "examples": ["Watershed — enterprise carbon measurement and reporting platform", "Persefoni — carbon accounting built for financial institutions", "Sweep — supply-chain emissions data collection for large groups"],
-      "tailwinds": ["California SB 253 requires companies with over USD 1 billion revenue doing business in the state to report scope 1 and 2 emissions from 2026 and scope 3 from 2027"]
+      "examples": [
+        "Watershed — enterprise carbon measurement and reporting platform",
+        "Persefoni — carbon accounting built for financial institutions",
+        "Sweep — supply-chain emissions data collection for large groups"
+      ],
+      "tailwinds": [
+        "California SB 253 requires companies with over USD 1 billion revenue doing business in the state to report scope 1 and 2 emissions from 2026 and scope 3 from 2027"
+      ]
     },
     {
       "id": "renewable-generation-developers",
-      "label": "Renewable generation & developers",
-      "description": "Companies that site, permit, finance, build and operate solar, wind and hybrid plants and sell the power under PPAs or to the grid. Dominated by large independent power producers and utility subsidiaries.",
-      "examples": ["ReNew Power — Indian utility-scale wind and solar IPP", "NextEra Energy — largest US renewable generator", "Adani Green Energy — building the 30 GW Khavda renewable park in Gujarat"],
-      "tailwinds": ["India's Ministry of Power mandated all new solar tenders from June 2026 use domestically made cells under the ALMM List-II, reshaping supplier economics"]
+      "label": "Utility-scale renewable developers",
+      "description": "Companies that site, permit, finance, build and operate solar, wind and hybrid plants of 50 MW and up and sell the power under long-term PPAs or to the grid. Dominated by independent power producers, utility subsidiaries and infrastructure funds.",
+      "examples": [
+        "ReNew Power — Indian utility-scale wind and solar IPP",
+        "NextEra Energy — largest US renewable generator",
+        "Adani Green Energy — building the 30 GW Khavda renewable park in Gujarat"
+      ],
+      "tailwinds": [
+        "India's Ministry of Power mandated all new solar tenders from June 2026 use domestically made cells under the ALMM List-II, reshaping supplier economics"
+      ]
+    },
+    {
+      "id": "rooftop-distributed-solar",
+      "label": "Rooftop & distributed solar",
+      "description": "Residential and commercial rooftop solar, open-access solar for factories, installers, EPC contractors and the financing and monitoring around them. Operated by thousands of local installers, a few national EPC brands and specialist lenders.",
+      "examples": [
+        "SolarSquare — Indian residential rooftop solar installer and financier",
+        "Sunrun — largest US residential solar and battery installer, sold as a subscription",
+        "Amplus Solar — Petronas-owned open-access and rooftop solar for Indian industry"
+      ],
+      "tailwinds": [
+        "India's PM Surya Ghar scheme, launched February 2024, subsidizes rooftop solar for 10 million homes and passed 2 million installations by December 2025, creating a national installer market overnight"
+      ]
     },
     {
       "id": "grid-storage-flexibility",
       "label": "Grid storage & flexibility",
       "description": "Battery storage, virtual power plants, demand response and grid software that balance intermittent renewables. Operated by battery integrators, utilities and energy-retail software firms.",
-      "examples": ["Fluence — utility-scale battery storage integrator", "Form Energy — 100-hour iron-air batteries for multi-day storage", "Octopus Energy Kraken — software platform managing flexible load for utilities"],
-      "tailwinds": ["Lithium-ion pack prices fell to about USD 115 per kWh in 2024, a 20 percent drop in one year, making 4-hour storage competitive with gas peakers"]
+      "examples": [
+        "Fluence — utility-scale battery storage integrator",
+        "Form Energy — 100-hour iron-air batteries for multi-day storage",
+        "Octopus Energy Kraken — software platform managing flexible load for utilities"
+      ],
+      "tailwinds": [
+        "Lithium-ion pack prices fell to about USD 115 per kWh in 2024, a 20 percent drop in one year, making 4-hour storage competitive with gas peakers"
+      ]
     },
     {
       "id": "ev-charging-fleet-electrification",
       "label": "EV charging & fleet electrification",
-      "description": "Charging hardware and networks, fleet conversion, battery swapping and charging software for depots and public sites. Operated by charge-point operators, OEMs and energy companies.",
-      "examples": ["ChargePoint — networked EV charging hardware and software", "Exponent Energy — 15-minute rapid charging for Indian commercial EVs", "Ather Energy — Indian electric scooter maker with its own fast-charging grid"],
-      "tailwinds": ["Electric three-wheelers passed 50 percent of new three-wheeler sales in India in 2024, creating a commercial fleet that needs depot and swap charging"]
+      "description": "Public and depot charging networks, charging hardware, battery swapping and the software that bills and balances them. Operated by charge-point operators, oil companies, auto OEMs and swap-network startups.",
+      "examples": [
+        "ChargePoint — networked EV charging hardware and software",
+        "Exponent Energy — 15-minute rapid charging for Indian commercial EVs",
+        "Battery Smart — battery-swapping network for Indian two- and three-wheelers with over 1,000 swap stations"
+      ],
+      "tailwinds": [
+        "Electric three-wheelers passed 50 percent of new three-wheeler sales in India in 2024, creating a commercial fleet that needs depot and swap charging"
+      ]
     },
     {
       "id": "carbon-removal-markets",
       "label": "Carbon removal & carbon markets",
       "description": "Engineered and nature-based removal (direct air capture, biochar, enhanced weathering) plus the registries, ratings and brokers that sell credits. Operated by removal startups, standards bodies and corporate buyer coalitions.",
-      "examples": ["Climeworks — direct air capture plants in Iceland", "Charm Industrial — injects bio-oil underground for permanent storage", "Isometric — registry that verifies and issues carbon removal credits"],
-      "tailwinds": ["Frontier, the buyer coalition led by Stripe, Alphabet, Shopify and Meta, committed over USD 1 billion in advance purchases of carbon removal through 2030"]
+      "examples": [
+        "Climeworks — direct air capture plants in Iceland",
+        "Charm Industrial — injects bio-oil underground for permanent storage",
+        "Isometric — registry that verifies and issues carbon removal credits"
+      ],
+      "tailwinds": [
+        "Frontier, the buyer coalition led by Stripe, Alphabet, Shopify and Meta, committed over USD 1 billion in advance purchases of carbon removal through 2030"
+      ]
+    },
+    {
+      "id": "clean-fuels-biofuels-saf",
+      "label": "Clean fuels, biofuels & SAF",
+      "description": "Ethanol, biodiesel, compressed biogas, green hydrogen and sustainable aviation fuel, plus the feedstock supply chains and plants that make them. Operated by oil marketing companies, sugar and ethanol producers, biogas developers and hydrogen electrolyzer makers.",
+      "examples": [
+        "Praj Industries — Indian engineering firm building ethanol, biogas and SAF plants",
+        "LanzaJet — ethanol-to-jet sustainable aviation fuel plants",
+        "EverEnviro — Indian compressed biogas plants under the SATAT scheme"
+      ],
+      "tailwinds": [
+        "India hit 20 percent ethanol blending in petrol in 2025, five years ahead of target, and the EU's ReFuelEU mandate requires 2 percent SAF at European airports from 2025 rising to 6 percent by 2030"
+      ]
     },
     {
       "id": "industrial-decarbonization",
       "label": "Industrial decarbonization",
       "description": "Low-carbon steel, cement, chemicals, hydrogen and process heat for heavy industry. Operated by deep-tech startups, legacy industrial groups and electrolyzer makers.",
-      "examples": ["Stegra — building a green hydrogen steel plant in Sweden", "Boston Metal — molten oxide electrolysis to make steel without coal", "Sublime Systems — electrochemical low-carbon cement"],
-      "tailwinds": ["The EU CBAM begins charging for embedded carbon on imported steel, cement, aluminium and fertilizer in January 2026, hitting Indian exporters of steel and aluminium first"]
+      "examples": [
+        "Stegra — building a green hydrogen steel plant in Sweden",
+        "Boston Metal — molten oxide electrolysis to make steel without coal",
+        "Sublime Systems — electrochemical low-carbon cement"
+      ],
+      "tailwinds": [
+        "The EU CBAM begins charging for embedded carbon on imported steel, cement, aluminium and fertilizer in January 2026, hitting Indian exporters of steel and aluminium first"
+      ]
     },
     {
       "id": "climate-risk-insurance-analytics",
       "label": "Climate risk & insurance analytics",
       "description": "Physical risk models, parametric insurance and catastrophe analytics for insurers, lenders and property owners. Operated by data vendors, reinsurers and MGAs.",
-      "examples": ["Jupiter Intelligence — physical climate risk models for banks and insurers", "Kettle — reinsurance for wildfire risk using ML models", "Descartes Underwriting — parametric insurance for weather and natural catastrophe"],
-      "tailwinds": ["Insured natural catastrophe losses exceeded USD 100 billion globally for the fifth consecutive year in 2024, and major insurers withdrew from California and Florida home markets"]
+      "examples": [
+        "Jupiter Intelligence — physical climate risk models for banks and insurers",
+        "Kettle — reinsurance for wildfire risk using ML models",
+        "Descartes Underwriting — parametric insurance for weather and natural catastrophe"
+      ],
+      "tailwinds": [
+        "Insured natural catastrophe losses exceeded USD 100 billion globally for the fifth consecutive year in 2024, and major insurers withdrew from California and Florida home markets"
+      ]
     },
     {
       "id": "circular-economy-waste-recycling",
       "label": "Circular economy, waste & recycling",
       "description": "Collection, sorting, battery and plastic recycling, extended producer responsibility compliance and material recovery. Operated by waste haulers, recyclers and EPR credit platforms.",
-      "examples": ["Redwood Materials — recycles lithium-ion batteries into cathode materials", "Recykal — Indian marketplace for EPR credits and waste collection", "Rubicon — software connecting businesses to waste haulers"],
-      "tailwinds": ["India's Battery Waste Management Rules 2022 and plastic EPR rules force producers to buy verified recycling certificates, creating a compliance market with over 60,000 registered entities"]
+      "examples": [
+        "Redwood Materials — recycles lithium-ion batteries into cathode materials",
+        "Recykal — Indian marketplace for EPR credits and waste collection",
+        "Rubicon — software connecting businesses to waste haulers"
+      ],
+      "tailwinds": [
+        "India's Battery Waste Management Rules 2022 and plastic EPR rules force producers to buy verified recycling certificates, creating a compliance market with over 60,000 registered entities"
+      ]
     },
     {
       "id": "water-tech",
       "label": "Water treatment & efficiency",
       "description": "Industrial and municipal water treatment, desalination, leak detection, reuse and PFAS removal. Operated by industrial equipment makers, utilities and specialty chemistry firms.",
-      "examples": ["Xylem — water infrastructure, pumps and smart metering", "Gradiant — industrial wastewater treatment and reuse", "Source Global — solar hydropanels producing drinking water from air"],
-      "tailwinds": ["The US EPA set the first enforceable national limits on PFAS in drinking water in April 2024, requiring utilities to install treatment by 2029"]
+      "examples": [
+        "Xylem — water infrastructure, pumps and smart metering",
+        "Gradiant — industrial wastewater treatment and reuse",
+        "Source Global — solar hydropanels producing drinking water from air"
+      ],
+      "tailwinds": [
+        "The US EPA set the first enforceable national limits on PFAS in drinking water in April 2024, requiring utilities to install treatment by 2029"
+      ]
     },
     {
       "id": "building-efficiency-heat-pumps",
       "label": "Building efficiency & heat pumps",
-      "description": "Heat pumps, insulation, smart HVAC controls and retrofit financing for homes and commercial buildings. Operated by HVAC manufacturers, installers and energy-services companies.",
-      "examples": ["Quilt — designs and installs residential heat pumps", "BlocPower — electrification retrofits for multi-family buildings", "Sealed — finances home efficiency upgrades against energy savings"],
-      "tailwinds": ["Heat pumps outsold gas furnaces in the US for three consecutive years from 2022, and the EU's building directive phases out subsidies for fossil boilers from 2025"]
+      "description": "Heat pumps, insulation, smart HVAC controls, cooling efficiency and retrofit financing for homes and commercial buildings. Operated by HVAC manufacturers, installers, energy-services companies and retrofit lenders.",
+      "examples": [
+        "Quilt — designs and installs residential heat pumps",
+        "BlocPower — electrification retrofits for multi-family buildings",
+        "Sealed — finances home efficiency upgrades against energy savings"
+      ],
+      "tailwinds": [
+        "India's cooling demand is forecast to grow eightfold by 2038 under the India Cooling Action Plan, and the EU's building directive phases out subsidies for fossil boilers from 2025"
+      ]
     },
     {
       "id": "nature-based-solutions-land-carbon",
       "label": "Nature-based solutions & land carbon",
       "description": "Forestry, regenerative agriculture, soil carbon and mangrove projects that generate credits, plus the satellite MRV that verifies them. Operated by project developers, ag input companies and remote-sensing startups.",
-      "examples": ["Pachama — satellite and lidar verification of forest carbon projects", "Indigo Ag — pays farmers for verified soil carbon", "Varaha — Indian developer of regenerative agriculture and biochar carbon credits"],
-      "tailwinds": ["COP29 finalized Article 6.4 rules in November 2024, giving governments a UN-backed mechanism to trade nature-based credits across borders"]
+      "examples": [
+        "Pachama — satellite and lidar verification of forest carbon projects",
+        "Indigo Ag — pays farmers for verified soil carbon",
+        "Varaha — Indian developer of regenerative agriculture and biochar carbon credits"
+      ],
+      "tailwinds": [
+        "COP29 finalized Article 6.4 rules in November 2024, giving governments a UN-backed mechanism to trade nature-based credits across borders"
+      ]
     },
     {
       "id": "climate-finance-permitting-tax-credits",
-      "label": "Climate finance, permitting & tax credits",
+      "label": "Project finance & permitting",
       "description": "Project financing, tax credit transfers, PPA structuring, environmental permitting and site selection that get projects built. Operated by specialty lenders, brokers, permitting consultants and software startups.",
-      "examples": ["Crux — marketplace for transferring US clean energy tax credits", "Paces — site selection and permitting data for renewable developers", "Aerem — financing rooftop solar for Indian MSMEs"],
-      "tailwinds": ["The Inflation Reduction Act made clean energy tax credits transferable, creating a credit-sale market that reached about USD 30 billion in 2024"]
+      "examples": [
+        "Crux — marketplace for transferring US clean energy tax credits",
+        "Paces — site selection and permitting data for renewable developers",
+        "Aerem — financing rooftop solar for Indian MSMEs"
+      ],
+      "tailwinds": [
+        "The Inflation Reduction Act made clean energy tax credits transferable, creating a credit-sale market that reached about USD 30 billion in 2024"
+      ]
     }
   ],
   "customer_types": {

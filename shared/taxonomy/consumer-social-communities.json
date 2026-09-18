@@ -12,11 +12,16 @@
     "Bluesky's AT Protocol and Threads' ActivityPub support made portable social graphs real for the first time, lowering the cost of launching a new network to a client app.",
     "Group chats and closed communities now carry more sharing than public feeds, and Meta says most photo and link sharing on Instagram happens in DMs rather than posts."
   ],
-  "tags": ["consumer-scale", "winner-take-most", "fast-moving", "global"],
+  "tags": [
+    "consumer-scale",
+    "winner-take-most",
+    "fast-moving",
+    "global"
+  ],
   "subsectors": [
     {
       "id": "creator-monetization-tools",
-      "label": "Creator monetization and publishing tools",
+      "label": "Creator monetization tools",
       "description": "Subscriptions, tips, storefronts, newsletters and link pages that let creators earn outside platform ad revenue. Crowded but mostly single-feature products.",
       "examples": [
         "Patreon — membership subscriptions for podcasters, artists and video creators",
@@ -29,7 +34,7 @@
     },
     {
       "id": "community-platforms-paid-groups",
-      "label": "Community platforms and paid groups",
+      "label": "Paid communities and courses",
       "description": "Hosted spaces for courses, memberships and brand communities with chat, events and payments. Sold to creators, coaches and companies that want to own their audience off Facebook Groups.",
       "examples": [
         "Skool — paid community and course platform pushed by Alex Hormozi, charging $99 a month per group",
@@ -42,7 +47,7 @@
     },
     {
       "id": "interest-forums-knowledge-communities",
-      "label": "Interest forums and knowledge communities",
+      "label": "Interest forums and hobby networks",
       "description": "Topic-based communities built on threads, upvotes and reputation, from Reddit to hobby-specific networks like Strava for runners and Letterboxd for film.",
       "examples": [
         "Reddit — 100M+ daily users across topic subreddits, IPO in 2024",
@@ -51,6 +56,19 @@
       ],
       "tailwinds": [
         "Reddit's $60M-a-year Google deal and $200M+ OpenAI deal in 2024 proved that human-written community content is worth paying for as AI training and search data."
+      ]
+    },
+    {
+      "id": "fandom-fan-platforms",
+      "label": "Fandom and fan platforms",
+      "description": "Communities built around artists, shows, sports teams and franchises: fan wikis, official artist apps, fan-fiction archives and fan-to-artist paid interactions. Entertainment companies increasingly run these themselves.",
+      "examples": [
+        "Weverse — HYBE's fan platform for K-pop artists with paid memberships and live streams",
+        "Fandom — wiki hosting for 250,000+ entertainment and gaming communities, ad-funded",
+        "Archive of Our Own — nonprofit fan-fiction archive with 7M+ works"
+      ],
+      "tailwinds": [
+        "K-pop agencies proved fans will pay monthly for direct artist access (Weverse crossed 10M monthly users), and Western labels and sports leagues are copying the model to escape platform algorithms."
       ]
     },
     {
@@ -81,7 +99,7 @@
     },
     {
       "id": "audio-social-podcasts",
-      "label": "Audio social, podcasts and voice rooms",
+      "label": "Podcasts and audio social",
       "description": "Podcasting networks, audio storytelling apps and voice-room products. Consumption is large, but social features around audio have mostly failed since Clubhouse.",
       "examples": [
         "Kuku FM — Indian audio-series subscription app with 4M+ paying users",
@@ -120,7 +138,7 @@
     },
     {
       "id": "trust-safety-moderation",
-      "label": "Trust, safety and content moderation",
+      "label": "Trust, safety and moderation",
       "description": "Vendors and internal teams that detect abuse, CSAM, fraud and policy violations, verify ages and handle appeals. Regulation is turning this from cost center to mandatory spend.",
       "examples": [
         "Hive — AI moderation APIs for images, video, text and audio used by Reddit and Bumble",
@@ -133,7 +151,7 @@
     },
     {
       "id": "social-analytics-listening-tools",
-      "label": "Social analytics, listening and scheduling tools",
+      "label": "Social analytics and scheduling",
       "description": "Software brands and agencies use to schedule posts, monitor mentions, measure sentiment and report on social campaigns. Mature market led by Sprinklr, Sprout and Hootsuite.",
       "examples": [
         "Sprinklr — enterprise social listening and customer-experience suite, public since 2021",
@@ -159,7 +177,7 @@
     },
     {
       "id": "identity-dm-safety-new-networks",
-      "label": "Decentralized and new-protocol networks",
+      "label": "Open-protocol social networks",
       "description": "Networks built on open protocols (AT Protocol, ActivityPub, Farcaster, Nostr) where identity and follows are portable. Small but the most active place for new social clients.",
       "examples": [
         "Bluesky — AT Protocol network with 35M+ users after the 2024 X exodus",

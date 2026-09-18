@@ -12,91 +12,194 @@
     "India's PM E-DRIVE scheme, state EV policies and the 2024 EV manufacturing policy (15% import duty for OEMs investing $500M) are pulling global makers to set up local production.",
     "Cars are becoming software products: OEMs ship over-the-air updates, sell subscriptions and need software supply chains that the tier-1 model was not designed for."
   ],
-  "tags": ["capital-intensive", "hardware", "india-strong", "global"],
+  "tags": [
+    "capital-intensive",
+    "hardware",
+    "india-strong",
+    "global"
+  ],
   "subsectors": [
     {
       "id": "ev-oems-two-three-wheelers",
-      "label": "EV OEMs: two-, three- and four-wheelers",
+      "label": "EV makers: 2W, 3W & cars",
       "description": "Vehicle makers building electric scooters, motorcycles, auto-rickshaws and cars, from startups to legacy OEMs.",
-      "examples": ["Ola Electric — largest Indian electric scooter maker by volume", "Rivian — US electric truck and van maker", "BYD — world's largest EV maker with vertical battery integration"],
-      "tailwinds": ["Electric two-wheelers reached ~20% of Indian scooter sales in 2024-25, and three-wheelers are majority electric in several states."]
+      "examples": [
+        "Ola Electric — largest Indian electric scooter maker by volume",
+        "Rivian — US electric truck and van maker",
+        "BYD — world's largest EV maker with vertical battery integration"
+      ],
+      "tailwinds": [
+        "Electric two-wheelers reached ~20% of Indian scooter sales in 2024-25, and three-wheelers are majority electric in several states."
+      ]
     },
     {
       "id": "batteries-cells-packs",
       "label": "Batteries, cells & packs",
       "description": "Cell manufacturing, pack assembly, battery management systems and next-generation chemistries.",
-      "examples": ["CATL — largest battery cell maker globally", "Exide Energy Solutions — Indian lithium-ion cell plant in Bangalore", "QuantumScape — solid-state battery developer"],
-      "tailwinds": ["India's 50 GWh ACC PLI scheme funds domestic cell plants by Ola, Reliance and Rajesh Exports, and sodium-ion cells are entering commercial production."]
+      "examples": [
+        "CATL — largest battery cell maker globally",
+        "Exide Energy Solutions — Indian lithium-ion cell plant in Bangalore",
+        "QuantumScape — solid-state battery developer"
+      ],
+      "tailwinds": [
+        "India's 50 GWh ACC PLI scheme funds domestic cell plants by Ola, Reliance and Rajesh Exports, and sodium-ion cells are entering commercial production."
+      ]
     },
     {
       "id": "charging-infrastructure",
       "label": "Charging infrastructure",
       "description": "Public and private chargers, charge-point operators, charging software and payments; utilisation and grid connection are the binding constraints.",
-      "examples": ["ChargePoint — largest US charging network by ports", "Statiq — Indian charge-point operator and app", "Tata Power EZ Charge — India's largest public charging network"],
-      "tailwinds": ["Tesla opened its NACS connector as the US standard and India's Bharat charging standards plus 2025 discom tariffs simplify what operators need to build."]
+      "examples": [
+        "ChargePoint — largest US charging network by ports",
+        "Statiq — Indian charge-point operator and app",
+        "Tata Power EZ Charge — India's largest public charging network"
+      ],
+      "tailwinds": [
+        "Tesla opened its NACS connector as the US standard and India's Bharat charging standards plus 2025 discom tariffs simplify what operators need to build."
+      ]
     },
     {
       "id": "battery-swapping",
       "label": "Battery swapping",
       "description": "Swap stations and battery-as-a-service for two- and three-wheelers, separating battery cost from vehicle price.",
-      "examples": ["Battery Smart — Indian swapping network for e-rickshaws and scooters", "Sun Mobility — swappable battery infrastructure with OEM partnerships", "Gogoro — Taiwanese scooter swapping network"],
-      "tailwinds": ["India's draft battery-swapping policy and GST parity push make swap models viable for commercial e-rickshaw and delivery fleets that cannot wait to charge."]
+      "examples": [
+        "Battery Smart — Indian swapping network for e-rickshaws and scooters",
+        "Sun Mobility — swappable battery infrastructure with OEM partnerships",
+        "Gogoro — Taiwanese scooter swapping network"
+      ],
+      "tailwinds": [
+        "India's draft battery-swapping policy and GST parity push make swap models viable for commercial e-rickshaw and delivery fleets that cannot wait to charge."
+      ]
     },
     {
       "id": "auto-parts-aftermarket",
       "label": "Auto parts & aftermarket distribution",
       "description": "Spare parts manufacturing, distribution and online marketplaces for workshops and consumers; a huge, fragmented, counterfeit-prone market.",
-      "examples": ["Boodmo — Indian online marketplace for genuine spare parts", "LKQ — largest US distributor of alternative and recycled parts", "PartsTech — parts ordering platform for US repair shops"],
-      "tailwinds": ["The average vehicle age is 12+ years in the US and rising in India, and right-to-repair laws are opening OEM parts data to independents."]
+      "examples": [
+        "Boodmo — Indian online marketplace for genuine spare parts",
+        "LKQ — largest US distributor of alternative and recycled parts",
+        "PartsTech — parts ordering platform for US repair shops"
+      ],
+      "tailwinds": [
+        "The average vehicle age is 12+ years in the US and rising in India, and right-to-repair laws are opening OEM parts data to independents."
+      ]
     },
     {
       "id": "used-cars-marketplaces",
       "label": "Used car marketplaces & retail",
       "description": "Buying, inspecting, refurbishing and selling pre-owned cars online and through dealer networks.",
-      "examples": ["Spinny — Indian full-stack used car retailer", "Carvana — US online used car retailer with vending-machine pickups", "Cars24 — Indian used car platform expanding into financing"],
-      "tailwinds": ["India's used-car market is about 1.4 times new-car volume and still 70% unorganised, while US used-EV prices fell sharply in 2024, creating a new sub-market."]
+      "examples": [
+        "Spinny — Indian full-stack used car retailer",
+        "Carvana — US online used car retailer with vending-machine pickups",
+        "Cars24 — Indian used car platform expanding into financing"
+      ],
+      "tailwinds": [
+        "India's used-car market is about 1.4 times new-car volume and still 70% unorganised, while US used-EV prices fell sharply in 2024, creating a new sub-market."
+      ]
     },
     {
       "id": "dealer-management-retail-software",
       "label": "Dealer management & auto retail software",
       "description": "DMS, CRM, digital retailing and inventory tools for franchised dealers and OEM sales networks.",
-      "examples": ["CDK Global — incumbent dealer management system for US dealerships", "Cox Automotive — owner of Autotrader, Kelley Blue Book and dealer software", "Reynolds and Reynolds — dealer management and forms provider"],
-      "tailwinds": ["The 2024 CDK ransomware outage shut down 15,000 dealers for weeks, and dealers are actively evaluating alternatives to their DMS for the first time in years."]
+      "examples": [
+        "CDK Global — incumbent dealer management system for US dealerships",
+        "Cox Automotive — owner of Autotrader, Kelley Blue Book and dealer software",
+        "Reynolds and Reynolds — dealer management and forms provider"
+      ],
+      "tailwinds": [
+        "The 2024 CDK ransomware outage shut down 15,000 dealers for weeks, and dealers are actively evaluating alternatives to their DMS for the first time in years."
+      ]
     },
     {
       "id": "repair-service-workshops",
       "label": "Repair, service & workshops",
       "description": "Independent garages, chain workshops, mobile mechanics and the shop management software they run on.",
-      "examples": ["GoMechanic — Indian network of partner car workshops with online booking", "Shopmonkey — shop management software for independent auto repair", "Bosch Car Service — global franchised workshop network"],
-      "tailwinds": ["EV service needs new high-voltage skills and diagnostic tools, and India's 400,000+ independent garages have almost no software."]
+      "examples": [
+        "GoMechanic — Indian network of partner car workshops with online booking",
+        "Shopmonkey — shop management software for independent auto repair",
+        "Bosch Car Service — global franchised workshop network"
+      ],
+      "tailwinds": [
+        "EV service needs new high-voltage skills and diagnostic tools, and India's 400,000+ independent garages have almost no software."
+      ]
     },
     {
       "id": "connected-car-software-defined-vehicle",
       "label": "Connected car & software-defined vehicle",
       "description": "Vehicle operating systems, OTA update platforms, in-car apps and data monetisation for OEMs and tier-1s.",
-      "examples": ["Sibros — over-the-air update and vehicle data platform", "Sonatus — vehicle software platform used by Hyundai", "Tata Elxsi — Indian engineering services firm building automotive software for OEMs"],
-      "tailwinds": ["UN R156 and China's OTA rules require regulated software update management, and OEMs plan billions in software revenue they cannot ship on legacy architectures."]
+      "examples": [
+        "Sibros — over-the-air update and vehicle data platform",
+        "Sonatus — vehicle software platform used by Hyundai",
+        "Tata Elxsi — Indian engineering services firm building automotive software for OEMs"
+      ],
+      "tailwinds": [
+        "UN R156 and China's OTA rules require regulated software update management, and OEMs plan billions in software revenue they cannot ship on legacy architectures."
+      ]
     },
     {
       "id": "adas-autonomy-components",
       "label": "ADAS & autonomy components",
       "description": "Cameras, radar, lidar, compute and perception software for driver assistance and higher automation, sold to OEMs.",
-      "examples": ["Mobileye — vision-based ADAS chips and software in 170M+ vehicles", "Luminar — automotive lidar supplier", "Aptiv — tier-1 supplier of ADAS and vehicle electrical architecture"],
-      "tailwinds": ["Euro NCAP and India's Bharat NCAP ratings now require ADAS features like AEB for top scores, making them standard on mid-price cars."]
+      "examples": [
+        "Mobileye — vision-based ADAS chips and software in 170M+ vehicles",
+        "Luminar — automotive lidar supplier",
+        "Aptiv — tier-1 supplier of ADAS and vehicle electrical architecture"
+      ],
+      "tailwinds": [
+        "Euro NCAP and India's Bharat NCAP ratings now require ADAS features like AEB for top scores, making them standard on mid-price cars."
+      ]
     },
     {
       "id": "commercial-ev-fleet-electrification",
       "label": "Commercial vehicles & fleet electrification",
       "description": "Electric vans, trucks, buses and cargo three-wheelers, plus the financing and telematics needed to electrify commercial fleets.",
-      "examples": ["Euler Motors — Indian electric three-wheeler cargo maker", "Ford Pro — Ford's commercial vehicle, software and charging division", "Tata Motors — largest Indian commercial vehicle and EV maker"],
-      "tailwinds": ["Total cost of ownership for electric cargo three-wheelers and city buses is already below diesel in India, and Amazon has ordered 100,000 Rivian vans."]
+      "examples": [
+        "Euler Motors — Indian electric three-wheeler cargo maker",
+        "Ford Pro — Ford's commercial vehicle, software and charging division",
+        "Tata Motors — largest Indian commercial vehicle and EV maker"
+      ],
+      "tailwinds": [
+        "Total cost of ownership for electric cargo three-wheelers and city buses is already below diesel in India, and Amazon has ordered 100,000 Rivian vans."
+      ]
     },
     {
       "id": "auto-finance-insurance-recycling",
-      "label": "Auto finance, leasing & battery recycling",
-      "description": "Vehicle loans, leasing, EV-specific financing and end-of-life battery recycling; the financial and circular edges of the industry.",
-      "examples": ["Cholamandalam — Indian NBFC that is a leading vehicle financier", "Redwood Materials — battery recycling and materials company founded by JB Straubel", "Attero — Indian lithium-ion and e-waste recycler"],
-      "tailwinds": ["India's 2022 Battery Waste Management Rules impose extended producer responsibility on OEMs, and EV loans carry higher rates than petrol loans due to resale uncertainty."]
+      "label": "Auto finance, leasing & insurance",
+      "description": "Vehicle loans, leasing, captive finance arms and motor insurance distribution at the point of sale; EV financing is the newest and least understood corner.",
+      "examples": [
+        "Cholamandalam — Indian NBFC that is a leading vehicle financier",
+        "Ally Financial — largest US auto lender",
+        "Toyota Financial Services — captive finance arm funding dealer sales"
+      ],
+      "tailwinds": [
+        "Captive finance arms fund roughly 40% of US new-car purchases, and EV loans still price higher than petrol loans because resale values are uncertain."
+      ]
+    },
+    {
+      "id": "auto-components-tier1",
+      "label": "Auto components & tier-1 suppliers",
+      "description": "Forgings, castings, wiring harnesses, electronics and modules made for OEMs by tiered suppliers; India is a growing export base.",
+      "examples": [
+        "Samvardhana Motherson — Indian wiring-harness and module maker supplying global OEMs",
+        "Bosch — largest tier-1 automotive supplier",
+        "Bharat Forge — Pune forgings maker for global OEMs"
+      ],
+      "tailwinds": [
+        "China-plus-one sourcing and India's component PLI are pulling wiring, casting and electronics work to India; Indian component exports crossed $21B in FY24."
+      ]
+    },
+    {
+      "id": "battery-recycling-second-life",
+      "label": "Battery recycling & second life",
+      "description": "Collecting end-of-life EV and consumer batteries, recovering lithium, cobalt and nickel, and repurposing packs for stationary storage.",
+      "examples": [
+        "Redwood Materials — battery recycling and cathode materials in the US",
+        "Attero — Indian lithium-ion and e-waste recycler",
+        "Lohum — Noida battery recycling and second-life pack maker"
+      ],
+      "tailwinds": [
+        "India's 2022 Battery Waste Management Rules set producer take-back targets from 2024-25, and the EU battery regulation mandates recycled-content minimums from 2031."
+      ]
     }
   ],
   "customer_types": {

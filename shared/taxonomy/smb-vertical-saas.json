@@ -12,7 +12,12 @@
     "India's UPI passes 18B transactions a month and GST e-invoicing now applies to businesses above Rs 5 crore turnover, digitizing the records that 63M MSMEs used to keep on paper.",
     "AI voice agents (Slang.ai, Goodcall, Retell) can answer a clinic or restaurant phone for under $1 a call, giving vertical SaaS vendors a new high-value module to sell in 2024-25."
   ],
-  "tags": ["fragmented", "india-strong", "us-strong", "ai-native"],
+  "tags": [
+    "fragmented",
+    "india-strong",
+    "us-strong",
+    "ai-native"
+  ],
   "subsectors": [
     {
       "id": "restaurants-food-service",
@@ -29,7 +34,7 @@
     },
     {
       "id": "salons-spas-beauty-wellness",
-      "label": "Salons, spas and beauty",
+      "label": "Salons, spas and medspas",
       "description": "Booking, POS, memberships, marketing and staff commissions for salons, barbershops, spas and medspas. Consumer marketplaces (Fresha) and pure software (Zenoti, Boulevard) compete.",
       "examples": [
         "Fresha — free salon booking software monetized on payments, 120,000+ venues",
@@ -80,8 +85,21 @@
       ]
     },
     {
+      "id": "car-washes-laundromats-parking",
+      "label": "Car washes, laundromats and parking",
+      "description": "Unattended and semi-attended local businesses running on machines: car washes, laundromats, parking lots and vending. Subscription memberships, cashless machines and remote monitoring are replacing coins and attendants.",
+      "examples": [
+        "Cents — laundromat operating software and payments used by 4,500+ locations, raised $140M in 2026",
+        "DRB Systems — car wash point-of-sale and membership software, owned by Vontier",
+        "ParkMobile — pay-by-phone parking app for cities and operators"
+      ],
+      "tailwinds": [
+        "Subscription car washes (Mister Car Wash's 2M+ members) and card-only laundromats showed machine-run businesses can be run as recurring-revenue software accounts, and PE roll-ups of both categories accelerated in 2023-25."
+      ]
+    },
+    {
       "id": "dental-medical-practices",
-      "label": "Dental, medical and clinic practices",
+      "label": "Dental and small clinics",
       "description": "Practice management, patient communication, billing and insurance for dentists, physios, small clinics and veterinarians. Different from hospital EHRs: sold to owner-operators.",
       "examples": [
         "Weave — phone, messaging and payments platform for dental and medical offices",
@@ -94,7 +112,7 @@
     },
     {
       "id": "construction-contractors-trades",
-      "label": "Construction contractors and small builders",
+      "label": "Small builders and remodelers",
       "description": "Estimating, job costing, scheduling and client portals for residential builders, remodelers and specialty contractors below the Procore tier.",
       "examples": [
         "Buildertrend — project management for home builders and remodelers",
@@ -107,7 +125,7 @@
     },
     {
       "id": "hospitality-small-hotels",
-      "label": "Small hotels and vacation rentals",
+      "label": "Small hotels and rentals",
       "description": "Property management, channel management, booking engines and revenue management for independent hotels, hostels, homestays and short-term rental operators.",
       "examples": [
         "Cloudbeds — hospitality management platform for independent hotels",
@@ -120,7 +138,7 @@
     },
     {
       "id": "education-coaching-tutoring-businesses",
-      "label": "Coaching centers, tutoring and schools",
+      "label": "Coaching centers and tutors",
       "description": "Fee collection, attendance, live classes, tests and parent communication for coaching institutes, tutors and small schools. Very large in India.",
       "examples": [
         "Classplus — Indian software for coaching institutes to sell courses under their own brand",
@@ -133,7 +151,7 @@
     },
     {
       "id": "nonprofits-churches-associations",
-      "label": "Nonprofits, churches and associations",
+      "label": "Nonprofits and associations",
       "description": "Donor management, online giving, event and member management for charities, congregations and clubs. Blackbaud is the incumbent; Bloomerang, Pushpay and Givebutter grow in the mid-market.",
       "examples": [
         "Bloomerang — donor CRM for small and mid-size nonprofits",
@@ -146,7 +164,7 @@
     },
     {
       "id": "smb-back-office-accounting-payroll",
-      "label": "SMB back office: accounting, payroll, HR",
+      "label": "SMB accounting and payroll",
       "description": "Horizontal tools every small business uses: books, invoicing, payroll, benefits, expense and tax. Intuit dominates the US; Zoho, Tally and RazorpayX compete in India.",
       "examples": [
         "Gusto — payroll and benefits for 400,000+ small businesses",
@@ -159,8 +177,8 @@
     },
     {
       "id": "embedded-payments-fintech-for-smbs",
-      "label": "Embedded payments, lending and insurance for SMBs",
-      "description": "Payment processing, merchant cash advance, invoice financing and insurance sold inside vertical software rather than by banks. Where most vertical SaaS margin now comes from.",
+      "label": "Merchant payments and SMB lending",
+      "description": "Payment processing, merchant cash advance, invoice financing and business insurance for small merchants, increasingly delivered inside the software they already use rather than by a bank. The largest revenue line for most vertical software vendors.",
       "examples": [
         "Toast Capital — revenue-based loans repaid through restaurant card sales",
         "Rapyd — fintech-as-a-service for platforms embedding payments",

@@ -12,7 +12,12 @@
     "Seat-based pricing is breaking as agents replace human seats, forcing every dev tool to reprice around usage, compute or outcomes.",
     "Public cloud bills are the second-largest cost line at most software companies, and high-profile repatriations like 37signals leaving AWS made cost engineering a board topic."
   ],
-  "tags": ["fast-moving", "winner-take-most", "global", "india-strong"],
+  "tags": [
+    "fast-moving",
+    "winner-take-most",
+    "global",
+    "india-strong"
+  ],
   "subsectors": [
     {
       "id": "source-control-code-review",
@@ -23,7 +28,9 @@
         "GitLab — self-hostable DevOps platform popular with regulated enterprises",
         "Graphite — stacked pull requests and AI code review on top of GitHub"
       ],
-      "tailwinds": ["Review, not authoring, is now the constraint as agent-written pull requests multiply, and GitHub's own review UI has changed little in a decade."]
+      "tailwinds": [
+        "Review, not authoring, is now the constraint as agent-written pull requests multiply, and GitHub's own review UI has changed little in a decade."
+      ]
     },
     {
       "id": "ai-coding-assistants-agents",
@@ -34,7 +41,9 @@
         "GitHub Copilot — AI pair programmer inside editors and GitHub",
         "Claude Code — terminal-based agentic coding tool from Anthropic"
       ],
-      "tailwinds": ["Cursor reached hundreds of millions in ARR within two years, proving developers will pay for tools that resolve tasks rather than autocomplete lines."]
+      "tailwinds": [
+        "Cursor reached hundreds of millions in ARR within two years, proving developers will pay for tools that resolve tasks rather than autocomplete lines."
+      ]
     },
     {
       "id": "ci-cd-build-systems",
@@ -45,7 +54,9 @@
         "Harness — CI/CD, feature flags and cloud cost management with a large Bangalore engineering base",
         "Depot — remote container builds and faster GitHub Actions runners"
       ],
-      "tailwinds": ["Agent-generated commits have multiplied CI runs per engineer, making pipeline speed and cost a direct budget line that teams now shop around."]
+      "tailwinds": [
+        "Agent-generated commits have multiplied CI runs per engineer, making pipeline speed and cost a direct budget line that teams now shop around."
+      ]
     },
     {
       "id": "observability-monitoring",
@@ -56,7 +67,9 @@
         "Grafana Labs — open-source dashboards plus hosted metrics, logs and traces",
         "SigNoz — open-source OpenTelemetry-native observability from India"
       ],
-      "tailwinds": ["OpenTelemetry became the default instrumentation standard, making telemetry portable and letting cheaper backends compete with Datadog on cost."]
+      "tailwinds": [
+        "OpenTelemetry became the default instrumentation standard, making telemetry portable and letting cheaper backends compete with Datadog on cost."
+      ]
     },
     {
       "id": "testing-qa-automation",
@@ -67,7 +80,9 @@
         "LambdaTest — cross-browser and mobile testing cloud from Noida",
         "Playwright — Microsoft's open-source browser automation framework"
       ],
-      "tailwinds": ["LLMs can write and repair end-to-end tests from a product spec, removing the maintenance burden that killed most test-automation adoption."]
+      "tailwinds": [
+        "LLMs can write and repair end-to-end tests from a product spec, removing the maintenance burden that killed most test-automation adoption."
+      ]
     },
     {
       "id": "api-tooling-gateways",
@@ -78,7 +93,9 @@
         "Kong — API gateway and service mesh",
         "Speakeasy — generates SDKs and Terraform providers from OpenAPI specs"
       ],
-      "tailwinds": ["Every SaaS product now needs an API and MCP server so agents can call it, expanding the population of API producers well beyond platform teams."]
+      "tailwinds": [
+        "Every SaaS product now needs an API and MCP server so agents can call it, expanding the population of API producers well beyond platform teams."
+      ]
     },
     {
       "id": "cloud-platforms-paas",
@@ -89,7 +106,9 @@
         "Render — managed hosting for web services, databases and workers",
         "Fly.io — runs containers close to users in global regions"
       ],
-      "tailwinds": ["AI app builders and agents ship many small services fast, and want deploy-by-git with no infrastructure decisions."]
+      "tailwinds": [
+        "AI app builders and agents ship many small services fast, and want deploy-by-git with no infrastructure decisions."
+      ]
     },
     {
       "id": "infra-as-code-platform-engineering",
@@ -100,7 +119,9 @@
         "Pulumi — infrastructure as code in general-purpose languages",
         "Port — internal developer portal for platform teams"
       ],
-      "tailwinds": ["HashiCorp's licence change and IBM acquisition spawned OpenTofu and made large Terraform users re-evaluate their provisioning stack."]
+      "tailwinds": [
+        "HashiCorp's licence change and IBM acquisition spawned OpenTofu and made large Terraform users re-evaluate their provisioning stack."
+      ]
     },
     {
       "id": "databases-storage",
@@ -111,7 +132,9 @@
         "MongoDB — document database with Atlas managed cloud",
         "ClickHouse — column-oriented database for analytics at scale"
       ],
-      "tailwinds": ["Serverless Postgres with branching and scale-to-zero (Neon, now Databricks) fits agent workflows that spin up many short-lived databases."]
+      "tailwinds": [
+        "Serverless Postgres with branching and scale-to-zero (Neon, now Databricks) fits agent workflows that spin up many short-lived databases."
+      ]
     },
     {
       "id": "feature-flags-release-management",
@@ -122,7 +145,9 @@
         "Statsig — feature flags and product experimentation",
         "Unleash — open-source feature management"
       ],
-      "tailwinds": ["Continuous deployment of agent-written code makes rollback and staged exposure a safety requirement rather than a nice-to-have."]
+      "tailwinds": [
+        "Continuous deployment of agent-written code makes rollback and staged exposure a safety requirement rather than a nice-to-have."
+      ]
     },
     {
       "id": "incident-response-oncall",
@@ -133,7 +158,9 @@
         "incident.io — Slack-native incident management and on-call",
         "Zenduty — incident management and on-call platform from Bangalore"
       ],
-      "tailwinds": ["AI SRE agents that triage alerts and propose fixes are moving incident tooling from paging humans to orchestrating automated responders."]
+      "tailwinds": [
+        "AI SRE agents that triage alerts and propose fixes are moving incident tooling from paging humans to orchestrating automated responders."
+      ]
     },
     {
       "id": "engineering-analytics-finops",
@@ -144,7 +171,35 @@
         "Vantage — cloud cost visibility and optimisation across providers",
         "Kubecost — Kubernetes cost monitoring, now part of IBM"
       ],
-      "tailwinds": ["CFOs are asking for cost per feature and per AI token as cloud and inference bills grow faster than revenue at many software companies."]
+      "tailwinds": [
+        "CFOs are asking for cost per feature and per AI token as cloud and inference bills grow faster than revenue at many software companies."
+      ]
+    },
+    {
+      "id": "auth-user-management",
+      "label": "Auth & user management",
+      "description": "Sign-in, SSO, directory sync, permissions and user management APIs that application teams buy instead of building.",
+      "examples": [
+        "Auth0 — customer identity APIs, owned by Okta",
+        "Clerk — drop-in authentication and user management for web apps",
+        "WorkOS — enterprise SSO and SCIM for SaaS products"
+      ],
+      "tailwinds": [
+        "Enterprise buyers demand SAML and SCIM before a pilot, and AI-generated apps ship in days, so auth is bought on day one rather than built later."
+      ]
+    },
+    {
+      "id": "ides-dev-environments",
+      "label": "IDEs & dev environments",
+      "description": "Editors, cloud development environments and sandboxes where code is written and, increasingly, where agents run it.",
+      "examples": [
+        "JetBrains — IntelliJ and language-specific IDEs",
+        "Coder — self-hosted cloud development environments for enterprises",
+        "Replit — browser IDE, hosting and coding agent"
+      ],
+      "tailwinds": [
+        "Coding agents need reproducible, sandboxed environments to run and test code, turning cloud dev environments from a convenience into agent infrastructure."
+      ]
     }
   ],
   "customer_types": {

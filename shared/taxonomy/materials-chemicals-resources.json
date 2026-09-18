@@ -12,7 +12,12 @@
     "China restricted exports of gallium, germanium, graphite and rare earths between 2023 and 2025, the US DoD took a $400M stake in MP Materials in July 2025 and India launched a Rs 16,300 crore Critical Mineral Mission, so supply-chain diversification has government money behind it.",
     "AI materials discovery got serious funding: Google DeepMind's GNoME predicted 2.2M crystals in 2023, and Periodic Labs raised a $300M seed round in 2025 to run autonomous chemistry labs."
   ],
-  "tags": ["capital-intensive", "regulated", "hardware", "long-sales-cycle"],
+  "tags": [
+    "capital-intensive",
+    "regulated",
+    "hardware",
+    "long-sales-cycle"
+  ],
   "subsectors": [
     {
       "id": "specialty-chemicals-manufacturing",
@@ -29,7 +34,7 @@
     },
     {
       "id": "chemicals-distribution-marketplaces",
-      "label": "Chemicals distribution and procurement marketplaces",
+      "label": "Chemical distribution",
       "description": "Distributors that blend, repackage and deliver chemicals to thousands of small buyers, and digital marketplaces for sourcing and export. Distribution is 10%+ of the chemicals market and almost entirely offline.",
       "examples": [
         "Brenntag — largest chemical distributor with 17,000 employees",
@@ -38,6 +43,32 @@
       ],
       "tailwinds": [
         "Brenntag and Univar (taken private by Apollo in 2023) are digitizing order capture, and India's chemical exports of $30B+ a year still run on brokers and email."
+      ]
+    },
+    {
+      "id": "industrial-gases",
+      "label": "Industrial gases",
+      "description": "Oxygen, nitrogen, hydrogen, argon and CO2 supplied by pipeline, bulk tanker and cylinder to steel, chemicals, hospitals and electronics fabs. A global oligopoly with long take-or-pay contracts; hydrogen is the growth bet.",
+      "examples": [
+        "Linde — largest industrial gas company, $33B revenue",
+        "Air Products — industrial gases and the $8B NEOM green hydrogen project",
+        "INOX Air Products — India's largest industrial gas producer, JV with Air Products"
+      ],
+      "tailwinds": [
+        "Semiconductor fabs and green-hydrogen projects announced under the US IRA and India's Rs 19,744 crore National Green Hydrogen Mission (2023) each need on-site gas plants, and the Covid oxygen crisis pushed Indian hospitals to contract PSA and liquid oxygen supply."
+      ]
+    },
+    {
+      "id": "paints-coatings-adhesives",
+      "label": "Paints, coatings and adhesives",
+      "description": "Decorative and industrial paints, protective coatings, sealants and adhesives sold through dealers, contractors and OEMs. Brand-led, distribution-heavy, with raw-material prices driving margins.",
+      "examples": [
+        "Asian Paints — India's largest paint company with 70,000+ dealers",
+        "Sherwin-Williams — largest US paint and coatings maker with 5,000 company stores",
+        "Pidilite — Indian adhesives and sealants leader behind Fevicol"
+      ],
+      "tailwinds": [
+        "Birla Opus entered Indian paints in 2024 with Rs 10,000 crore of capacity and JSW Paints followed, breaking a decades-old oligopoly and starting a price war that is pulling dealers and painters onto apps and loyalty programs."
       ]
     },
     {
@@ -68,8 +99,8 @@
     },
     {
       "id": "ai-materials-discovery-rd",
-      "label": "AI materials discovery and R&D",
-      "description": "Computational and autonomous-lab approaches to find new catalysts, electrolytes, alloys and formulations. Startups sell to chemical and materials companies or develop their own products.",
+      "label": "Materials discovery and R&D",
+      "description": "Finding new catalysts, electrolytes, alloys and formulations, now increasingly through computational screening and autonomous labs. Corporate R&D departments, contract research organisations and a new wave of startups that either license discoveries or make the material themselves.",
       "examples": [
         "Citrine Informatics — materials informatics platform used by Panasonic and Michelin",
         "Periodic Labs — autonomous AI-driven materials lab founded by ex-OpenAI and DeepMind researchers",
@@ -81,7 +112,7 @@
     },
     {
       "id": "water-treatment-monitoring",
-      "label": "Water treatment, utilities and monitoring",
+      "label": "Water treatment and utilities",
       "description": "Desalination, industrial wastewater, municipal treatment, smart meters and water-quality sensors. Utilities and industrial plants buy from engineering firms and equipment makers.",
       "examples": [
         "Xylem — water technology company with pumps, treatment and smart meters, acquired Evoqua for $7.5B in 2023",
@@ -107,7 +138,7 @@
     },
     {
       "id": "plastics-packaging-circularity",
-      "label": "Plastics, packaging and circularity",
+      "label": "Plastics and packaging",
       "description": "Flexible and rigid packaging makers, chemical and mechanical recycling, and reuse systems. Regulation on recycled content is rewriting the economics.",
       "examples": [
         "Amcor — global packaging maker merging with Berry Global in 2025",
@@ -120,7 +151,7 @@
     },
     {
       "id": "metals-steel-low-carbon",
-      "label": "Metals, steel and low-carbon production",
+      "label": "Steel, metals and green steel",
       "description": "Steel, aluminium and copper producers, metals service centers and the green-steel startups building hydrogen or electrolytic plants. Heavily exposed to CBAM and tariffs.",
       "examples": [
         "JSW Steel — largest Indian steelmaker by capacity",
@@ -133,7 +164,7 @@
     },
     {
       "id": "cement-construction-materials",
-      "label": "Cement and construction materials",
+      "label": "Cement and building materials",
       "description": "Cement, aggregates, ready-mix and building materials distribution. Cement is 8% of global CO2 and India is the second-largest producer, with Adani and UltraTech consolidating.",
       "examples": [
         "UltraTech Cement — India's largest cement maker with 150M+ tonnes capacity",
@@ -146,7 +177,7 @@
     },
     {
       "id": "ehs-regulatory-compliance",
-      "label": "EHS, chemical regulatory and product compliance",
+      "label": "EHS and chemical compliance",
       "description": "Safety data sheets, REACH and TSCA registration, PFAS tracking, emissions reporting and workplace safety software for manufacturers. Mandatory, unglamorous, sticky.",
       "examples": [
         "Sphera — EHS, product stewardship and sustainability software owned by Blackstone",
@@ -159,7 +190,7 @@
     },
     {
       "id": "commodities-trading-risk",
-      "label": "Commodities trading, risk and logistics",
+      "label": "Commodity trading and risk",
       "description": "Physical trading houses and the CTRM software, price data and logistics tracking they use. Opaque, relationship-driven, with enormous working-capital needs.",
       "examples": [
         "Trafigura — one of the largest independent commodity traders, earned $7B+ in 2023",

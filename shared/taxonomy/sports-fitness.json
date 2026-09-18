@@ -5,99 +5,188 @@
   "examples": [
     "Cult.fit — Indian gym chain and fitness app",
     "Whoop — subscription wearable for recovery and strain tracking",
-    "Dream11 — Indian fantasy sports platform that paused paid contests after the 2025 gaming law",
-    "Decathlon — vertically integrated sporting goods retailer"
+    "Dream11 — Indian fantasy sports platform that paused paid contests after the 2025 gaming law"
   ],
   "tailwinds": [
     "India's Promotion and Regulation of Online Gaming Act 2025 banned real-money games, ending paid fantasy sports and forcing Dream11, MPL and others to find new models",
     "GLP-1 users lose muscle along with fat, and Hinge Health's 2025 IPO and strength-training growth show demand shifting from weight loss to strength and recovery",
     "Pickleball was the fastest growing sport in the US for four consecutive years and padel courts in India and Europe are doubling annually"
   ],
-  "tags": ["consumer-scale", "hardware", "fragmented", "global"],
+  "tags": [
+    "consumer-scale",
+    "hardware",
+    "fragmented",
+    "global"
+  ],
   "subsectors": [
     {
       "id": "gyms-studios-boutique-fitness",
       "label": "Gyms, studios & boutique fitness",
       "description": "Membership gyms, boutique studios, franchise fitness and the software that runs them. Operated by national chains, franchise systems and independent studios.",
-      "examples": ["Cult.fit — gym chain with over 500 centers in India", "Planet Fitness — low-cost US gym franchise with about 20 million members", "Barry's — boutique HIIT studio chain"],
-      "tailwinds": ["Gen Z gym membership rates in the US and UK are the highest of any generation on record, and strength training passed cardio as the most popular gym activity"]
+      "examples": [
+        "Cult.fit — gym chain with over 500 centers in India",
+        "Planet Fitness — low-cost US gym franchise with about 20 million members",
+        "Barry's — boutique HIIT studio chain"
+      ],
+      "tailwinds": [
+        "Gen Z gym membership rates in the US and UK are the highest of any generation on record, and strength training passed cardio as the most popular gym activity"
+      ]
     },
     {
       "id": "connected-fitness-wearables",
       "label": "Connected fitness & wearables",
       "description": "Smart rings, straps, watches, connected bikes and strength machines, usually with a subscription. Operated by hardware brands with software business models.",
-      "examples": ["Oura — smart ring for sleep and readiness", "Ultrahuman — Indian smart ring and glucose monitoring", "Peloton — connected bikes, treadmills and classes"],
-      "tailwinds": ["Oura sold over 2.5 million rings and reached a USD 5 billion valuation in 2024, and Ultrahuman became one of India's few consumer hardware exporters"]
+      "examples": [
+        "Oura — smart ring for sleep and readiness",
+        "Ultrahuman — Indian smart ring and glucose monitoring",
+        "Peloton — connected bikes, treadmills and classes"
+      ],
+      "tailwinds": [
+        "Oura sold over 2.5 million rings and reached a USD 5 billion valuation in 2024, and Ultrahuman became one of India's few consumer hardware exporters"
+      ]
     },
     {
       "id": "fitness-apps-coaching",
       "label": "Fitness apps & digital coaching",
       "description": "Workout tracking, social fitness, AI coaching, nutrition logging and virtual cycling. Operated by consumer app companies and coach marketplaces.",
-      "examples": ["Strava — social network for runners and cyclists with 150 million users", "HealthifyMe — Indian nutrition and fitness coaching app", "Zwift — virtual cycling and running platform"],
-      "tailwinds": ["Strava passed 150 million users and became the default for race registration and club discovery, while AI coaching replaced human-coach marketplaces on price"]
+      "examples": [
+        "Strava — social network for runners and cyclists with 150 million users",
+        "HealthifyMe — Indian nutrition and fitness coaching app",
+        "Zwift — virtual cycling and running platform"
+      ],
+      "tailwinds": [
+        "Strava passed 150 million users and became the default for race registration and club discovery, while AI coaching replaced human-coach marketplaces on price"
+      ]
     },
     {
       "id": "sports-performance-analytics",
       "label": "Sports performance & analytics",
       "description": "Athlete tracking devices, video analysis, biomechanics and data feeds for teams, leagues and broadcasters. Operated by sports tech vendors and data companies.",
-      "examples": ["Catapult — GPS athlete tracking used by pro teams", "Hudl — video analysis for teams from high school to pro", "Stats Perform — sports data and AI for leagues and betting"],
-      "tailwinds": ["Computer vision from broadcast feeds now replaces wearable tracking for many stats, and leagues like the NBA and Premier League sell official data as a core revenue line"]
+      "examples": [
+        "Catapult — GPS athlete tracking used by pro teams",
+        "Hudl — video analysis for teams from high school to pro",
+        "Stats Perform — sports data and AI for leagues and betting"
+      ],
+      "tailwinds": [
+        "Computer vision from broadcast feeds now replaces wearable tracking for many stats, and leagues like the NBA and Premier League sell official data as a core revenue line"
+      ]
     },
     {
       "id": "fan-engagement-fantasy-betting",
       "label": "Fan engagement, fantasy & betting",
       "description": "Fantasy sports, sportsbooks, prediction games and fan tokens. Operated by regulated sportsbooks in the US and Europe and by fantasy platforms now pivoting in India.",
-      "examples": ["DraftKings — US daily fantasy and sportsbook", "Dream11 — fantasy cricket platform with over 200 million users", "Sorare — NFT-based fantasy football"],
-      "tailwinds": ["Sports betting is legal in 38 US states with over USD 150 billion wagered in 2024, while India's 2025 ban on real-money gaming pushed operators toward free-to-play and ad-supported models"]
+      "examples": [
+        "DraftKings — US daily fantasy and sportsbook",
+        "Dream11 — fantasy cricket platform with over 200 million users",
+        "Sorare — NFT-based fantasy football"
+      ],
+      "tailwinds": [
+        "Sports betting is legal in 38 US states with over USD 150 billion wagered in 2024, while India's 2025 ban on real-money gaming pushed operators toward free-to-play and ad-supported models"
+      ]
     },
     {
       "id": "sports-media-rights-streaming",
       "label": "Sports media, rights & streaming",
       "description": "Broadcast and streaming rights, sports channels, highlights and creator-led sports content. Operated by media conglomerates, streamers and digital sports publishers.",
-      "examples": ["JioStar — merged Reliance-Disney entity holding IPL and ICC rights in India", "DAZN — global sports streaming service", "FanCode — Indian sports streaming for niche leagues"],
-      "tailwinds": ["The JioStar merger concentrated Indian sports rights in one company, while Netflix and Amazon paid billions for NFL and NBA packages starting in 2024-25"]
+      "examples": [
+        "JioStar — merged Reliance-Disney entity holding IPL and ICC rights in India",
+        "DAZN — global sports streaming service",
+        "FanCode — Indian sports streaming for niche leagues"
+      ],
+      "tailwinds": [
+        "The JioStar merger concentrated Indian sports rights in one company, while Netflix and Amazon paid billions for NFL and NBA packages starting in 2024-25"
+      ]
     },
     {
       "id": "community-sports-venue-booking",
-      "label": "Community sports, venue booking & youth sports",
+      "label": "Community & youth sports",
       "description": "Turf and court booking, amateur leagues, youth team management and coaching academies. Operated by booking platforms, team management apps and academy chains.",
-      "examples": ["Playo — Indian sports venue booking and player matching app", "TeamSnap — youth sports team management", "LeagueApps — registration and management for youth sports organizations"],
-      "tailwinds": ["Indian cities added thousands of pay-per-hour box cricket, turf football and pickleball venues since 2022, almost all booked through WhatsApp and apps"]
+      "examples": [
+        "Playo — Indian sports venue booking and player matching app",
+        "TeamSnap — youth sports team management",
+        "LeagueApps — registration and management for youth sports organizations"
+      ],
+      "tailwinds": [
+        "Indian cities added thousands of pay-per-hour box cricket, turf football and pickleball venues since 2022, almost all booked through WhatsApp and apps"
+      ]
     },
     {
       "id": "sporting-goods-apparel",
       "label": "Sporting goods & athletic apparel",
       "description": "Footwear, apparel, equipment and specialty retail for sports. Operated by global brands, specialty retailers and challenger footwear brands.",
-      "examples": ["Decathlon — designs, makes and retails its own sports equipment", "On — Swiss running shoe brand growing faster than Nike", "Hoka — running shoe brand owned by Deckers"],
-      "tailwinds": ["Nike lost share to On, Hoka and New Balance in running for three consecutive years, showing that specialist brands can break the duopoly"]
+      "examples": [
+        "Decathlon — designs, makes and retails its own sports equipment",
+        "On — Swiss running shoe brand growing faster than Nike",
+        "Hoka — running shoe brand owned by Deckers"
+      ],
+      "tailwinds": [
+        "Nike lost share to On, Hoka and New Balance in running for three consecutive years, showing that specialist brands can break the duopoly"
+      ]
+    },
+    {
+      "id": "outdoor-adventure-recreation",
+      "label": "Outdoor, adventure & recreation",
+      "description": "Trekking, cycling, running, climbing and water sports as organised activity: operators, gear, guided trips and the clubs and races around them. Operated by trek and adventure operators, outdoor gear brands and specialty retailers.",
+      "examples": [
+        "Indiahikes — Indian trekking organisation running Himalayan treks",
+        "REI — US outdoor gear cooperative retailer",
+        "Wildcraft — Indian outdoor gear and apparel brand"
+      ],
+      "tailwinds": [
+        "Uttarakhand and Himachal registered record trekking and pilgrimage footfall in 2024-25 and the Char Dham route now caps daily visitors, pushing demand toward organised operators"
+      ]
     },
     {
       "id": "venues-events-ticketing",
       "label": "Venues, events & ticketing",
       "description": "Stadium operations, ticketing, hospitality and mass-participation events like marathons. Operated by ticketing platforms, event organizers and venue operators.",
-      "examples": ["Ticketmaster — Live Nation's ticketing platform", "BookMyShow — Indian ticketing for sports and entertainment", "Ironman Group — mass-participation triathlon and endurance events"],
-      "tailwinds": ["Mass-participation running events in India grew from a handful to over 1,000 timed races a year, and the Tata Mumbai Marathon sells out 60,000 slots in days"]
+      "examples": [
+        "Ticketmaster — Live Nation's ticketing platform",
+        "BookMyShow — Indian ticketing for sports and entertainment",
+        "Ironman Group — mass-participation triathlon and endurance events"
+      ],
+      "tailwinds": [
+        "Mass-participation running events in India grew from a handful to over 1,000 timed races a year, and the Tata Mumbai Marathon sells out 60,000 slots in days"
+      ]
     },
     {
       "id": "recovery-sports-medicine-msk",
       "label": "Recovery, sports medicine & MSK health",
       "description": "Physiotherapy, recovery devices, digital musculoskeletal programs and sports injury clinics. Operated by device brands, digital MSK companies and clinic chains.",
-      "examples": ["Hinge Health — digital physical therapy, listed in 2025", "Therabody — Theragun massage devices and recovery products", "Sword Health — AI-guided physical therapy for employers and insurers"],
-      "tailwinds": ["Hinge Health's May 2025 IPO valued digital MSK care at over USD 3 billion, and employers cover it because musculoskeletal claims are their largest health cost after cancer"]
+      "examples": [
+        "Hinge Health — digital physical therapy, listed in 2025",
+        "Therabody — Theragun massage devices and recovery products",
+        "Sword Health — AI-guided physical therapy for employers and insurers"
+      ],
+      "tailwinds": [
+        "Hinge Health's May 2025 IPO valued digital MSK care at over USD 3 billion, and employers cover it because musculoskeletal claims are their largest health cost after cancer"
+      ]
     },
     {
       "id": "sports-business-back-office",
       "label": "Sports business back office & sponsorship",
       "description": "Sponsorship sales and measurement, athlete management, NIL deals, club operations and league data licensing. Operated by agencies, sports SaaS and data firms.",
-      "examples": ["Teamworks — operations and athlete management software for pro and college teams", "Opendorse — NIL deal marketplace for college athletes", "SponsorUnited — sponsorship intelligence and sales data"],
-      "tailwinds": ["The 2025 House settlement lets US colleges pay athletes directly up to about USD 20 million a year per school, creating a new compliance and contract layer overnight"]
+      "examples": [
+        "Teamworks — operations and athlete management software for pro and college teams",
+        "Opendorse — NIL deal marketplace for college athletes",
+        "SponsorUnited — sponsorship intelligence and sales data"
+      ],
+      "tailwinds": [
+        "The 2025 House settlement lets US colleges pay athletes directly up to about USD 20 million a year per school, creating a new compliance and contract layer overnight"
+      ]
     },
     {
       "id": "sports-nutrition-supplements",
       "label": "Sports nutrition & supplements",
       "description": "Protein, creatine, hydration and energy products sold through gyms, e-commerce and quick commerce. Operated by supplement brands, FMCG majors and gym retail.",
-      "examples": ["MuscleBlaze — HealthKart's sports nutrition brand", "Optimum Nutrition — Glanbia's whey protein brand", "Huel — meal replacement and protein products"],
-      "tailwinds": ["Creatine and protein sales grew over 25 percent a year in India and the US since 2022, and FSSAI's 2024 testing found widespread mislabelling, favouring tested brands"]
+      "examples": [
+        "MuscleBlaze — HealthKart's sports nutrition brand",
+        "Optimum Nutrition — Glanbia's whey protein brand",
+        "Huel — meal replacement and protein products"
+      ],
+      "tailwinds": [
+        "Creatine and protein sales grew over 25 percent a year in India and the US since 2022, and FSSAI's 2024 testing found widespread mislabelling, favouring tested brands"
+      ]
     }
   ],
   "customer_types": {

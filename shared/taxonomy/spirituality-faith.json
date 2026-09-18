@@ -12,7 +12,12 @@
     "US church membership fell below 50% and the religiously unaffiliated reached 29% (Pew 2024), moving spending from institutions to apps, retreats, astrology and wellness formats.",
     "Saudi Arabia's Vision 2030 targets 30M Umrah pilgrims a year and digitized the entire process through Nusuk, making religious travel one of the largest growing tourism segments."
   ],
-  "tags": ["consumer-scale", "india-strong", "fragmented", "services-heavy"],
+  "tags": [
+    "consumer-scale",
+    "india-strong",
+    "fragmented",
+    "services-heavy"
+  ],
   "subsectors": [
     {
       "id": "prayer-devotional-apps",
@@ -21,7 +26,7 @@
       "examples": [
         "YouVersion Bible App — Life.Church's free Bible app with 500M+ installs",
         "Muslim Pro — prayer times, Quran and Qibla app with 150M+ downloads",
-        "Vama — Indian devotional app for online puja and astrology"
+        "Hallow — Catholic prayer and meditation app with 20M+ downloads and a top-of-App-Store Lent"
       ],
       "tailwinds": [
         "Hallow raised $50M in 2023 and outranked Netflix on the App Store during Lent 2024, proving faith apps can reach the top of consumer subscription charts."
@@ -29,7 +34,7 @@
     },
     {
       "id": "meditation-mindfulness-secular-spirituality",
-      "label": "Meditation, mindfulness and secular spirituality",
+      "label": "Meditation and mindfulness",
       "description": "Calm, Headspace and their descendants, plus teacher-led traditions (Isha, Art of Living, Vipassana) that run apps, courses and centers.",
       "examples": [
         "Calm — meditation and sleep app with 4M+ paying subscribers",
@@ -55,7 +60,7 @@
     },
     {
       "id": "temple-pilgrimage-online-rituals",
-      "label": "Temples, pilgrimage and online rituals",
+      "label": "Temples and pilgrimage",
       "description": "Temple darshan booking, prasad delivery, online puja, pilgrimage packages and the digital layer for large temples and pilgrimage sites. Trusts, states and startups all operate here.",
       "examples": [
         "Sri Mandir — AppsForBharat's platform for online puja and temple offerings",
@@ -68,7 +73,7 @@
     },
     {
       "id": "church-congregation-management",
-      "label": "Church and congregation management software",
+      "label": "Congregation management software",
       "description": "Member databases, giving, volunteer scheduling, sermon streaming and child check-in for churches, mosques, synagogues and temples. Pushpay and Planning Center lead in the US.",
       "examples": [
         "Planning Center — church management suite with 60,000+ church customers",
@@ -81,7 +86,7 @@
     },
     {
       "id": "religious-giving-crowdfunding",
-      "label": "Religious giving, tithing and crowdfunding",
+      "label": "Religious giving and crowdfunding",
       "description": "Payments and fundraising for congregations, zakat, temple donations and faith-based causes. Take rates on donations; trust and tax receipts matter.",
       "examples": [
         "Tithe.ly — online giving and church apps",
@@ -94,12 +99,12 @@
     },
     {
       "id": "religious-goods-commerce",
-      "label": "Religious goods and modest commerce",
+      "label": "Religious goods and modest fashion",
       "description": "Puja items, idols, prayer beads, religious books, modest fashion and festival goods sold online and in specialty retail. Large, fragmented, brand-light.",
       "examples": [
         "Modanisa — Turkish modest fashion e-commerce shipping to 140 countries",
         "Rudra Centre — Mumbai-based rudraksha and gemstone retailer",
-        "Lifeway — Southern Baptist publisher and retailer of Christian books and curriculum"
+        "Puja N Pujari — Bengaluru online store for puja items and samagri kits"
       ],
       "tailwinds": [
         "Amazon and Flipkart added dedicated puja and festival stores for Diwali and Navratri, and Indian D2C brands now sell Rs 500 crore+ of puja kits and idols online each festival season."
@@ -107,7 +112,7 @@
     },
     {
       "id": "retreats-ashrams-faith-travel",
-      "label": "Retreats, ashrams and faith travel",
+      "label": "Retreats and ashrams",
       "description": "Meditation retreats, ashram stays, yoga teacher trainings and organized religious tours. Booking platforms plus operators with real estate.",
       "examples": [
         "BookRetreats — marketplace for yoga and wellness retreats",
@@ -120,7 +125,7 @@
     },
     {
       "id": "religious-education-community",
-      "label": "Religious education and community",
+      "label": "Religious education",
       "description": "Online seminaries, Quran and Torah study, Sunday school curriculum, youth programs and faith-based social networks.",
       "examples": [
         "Sefaria — free digital library of Jewish texts with interlinked commentary",
@@ -129,6 +134,19 @@
       ],
       "tailwinds": [
         "Seminary enrollment in the US fell 20%+ since 2010 while online religious course completions rose, pushing denominations to license digital curriculum."
+      ]
+    },
+    {
+      "id": "religious-publishing-media",
+      "label": "Religious publishing and media",
+      "description": "Scripture editions, devotional music, faith-based film and TV, radio networks and curriculum publishers. Old, profitable and mostly owned by denominations or media groups; streaming reshuffled distribution.",
+      "examples": [
+        "Zondervan — HarperCollins' Christian publishing arm and NIV Bible licensee",
+        "T-Series — Indian label whose devotional catalog is among the most-streamed religious music on YouTube",
+        "Lifeway — Southern Baptist publisher and retailer of Christian books and curriculum"
+      ],
+      "tailwinds": [
+        "Angel Studios raised $100M+ from its own audience and grossed $250M with Sound of Freedom (2023), and The Chosen reached 100M+ viewers, proving faith audiences fund and watch at box-office scale."
       ]
     },
     {
@@ -146,7 +164,7 @@
     },
     {
       "id": "death-funeral-grief",
-      "label": "Death, funeral and grief services",
+      "label": "Funeral and grief services",
       "description": "Funeral logistics, cremation, last rites, memorial pages, grief support and estate settlement. Culturally specific, urgent, and traditionally offline.",
       "examples": [
         "Anthyesti — Indian funeral service company managing last rites and cremation logistics",
@@ -159,7 +177,7 @@
     },
     {
       "id": "ritual-services-priests-marketplaces",
-      "label": "Ritual services and priest marketplaces",
+      "label": "Priest and ritual booking",
       "description": "Booking priests, pandits, imams and officiants for weddings, housewarmings, funerals and festivals, plus kit delivery. Small ticket, high trust, mostly WhatsApp-run today.",
       "examples": [
         "SmartPuja — Bengaluru-based pandit booking and puja samagri delivery",

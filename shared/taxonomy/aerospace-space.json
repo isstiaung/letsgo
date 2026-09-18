@@ -12,91 +12,181 @@
     "India's 2023 Space Policy and IN-SPACe authorisation opened launch, satellites and ground stations to private companies, and 100% FDI is allowed in most space segments since 2024.",
     "Airlines have a 10-year backlog of new aircraft orders and Indian carriers alone have 1,500+ planes on order, straining supply chains, training and MRO capacity."
   ],
-  "tags": ["capital-intensive", "hardware", "regulated", "long-sales-cycle"],
+  "tags": [
+    "capital-intensive",
+    "hardware",
+    "regulated",
+    "long-sales-cycle"
+  ],
   "subsectors": [
     {
       "id": "launch-vehicles",
       "label": "Launch vehicles",
       "description": "Rockets and launch services from small dedicated launchers to heavy reusable systems.",
-      "examples": ["Rocket Lab — small launch and spacecraft components", "Agnikul Cosmos — Chennai startup with 3D-printed engines and a mobile launchpad", "Relativity Space — large 3D-printed rocket developer"],
-      "tailwinds": ["Starship and New Glenn coming online will drop cost per kg again, while small-sat operators still pay premiums for schedule control."]
+      "examples": [
+        "Rocket Lab — small launch and spacecraft components",
+        "Agnikul Cosmos — Chennai startup with 3D-printed engines and a mobile launchpad",
+        "Relativity Space — large 3D-printed rocket developer"
+      ],
+      "tailwinds": [
+        "Starship and New Glenn coming online will drop cost per kg again, while small-sat operators still pay premiums for schedule control."
+      ]
     },
     {
       "id": "satellite-manufacturing-buses",
       "label": "Satellite manufacturing & components",
       "description": "Satellite buses, payloads, solar arrays, propulsion and avionics, built in-house by operators or bought from specialists.",
-      "examples": ["Dhruva Space — Hyderabad maker of satellite platforms and ground systems", "Apex Space — mass-produced satellite buses", "Maxar — large satellite manufacturer and imagery operator"],
-      "tailwinds": ["Constellations ordering hundreds of identical satellites have shifted the industry from bespoke builds to production lines."]
+      "examples": [
+        "Dhruva Space — Hyderabad maker of satellite platforms and ground systems",
+        "Apex Space — mass-produced satellite buses",
+        "Maxar — large satellite manufacturer and imagery operator"
+      ],
+      "tailwinds": [
+        "Constellations ordering hundreds of identical satellites have shifted the industry from bespoke builds to production lines."
+      ]
     },
     {
       "id": "earth-observation-analytics",
       "label": "Earth observation & geospatial analytics",
       "description": "Imaging satellites (optical, radar, hyperspectral) and the analytics turning imagery into insights for agriculture, insurance, defence and climate.",
-      "examples": ["Planet Labs — daily optical imaging of the whole Earth", "Pixxel — Bangalore hyperspectral imaging constellation", "SatSure — Indian satellite analytics for agri-lending and infrastructure"],
-      "tailwinds": ["Hyperspectral and radar data are getting cheap enough for crop insurers and lenders to price per farm, and NISAR (ISRO-NASA) opens a free radar data stream."]
+      "examples": [
+        "Planet Labs — daily optical imaging of the whole Earth",
+        "Pixxel — Bangalore hyperspectral imaging constellation",
+        "SatSure — Indian satellite analytics for agri-lending and infrastructure"
+      ],
+      "tailwinds": [
+        "Hyperspectral and radar data are getting cheap enough for crop insurers and lenders to price per farm, and NISAR (ISRO-NASA) opens a free radar data stream."
+      ]
     },
     {
       "id": "satellite-communications-broadband",
       "label": "Satellite communications & broadband",
       "description": "LEO and GEO constellations providing broadband, IoT and direct-to-device connectivity, plus user terminals and ground gateways.",
-      "examples": ["Starlink — SpaceX's LEO broadband service with millions of subscribers", "Eutelsat OneWeb — LEO constellation with a Bharti-backed India presence", "Astranis — small GEO satellites for dedicated regional broadband"],
-      "tailwinds": ["India is finalising satcom spectrum allocation without auction, and direct-to-cell services from Starlink and AST SpaceMobile launched in 2024-25."]
+      "examples": [
+        "Starlink — SpaceX's LEO broadband service with millions of subscribers",
+        "Eutelsat OneWeb — LEO constellation with a Bharti-backed India presence",
+        "Astranis — small GEO satellites for dedicated regional broadband"
+      ],
+      "tailwinds": [
+        "India is finalising satcom spectrum allocation without auction, and direct-to-cell services from Starlink and AST SpaceMobile launched in 2024-25."
+      ]
     },
     {
       "id": "ground-stations-mission-operations",
       "label": "Ground stations & mission operations",
       "description": "Antenna networks, ground-station-as-a-service, telemetry, mission control software and space situational awareness.",
-      "examples": ["AWS Ground Station — pay-per-use satellite downlink", "KSAT — global ground station network operator", "LeoLabs — radar tracking of objects in low Earth orbit"],
-      "tailwinds": ["Thousands of new satellites need cheap downlink and collision-avoidance services that legacy government tracking cannot provide."]
+      "examples": [
+        "AWS Ground Station — pay-per-use satellite downlink",
+        "KSAT — global ground station network operator",
+        "LeoLabs — radar tracking of objects in low Earth orbit"
+      ],
+      "tailwinds": [
+        "Thousands of new satellites need cheap downlink and collision-avoidance services that legacy government tracking cannot provide."
+      ]
     },
     {
       "id": "in-space-services-propulsion",
       "label": "In-space propulsion, servicing & debris",
       "description": "Electric and chemical thrusters, orbital transfer vehicles, refuelling, satellite servicing and debris removal.",
-      "examples": ["Bellatrix Aerospace — Bangalore maker of electric and green propulsion systems", "Impulse Space — orbital transfer vehicles", "Astroscale — satellite servicing and debris removal demonstrations"],
-      "tailwinds": ["The FCC's five-year deorbit rule and ESA's Zero Debris charter turn end-of-life disposal from optional to mandatory."]
+      "examples": [
+        "Bellatrix Aerospace — Bangalore maker of electric and green propulsion systems",
+        "Impulse Space — orbital transfer vehicles",
+        "Astroscale — satellite servicing and debris removal demonstrations"
+      ],
+      "tailwinds": [
+        "The FCC's five-year deorbit rule and ESA's Zero Debris charter turn end-of-life disposal from optional to mandatory."
+      ]
     },
     {
       "id": "aircraft-manufacturing-components",
       "label": "Aircraft manufacturing & aerostructures",
       "description": "Airframes, engines, aerostructures and precision components for commercial and business aviation; a deep tiered supply chain.",
-      "examples": ["Boeing — commercial and defence aircraft maker", "Tata Advanced Systems — Indian aerostructures maker building C-295 aircraft and fuselages", "Dynamatic Technologies — Bangalore precision aerospace component supplier to Airbus and Boeing"],
-      "tailwinds": ["Airbus and Boeing are sourcing more from India as they try to ramp to 75 narrow-bodies a month, and Airbus opened a final assembly line for C-295 in Gujarat."]
+      "examples": [
+        "Boeing — commercial and defence aircraft maker",
+        "Tata Advanced Systems — Indian aerostructures maker building C-295 aircraft and fuselages",
+        "Dynamatic Technologies — Bangalore precision aerospace component supplier to Airbus and Boeing"
+      ],
+      "tailwinds": [
+        "Airbus and Boeing are sourcing more from India as they try to ramp to 75 narrow-bodies a month, and Airbus opened a final assembly line for C-295 in Gujarat."
+      ]
     },
     {
       "id": "aviation-mro-parts",
       "label": "Aviation MRO & parts",
       "description": "Maintenance, repair and overhaul of airframes, engines and components, plus spare-parts trading and logistics.",
-      "examples": ["Lufthansa Technik — largest independent MRO provider", "GMR Aero Technic — Hyderabad-based airframe MRO", "Air Works — Indian independent MRO with line and base maintenance"],
-      "tailwinds": ["India cut GST on MRO to 5% and 90% of Indian MRO work is still sent abroad, while Pratt & Whitney GTF engine issues have grounded hundreds of aircraft globally."]
+      "examples": [
+        "Lufthansa Technik — largest independent MRO provider",
+        "GMR Aero Technic — Hyderabad-based airframe MRO",
+        "Air Works — Indian independent MRO with line and base maintenance"
+      ],
+      "tailwinds": [
+        "India cut GST on MRO to 5% and 90% of Indian MRO work is still sent abroad, while Pratt & Whitney GTF engine issues have grounded hundreds of aircraft globally."
+      ]
     },
     {
       "id": "drones-uas",
       "label": "Drones & unmanned aerial systems",
       "description": "Commercial drones for mapping, agriculture, delivery and inspection, and the manufacturing and services around them.",
-      "examples": ["ideaForge — listed Indian drone maker for defence and mapping", "Garuda Aerospace — Chennai agricultural drone company", "Zipline — autonomous drone delivery for medical supplies and retail"],
-      "tailwinds": ["India's 2021 Drone Rules, drone PLI and the Namo Drone Didi scheme (15,000 agri drones for women SHGs) created a domestic market, and US FAA BVLOS rules are being finalised."]
+      "examples": [
+        "ideaForge — listed Indian drone maker for defence and mapping",
+        "Garuda Aerospace — Chennai agricultural drone company",
+        "Zipline — autonomous drone delivery for medical supplies and retail"
+      ],
+      "tailwinds": [
+        "India's 2021 Drone Rules, drone PLI and the Namo Drone Didi scheme (15,000 agri drones for women SHGs) created a domestic market, and US FAA BVLOS rules are being finalised."
+      ]
     },
     {
       "id": "evtol-advanced-air-mobility",
       "label": "eVTOL & advanced air mobility",
       "description": "Electric vertical take-off aircraft for air taxis, cargo and medical use, plus the vertiports and certification work they require.",
-      "examples": ["Joby Aviation — eVTOL air taxi developer with FAA certification underway", "Archer Aviation — eVTOL maker with an Indian launch partnership", "The ePlane Company — IIT Madras eVTOL startup"],
-      "tailwinds": ["The FAA published its powered-lift pilot and operations rule in 2024 and DGCA is drafting eVTOL certification, with UAE and India named as early launch markets."]
+      "examples": [
+        "Joby Aviation — eVTOL air taxi developer with FAA certification underway",
+        "Archer Aviation — eVTOL maker with an Indian launch partnership",
+        "The ePlane Company — IIT Madras eVTOL startup"
+      ],
+      "tailwinds": [
+        "The FAA published its powered-lift pilot and operations rule in 2024 and DGCA is drafting eVTOL certification, with UAE and India named as early launch markets."
+      ]
     },
     {
       "id": "airline-airport-operations-software",
       "label": "Airline & airport operations software",
       "description": "Reservations, crew scheduling, turnaround management, baggage, air traffic and airport systems for carriers and airports.",
-      "examples": ["Amadeus — reservation and airline IT systems", "SITA — airport and airline IT provider owned by the industry", "Assaia — AI turnaround monitoring for airports"],
-      "tailwinds": ["Passenger volumes passed pre-pandemic peaks in 2024 and India is building 100+ airports under UDAN, all of which need operations software."]
+      "examples": [
+        "Amadeus — reservation and airline IT systems",
+        "SITA — airport and airline IT provider owned by the industry",
+        "Assaia — AI turnaround monitoring for airports"
+      ],
+      "tailwinds": [
+        "Passenger volumes passed pre-pandemic peaks in 2024 and India is building 100+ airports under UDAN, all of which need operations software."
+      ]
     },
     {
       "id": "space-software-simulation-training",
-      "label": "Space and flight software, simulation & training",
+      "label": "Flight software, simulation & training",
       "description": "Flight software, digital-engineering and simulation tools, pilot and astronaut training, and flight-test services.",
-      "examples": ["CAE — flight simulators and pilot training", "Kayhan Space — spaceflight safety and collision-avoidance software", "Ansys — simulation software used in aerospace design"],
-      "tailwinds": ["Indian airlines need an estimated 10,000+ new pilots this decade and simulator capacity is the bottleneck, while satellite operators need automated conjunction handling."]
+      "examples": [
+        "CAE — flight simulators and pilot training",
+        "Kayhan Space — spaceflight safety and collision-avoidance software",
+        "Ansys — simulation software used in aerospace design"
+      ],
+      "tailwinds": [
+        "Indian airlines need an estimated 10,000+ new pilots this decade and simulator capacity is the bottleneck, while satellite operators need automated conjunction handling."
+      ]
+    },
+    {
+      "id": "business-aviation-charter-fbo",
+      "label": "Business aviation, charter & FBOs",
+      "description": "Private jet and helicopter charter, fractional ownership, aircraft management and fixed-base operators at airports.",
+      "examples": [
+        "NetJets — fractional jet ownership and charter",
+        "Wheels Up — membership-based private aviation in the US",
+        "JetSetGo — Indian private jet and helicopter charter aggregator"
+      ],
+      "tailwinds": [
+        "US fractional and charter flight hours hit records after 2020, and India has 100+ registered business jets with helicopter and seaplane policies opening new routes."
+      ]
     }
   ],
   "customer_types": {

@@ -12,7 +12,12 @@
     "The US CHIPS Act's USD 52 billion and the India Semiconductor Mission's USD 10 billion are funding new fabs and OSAT plants, with Micron's Sanand plant and Tata's Dholera fab starting up in 2025-2026.",
     "US export controls on advanced chips and equipment to China split the market into two supply chains, creating demand for non-Chinese suppliers at every layer."
   ],
-  "tags": ["capital-intensive", "winner-take-most", "hardware", "long-sales-cycle"],
+  "tags": [
+    "capital-intensive",
+    "winner-take-most",
+    "hardware",
+    "long-sales-cycle"
+  ],
   "subsectors": [
     {
       "id": "fabless-design-ai-accelerators",
@@ -23,7 +28,9 @@
         "Cerebras — wafer-scale AI processors",
         "Mindgrove — Indian fabless startup designing RISC-V microcontrollers"
       ],
-      "tailwinds": ["Hyperscalers are each designing custom accelerators with Broadcom and Marvell, and RISC-V lets startups avoid Arm licence fees."]
+      "tailwinds": [
+        "Hyperscalers are each designing custom accelerators with Broadcom and Marvell, and RISC-V lets startups avoid Arm licence fees."
+      ]
     },
     {
       "id": "foundries-fabs",
@@ -34,7 +41,9 @@
         "GlobalFoundries — mature-node foundry for automotive and IoT",
         "Tata Electronics — 28nm-and-above fab under construction in Dholera with PSMC"
       ],
-      "tailwinds": ["Mature-node chips for cars and industrial equipment are in structural shortage while subsidies fund new fabs in the US, Japan and India."]
+      "tailwinds": [
+        "Mature-node chips for cars and industrial equipment are in structural shortage while subsidies fund new fabs in the US, Japan and India."
+      ]
     },
     {
       "id": "eda-ip-design-tools",
@@ -45,7 +54,9 @@
         "Cadence — EDA and system design software",
         "Arm — licensable CPU architecture and cores"
       ],
-      "tailwinds": ["AI-assisted place-and-route and verification are cutting design cycles, and the US barred EDA exports to China in 2025 before partially reversing, showing how strategic the layer is."]
+      "tailwinds": [
+        "AI-assisted place-and-route and verification are cutting design cycles, and the US barred EDA exports to China in 2025 before partially reversing, showing how strategic the layer is."
+      ]
     },
     {
       "id": "equipment-materials",
@@ -56,7 +67,9 @@
         "Applied Materials — deposition, etch and inspection equipment",
         "Entegris — specialty chemicals, filters and materials for fabs"
       ],
-      "tailwinds": ["Every new fab funded by CHIPS Act or India Semiconductor Mission money is a multi-billion dollar equipment order, and India has almost no domestic equipment or materials suppliers."]
+      "tailwinds": [
+        "Every new fab funded by CHIPS Act or India Semiconductor Mission money is a multi-billion dollar equipment order, and India has almost no domestic equipment or materials suppliers."
+      ]
     },
     {
       "id": "osat-packaging-test",
@@ -67,7 +80,9 @@
         "Micron — memory assembly and test plant in Sanand, Gujarat",
         "CG Semi — OSAT joint venture of Murugappa Group in Sanand"
       ],
-      "tailwinds": ["CoWoS and other advanced packaging capacity is the binding constraint on AI chip supply, and OSAT is where India's subsidies are landing first."]
+      "tailwinds": [
+        "CoWoS and other advanced packaging capacity is the binding constraint on AI chip supply, and OSAT is where India's subsidies are landing first."
+      ]
     },
     {
       "id": "analog-power-rf",
@@ -78,7 +93,9 @@
         "Infineon — power semiconductors for automotive and industrial",
         "Navitas — gallium nitride and silicon carbide power chips"
       ],
-      "tailwinds": ["EV traction inverters and data centre power delivery are moving to silicon carbide and GaN, and India's EV and solar growth creates a large power-device import bill to replace."]
+      "tailwinds": [
+        "EV traction inverters and data centre power delivery are moving to silicon carbide and GaN, and India's EV and solar growth creates a large power-device import bill to replace."
+      ]
     },
     {
       "id": "memory-storage",
@@ -89,7 +106,9 @@
         "SK hynix — leading supplier of HBM for NVIDIA GPUs",
         "Sandisk — NAND flash and SSDs, spun out of Western Digital"
       ],
-      "tailwinds": ["High-bandwidth memory for AI accelerators sells at multiples of commodity DRAM prices and is sold out through 2026."]
+      "tailwinds": [
+        "High-bandwidth memory for AI accelerators sells at multiples of commodity DRAM prices and is sold out through 2026."
+      ]
     },
     {
       "id": "photonics-optical-interconnect",
@@ -100,7 +119,9 @@
         "Ayar Labs — optical I/O chiplets for AI systems",
         "Lightmatter — photonic interconnect for AI chips"
       ],
-      "tailwinds": ["Copper cannot carry the bandwidth needed between GPUs at scale, and NVIDIA announced co-packaged optics switches for 2026, pulling the whole supply chain forward."]
+      "tailwinds": [
+        "Copper cannot carry the bandwidth needed between GPUs at scale, and NVIDIA announced co-packaged optics switches for 2026, pulling the whole supply chain forward."
+      ]
     },
     {
       "id": "chip-design-services",
@@ -111,7 +132,9 @@
         "eInfochips — ASIC design and embedded services, owned by Arrow",
         "Sasken — semiconductor and embedded software services from Bangalore"
       ],
-      "tailwinds": ["Every hyperscaler and automaker designing custom silicon needs verification and physical design capacity they cannot hire, and India's Design Linked Incentive scheme funds domestic teams."]
+      "tailwinds": [
+        "Every hyperscaler and automaker designing custom silicon needs verification and physical design capacity they cannot hire, and India's Design Linked Incentive scheme funds domestic teams."
+      ]
     },
     {
       "id": "test-yield-manufacturing-analytics",
@@ -122,7 +145,9 @@
         "PDF Solutions — yield and manufacturing analytics for fabs",
         "proteanTecs — in-chip monitoring for reliability and performance"
       ],
-      "tailwinds": ["Advanced nodes and chiplet packaging multiply failure modes, and a one percent yield gain at a leading-edge fab is worth hundreds of millions of dollars a year."]
+      "tailwinds": [
+        "Advanced nodes and chiplet packaging multiply failure modes, and a one percent yield gain at a leading-edge fab is worth hundreds of millions of dollars a year."
+      ]
     },
     {
       "id": "fpga-mcu-embedded",
@@ -133,7 +158,9 @@
         "Espressif — Wi-Fi and Bluetooth microcontrollers used in most smart home devices",
         "Microchip — microcontrollers and analog for embedded systems"
       ],
-      "tailwinds": ["Edge AI is pushing neural accelerators into sub-USD 5 microcontrollers, and Chinese MCU vendors are forcing price cuts on Western incumbents."]
+      "tailwinds": [
+        "Edge AI is pushing neural accelerators into sub-USD 5 microcontrollers, and Chinese MCU vendors are forcing price cuts on Western incumbents."
+      ]
     },
     {
       "id": "displays-image-sensors-optoelectronics",
@@ -144,7 +171,22 @@
         "Samsung Display — OLED panels for phones and laptops",
         "ams OSRAM — LEDs and optical sensors"
       ],
-      "tailwinds": ["AR glasses and automotive cabins are the next display volume drivers, and India's ISM includes a display fab scheme that has yet to attract a large anchor investor."]
+      "tailwinds": [
+        "AR glasses and automotive cabins are the next display volume drivers, and India's ISM includes a display fab scheme that has yet to attract a large anchor investor."
+      ]
+    },
+    {
+      "id": "passives-pcbs-substrates",
+      "label": "Passives, PCBs & substrates",
+      "description": "Capacitors, resistors, inductors, connectors, printed circuit boards and the IC substrates that advanced packaging depends on, a high-volume market led by Japanese, Taiwanese and Austrian suppliers.",
+      "examples": [
+        "Murata — capacitors, inductors and RF modules",
+        "TDK — passive components, sensors and magnetics",
+        "AT&S — high-end PCBs and IC substrates with a large plant in Chennai"
+      ],
+      "tailwinds": [
+        "Advanced packaging needs high-density substrates only a few suppliers can make, and India's 2025 Electronics Component Manufacturing Scheme targets passives and PCBs specifically."
+      ]
     }
   ],
   "customer_types": {

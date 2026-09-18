@@ -5,99 +5,188 @@
   "examples": [
     "Honasa Consumer — parent of Mamaearth and The Derma Co, listed in 2023",
     "boAt — Indian audio and wearables brand built on marketplaces",
-    "Warby Parker — eyewear brand that went from online-only to 270+ stores",
-    "Hims & Hers — telehealth-enabled personal care and wellness brand"
+    "Warby Parker — eyewear brand that went from online-only to over 270 stores"
   ],
   "tailwinds": [
     "Apple's App Tracking Transparency in 2021 raised Meta customer acquisition costs by 30 to 50 percent for DTC brands, forcing a shift to retail, marketplaces and creators",
     "Hindustan Unilever paid Rs 2,955 crore for Minimalist in January 2025, confirming that Indian digital-first brands have a credible exit path to FMCG majors",
     "Quick commerce became the fastest growing channel for Indian consumer brands, with new launches reaching 30 to 40 percent of sales through Blinkit, Zepto and Instamart"
   ],
-  "tags": ["consumer-scale", "fast-moving", "fragmented", "india-strong"],
+  "tags": [
+    "consumer-scale",
+    "fast-moving",
+    "fragmented",
+    "india-strong"
+  ],
   "subsectors": [
     {
       "id": "personal-care-beauty-brands",
       "label": "Personal care & beauty brands",
       "description": "Skincare, haircare, grooming and cosmetics brands launched online and scaled into retail. Operated by digital-first brands, FMCG majors and their acquisition arms.",
-      "examples": ["Mamaearth — toxin-free personal care brand", "Minimalist — active-ingredient skincare acquired by HUL", "Dollar Shave Club — subscription razors acquired and later divested by Unilever"],
-      "tailwinds": ["Nykaa, Amazon and quick commerce made beauty the most crowded DTC category in India, with over 1,500 brands and intense pressure to differentiate on ingredients"]
+      "examples": [
+        "Mamaearth — toxin-free personal care brand",
+        "Minimalist — active-ingredient skincare acquired by HUL",
+        "Dollar Shave Club — subscription razors acquired and later divested by Unilever"
+      ],
+      "tailwinds": [
+        "Nykaa, Amazon and quick commerce made beauty the most crowded DTC category in India, with over 1,500 brands and intense pressure to differentiate on ingredients"
+      ]
     },
     {
       "id": "consumer-electronics-accessories",
       "label": "Consumer electronics & accessories",
       "description": "Audio, wearables, chargers, smart home and small appliances, mostly contract-manufactured and sold through marketplaces. Operated by brand companies with outsourced production.",
-      "examples": ["boAt — earphones, speakers and smartwatches", "Anker — chargers, cables and power banks", "Nothing — smartphone and earbuds brand with design-led positioning"],
-      "tailwinds": ["India's PLI scheme and BIS import restrictions pushed brands like boAt and Noise to shift wearables assembly from China to India"]
+      "examples": [
+        "boAt — earphones, speakers and smartwatches",
+        "Anker — chargers, cables and power banks",
+        "Nothing — smartphone and earbuds brand with design-led positioning"
+      ],
+      "tailwinds": [
+        "India's PLI scheme and BIS import restrictions pushed brands like boAt and Noise to shift wearables assembly from China to India"
+      ]
     },
     {
       "id": "home-furniture-kitchen",
       "label": "Home, furniture & kitchen",
       "description": "Mattresses, furniture, cookware, decor and home textiles sold online with bulky-goods logistics. Operated by DTC brands, furniture marketplaces and heritage manufacturers.",
-      "examples": ["Wakefit — Indian mattress and furniture brand", "Brooklinen — bedding and home essentials", "Ruggable — washable rugs"],
-      "tailwinds": ["Wakefit reached Rs 1,000 crore revenue and filed for an IPO in 2025, validating home as a scalable Indian DTC category despite heavy returns and logistics costs"]
+      "examples": [
+        "Wakefit — Indian mattress and furniture brand",
+        "Brooklinen — bedding and home essentials",
+        "Ruggable — washable rugs"
+      ],
+      "tailwinds": [
+        "Wakefit reached Rs 1,000 crore revenue and filed for an IPO in 2025, validating home as a scalable Indian DTC category despite heavy returns and logistics costs"
+      ]
+    },
+    {
+      "id": "home-appliances-durables",
+      "label": "Home appliances & durables",
+      "description": "Fans, air purifiers, kitchen appliances, water purifiers and other durable goods sold by brand companies with contract or own manufacturing. Operated by challenger brands, legacy appliance majors and their online-first sub-brands.",
+      "examples": [
+        "Atomberg — Indian BLDC fan and small appliance brand",
+        "Dyson — premium vacuum, air treatment and hair care hardware",
+        "SharkNinja — US kitchen and cleaning appliance brand spun out in 2023"
+      ],
+      "tailwinds": [
+        "India's BEE star-label rules for ceiling fans from January 2023 made energy-efficient BLDC fans a mainstream category, and Atomberg crossed Rs 1,000 crore in revenue on the back of it"
+      ]
     },
     {
       "id": "baby-kids-pet",
       "label": "Baby, kids & pet",
       "description": "Diapers, toys, apparel, learning products and pet food, treats and care. Operated by category specialists and vertical retailers.",
-      "examples": ["FirstCry — Indian baby and kids retailer, listed in 2024", "Chewy — US online pet retailer", "Supertails — Indian pet food, pharmacy and vet teleconsultation"],
-      "tailwinds": ["India's pet population crossed 30 million with urban pet spending growing about 20 percent a year, while the US pet industry passed USD 150 billion"]
+      "examples": [
+        "FirstCry — Indian baby and kids retailer, listed in 2024",
+        "Chewy — US online pet retailer",
+        "Supertails — Indian pet food, pharmacy and vet teleconsultation"
+      ],
+      "tailwinds": [
+        "India's pet population crossed 30 million with urban pet spending growing about 20 percent a year, while the US pet industry passed USD 150 billion"
+      ]
     },
     {
       "id": "health-wellness-supplements",
       "label": "Health, wellness & supplements",
       "description": "Protein, vitamins, functional foods, sexual wellness and sleep products, often with a telehealth or subscription wrapper. Operated by DTC brands and nutraceutical manufacturers.",
-      "examples": ["HealthKart — Indian supplements retailer and owner of MuscleBlaze", "AG1 — daily greens supplement sold by subscription", "Ritual — traceable-ingredient vitamins"],
-      "tailwinds": ["Protein supplement demand in India grew over 25 percent a year, and FSSAI's 2024 crackdown on mislabelled protein powders favours brands that can prove testing"]
+      "examples": [
+        "HealthKart — Indian supplements retailer and owner of MuscleBlaze",
+        "AG1 — daily greens supplement sold by subscription",
+        "Ritual — traceable-ingredient vitamins"
+      ],
+      "tailwinds": [
+        "Protein supplement demand in India grew over 25 percent a year, and FSSAI's 2024 crackdown on mislabelled protein powders favours brands that can prove testing"
+      ]
     },
     {
       "id": "house-of-brands-aggregators",
       "label": "House of brands & aggregators",
       "description": "Companies that acquire or incubate multiple consumer brands and share sourcing, marketing and distribution. Operated by roll-ups and FMCG venture arms.",
-      "examples": ["Mensa Brands — Indian house of brands that reached unicorn status in 2021", "Thrasio — Amazon brand aggregator that filed for bankruptcy in 2024", "Perch — acquirer of Amazon marketplace brands"],
-      "tailwinds": ["The collapse of Thrasio and the retreat of most aggregators in 2023-24 showed that shared services alone do not create value, leaving room for operator-led models with real brand building"]
+      "examples": [
+        "Mensa Brands — Indian house of brands that reached unicorn status in 2021",
+        "Thrasio — Amazon brand aggregator that filed for bankruptcy in 2024",
+        "Razor Group — Berlin aggregator that absorbed Perch in 2024 and merged with Infinite Commerce in 2025"
+      ],
+      "tailwinds": [
+        "The collapse of Thrasio and the retreat of most aggregators in 2023-24 showed that shared services alone do not create value, leaving room for operator-led models with real brand building"
+      ]
     },
     {
       "id": "growth-marketing-analytics",
       "label": "Growth marketing & analytics tools",
       "description": "Attribution, email and SMS marketing, creative testing and retention analytics purpose-built for brands. Operated by SaaS vendors in the Shopify ecosystem.",
-      "examples": ["Klaviyo — email and SMS marketing for e-commerce brands", "Triple Whale — attribution and profit analytics for Shopify brands", "Attentive — SMS marketing for consumer brands"],
-      "tailwinds": ["With third-party attribution degraded after iOS 14.5, brands moved budgets to first-party channels, and Klaviyo passed USD 1 billion in annual revenue"]
+      "examples": [
+        "Klaviyo — email and SMS marketing for e-commerce brands",
+        "Triple Whale — attribution and profit analytics for Shopify brands",
+        "Attentive — SMS marketing for consumer brands"
+      ],
+      "tailwinds": [
+        "With third-party attribution degraded after iOS 14.5, brands moved budgets to first-party channels, and Klaviyo passed USD 1 billion in annual revenue"
+      ]
     },
     {
       "id": "sourcing-contract-manufacturing",
       "label": "Sourcing & contract manufacturing",
       "description": "Finding factories, product development, quality control and manufacturing at third-party plants. Operated by sourcing platforms, sourcing agents and contract manufacturers.",
-      "examples": ["Pietra — sourcing, production and fulfilment platform for creator and DTC brands", "Alibaba.com — global sourcing marketplace for manufacturers", "Zetwerk — Indian contract manufacturing marketplace"],
-      "tailwinds": ["US tariffs on Chinese goods of up to 145 percent in 2025 and China-plus-one policies pushed brands to qualify factories in India, Vietnam and Mexico"]
+      "examples": [
+        "Pietra — sourcing, production and fulfilment platform for creator and DTC brands",
+        "Alibaba.com — global sourcing marketplace for manufacturers",
+        "Zetwerk — Indian contract manufacturing marketplace"
+      ],
+      "tailwinds": [
+        "US tariffs on Chinese goods of up to 145 percent in 2025 and China-plus-one policies pushed brands to qualify factories in India, Vietnam and Mexico"
+      ]
     },
     {
       "id": "fulfilment-subscriptions-ops",
       "label": "Fulfilment, subscriptions & operations",
       "description": "Third-party warehousing, subscription billing, order management and marketplace operations for brands. Operated by 3PLs and operations SaaS.",
-      "examples": ["ShipBob — fulfilment network for DTC brands", "Recharge — subscription management for Shopify stores", "Shiprocket — shipping, fulfilment and checkout for Indian brands"],
-      "tailwinds": ["Amazon raised FBA fees and added inbound placement charges in 2024, making brands reconsider whether to depend on Amazon logistics for non-Amazon orders"]
+      "examples": [
+        "ShipBob — fulfilment network for DTC brands",
+        "Recharge — subscription management for Shopify stores",
+        "Shiprocket — shipping, fulfilment and checkout for Indian brands"
+      ],
+      "tailwinds": [
+        "Amazon raised FBA fees and added inbound placement charges in 2024, making brands reconsider whether to depend on Amazon logistics for non-Amazon orders"
+      ]
     },
     {
       "id": "retail-distribution-omnichannel",
       "label": "Retail distribution & omnichannel",
       "description": "Getting into modern trade, general trade, quick commerce and international retail, and managing distributors and field sales. Operated by distribution platforms, sales-force automation and retail buyer networks.",
-      "examples": ["Bizom — sales force automation and distributor management for Indian consumer brands", "RangeMe — platform where retail buyers discover new brands", "Faire — wholesale marketplace for independent retailers"],
-      "tailwinds": ["Indian DTC brands like Mamaearth now get over 30 percent of sales from offline stores, and quick commerce demands 20 to 40 percent margins plus listing fees"]
+      "examples": [
+        "Bizom — sales force automation and distributor management for Indian consumer brands",
+        "RangeMe — platform where retail buyers discover new brands",
+        "Faire — wholesale marketplace for independent retailers"
+      ],
+      "tailwinds": [
+        "Indian DTC brands like Mamaearth now get over 30 percent of sales from offline stores, and quick commerce demands 20 to 40 percent margins plus listing fees"
+      ]
     },
     {
       "id": "brand-financing-working-capital",
       "label": "Brand financing & working capital",
       "description": "Revenue-based financing, inventory finance, marketplace receivables lending and venture debt for brands. Operated by fintech lenders and NBFCs.",
-      "examples": ["Wayflyer — revenue-based financing for e-commerce brands", "Velocity — revenue-based financing for Indian D2C brands", "Clearco — non-dilutive funding for online businesses"],
-      "tailwinds": ["Higher interest rates and the 2023 Clearco retrenchment pushed brand lenders to underwrite on marketplace payout data rather than growth projections"]
+      "examples": [
+        "Wayflyer — revenue-based financing for e-commerce brands",
+        "Velocity — revenue-based financing for Indian D2C brands",
+        "Clearco — non-dilutive funding for online businesses"
+      ],
+      "tailwinds": [
+        "Higher interest rates and the 2023 Clearco retrenchment pushed brand lenders to underwrite on marketplace payout data rather than growth projections"
+      ]
     },
     {
       "id": "compliance-labelling-product-safety",
       "label": "Compliance, labelling & product safety",
       "description": "Legal metrology labels, BIS and FDA certifications, ingredient claims review, testing and recalls. Operated by testing labs, certification bodies and regulatory consultants.",
-      "examples": ["SGS — product testing and certification", "Intertek — quality assurance and compliance testing", "UL Solutions — safety certification for electronics and consumer products"],
-      "tailwinds": ["India issued BIS quality control orders on toys, electronics, footwear and more since 2021, and the EU General Product Safety Regulation from December 2024 requires a responsible person in the EU for every consumer product"]
+      "examples": [
+        "SGS — product testing and certification",
+        "Intertek — quality assurance and compliance testing",
+        "UL Solutions — safety certification for electronics and consumer products"
+      ],
+      "tailwinds": [
+        "India issued BIS quality control orders on toys, electronics, footwear and more since 2021, and the EU General Product Safety Regulation from December 2024 requires a responsible person in the EU for every consumer product"
+      ]
     }
   ],
   "customer_types": {

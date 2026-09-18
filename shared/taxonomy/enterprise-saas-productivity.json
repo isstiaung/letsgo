@@ -12,7 +12,12 @@
     "The average mid-size company runs over 100 SaaS applications, and finance teams cutting spend in 2023-2025 have made consolidation and shelfware detection a purchasing priority.",
     "Zoho and Freshworks proved India can build global horizontal SaaS, and Indian companies formalising under GST now number over 1.4 crore registrations."
   ],
-  "tags": ["fast-moving", "winner-take-most", "global", "india-strong"],
+  "tags": [
+    "fast-moving",
+    "winner-take-most",
+    "global",
+    "india-strong"
+  ],
   "subsectors": [
     {
       "id": "docs-knowledge-management",
@@ -23,7 +28,9 @@
         "Atlassian Confluence — team wiki tied to Jira",
         "Glean — enterprise search and AI assistant across work apps"
       ],
-      "tailwinds": ["Company-wide AI assistants need permission-aware indexes of every document, so knowledge management shifted from a wiki problem to a retrieval infrastructure problem."]
+      "tailwinds": [
+        "Company-wide AI assistants need permission-aware indexes of every document, so knowledge management shifted from a wiki problem to a retrieval infrastructure problem."
+      ]
     },
     {
       "id": "project-work-management",
@@ -34,7 +41,9 @@
         "Linear — fast issue tracking for product and engineering teams",
         "monday.com — visual work management for non-technical teams"
       ],
-      "tailwinds": ["Agents that create, triage and close tickets themselves require work management tools to expose APIs and agent-friendly workflows rather than human-only UIs."]
+      "tailwinds": [
+        "Agents that create, triage and close tickets themselves require work management tools to expose APIs and agent-friendly workflows rather than human-only UIs."
+      ]
     },
     {
       "id": "communication-collaboration",
@@ -45,7 +54,9 @@
         "Zoom — video meetings and phone",
         "Loom — async screen recording, now part of Atlassian"
       ],
-      "tailwinds": ["Real-time translation and meeting summarisation are now commodity model capabilities, letting new entrants compete on workflow rather than call quality."]
+      "tailwinds": [
+        "Real-time translation and meeting summarisation are now commodity model capabilities, letting new entrants compete on workflow rather than call quality."
+      ]
     },
     {
       "id": "hr-payroll-hcm",
@@ -56,7 +67,9 @@
         "Darwinbox — HCM platform from Hyderabad serving Asia",
         "Deel — global payroll and employer-of-record"
       ],
-      "tailwinds": ["India's four Labour Codes and state-level rules change statutory deductions and leave calculations, forcing payroll re-implementations for millions of employers."]
+      "tailwinds": [
+        "India's four Labour Codes and state-level rules change statutory deductions and leave calculations, forcing payroll re-implementations for millions of employers."
+      ]
     },
     {
       "id": "finance-erp-accounting",
@@ -67,7 +80,9 @@
         "Tally — desktop accounting used by millions of Indian businesses",
         "Zoho Books — cloud accounting with GST compliance"
       ],
-      "tailwinds": ["SAP ends mainstream maintenance for ECC in 2027 and India's mandatory e-invoicing threshold keeps falling, pushing both large and small companies to replace accounting systems."]
+      "tailwinds": [
+        "SAP ends mainstream maintenance for ECC in 2027 and India's mandatory e-invoicing threshold keeps falling, pushing both large and small companies to replace accounting systems."
+      ]
     },
     {
       "id": "spend-procurement-expenses",
@@ -78,7 +93,9 @@
         "Ramp — corporate cards and spend management with AI-driven finance automation",
         "Happay — expense and travel management for Indian enterprises"
       ],
-      "tailwinds": ["Card interchange plus SaaS subscription lets spend platforms be cheaper than incumbents while LLMs auto-code receipts and invoices that used to need manual review."]
+      "tailwinds": [
+        "Card interchange plus SaaS subscription lets spend platforms be cheaper than incumbents while LLMs auto-code receipts and invoices that used to need manual review."
+      ]
     },
     {
       "id": "it-service-management-asset-management",
@@ -89,7 +106,9 @@
         "Freshservice — ITSM for mid-market from Freshworks",
         "Atera — remote monitoring and IT management for small IT teams and MSPs"
       ],
-      "tailwinds": ["Password resets and access requests, the bulk of IT tickets, are now fully resolvable by agents, threatening ServiceNow's per-seat pricing at the low end."]
+      "tailwinds": [
+        "Password resets and access requests, the bulk of IT tickets, are now fully resolvable by agents, threatening ServiceNow's per-seat pricing at the low end."
+      ]
     },
     {
       "id": "workflow-automation-low-code",
@@ -100,7 +119,9 @@
         "Workato — enterprise integration and automation platform",
         "n8n — open-source, self-hostable workflow automation"
       ],
-      "tailwinds": ["LLM steps inside workflows let business users automate judgement-based tasks like classification and drafting that rule-based automation could never handle."]
+      "tailwinds": [
+        "LLM steps inside workflows let business users automate judgement-based tasks like classification and drafting that rule-based automation could never handle."
+      ]
     },
     {
       "id": "meetings-scheduling-ai-notetakers",
@@ -111,7 +132,9 @@
         "Fireflies.ai — meeting transcription and notes bot",
         "Otter.ai — real-time transcription and meeting summaries"
       ],
-      "tailwinds": ["Zoom, Teams and Google now ship free native summaries, forcing standalone notetakers to move into CRM updates, coaching and cross-meeting memory."]
+      "tailwinds": [
+        "Zoom, Teams and Google now ship free native summaries, forcing standalone notetakers to move into CRM updates, coaching and cross-meeting memory."
+      ]
     },
     {
       "id": "saas-management-spend-optimization",
@@ -122,7 +145,9 @@
         "Vendr — SaaS buying and renewal negotiation",
         "BetterCloud — SaaS operations and automated offboarding"
       ],
-      "tailwinds": ["Finance-led SaaS audits in 2023-2025 found 20-30 percent shelfware at typical companies, funding tools that pay for themselves in one renewal cycle."]
+      "tailwinds": [
+        "Finance-led SaaS audits in 2023-2025 found 20-30 percent shelfware at typical companies, funding tools that pay for themselves in one renewal cycle."
+      ]
     },
     {
       "id": "enterprise-ai-assistants-agents",
@@ -133,7 +158,9 @@
         "Glean — work AI assistant and agent platform",
         "Moveworks — AI agent for employee IT and HR support, acquired by ServiceNow"
       ],
-      "tailwinds": ["Model reliability crossed the threshold where agents can complete multi-step tasks in ERP and HR systems, and ServiceNow paid nearly USD 3 billion for Moveworks to own that layer."]
+      "tailwinds": [
+        "Model reliability crossed the threshold where agents can complete multi-step tasks in ERP and HR systems, and ServiceNow paid nearly USD 3 billion for Moveworks to own that layer."
+      ]
     },
     {
       "id": "learning-training-lms",
@@ -144,7 +171,35 @@
         "360Learning — collaborative learning platform",
         "Disprz — skilling and LMS platform from Chennai for frontline and enterprise workforces"
       ],
-      "tailwinds": ["AI upskilling mandates from boards and mandatory compliance training under new privacy and safety laws are pushing companies to refresh LMS content every quarter rather than yearly."]
+      "tailwinds": [
+        "AI upskilling mandates from boards and mandatory compliance training under new privacy and safety laws are pushing companies to refresh LMS content every quarter rather than yearly."
+      ]
+    },
+    {
+      "id": "esignature-document-workflow",
+      "label": "E-signature & document workflow",
+      "description": "Electronic signatures, digital stamping, agreement templates and approval routing for HR, sales, lending and procurement documents.",
+      "examples": [
+        "DocuSign — electronic signature and agreement management",
+        "PandaDoc — proposals, quotes and e-signature for sales teams",
+        "Leegality — Aadhaar eSign and eStamp for Indian businesses"
+      ],
+      "tailwinds": [
+        "Aadhaar eSign and digital stamp duty made fully paperless agreements enforceable across India, and DocuSign's per-envelope pricing leaves room at the low end."
+      ]
+    },
+    {
+      "id": "cloud-storage-file-sharing",
+      "label": "Cloud storage & file sharing",
+      "description": "Company file storage, sharing, retention and content governance, now doubling as the permission-aware index that AI assistants read.",
+      "examples": [
+        "Box — content cloud for enterprises",
+        "Dropbox — file sync and sharing",
+        "Egnyte — content governance for regulated industries"
+      ],
+      "tailwinds": [
+        "AI assistants need every file indexed with permissions intact, making content platforms the retrieval layer rather than a shared drive."
+      ]
     }
   ],
   "customer_types": {

@@ -12,7 +12,12 @@
     "LLMs made natural-language querying over governed data actually work, reviving the decades-old promise of self-serve analytics for non-technical users.",
     "Consumption pricing at Snowflake and Databricks turned data spend into a monthly line CFOs scrutinise, creating demand for cost control and cheaper alternatives."
   ],
-  "tags": ["fast-moving", "winner-take-most", "global", "india-strong"],
+  "tags": [
+    "fast-moving",
+    "winner-take-most",
+    "global",
+    "india-strong"
+  ],
   "subsectors": [
     {
       "id": "data-warehouses-lakehouses",
@@ -23,7 +28,9 @@
         "Google BigQuery — serverless data warehouse",
         "ClickHouse — open-source columnar database for real-time analytics"
       ],
-      "tailwinds": ["Iceberg support from every major vendor lets companies keep data in their own S3 buckets and swap query engines, which was not possible before 2024."]
+      "tailwinds": [
+        "Iceberg support from every major vendor lets companies keep data in their own S3 buckets and swap query engines, which was not possible before 2024."
+      ]
     },
     {
       "id": "data-integration-etl-elt",
@@ -34,7 +41,9 @@
         "Airbyte — open-source data integration with 500+ connectors",
         "Hevo Data — no-code data pipeline platform from Bangalore"
       ],
-      "tailwinds": ["LLMs can generate and maintain connectors for long-tail APIs, attacking the manual connector-building moat that made Fivetran valuable."]
+      "tailwinds": [
+        "LLMs can generate and maintain connectors for long-tail APIs, attacking the manual connector-building moat that made Fivetran valuable."
+      ]
     },
     {
       "id": "transformation-orchestration",
@@ -45,7 +54,9 @@
         "Dagster — data orchestrator with asset-based lineage",
         "Astronomer — managed Apache Airflow"
       ],
-      "tailwinds": ["dbt's move to a paid-seat cloud model and its merger with SDF have left many teams shopping for cheaper or faster transformation tooling."]
+      "tailwinds": [
+        "dbt's move to a paid-seat cloud model and its merger with SDF have left many teams shopping for cheaper or faster transformation tooling."
+      ]
     },
     {
       "id": "bi-visualization",
@@ -56,7 +67,9 @@
         "Tableau — visual analytics, owned by Salesforce",
         "Hex — collaborative notebooks and data apps"
       ],
-      "tailwinds": ["AI-generated charts and narrative summaries are replacing static dashboards that studies show most business users never open."]
+      "tailwinds": [
+        "AI-generated charts and narrative summaries are replacing static dashboards that studies show most business users never open."
+      ]
     },
     {
       "id": "data-catalog-governance",
@@ -67,7 +80,9 @@
         "Collibra — enterprise data governance and catalog",
         "OpenMetadata — open-source metadata and lineage platform"
       ],
-      "tailwinds": ["Enterprise AI copilots need permission-aware access to every table and document, making governance a prerequisite for AI budgets."]
+      "tailwinds": [
+        "Enterprise AI copilots need permission-aware access to every table and document, making governance a prerequisite for AI budgets."
+      ]
     },
     {
       "id": "data-quality-observability",
@@ -78,7 +93,9 @@
         "Soda — data quality testing and monitoring",
         "Great Expectations — open-source data validation framework"
       ],
-      "tailwinds": ["Models and agents trained on silently broken pipelines produce confidently wrong output, so data quality is now an AI reliability problem."]
+      "tailwinds": [
+        "Models and agents trained on silently broken pipelines produce confidently wrong output, so data quality is now an AI reliability problem."
+      ]
     },
     {
       "id": "streaming-real-time-analytics",
@@ -89,7 +106,9 @@
         "Redpanda — Kafka-compatible streaming platform in C++",
         "Tinybird — real-time analytics APIs on ClickHouse"
       ],
-      "tailwinds": ["Fraud detection, personalisation and agent triggers need sub-second data, which batch warehouse loads every hour cannot provide."]
+      "tailwinds": [
+        "Fraud detection, personalisation and agent triggers need sub-second data, which batch warehouse loads every hour cannot provide."
+      ]
     },
     {
       "id": "customer-data-platforms-reverse-etl",
@@ -100,7 +119,9 @@
         "Hightouch — reverse ETL and composable CDP on the warehouse",
         "RudderStack — open-source customer data pipeline founded in India"
       ],
-      "tailwinds": ["The warehouse became the system of record for customer data, so marketing teams now want to activate warehouse tables directly rather than copy them into a separate CDP."]
+      "tailwinds": [
+        "The warehouse became the system of record for customer data, so marketing teams now want to activate warehouse tables directly rather than copy them into a separate CDP."
+      ]
     },
     {
       "id": "product-analytics-experimentation",
@@ -111,7 +132,9 @@
         "Mixpanel — event analytics for product teams",
         "PostHog — open-source all-in-one product analytics, replay and flags"
       ],
-      "tailwinds": ["Warehouse-native analytics that query the company's own tables replaced the need to pipe events into a separate vendor store."]
+      "tailwinds": [
+        "Warehouse-native analytics that query the company's own tables replaced the need to pipe events into a separate vendor store."
+      ]
     },
     {
       "id": "ai-analysts-semantic-layers",
@@ -122,7 +145,9 @@
         "Snowflake Cortex Analyst — text-to-SQL over Snowflake semantic models",
         "Julius AI — chat-based data analysis for business users"
       ],
-      "tailwinds": ["Text-to-SQL accuracy jumped once models were grounded in a semantic layer, turning a research demo into a product category most BI vendors are racing to ship."]
+      "tailwinds": [
+        "Text-to-SQL accuracy jumped once models were grounded in a semantic layer, turning a research demo into a product category most BI vendors are racing to ship."
+      ]
     },
     {
       "id": "external-data-marketplaces",
@@ -133,7 +158,9 @@
         "Tracxn — private company and startup data platform from Bangalore",
         "Datarade — marketplace for external and alternative data providers"
       ],
-      "tailwinds": ["Warehouse-native data sharing on Snowflake and Databricks lets buyers subscribe to datasets without pipelines, and LLM agents consume structured data at volumes humans never could."]
+      "tailwinds": [
+        "Warehouse-native data sharing on Snowflake and Databricks lets buyers subscribe to datasets without pipelines, and LLM agents consume structured data at volumes humans never could."
+      ]
     },
     {
       "id": "analytics-consulting-services",
@@ -144,7 +171,35 @@
         "Tiger Analytics — data science and engineering services",
         "LatentView Analytics — listed Indian analytics services firm"
       ],
-      "tailwinds": ["Every large enterprise needs data platform migrations and AI pilots at the same time, and cannot hire enough engineers, so services firms are growing faster than the software vendors they implement."]
+      "tailwinds": [
+        "Every large enterprise needs data platform migrations and AI pilots at the same time, and cannot hire enough engineers, so services firms are growing faster than the software vendors they implement."
+      ]
+    },
+    {
+      "id": "master-data-entity-resolution",
+      "label": "Master data & entity resolution",
+      "description": "Golden records for customers, products and suppliers, deduplication and identity matching across systems, an enterprise staple with long implementations.",
+      "examples": [
+        "Informatica — master data management and data integration suite",
+        "Reltio — cloud-native master data management",
+        "Profisee — MDM for mid-size enterprises"
+      ],
+      "tailwinds": [
+        "AI copilots surface every duplicate customer and product record at once, so companies that tolerated messy master data for decades are funding cleanups."
+      ]
+    },
+    {
+      "id": "geospatial-location-analytics",
+      "label": "Geospatial & location analytics",
+      "description": "Maps, spatial joins, routing and location intelligence for logistics, retail siting, insurance and utilities.",
+      "examples": [
+        "Esri — ArcGIS platform for spatial analysis",
+        "CARTO — cloud-native spatial analytics on data warehouses",
+        "Mapbox — maps, geocoding and navigation APIs for developers"
+      ],
+      "tailwinds": [
+        "Snowflake, BigQuery and DuckDB added native geospatial types, moving location analysis from specialist GIS desktops into the warehouse."
+      ]
     }
   ],
   "customer_types": {

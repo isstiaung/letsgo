@@ -12,7 +12,12 @@
     "Quick commerce (Blinkit, Zepto, Instamart) went from niche to 10%+ of Indian e-grocery in two years, spawning a dark-store logistics and gig-delivery layer that did not exist in 2022.",
     "Marketplace infrastructure (Stripe Connect, Mirakl, Sharetribe, Nash) reduced the cost of launching a compliant multi-vendor marketplace from years of engineering to weeks."
   ],
-  "tags": ["winner-take-most", "consumer-scale", "india-strong", "regulated"],
+  "tags": [
+    "winner-take-most",
+    "consumer-scale",
+    "india-strong",
+    "regulated"
+  ],
   "subsectors": [
     {
       "id": "ride-hailing-mobility",
@@ -29,7 +34,7 @@
     },
     {
       "id": "food-grocery-quick-commerce",
-      "label": "Food delivery, grocery and quick commerce",
+      "label": "Food delivery and quick commerce",
       "description": "Restaurant delivery, grocery delivery and 10-minute dark-store commerce. High-frequency, low-margin, extremely capital-intensive in the growth phase.",
       "examples": [
         "Zepto — Indian 10-minute grocery delivery with 900+ dark stores",
@@ -42,7 +47,7 @@
     },
     {
       "id": "freelance-talent-marketplaces",
-      "label": "Freelance and talent marketplaces",
+      "label": "Freelance marketplaces",
       "description": "Platforms for hiring designers, developers, writers and consultants by the project or hour. Take rates of 10-20%; AI is compressing demand for commodity writing and design.",
       "examples": [
         "Upwork — freelance marketplace with $4B annual gross services volume",
@@ -55,7 +60,7 @@
     },
     {
       "id": "shift-work-blue-collar-staffing",
-      "label": "Shift work and blue-collar staffing platforms",
+      "label": "Shift work and blue-collar staffing",
       "description": "Apps that fill hourly shifts in warehouses, hospitality, events and retail, and job boards for blue-collar workers. Compete with temp agencies on speed and price.",
       "examples": [
         "Instawork — flexible staffing marketplace for hospitality and light industrial",
@@ -68,7 +73,7 @@
     },
     {
       "id": "b2b-wholesale-procurement-marketplaces",
-      "label": "B2B wholesale and procurement marketplaces",
+      "label": "B2B wholesale marketplaces",
       "description": "Platforms where retailers, manufacturers and contractors buy inventory, raw materials and industrial goods, often with embedded credit. India has several large players.",
       "examples": [
         "Udaan — Indian B2B marketplace for kirana stores and small retailers",
@@ -81,7 +86,7 @@
     },
     {
       "id": "resale-recommerce-c2c",
-      "label": "Resale, recommerce and C2C",
+      "label": "Resale and recommerce",
       "description": "Peer-to-peer selling of clothes, electronics, cars and collectibles, plus managed recommerce where the platform inspects and refurbishes. Trust and shipping economics decide winners.",
       "examples": [
         "Vinted — European secondhand fashion marketplace, profitable with 100M+ users",
@@ -90,6 +95,19 @@
       ],
       "tailwinds": [
         "The EU's 2024 ban on destroying unsold apparel and France's anti-fast-fashion bill made resale part of brands' compliance, and Vinted's profit in 2023-24 proved C2C fashion can make money."
+      ]
+    },
+    {
+      "id": "used-vehicle-marketplaces",
+      "label": "Used vehicle marketplaces",
+      "description": "Buying and selling used cars and two-wheelers with inspection, financing and delivery handled by the platform. Managed marketplaces hold inventory; classifieds just list it.",
+      "examples": [
+        "Cars24 — Indian used-car platform with inspection hubs and financing, unicorn since 2020",
+        "Spinny — full-stack used-car retailer in India with fixed prices and test drives at home",
+        "Carvana — US online used-car retailer, profitable since 2024"
+      ],
+      "tailwinds": [
+        "New-car prices rose 20%+ from 2020 to 2024 in the US and India's used-car market passed 5M units a year, so organized platforms took share from local dealers who cannot offer warranties or financing."
       ]
     },
     {
@@ -107,7 +125,7 @@
     },
     {
       "id": "last-mile-delivery-logistics-networks",
-      "label": "Last-mile delivery and gig logistics",
+      "label": "Last-mile delivery networks",
       "description": "Networks of gig riders and small fleets delivering parcels, food and groceries for merchants and platforms. Operates behind the consumer apps.",
       "examples": [
         "Shadowfax — Indian crowdsourced last-mile delivery for e-commerce and food",
@@ -133,7 +151,7 @@
     },
     {
       "id": "worker-classification-compliance-payouts",
-      "label": "Worker classification, compliance and payouts",
+      "label": "Contractor compliance and payouts",
       "description": "Contractor onboarding, 1099/TDS reporting, background checks, insurance and payout rails for platforms with thousands of independent workers. Legal risk is the product.",
       "examples": [
         "Checkr — background checks for Uber, Instacart and other gig platforms",
@@ -146,7 +164,7 @@
     },
     {
       "id": "marketplace-infrastructure-tooling",
-      "label": "Marketplace infrastructure and tooling",
+      "label": "Marketplace infrastructure",
       "description": "Payments splitting, seller onboarding, dispute handling, delivery orchestration and marketplace-in-a-box software for companies launching multi-vendor platforms.",
       "examples": [
         "Stripe Connect — split payments and payouts for marketplaces",
@@ -159,7 +177,7 @@
     },
     {
       "id": "trust-safety-fraud-for-marketplaces",
-      "label": "Trust, safety and fraud for marketplaces",
+      "label": "Marketplace trust and fraud",
       "description": "Identity verification, fraud detection, ratings integrity and dispute resolution for platforms where strangers transact. Losses from fake listings and account takeover are direct P&L.",
       "examples": [
         "Sift — fraud and abuse detection for marketplaces and fintechs",

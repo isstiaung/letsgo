@@ -12,7 +12,12 @@
     "Corporate consolidation of vet clinics (Mars owns 3,000+ hospitals, JAB and PE own thousands more) created both a buyer for practice software and a backlash the UK CMA began investigating in 2024.",
     "The FDA accepted Loyal's dog-lifespan drug for conditional approval review in 2025 and Zoetis's Librela launched in 2023, opening a new class of chronic-care pet drugs."
   ],
-  "tags": ["consumer-scale", "fragmented", "services-heavy", "us-strong"],
+  "tags": [
+    "consumer-scale",
+    "fragmented",
+    "services-heavy",
+    "us-strong"
+  ],
   "subsectors": [
     {
       "id": "pet-food-nutrition",
@@ -21,7 +26,7 @@
       "examples": [
         "The Farmer's Dog — fresh dog food subscription with $1B+ annual revenue",
         "Freshpet — refrigerated pet food sold through grocery coolers, public",
-        "Drools — Indian pet food brand backed by Nestle"
+        "Drools — India's largest home-grown pet food brand, Nestle took a minority stake in 2025"
       ],
       "tailwinds": [
         "Fresh pet food went from under 1% to over 5% of US dog food sales between 2019 and 2024, and Freshpet installed 35,000+ branded coolers in grocery stores."
@@ -47,7 +52,7 @@
       "examples": [
         "Banfield Pet Hospital — Mars-owned chain of 1,000+ clinics, many inside PetSmart stores",
         "Bond Vet — urgent-care-style vet clinics in the northeast US",
-        "Crown Veterinary Services — Mumbai-based multi-specialty vet hospital chain"
+        "Vetic — Indian vet clinic chain with 65+ clinics in 11 cities, backed by Bessemer"
       ],
       "tailwinds": [
         "The US faces a shortfall of 15,000 vets by 2030 (Mars Veterinary Health) and appointment waits stretch to weeks, making urgent-care formats and vet-time-saving tools urgent purchases."
@@ -94,7 +99,7 @@
     },
     {
       "id": "pet-sitting-walking-marketplaces",
-      "label": "Pet sitting, walking and daycare marketplaces",
+      "label": "Pet sitting and walking marketplaces",
       "description": "Apps matching owners with sitters, walkers and boarders. Rover dominates in the US; India is still local WhatsApp groups and a few app players.",
       "examples": [
         "Rover — pet sitting and walking marketplace, taken private by Blackstone for $2.3B in 2024",
@@ -107,7 +112,7 @@
     },
     {
       "id": "grooming-boarding-daycare-operators",
-      "label": "Grooming, boarding and daycare operators",
+      "label": "Grooming, boarding and daycare",
       "description": "Physical service businesses: grooming salons, mobile grooming vans, kennels and dog daycare. Franchised chains plus thousands of independents, run on niche booking software.",
       "examples": [
         "Dogtopia — US dog daycare franchise with 250+ locations",
@@ -119,8 +124,21 @@
       ]
     },
     {
+      "id": "dog-training-behavior",
+      "label": "Dog training and behavior",
+      "description": "Puppy classes, obedience and behavior consults from independent trainers and franchises, plus app-based training. Certification is voluntary and the market is thousands of one-person businesses.",
+      "examples": [
+        "Dogo — dog-training app with 10M+ downloads and trainer video feedback",
+        "GoodPup — live video training sessions with certified trainers, sold via Petco and Chewy",
+        "Dog Training Elite — US in-home training franchise"
+      ],
+      "tailwinds": [
+        "Pandemic-era puppies became adult dogs with behavior problems, and US shelters cite behavior as the top surrender reason in 2023-24, while Petco and Chewy both added training as a retail service."
+      ]
+    },
+    {
       "id": "pet-tech-wearables-smart-devices",
-      "label": "Pet tech, wearables and smart devices",
+      "label": "Pet wearables and smart devices",
       "description": "GPS collars, activity trackers, smart feeders, automatic litter boxes and pet cameras. Hardware plus subscription; retention depends on the subscription's value.",
       "examples": [
         "Fi — GPS and activity smart collar with subscription",
@@ -133,7 +151,7 @@
     },
     {
       "id": "animal-health-pharma-diagnostics",
-      "label": "Animal health pharma and diagnostics",
+      "label": "Animal pharma and diagnostics",
       "description": "Vaccines, parasiticides, chronic-disease drugs, biologics and in-clinic diagnostics. Large public companies plus a new wave of biotech targeting longevity and cancer in pets.",
       "examples": [
         "Elanco — animal health pharma with Seresto and Credelio franchises",
@@ -146,7 +164,7 @@
     },
     {
       "id": "adoption-breeding-shelters",
-      "label": "Adoption, breeding and shelter management",
+      "label": "Adoption, breeders and shelters",
       "description": "Shelter and rescue software, adoption listing sites, ethical breeder marketplaces and microchip registries. Mostly nonprofit demand with donor and municipal funding.",
       "examples": [
         "Petfinder — adoption listings aggregating 11,000+ shelters and rescues, owned by Nestle Purina",
@@ -159,7 +177,7 @@
     },
     {
       "id": "pet-wellness-supplements-dtc",
-      "label": "Pet supplements and wellness DTC",
+      "label": "Pet supplements and wellness",
       "description": "Joint, calming, probiotic and skin supplements, CBD products and grooming consumables sold DTC and through Amazon and Chewy. Low barriers, brand-driven.",
       "examples": [
         "Zesty Paws — dog supplement brand acquired by H&H Group for $610M in 2021",
@@ -168,6 +186,19 @@
       ],
       "tailwinds": [
         "Pet supplement sales in the US grew roughly 10% a year since 2020, and Chewy and Amazon now give supplements dedicated category placement alongside food."
+      ]
+    },
+    {
+      "id": "pet-end-of-life-aftercare",
+      "label": "Pet end-of-life and aftercare",
+      "description": "In-home euthanasia, pet hospice, cremation, memorial products and grief support. Vets refer most of it; a few consolidated aftercare providers serve thousands of clinics.",
+      "examples": [
+        "Lap of Love — US network of veterinarians providing in-home euthanasia and hospice",
+        "Gateway Services — accredited pet cremation provider with 150+ locations serving 17,000+ vet clinics",
+        "Petsfolio — Indian pet cremation and memorial service in Hyderabad and Bengaluru"
+      ],
+      "tailwinds": [
+        "Corporate vet groups (Mars, NVA) now contract aftercare centrally, and in-home euthanasia searches grew every year since 2020 as owners treat pets as family members."
       ]
     }
   ],

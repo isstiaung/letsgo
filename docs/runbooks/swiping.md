@@ -11,7 +11,7 @@ order: 3
 | Deck | Unlocks when |
 |---|---|
 | **Industries** (56 cards) | Always available. |
-| An industry's **sub-sectors and customer types** (about 20 cards) | You both said yes to that industry. |
+| An industry's **sub-sectors and customer types** (about 22 cards) | You both said yes to that industry. |
 | An **opportunity deck** (8 to 12 cards per sub-sector × customer type) | Generated after you both finished the industry's deck and one of you pressed **Generate decks**. See [Opportunity decks](./opportunity-decks.md). |
 
 The **Swipe** tab lists every deck you can currently open, with a blue bar for your progress and an amber bar for your cofounder's. The dark **Keep swiping** card at the top jumps to the first deck you haven't finished. Opening a deck that isn't unlocked yet shows the reason ("both founders must say yes to this industry first" or "this deck is not unlocked yet") and "This deck unlocks when you both say yes to its parent."

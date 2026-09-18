@@ -12,7 +12,12 @@
     "The EU AI Act's high-risk obligations phase in from August 2026 and India's DPDP Act rules are now in force, creating new mandatory documentation, audit and consent workflows for every company selling into those markets.",
     "India replaced the IPC, CrPC and Evidence Act with the BNS, BNSS and BSA in July 2024, forcing retraining, re-templating and re-indexing across courts, firms and legal publishers."
   ],
-  "tags": ["regulated", "fragmented", "long-sales-cycle", "global"],
+  "tags": [
+    "regulated",
+    "fragmented",
+    "long-sales-cycle",
+    "global"
+  ],
   "subsectors": [
     {
       "id": "practice-management-billing",
@@ -23,7 +28,9 @@
         "MyCase — case management and payments for solo and small firms",
         "Aderant — time, billing and financials for large law firms"
       ],
-      "tailwinds": ["ABA and state bar rules now permit fully cloud-based trust accounting, and most US small firms still bill from spreadsheets or desktop software older than ten years."]
+      "tailwinds": [
+        "ABA and state bar rules now permit fully cloud-based trust accounting, and most US small firms still bill from spreadsheets or desktop software older than ten years."
+      ]
     },
     {
       "id": "contract-lifecycle-management",
@@ -34,7 +41,9 @@
         "Icertis — enterprise CLM used by large manufacturers and pharma",
         "SpotDraft — CLM for Indian and US startups and mid-size companies"
       ],
-      "tailwinds": ["LLMs can now extract obligations, renewal dates and non-standard clauses from legacy contract archives that previously required paralegal hours to review."]
+      "tailwinds": [
+        "LLMs can now extract obligations, renewal dates and non-standard clauses from legacy contract archives that previously required paralegal hours to review."
+      ]
     },
     {
       "id": "ediscovery-litigation-support",
@@ -45,18 +54,22 @@
         "Everlaw — cloud e-discovery with built-in review and case narrative tools",
         "DISCO — cloud e-discovery and legal document review"
       ],
-      "tailwinds": ["Discoverable data now includes Slack, Teams, mobile chat and video, which legacy per-gigabyte review workflows handle poorly, opening room for AI-first review."]
+      "tailwinds": [
+        "Discoverable data now includes Slack, Teams, mobile chat and video, which legacy per-gigabyte review workflows handle poorly, opening room for AI-first review."
+      ]
     },
     {
       "id": "legal-research-drafting-ai",
-      "label": "Legal research & AI drafting",
+      "label": "Legal research & drafting",
       "description": "Case law and statute research, brief drafting and diligence tools, historically a duopoly of Westlaw and LexisNexis now being challenged by LLM-native entrants.",
       "examples": [
         "Harvey — generative AI platform for law firms and in-house teams",
         "Thomson Reuters CoCounsel — AI legal assistant built on the former Casetext",
         "Manupatra — Indian case law and statute research database"
       ],
-      "tailwinds": ["Frontier models now pass bar exams and cite accurately when grounded in retrieval, and the largest US firms have signed firm-wide licences rather than pilots."]
+      "tailwinds": [
+        "Frontier models now pass bar exams and cite accurately when grounded in retrieval, and the largest US firms have signed firm-wide licences rather than pilots."
+      ]
     },
     {
       "id": "compliance-automation-grc",
@@ -67,7 +80,9 @@
         "Drata — continuous control monitoring for security frameworks",
         "Sprinto — compliance automation for Indian and global SaaS startups"
       ],
-      "tailwinds": ["Enterprise procurement now demands SOC 2 or ISO 27001 from vendors of almost any size, and the EU's NIS2 and DORA regimes extended similar demands to thousands of European suppliers in 2025."]
+      "tailwinds": [
+        "Enterprise procurement now demands SOC 2 or ISO 27001 from vendors of almost any size, and the EU's NIS2 and DORA regimes extended similar demands to thousands of European suppliers in 2025."
+      ]
     },
     {
       "id": "kyc-aml-financial-crime",
@@ -78,7 +93,9 @@
         "Signzy — digital KYC and onboarding for Indian banks and NBFCs",
         "Alloy — identity and fraud decisioning platform for banks and fintechs"
       ],
-      "tailwinds": ["The RBI's video-KYC and CKYC mandates and the US FinCEN beneficial ownership reporting rule have pushed every regulated lender to buy rather than build onboarding checks."]
+      "tailwinds": [
+        "The RBI's video-KYC and CKYC mandates and the US FinCEN beneficial ownership reporting rule have pushed every regulated lender to buy rather than build onboarding checks."
+      ]
     },
     {
       "id": "entity-management-corporate-secretarial",
@@ -89,7 +106,9 @@
         "Vakilsearch — company registration, filings and compliance for Indian SMEs",
         "Stripe Atlas — Delaware incorporation and setup for startups"
       ],
-      "tailwinds": ["India's MCA V3 portal and mandatory digital filing made every annual compliance event API-addressable for the roughly 1.5 million active registered companies."]
+      "tailwinds": [
+        "India's MCA V3 portal and mandatory digital filing made every annual compliance event API-addressable for the roughly 1.5 million active registered companies."
+      ]
     },
     {
       "id": "ip-trademark-patent-management",
@@ -100,7 +119,9 @@
         "Clarivate — patent and trademark databases and renewal services",
         "PatSnap — patent analytics and innovation intelligence"
       ],
-      "tailwinds": ["Generative AI has flooded online marketplaces with counterfeit listings and design copies, raising demand for automated brand protection alongside traditional docketing."]
+      "tailwinds": [
+        "Generative AI has flooded online marketplaces with counterfeit listings and design copies, raising demand for automated brand protection alongside traditional docketing."
+      ]
     },
     {
       "id": "privacy-data-protection",
@@ -111,7 +132,9 @@
         "TrustArc — privacy compliance and assessment platform",
         "Osano — consent management and data privacy for mid-size companies"
       ],
-      "tailwinds": ["India's DPDP Act rules and a patchwork of roughly twenty US state privacy laws now in force mean most mid-size companies must run consent and deletion workflows they have never operated before."]
+      "tailwinds": [
+        "India's DPDP Act rules and a patchwork of roughly twenty US state privacy laws now in force mean most mid-size companies must run consent and deletion workflows they have never operated before."
+      ]
     },
     {
       "id": "legal-ops-spend-management",
@@ -122,7 +145,9 @@
         "Brightflag — AI-driven legal spend management for in-house teams",
         "SimpleLegal — legal e-billing and matter management for mid-size legal departments"
       ],
-      "tailwinds": ["In-house legal budgets are being cut while outside counsel rates rise 5-8 percent a year, so GCs are buying invoice review and alternative fee tooling."]
+      "tailwinds": [
+        "In-house legal budgets are being cut while outside counsel rates rise 5-8 percent a year, so GCs are buying invoice review and alternative fee tooling."
+      ]
     },
     {
       "id": "consumer-legal-services",
@@ -133,7 +158,9 @@
         "Rocket Lawyer — subscription legal documents and on-call attorneys",
         "LawRato — online lawyer marketplace and legal advice in India"
       ],
-      "tailwinds": ["Chat-based LLMs made drafting a will, a rent notice or a visa cover letter feel free, and consumers are now willing to pay for a verified, jurisdiction-specific version."]
+      "tailwinds": [
+        "Chat-based LLMs made drafting a will, a rent notice or a visa cover letter feel free, and consumers are now willing to pay for a verified, jurisdiction-specific version."
+      ]
     },
     {
       "id": "dispute-resolution-court-tech",
@@ -144,7 +171,35 @@
         "Tyler Technologies — court case management and e-filing for US state courts",
         "SAMA — online mediation and arbitration platform in India"
       ],
-      "tailwinds": ["Indian courts have over 50 million pending cases and the Mediation Act 2023 makes pre-litigation mediation the default for commercial disputes, pushing volume to ODR platforms."]
+      "tailwinds": [
+        "Indian courts have over 50 million pending cases and the Mediation Act 2023 makes pre-litigation mediation the default for commercial disputes, pushing volume to ODR platforms."
+      ]
+    },
+    {
+      "id": "alsp-legal-process-outsourcing",
+      "label": "ALSPs & legal outsourcing",
+      "description": "Alternative legal service providers and offshore teams that do document review, contract work, due diligence and compliance projects for law firms and general counsel at fixed or per-document prices.",
+      "examples": [
+        "Axiom — on-demand lawyers and managed legal services for in-house teams",
+        "UnitedLex — legal process outsourcing and litigation support",
+        "QuisLex — Hyderabad-based legal review and contract management provider"
+      ],
+      "tailwinds": [
+        "General counsel budgets moved routine review and contracting to ALSPs whose global revenue passed USD 20 billion, and LLM review tools let them price per document instead of per hour."
+      ]
+    },
+    {
+      "id": "immigration-visa-services",
+      "label": "Immigration & visa services",
+      "description": "Work visa, green card and citizenship case preparation, tracking and compliance for employers and applicants, run by immigration law firms and software platforms.",
+      "examples": [
+        "Boundless — online preparation of US family and marriage-based immigration applications",
+        "Envoy Global — corporate immigration case management and law firm services",
+        "Fragomen — largest immigration-focused law firm"
+      ],
+      "tailwinds": [
+        "US H-1B fee increases and multi-year backlogs at USCIS and consulates keep employers and applicants paying for prepared filings and status tracking."
+      ]
     }
   ],
   "customer_types": {

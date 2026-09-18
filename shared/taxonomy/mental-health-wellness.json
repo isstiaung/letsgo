@@ -12,91 +12,181 @@
     "US federal parity enforcement rules finalised in 2024 require insurers to prove mental health networks are as accessible as medical ones, pushing payers to expand covered providers.",
     "Therapist shortages and 30-plus-day wait times have made asynchronous, coach-led and AI-assisted care models acceptable to payers that rejected them before 2020."
   ],
-  "tags": ["regulated", "services-heavy", "consumer-scale", "fragmented"],
+  "tags": [
+    "regulated",
+    "services-heavy",
+    "consumer-scale",
+    "fragmented"
+  ],
   "subsectors": [
     {
       "id": "online-therapy-platforms",
       "label": "Online therapy & counselling platforms",
       "description": "Consumer-facing platforms that match users to licensed therapists for video, chat or messaging sessions; run by scaled marketplaces and Indian clinic-plus-app hybrids.",
-      "examples": ["BetterHelp — largest online therapy subscription, owned by Teladoc", "Amaha — Indian app offering therapy, psychiatry and self-help programs", "Talkspace — messaging-based therapy now mostly insurance-paid"],
-      "tailwinds": ["Talkspace and others moved from cash-pay to in-network billing, and US insurers now reimburse teletherapy at parity with in-person visits."]
+      "examples": [
+        "BetterHelp — largest online therapy subscription, owned by Teladoc",
+        "Amaha — Indian app offering therapy, psychiatry and self-help programs",
+        "Talkspace — messaging-based therapy now mostly insurance-paid"
+      ],
+      "tailwinds": [
+        "Talkspace and others moved from cash-pay to in-network billing, and US insurers now reimburse teletherapy at parity with in-person visits."
+      ]
     },
     {
       "id": "digital-therapeutics-cbt",
       "label": "Digital therapeutics & self-guided CBT",
       "description": "App-delivered structured programs for insomnia, anxiety, depression and chronic pain, some regulated as medical devices and prescribed or reimbursed.",
-      "examples": ["Big Health — Sleepio and Daylight, evidence-based DTx for insomnia and anxiety", "Woebot Health — CBT chatbot studied in randomised trials", "Wysa — AI-guided CBT exercises with an FDA breakthrough designation"],
-      "tailwinds": ["Germany's DiGA and the US 2024 CMS decision to create a Medicare billing code for digital mental health treatment devices give DTx a reimbursement path."]
+      "examples": [
+        "Big Health — Sleepio and Daylight, evidence-based DTx for insomnia and anxiety",
+        "Woebot Health — CBT chatbot studied in randomised trials",
+        "Wysa — AI-guided CBT exercises with an FDA breakthrough designation"
+      ],
+      "tailwinds": [
+        "Germany's DiGA and the US 2024 CMS decision to create a Medicare billing code for digital mental health treatment devices give DTx a reimbursement path."
+      ]
     },
     {
       "id": "telepsychiatry-medication-management",
       "label": "Telepsychiatry & medication management",
       "description": "Psychiatrists and nurse practitioners prescribing and managing psychiatric medication remotely, either standalone or embedded in therapy platforms.",
-      "examples": ["Talkiatry — in-network telepsychiatry practice employing psychiatrists directly", "Brightside Health — combined therapy and psychiatry with a prescribing algorithm", "Mave Health — Indian startup combining psychiatric care with wearable-based tDCS"],
-      "tailwinds": ["The DEA has extended telehealth prescribing flexibilities for controlled substances repeatedly since 2020 while working on a permanent rule."]
+      "examples": [
+        "Talkiatry — in-network telepsychiatry practice employing psychiatrists directly",
+        "Brightside Health — combined therapy and psychiatry with a prescribing algorithm",
+        "Mave Health — Indian startup combining psychiatric care with wearable-based tDCS"
+      ],
+      "tailwinds": [
+        "The DEA has extended telehealth prescribing flexibilities for controlled substances repeatedly since 2020 while working on a permanent rule."
+      ]
     },
     {
       "id": "employer-benefits-eap",
       "label": "Employer benefits & EAPs",
       "description": "Mental health benefits sold to HR teams, replacing legacy employee assistance programs with therapist networks, coaching and utilisation analytics.",
-      "examples": ["Spring Health — employer mental health benefit with precision-matching of care", "Modern Health — global employer benefit with therapists and coaches", "YourDOST — Indian EAP and student wellbeing provider"],
-      "tailwinds": ["Large employers report mental health as their top healthcare cost driver, and Indian IT and startup employers began buying EAPs at scale after 2020."]
+      "examples": [
+        "Spring Health — employer mental health benefit with precision-matching of care",
+        "Modern Health — global employer benefit with therapists and coaches",
+        "YourDOST — Indian EAP and student wellbeing provider"
+      ],
+      "tailwinds": [
+        "Large employers report mental health as their top healthcare cost driver, and Indian IT and startup employers began buying EAPs at scale after 2020."
+      ]
     },
     {
       "id": "meditation-mindfulness-consumer-apps",
       "label": "Meditation, mindfulness & consumer wellbeing",
       "description": "Subscription apps and content for meditation, breathing, sleep stories and stress; a mature, brand-driven consumer category.",
-      "examples": ["Calm — meditation and sleep subscription app", "Headspace — guided meditation with a large enterprise channel", "Insight Timer — free-first meditation library with a creator marketplace"],
-      "tailwinds": ["Subscription fatigue is squeezing standalone apps, so distribution is shifting to employer, insurer and device bundles (Apple Fitness+, telecom add-ons)."]
+      "examples": [
+        "Calm — meditation and sleep subscription app",
+        "Headspace — guided meditation with a large enterprise channel",
+        "Insight Timer — free-first meditation library with a creator marketplace"
+      ],
+      "tailwinds": [
+        "Subscription fatigue is squeezing standalone apps, so distribution is shifting to employer, insurer and device bundles (Apple Fitness+, telecom add-ons)."
+      ]
     },
     {
       "id": "substance-use-addiction-treatment",
       "label": "Substance use & addiction treatment",
       "description": "Alcohol, opioid, tobacco and gambling treatment via clinics, residential programs and virtual medication-assisted treatment.",
-      "examples": ["Pelago — virtual addiction care sold to employers and health plans", "Workit Health — telehealth opioid and alcohol treatment with buprenorphine", "Cadabams — Bangalore-based rehabilitation and psychiatric hospitals"],
-      "tailwinds": ["The 2023 removal of the US X-waiver lets any DEA-registered prescriber write buprenorphine, sharply expanding who can offer opioid treatment."]
+      "examples": [
+        "Pelago — virtual addiction care sold to employers and health plans",
+        "Workit Health — telehealth opioid and alcohol treatment with buprenorphine",
+        "Cadabams — Bangalore-based rehabilitation and psychiatric hospitals"
+      ],
+      "tailwinds": [
+        "The 2023 removal of the US X-waiver lets any DEA-registered prescriber write buprenorphine, sharply expanding who can offer opioid treatment."
+      ]
     },
     {
       "id": "child-adolescent-family",
       "label": "Child, adolescent & family mental health",
       "description": "Pediatric therapy, ADHD and autism care, teen intensive outpatient programs and parent coaching, with schools and pediatricians as referral sources.",
-      "examples": ["Brightline — virtual behavioural health for children and teens", "Charlie Health — virtual intensive outpatient programs for high-acuity teens", "Little Otter — family mental health with parent and child sessions"],
-      "tailwinds": ["The US Surgeon General's 2021 youth mental health advisory and state school-based telehealth funding opened schools as a distribution channel."]
+      "examples": [
+        "Brightline — virtual behavioural health for children and teens",
+        "Charlie Health — virtual intensive outpatient programs for high-acuity teens",
+        "Little Otter — family mental health with parent and child sessions"
+      ],
+      "tailwinds": [
+        "The US Surgeon General's 2021 youth mental health advisory and state school-based telehealth funding opened schools as a distribution channel."
+      ]
     },
     {
       "id": "coaching-peer-support",
       "label": "Coaching & peer support",
       "description": "Non-clinical support from trained coaches or peers with lived experience, used as a lower-cost tier below therapy.",
-      "examples": ["BetterUp — professional and wellbeing coaching sold to enterprises", "7 Cups — peer-listener network and low-cost therapy", "Sidekick Health — coach-supported digital care programs for chronic conditions"],
-      "tailwinds": ["Payers and employers are formalising certified peer-support and coaching as billable tiers to stretch scarce therapist capacity."]
+      "examples": [
+        "BetterUp — professional and wellbeing coaching sold to enterprises",
+        "7 Cups — peer-listener network and low-cost therapy",
+        "Sidekick Health — coach-supported digital care programs for chronic conditions"
+      ],
+      "tailwinds": [
+        "Payers and employers are formalising certified peer-support and coaching as billable tiers to stretch scarce therapist capacity."
+      ]
     },
     {
       "id": "provider-practice-tools",
       "label": "Therapist practice management & billing",
       "description": "EHRs, scheduling, insurance credentialing and billing for independent therapists and group practices, which make up the majority of US providers.",
-      "examples": ["SimplePractice — EHR and billing for solo and small therapy practices", "Headway — handles insurance credentialing and billing so therapists can accept in-network patients", "Alma — membership network giving therapists insurance access and tools"],
-      "tailwinds": ["Headway and Alma turned insurance acceptance into a service, and most US therapists are solo practitioners who never had billing infrastructure."]
+      "examples": [
+        "SimplePractice — EHR and billing for solo and small therapy practices",
+        "Headway — handles insurance credentialing and billing so therapists can accept in-network patients",
+        "Alma — membership network giving therapists insurance access and tools"
+      ],
+      "tailwinds": [
+        "Headway and Alma turned insurance acceptance into a service, and most US therapists are solo practitioners who never had billing infrastructure."
+      ]
     },
     {
       "id": "clinical-documentation-measurement",
       "label": "Clinical documentation & measurement-based care",
       "description": "AI note-taking, outcome-measurement instruments and analytics that clinics use to prove treatment works to payers.",
-      "examples": ["Eleos Health — ambient AI documentation for behavioural health sessions", "Blueprint — measurement-based care and AI notes for therapists", "Mentalyc — AI progress notes for therapists"],
-      "tailwinds": ["Payers increasingly tie behavioural health reimbursement to measurement-based outcomes, and clinicians spend 20-30% of their time on notes."]
+      "examples": [
+        "Eleos Health — ambient AI documentation for behavioural health sessions",
+        "Blueprint — measurement-based care and AI notes for therapists",
+        "Mentalyc — AI progress notes for therapists"
+      ],
+      "tailwinds": [
+        "Payers increasingly tie behavioural health reimbursement to measurement-based outcomes, and clinicians spend 20-30% of their time on notes."
+      ]
     },
     {
       "id": "sleep-stress-wearables-biofeedback",
       "label": "Sleep, stress & wearable biofeedback",
       "description": "Wearables and devices tracking sleep, HRV and stress, plus neurostimulation and biofeedback hardware.",
-      "examples": ["Oura — smart ring measuring sleep and readiness", "Whoop — subscription wearable focused on recovery and strain", "Flow Neuroscience — tDCS headset for depression, cleared in the UK and EU"],
-      "tailwinds": ["Continuous HRV and sleep data from mainstream watches and rings gives clinicians objective signals that were previously only available in sleep labs."]
+      "examples": [
+        "Oura — smart ring measuring sleep and readiness",
+        "Whoop — subscription wearable focused on recovery and strain",
+        "Flow Neuroscience — tDCS headset for depression, cleared in the UK and EU"
+      ],
+      "tailwinds": [
+        "Continuous HRV and sleep data from mainstream watches and rings gives clinicians objective signals that were previously only available in sleep labs."
+      ]
     },
     {
       "id": "inpatient-residential-crisis-care",
       "label": "Inpatient, residential & crisis services",
       "description": "Psychiatric hospitals, residential treatment, crisis lines and mobile crisis teams; capital-heavy and mostly run by health systems, chains and governments.",
-      "examples": ["Universal Health Services — largest US operator of behavioural health hospitals", "Vibrant Emotional Health — administers the US 988 Suicide and Crisis Lifeline", "Tele-MANAS — India's government 24x7 mental health helpline launched in 2022"],
-      "tailwinds": ["The US 988 crisis line launched in 2022 and states are funding mobile crisis and crisis-stabilisation units that need dispatch and intake tooling."]
+      "examples": [
+        "Universal Health Services — largest US operator of behavioural health hospitals",
+        "Vibrant Emotional Health — administers the US 988 Suicide and Crisis Lifeline",
+        "Tele-MANAS — India's government 24x7 mental health helpline launched in 2022"
+      ],
+      "tailwinds": [
+        "The US 988 crisis line launched in 2022 and states are funding mobile crisis and crisis-stabilisation units that need dispatch and intake tooling."
+      ]
+    },
+    {
+      "id": "interventional-psychedelic-psychiatry",
+      "label": "Interventional & psychedelic psychiatry",
+      "description": "Clinic-delivered treatments for resistant depression and PTSD: ketamine and esketamine, TMS, and psilocybin or MDMA-assisted therapy in late-stage trials or early approval.",
+      "examples": [
+        "Compass Pathways — psilocybin therapy in Phase 3 trials for depression",
+        "Mindbloom — at-home ketamine therapy program in the US",
+        "Neuronetics — NeuroStar TMS systems sold to psychiatry clinics"
+      ],
+      "tailwinds": [
+        "Esketamine (Spravato) sales passed $1B in 2024, and Australia began allowing psychiatrists to prescribe psilocybin and MDMA in 2023."
+      ]
     }
   ],
   "customer_types": {

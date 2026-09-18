@@ -12,91 +12,181 @@
     "US home and auto insurers lost money on underwriting for three straight years through 2023 due to climate losses and repair inflation, forcing repricing and better risk data.",
     "Carriers running 30-year-old policy administration systems are finally replacing them because they cannot launch new products fast enough, creating a rare core-systems buying window."
   ],
-  "tags": ["regulated", "capital-intensive", "long-sales-cycle", "global"],
+  "tags": [
+    "regulated",
+    "capital-intensive",
+    "long-sales-cycle",
+    "global"
+  ],
   "subsectors": [
     {
       "id": "personal-lines-auto-home",
       "label": "Personal lines: auto, home & renters",
       "description": "Motor and property insurance sold to individuals, the largest P&C segment; won by scaled carriers on pricing accuracy and claims cost.",
-      "examples": ["Acko — Indian digital-first auto and health insurer", "Lemonade — app-based renters, home, pet and car insurance", "Root — telematics-priced auto insurance in the US"],
-      "tailwinds": ["Connected-car data from OEMs and phones lets insurers price on actual driving, and India mandates third-party motor cover for all 300M+ registered vehicles."]
+      "examples": [
+        "Acko — Indian digital-first auto and health insurer",
+        "Lemonade — app-based renters, home, pet and car insurance",
+        "Root — telematics-priced auto insurance in the US"
+      ],
+      "tailwinds": [
+        "Connected-car data from OEMs and phones lets insurers price on actual driving, and India mandates third-party motor cover for all 300M+ registered vehicles."
+      ]
     },
     {
       "id": "commercial-sme-insurance",
       "label": "Commercial & SME insurance",
       "description": "Liability, property, workers' comp, cyber and professional cover for businesses, from micro-enterprises to large corporates; heavily broker-intermediated.",
-      "examples": ["Next Insurance — digital small-business insurance in the US", "Coalition — cyber insurance bundled with active security monitoring", "Pie Insurance — workers' compensation for small businesses"],
-      "tailwinds": ["Cyber insurance premiums roughly tripled between 2020 and 2023, and most US small businesses remain underinsured for liability and cyber."]
+      "examples": [
+        "Next Insurance — digital small-business insurance in the US",
+        "Coalition — cyber insurance bundled with active security monitoring",
+        "Pie Insurance — workers' compensation for small businesses"
+      ],
+      "tailwinds": [
+        "Cyber insurance premiums roughly tripled between 2020 and 2023, and most US small businesses remain underinsured for liability and cyber."
+      ]
     },
     {
       "id": "life-annuities",
       "label": "Life insurance & annuities",
       "description": "Term, whole life, ULIPs and retirement annuities; long-duration products sold by agents and bancassurance, with slow digital adoption.",
-      "examples": ["HDFC Life — large private Indian life insurer", "Ethos — online term life with instant underwriting", "Ladder — flexible term life that can be adjusted online"],
-      "tailwinds": ["Accelerated underwriting from prescription, credit and lab data replaces medical exams, cutting term-life issuance from weeks to minutes."]
+      "examples": [
+        "HDFC Life — large private Indian life insurer",
+        "Ethos — online term life with instant underwriting",
+        "Ladder — flexible term life that can be adjusted online"
+      ],
+      "tailwinds": [
+        "Accelerated underwriting from prescription, credit and lab data replaces medical exams, cutting term-life issuance from weeks to minutes."
+      ]
     },
     {
       "id": "health-insurance-benefits",
       "label": "Health insurance & employee benefits",
       "description": "Individual and group health cover, employer benefits platforms and payer operations; India's fastest-growing insurance line.",
-      "examples": ["Star Health — India's largest standalone health insurer", "Plum — Indian group health insurance and benefits for startups", "Oscar Health — tech-forward US individual market insurer"],
-      "tailwinds": ["IRDAI removed the age cap on buying health cover and mandated cashless everywhere in 2024, while Indian medical inflation runs at ~14% a year."]
+      "examples": [
+        "Star Health — India's largest standalone health insurer",
+        "Plum — Indian group health insurance and benefits for startups",
+        "Oscar Health — tech-forward US individual market insurer"
+      ],
+      "tailwinds": [
+        "IRDAI removed the age cap on buying health cover and mandated cashless everywhere in 2024, while Indian medical inflation runs at ~14% a year."
+      ]
     },
     {
       "id": "embedded-insurance",
       "label": "Embedded & point-of-sale insurance",
       "description": "Cover sold inside another purchase flow: device protection at checkout, travel cover with tickets, gig-worker cover, and warranty products.",
-      "examples": ["Cover Genius — embedded protection for airlines, retailers and fintechs", "Zopper — Indian embedded insurance and extended-warranty distributor", "bolttech — insurance exchange for device protection across Asia"],
-      "tailwinds": ["E-commerce, travel and fintech platforms treat insurance attach rates as a margin line, and IRDAI's 2024 rules allow more entities to distribute cover."]
+      "examples": [
+        "Cover Genius — embedded protection for airlines, retailers and fintechs",
+        "Zopper — Indian embedded insurance and extended-warranty distributor",
+        "bolttech — insurance exchange for device protection across Asia"
+      ],
+      "tailwinds": [
+        "E-commerce, travel and fintech platforms treat insurance attach rates as a margin line, and IRDAI's 2024 rules allow more entities to distribute cover."
+      ]
     },
     {
       "id": "distribution-brokers-agents",
       "label": "Distribution: brokers, agents & aggregators",
       "description": "Comparison sites, independent agents, corporate brokers and agency management systems; still the channel for most premium.",
-      "examples": ["Turtlemint — Indian platform equipping independent agents with a digital toolkit", "Zywave — agency management and sales software for US brokers", "Marsh McLennan — largest global commercial insurance broker"],
-      "tailwinds": ["IRDAI's Bima Sugam public marketplace, expected to launch in phases from 2025, is meant to be a UPI-like rail for insurance distribution."]
+      "examples": [
+        "Turtlemint — Indian platform equipping independent agents with a digital toolkit",
+        "Zywave — agency management and sales software for US brokers",
+        "Marsh McLennan — largest global commercial insurance broker"
+      ],
+      "tailwinds": [
+        "IRDAI's Bima Sugam public marketplace, expected to launch in phases from 2025, is meant to be a UPI-like rail for insurance distribution."
+      ]
     },
     {
       "id": "underwriting-risk-data",
       "label": "Underwriting, risk data & analytics",
       "description": "Property imagery, catastrophe models, telematics, commercial risk data and pricing tools sold to actuarial and underwriting teams.",
-      "examples": ["Verisk — insurance data, catastrophe models and claims analytics", "Cape Analytics — aerial-imagery property risk scores", "Planck — AI-generated commercial underwriting data on small businesses"],
-      "tailwinds": ["Insured catastrophe losses have exceeded $100B a year since 2020, so carriers are buying granular property-level risk data instead of zip-code averages."]
+      "examples": [
+        "Verisk — insurance data, catastrophe models and claims analytics",
+        "Cape Analytics — aerial-imagery property risk scores",
+        "Planck — AI-generated commercial underwriting data on small businesses"
+      ],
+      "tailwinds": [
+        "Insured catastrophe losses have exceeded $100B a year since 2020, so carriers are buying granular property-level risk data instead of zip-code averages."
+      ]
     },
     {
       "id": "claims-processing-adjusting",
       "label": "Claims processing & adjusting",
       "description": "First notice of loss, damage estimation, adjuster networks, repair-shop management and payment; the largest cost centre in any carrier.",
-      "examples": ["CCC Intelligent Solutions — auto claims and repair-estimation network", "Tractable — photo-based damage assessment for auto and property", "Snapsheet — virtual claims and payments platform"],
-      "tailwinds": ["Photo and video AI estimation now settles simple auto claims in hours, and adjuster workforces are aging out faster than they are replaced."]
+      "examples": [
+        "CCC Intelligent Solutions — auto claims and repair-estimation network",
+        "Tractable — photo-based damage assessment for auto and property",
+        "Snapsheet — virtual claims and payments platform"
+      ],
+      "tailwinds": [
+        "Photo and video AI estimation now settles simple auto claims in hours, and adjuster workforces are aging out faster than they are replaced."
+      ]
     },
     {
       "id": "policy-admin-core-systems",
       "label": "Policy administration & core systems",
       "description": "Policy, billing and claims systems of record, rating engines and the integrators that implement them; multi-year, multi-million projects.",
-      "examples": ["Duck Creek — cloud P&C core systems", "Majesco — policy admin for P&C and life carriers", "Socotra — API-first policy core for new products"],
-      "tailwinds": ["Carriers need to launch parametric, usage-based and embedded products that legacy mainframes cannot rate or bill, forcing core replacements."]
+      "examples": [
+        "Duck Creek — cloud P&C core systems",
+        "Majesco — policy admin for P&C and life carriers",
+        "Socotra — API-first policy core for new products"
+      ],
+      "tailwinds": [
+        "Carriers need to launch parametric, usage-based and embedded products that legacy mainframes cannot rate or bill, forcing core replacements."
+      ]
     },
     {
       "id": "reinsurance-alternative-capital",
       "label": "Reinsurance & alternative capital",
       "description": "Reinsurers, cat bonds, insurance-linked securities and MGA capacity providers that absorb risk from primary carriers.",
-      "examples": ["Swiss Re — global reinsurer", "GIC Re — India's state-owned national reinsurer", "Nephila Capital — insurance-linked securities and cat-bond manager"],
-      "tailwinds": ["Cat bond issuance hit records in 2023-24 as reinsurance pricing hardened, drawing hedge funds and pension capital into insurance risk."]
+      "examples": [
+        "Swiss Re — global reinsurer",
+        "GIC Re — India's state-owned national reinsurer",
+        "Nephila Capital — insurance-linked securities and cat-bond manager"
+      ],
+      "tailwinds": [
+        "Cat bond issuance hit records in 2023-24 as reinsurance pricing hardened, drawing hedge funds and pension capital into insurance risk."
+      ]
     },
     {
       "id": "parametric-climate-crop",
       "label": "Parametric, climate & crop insurance",
       "description": "Index-based cover that pays on a trigger (rainfall, wind speed, flood depth) rather than assessed loss; heavily used for crops and increasingly for SMEs.",
-      "examples": ["Descartes Underwriting — parametric cover for corporates against climate events", "Arbol — weather-index insurance for agriculture and energy", "Agriculture Insurance Company of India — implements the national PMFBY crop scheme"],
-      "tailwinds": ["Satellite and IoT triggers make claims verifiable without adjusters, and India's PMFBY crop scheme covers 40M+ farmers a year through private insurers."]
+      "examples": [
+        "Descartes Underwriting — parametric cover for corporates against climate events",
+        "Arbol — weather-index insurance for agriculture and energy",
+        "Agriculture Insurance Company of India — implements the national PMFBY crop scheme"
+      ],
+      "tailwinds": [
+        "Satellite and IoT triggers make claims verifiable without adjusters, and India's PMFBY crop scheme covers 40M+ farmers a year through private insurers."
+      ]
     },
     {
       "id": "fraud-siu-compliance",
       "label": "Fraud, SIU & regulatory compliance",
       "description": "Claims fraud detection, special investigation units, anti-money-laundering, solvency reporting and regulatory filings.",
-      "examples": ["Shift Technology — AI fraud detection for P&C claims", "FRISS — fraud and risk scoring for insurers", "Sapiens — insurance software including compliance and reporting modules"],
-      "tailwinds": ["Fraud costs US insurers an estimated $300B a year, and IRDAI's move to risk-based capital and IFRS 17 reporting adds new compliance workloads."]
+      "examples": [
+        "Shift Technology — AI fraud detection for P&C claims",
+        "FRISS — fraud and risk scoring for insurers",
+        "Sapiens — insurance software including compliance and reporting modules"
+      ],
+      "tailwinds": [
+        "Fraud costs US insurers an estimated $300B a year, and IRDAI's move to risk-based capital and IFRS 17 reporting adds new compliance workloads."
+      ]
+    },
+    {
+      "id": "insurance-operations-outsourcing",
+      "label": "Insurance operations outsourcing",
+      "description": "Policy servicing, claims processing, underwriting support and finance operations run offshore by BPO firms for carriers, brokers and TPAs; a large India-based workforce.",
+      "examples": [
+        "EXL — analytics and operations outsourcer focused on insurance",
+        "WNS — BPO with a large property and casualty claims practice",
+        "Genpact — operations outsourcing for global insurers"
+      ],
+      "tailwinds": [
+        "Carriers are moving outsourcing contracts from per-FTE pricing to outcome pricing, forcing BPOs to automate claims intake and policy servicing with AI."
+      ]
     }
   ],
   "customer_types": {

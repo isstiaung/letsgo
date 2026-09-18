@@ -12,11 +12,16 @@
     "Private equity has rolled up hundreds of HVAC, plumbing and electrical businesses since 2020 (Apex, Wrench Group, Redwood), creating buyers who standardize on software and pay for lead generation.",
     "The US construction and trades workforce is short by roughly 500,000 workers and the median plumber is over 50, so labor supply, not demand, limits most local service businesses."
   ],
-  "tags": ["fragmented", "services-heavy", "india-strong", "us-strong"],
+  "tags": [
+    "fragmented",
+    "services-heavy",
+    "india-strong",
+    "us-strong"
+  ],
   "subsectors": [
     {
       "id": "home-services-marketplaces",
-      "label": "Home services marketplaces and lead generation",
+      "label": "Home services marketplaces",
       "description": "Platforms that match homeowners with pros, monetized by leads, bookings or subscriptions. Lead-gen (Angi, Thumbtack) sells contractor attention; full-stack (Urban Company) employs or trains the workers.",
       "examples": [
         "Thumbtack — US marketplace where pros pay per lead across 500 categories",
@@ -29,7 +34,7 @@
     },
     {
       "id": "field-service-management-software",
-      "label": "Field service management software",
+      "label": "Field service software",
       "description": "Scheduling, dispatch, quoting, invoicing, payments and marketing for trades businesses. ServiceTitan for larger shops; Jobber and Housecall Pro for one-to-ten-truck operators.",
       "examples": [
         "Jobber — small-contractor operations software with 250,000+ users",
@@ -42,7 +47,7 @@
     },
     {
       "id": "hvac-plumbing-electrical-contractors",
-      "label": "HVAC, plumbing and electrical contractors",
+      "label": "HVAC, plumbing and electrical",
       "description": "The core trades businesses themselves: emergency repair, installs and maintenance contracts. Local brands, high ticket, heavily consolidated by PE in the US since 2020.",
       "examples": [
         "Apex Service Partners — PE-backed roll-up of 100+ HVAC and plumbing companies",
@@ -54,8 +59,21 @@
       ]
     },
     {
+      "id": "roofing-windows-exterior-contractors",
+      "label": "Roofing, windows and exterior",
+      "description": "Roof replacement, siding, windows, doors, gutters and solar-ready exteriors. High-ticket one-time jobs sold through in-home sales reps, storm chasing and lead generation; software focuses on measurement and quoting.",
+      "examples": [
+        "Roofr — roof measurement reports and quoting software for roofing contractors",
+        "Hover — 3D exterior measurements from smartphone photos, used by contractors and insurers",
+        "Power Home Remodeling — largest US exterior remodeler with $1B+ revenue"
+      ],
+      "tailwinds": [
+        "Insurers tightened roof-age underwriting after 2023-24 hail and hurricane losses, forcing replacements on homes with 15+ year roofs, and Home Depot and Lowe's both expanded contractor-installed exterior programs."
+      ]
+    },
+    {
       "id": "cleaning-recurring-home-care",
-      "label": "Cleaning and recurring home maintenance",
+      "label": "Cleaning and recurring upkeep",
       "description": "House cleaning, laundry, gutter and window cleaning, and subscription home upkeep. Low ticket, high frequency, worker retention is the entire business.",
       "examples": [
         "Homeaglow — US cleaning marketplace using a membership pricing model",
@@ -80,8 +98,21 @@
       ]
     },
     {
+      "id": "appliance-electronics-repair",
+      "label": "Appliance and electronics repair",
+      "description": "Fixing washers, fridges, ACs, phones and laptops at home or in local shops. Brand-authorized networks, independent technicians and repair marketplaces; parts access and right-to-repair rules shape the economics.",
+      "examples": [
+        "Asurion — device protection and repair network with 20,000+ technicians via uBreakiFix",
+        "Onsitego — Indian appliance protection plans and doorstep repair",
+        "Puls — on-demand appliance and TV-mounting technicians in US metros"
+      ],
+      "tailwinds": [
+        "Right-to-repair laws in New York (2023), California and Minnesota (2024) require manufacturers to sell parts and manuals, and the EU's 2024 repair directive makes repair cheaper than replacement for more categories."
+      ]
+    },
+    {
       "id": "remodeling-interiors-design-build",
-      "label": "Remodeling, interiors and design-build",
+      "label": "Remodeling and interiors",
       "description": "Kitchens, bathrooms, whole-home renovations and modular interiors. Sold via designers, contractors and tech-enabled firms that quote fixed prices and manage subcontractors.",
       "examples": [
         "Block Renovation — fixed-price bathroom and kitchen renovations with vetted contractors",
@@ -133,12 +164,12 @@
     },
     {
       "id": "trades-labor-supply-training",
-      "label": "Trades labor supply and training",
+      "label": "Trades labor and training",
       "description": "Recruiting, apprenticeships, training and staffing for plumbers, electricians, HVAC techs and cleaners. The bottleneck for the whole industry.",
       "examples": [
         "Interplay Learning — VR and simulation training for HVAC, electrical and plumbing techs",
         "Workrise — staffing platform for skilled trades and energy workers",
-        "Skill India / NSDC — India's national vocational skilling body funding trades certification"
+        "LabourNet — Bengaluru workforce company that trains and deploys construction and trades workers"
       ],
       "tailwinds": [
         "Federal Pell Grants for short-term workforce programs passed in 2025 (Workforce Pell), and trade school enrollment rose 16% in 2023 while four-year college enrollment fell."
@@ -146,7 +177,7 @@
     },
     {
       "id": "home-services-financing-payments",
-      "label": "Home services financing and payments",
+      "label": "Home services financing",
       "description": "Consumer financing for $5,000-50,000 repairs and installs, embedded at the point of quote, plus contractor payment processing. Attached inside FSM software and offered by fintechs.",
       "examples": [
         "Wisetack — embedded consumer financing for home services, integrated into Jobber and Housecall Pro",
@@ -159,7 +190,7 @@
     },
     {
       "id": "local-business-discovery-reviews",
-      "label": "Local business discovery and reviews",
+      "label": "Local discovery and reviews",
       "description": "Where homeowners find and vet local pros: reviews, directories, classifieds and neighborhood recommendations. Advertising-funded, dominated by Google.",
       "examples": [
         "Yelp — local business reviews with home services as its largest ad category",

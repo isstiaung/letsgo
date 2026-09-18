@@ -12,7 +12,12 @@
     "Open-weight models from Meta, DeepSeek, Qwen and Mistral now sit within months of frontier quality, so enterprises can self-host and need the tooling to do it.",
     "Hyperscaler capital expenditure on AI data centres exceeded USD 300 billion in 2025, and India's IndiaAI Mission is subsidising access to tens of thousands of GPUs for domestic teams."
   ],
-  "tags": ["fast-moving", "capital-intensive", "winner-take-most", "ai-native"],
+  "tags": [
+    "fast-moving",
+    "capital-intensive",
+    "winner-take-most",
+    "ai-native"
+  ],
   "subsectors": [
     {
       "id": "gpu-cloud-compute",
@@ -23,7 +28,9 @@
         "Lambda — GPU cloud and on-premise servers for ML teams",
         "Yotta — Indian data centre operator offering NVIDIA GPU cloud under the IndiaAI Mission"
       ],
-      "tailwinds": ["Sovereign AI policies in India, the EU and the Gulf require in-country GPU capacity, and export controls fragment the global market by geography."]
+      "tailwinds": [
+        "Sovereign AI policies in India, the EU and the Gulf require in-country GPU capacity, and export controls fragment the global market by geography."
+      ]
     },
     {
       "id": "model-training-finetuning",
@@ -34,7 +41,9 @@
         "Unsloth — fast, memory-efficient open-source fine-tuning library",
         "Predibase — fine-tuning and serving of small open models"
       ],
-      "tailwinds": ["Reinforcement learning post-training on verifiable tasks is now reproducible outside frontier labs, letting companies specialise small models for their own workflows."]
+      "tailwinds": [
+        "Reinforcement learning post-training on verifiable tasks is now reproducible outside frontier labs, letting companies specialise small models for their own workflows."
+      ]
     },
     {
       "id": "inference-serving-optimization",
@@ -45,7 +54,9 @@
         "Baseten — inference platform for deploying custom models",
         "Fireworks AI — fast inference API for open models"
       ],
-      "tailwinds": ["Inference now consumes more compute than training for most deployed applications, so every percentage of throughput saved is direct margin."]
+      "tailwinds": [
+        "Inference now consumes more compute than training for most deployed applications, so every percentage of throughput saved is direct margin."
+      ]
     },
     {
       "id": "vector-databases-retrieval",
@@ -56,7 +67,9 @@
         "Qdrant — open-source vector search engine",
         "LlamaIndex — data framework for connecting LLMs to private documents"
       ],
-      "tailwinds": ["Postgres pgvector and Elasticsearch shipping native vector search commoditised storage, pushing value toward retrieval quality, reranking and document parsing."]
+      "tailwinds": [
+        "Postgres pgvector and Elasticsearch shipping native vector search commoditised storage, pushing value toward retrieval quality, reranking and document parsing."
+      ]
     },
     {
       "id": "agent-frameworks-orchestration",
@@ -67,7 +80,9 @@
         "CrewAI — multi-agent orchestration framework",
         "Composio — tool and integration layer for AI agents founded in Bangalore"
       ],
-      "tailwinds": ["The Model Context Protocol became a de facto standard for connecting agents to tools in 2025, giving every SaaS product a reason to expose an agent-callable interface."]
+      "tailwinds": [
+        "The Model Context Protocol became a de facto standard for connecting agents to tools in 2025, giving every SaaS product a reason to expose an agent-callable interface."
+      ]
     },
     {
       "id": "llm-observability-evals",
@@ -78,7 +93,9 @@
         "Braintrust — evals and prompt playground for AI product teams",
         "Langfuse — open-source LLM engineering platform"
       ],
-      "tailwinds": ["Non-deterministic outputs and monthly model deprecations mean teams must rerun evals continuously, a need that did not exist for traditional software."]
+      "tailwinds": [
+        "Non-deterministic outputs and monthly model deprecations mean teams must rerun evals continuously, a need that did not exist for traditional software."
+      ]
     },
     {
       "id": "data-labeling-human-feedback",
@@ -89,7 +106,9 @@
         "Mercor — matches domain experts to AI labs for evaluation and training data",
         "iMerit — annotation and data services workforce headquartered in Kolkata"
       ],
-      "tailwinds": ["Frontier labs shifted spend from crowd labeling to PhD-level and professional graders for reasoning models, tripling per-hour rates for expert data."]
+      "tailwinds": [
+        "Frontier labs shifted spend from crowd labeling to PhD-level and professional graders for reasoning models, tripling per-hour rates for expert data."
+      ]
     },
     {
       "id": "ai-gateways-model-routing",
@@ -100,7 +119,9 @@
         "Portkey — AI gateway with guardrails and observability from Bangalore",
         "LiteLLM — open-source proxy exposing 100+ LLM APIs in OpenAI format"
       ],
-      "tailwinds": ["Enterprises run three to five model providers at once to hedge outages and prices, and need one control plane to manage keys, spend and fallback."]
+      "tailwinds": [
+        "Enterprises run three to five model providers at once to hedge outages and prices, and need one control plane to manage keys, spend and fallback."
+      ]
     },
     {
       "id": "ai-security-guardrails",
@@ -111,7 +132,9 @@
         "Protect AI — ML supply-chain security, acquired by Palo Alto Networks",
         "Enkrypt AI — red teaming and guardrails for enterprise LLM deployments"
       ],
-      "tailwinds": ["Agents with browsing and tool access turned prompt injection from a demo into a live exfiltration vector, and the EU AI Act requires documented risk controls for high-risk systems."]
+      "tailwinds": [
+        "Agents with browsing and tool access turned prompt injection from a demo into a live exfiltration vector, and the EU AI Act requires documented risk controls for high-risk systems."
+      ]
     },
     {
       "id": "foundation-model-labs",
@@ -122,7 +145,9 @@
         "Mistral — European open-weight and commercial models",
         "Sarvam AI — sovereign Indian-language LLMs and voice models"
       ],
-      "tailwinds": ["Governments now fund sovereign models directly, with the IndiaAI Mission selecting domestic labs and the EU backing Mistral, creating buyers outside the US hyperscaler channel."]
+      "tailwinds": [
+        "Governments now fund sovereign models directly, with the IndiaAI Mission selecting domestic labs and the EU backing Mistral, creating buyers outside the US hyperscaler channel."
+      ]
     },
     {
       "id": "synthetic-data-curation",
@@ -133,7 +158,9 @@
         "Datology — automated training data curation for model developers",
         "Tonic.ai — synthetic test data for engineering and ML teams"
       ],
-      "tailwinds": ["Labs have consumed most of the usable public web text, so data quality and synthetic generation now determine model gains more than raw scale."]
+      "tailwinds": [
+        "Labs have consumed most of the usable public web text, so data quality and synthetic generation now determine model gains more than raw scale."
+      ]
     },
     {
       "id": "voice-multimodal-infra",
@@ -144,7 +171,35 @@
         "Deepgram — speech recognition and voice agent APIs",
         "LiveKit — open-source real-time audio and video infrastructure used for voice agents"
       ],
-      "tailwinds": ["Sub-second speech-to-speech latency became achievable in 2024-2025, making phone-quality voice agents viable for support and sales in India's voice-first market."]
+      "tailwinds": [
+        "Sub-second speech-to-speech latency became achievable in 2024-2025, making phone-quality voice agents viable for support and sales in India's voice-first market."
+      ]
+    },
+    {
+      "id": "serverless-ai-compute-ml-platforms",
+      "label": "Serverless AI compute & ML platforms",
+      "description": "Per-second GPU functions, managed distributed compute and hosted model runners for teams that do not want to operate clusters.",
+      "examples": [
+        "Modal — serverless GPU functions for ML workloads",
+        "Anyscale — managed Ray for distributed AI from the Ray creators",
+        "Replicate — run open models and custom models by API"
+      ],
+      "tailwinds": [
+        "Bursty inference and batch jobs leave reserved GPU clusters idle, and scale-to-zero billing fits agent workloads better than monthly reservations."
+      ]
+    },
+    {
+      "id": "web-data-browser-infra",
+      "label": "Web data & browser infrastructure",
+      "description": "Managed headless browsers, crawlers, proxies and site-to-data services that let agents read and act on the web.",
+      "examples": [
+        "Browserbase — headless browser infrastructure for AI agents",
+        "Firecrawl — turns websites into LLM-ready markdown and data",
+        "Apify — web scraping and browser automation platform"
+      ],
+      "tailwinds": [
+        "Agents that browse and fill forms need anti-bot handling and stable browser sessions, and publisher crawler blocks since 2024 made clean web access a paid layer."
+      ]
     }
   ],
   "customer_types": {

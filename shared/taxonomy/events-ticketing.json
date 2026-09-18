@@ -12,7 +12,12 @@
     "India's live-events market roughly doubled from 2023 to 2025 (Coldplay's Ahmedabad shows drew 220,000 people, Zomato launched District, Lollapalooza and Bandland arrived), with ticketing infrastructure still thin.",
     "Post-pandemic attendance stayed high: Live Nation reported record 150M+ fans in 2024 and Eventbrite and Partiful report growth in small, in-person gatherings among under-30s."
   ],
-  "tags": ["consumer-scale", "winner-take-most", "services-heavy", "india-strong"],
+  "tags": [
+    "consumer-scale",
+    "winner-take-most",
+    "services-heavy",
+    "india-strong"
+  ],
   "subsectors": [
     {
       "id": "primary-ticketing-platforms",
@@ -25,6 +30,19 @@
       ],
       "tailwinds": [
         "Zomato paid Rs 2,048 crore for Paytm Insider in 2024 and Swiggy launched Scenes, turning Indian event ticketing into a battleground between the two largest consumer apps."
+      ]
+    },
+    {
+      "id": "cinema-exhibition-ticketing",
+      "label": "Cinemas and movie ticketing",
+      "description": "Multiplex chains, single screens and the ticketing and concessions stack behind them. Exhibitors earn on food and beverage; ticketing aggregators take a convenience fee per seat.",
+      "examples": [
+        "PVR INOX — India's largest multiplex chain with 1,700+ screens",
+        "AMC Entertainment — largest US cinema chain",
+        "Fandango — US movie ticketing platform owned by NBCUniversal"
+      ],
+      "tailwinds": [
+        "Indian multiplexes passed pre-pandemic footfalls in 2024 on regional-language hits, while US box office stayed 20% below 2019 and chains pushed premium formats and subscriptions like AMC Stubs A-List to hold revenue."
       ]
     },
     {
@@ -42,7 +60,7 @@
     },
     {
       "id": "b2b-event-management-registration",
-      "label": "Event management and registration software",
+      "label": "Event management software",
       "description": "Registration, agendas, attendee apps, lead capture and venue sourcing for corporate events and conferences. Cvent dominates enterprise; Indian-founded players grew fast during the virtual era.",
       "examples": [
         "Cvent — event management and venue sourcing, taken private by Blackstone for $4.6B in 2023",
@@ -55,7 +73,7 @@
     },
     {
       "id": "concert-promoters-festivals",
-      "label": "Concert promoters and festivals",
+      "label": "Promoters and festivals",
       "description": "Companies that book artists, rent venues and take financial risk on shows and multi-day festivals. Live Nation and AEG dominate; independents and Indian promoters are growing.",
       "examples": [
         "AEG Presents — second-largest promoter, runs Coachella",
@@ -80,6 +98,19 @@
       ]
     },
     {
+      "id": "experiential-sponsorship-agencies",
+      "label": "Experiential and sponsorship agencies",
+      "description": "Agencies that design brand activations, product launches, roadshows and sponsorship programs, and sell sponsorship inventory for rights holders. Project fees plus production markups.",
+      "examples": [
+        "George P. Johnson — experiential marketing agency behind Salesforce's Dreamforce",
+        "Jack Morton — brand experience agency owned by IPG",
+        "Wizcraft — Indian event production company behind IIFA and large brand launches"
+      ],
+      "tailwinds": [
+        "Experiential budgets recovered to 20%+ of B2B marketing spend by 2024 (Forrester) and the Omnicom-IPG merger put the two largest experiential agencies under one roof, opening room for independents."
+      ]
+    },
+    {
       "id": "venues-operations-management",
       "label": "Venues and venue operations",
       "description": "Arenas, theaters, clubs and convention centers plus the software for booking, box office, concessions and access control. Operators mix real estate, food and beverage and ticketing revenue.",
@@ -94,7 +125,7 @@
     },
     {
       "id": "sports-ticketing-fan-engagement",
-      "label": "Sports ticketing and fan engagement",
+      "label": "Sports ticketing and fan data",
       "description": "Season tickets, matchday sales, membership and fan data for teams and leagues. Teams increasingly run their own platforms to own fan relationships.",
       "examples": [
         "SeatGeek — primary ticketing for the Dallas Cowboys and several MLS and NFL teams, plus resale",
@@ -107,12 +138,12 @@
     },
     {
       "id": "event-production-av-staging",
-      "label": "Event production, AV and staging",
+      "label": "Production, AV and staging",
       "description": "Stages, sound, lighting, video walls, trussing and crews for concerts, conferences and corporate events. Equipment-heavy rental businesses with skilled labor.",
       "examples": [
         "PRG (Production Resource Group) — global production and equipment rental company",
         "Encore Global — in-house AV provider for hotels and conferences",
-        "Wizcraft — Indian event production company behind IIFA and large brand launches"
+        "Solutions India — Delhi-based stage, sound and lighting rental company for concerts and IPL events"
       ],
       "tailwinds": [
         "LED wall prices fell roughly 50% from 2019 to 2024 and Indian production capacity expanded after the 2024-25 stadium tour wave exposed shortages of stages and rigging."
@@ -120,7 +151,7 @@
     },
     {
       "id": "event-staffing-security-crowd",
-      "label": "Event staffing, security and crowd management",
+      "label": "Event staffing and security",
       "description": "Ushers, stewards, security guards, bartenders and crowd control hired per event. Labor marketplaces and specialist agencies with heavy compliance on safety.",
       "examples": [
         "Contemporary Services Corporation — crowd management and security for US stadiums and the Super Bowl",
@@ -133,7 +164,7 @@
     },
     {
       "id": "community-meetups-social-events",
-      "label": "Community meetups and social events",
+      "label": "Meetups and social events",
       "description": "Tools and platforms for small gatherings: meetups, parties, run clubs, supper clubs and interest groups. Low or no ticket price, monetized by fees, subscriptions or ads.",
       "examples": [
         "Partiful — party invite app, Google's 2024 app of the year in the US",
@@ -159,7 +190,7 @@
     },
     {
       "id": "virtual-hybrid-streaming-events",
-      "label": "Virtual, hybrid and streamed events",
+      "label": "Virtual and streamed events",
       "description": "Webinars, virtual conferences and paid livestreams of concerts and sports. Shrank after Hopin's collapse but remains a channel for B2B marketing and pay-per-view.",
       "examples": [
         "ON24 — webinar and digital experience platform for B2B marketing",

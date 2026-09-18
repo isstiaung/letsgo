@@ -12,7 +12,12 @@
     "India's Production Linked Incentive schemes across 14 sectors and the 2025 Electronics Component Manufacturing Scheme are subsidising new plants that need software, automation and skilled staff from day one.",
     "The US expects over two million unfilled manufacturing jobs by 2030 as experienced workers retire, so plants are buying tools that capture know-how and reduce labour per unit."
   ],
-  "tags": ["capital-intensive", "fragmented", "long-sales-cycle", "india-strong"],
+  "tags": [
+    "capital-intensive",
+    "fragmented",
+    "long-sales-cycle",
+    "india-strong"
+  ],
   "subsectors": [
     {
       "id": "mes-shop-floor-execution",
@@ -23,7 +28,9 @@
         "Tulip — no-code frontline operations apps for factories",
         "Katana — cloud manufacturing ERP and MES for small manufacturers"
       ],
-      "tailwinds": ["Most small and mid-size plants still track production on paper and whiteboards, and tablets plus no-code tools have dropped the cost of digitising a line below a single operator's annual salary."]
+      "tailwinds": [
+        "Most small and mid-size plants still track production on paper and whiteboards, and tablets plus no-code tools have dropped the cost of digitising a line below a single operator's annual salary."
+      ]
     },
     {
       "id": "plm-cad-engineering",
@@ -34,7 +41,9 @@
         "PTC — Windchill PLM and Onshape cloud CAD",
         "Autodesk — Fusion cloud CAD, CAM and PLM"
       ],
-      "tailwinds": ["Generative and AI-assisted design tools plus cloud CAD are the first credible challenge to 30-year-old desktop CAD workflows."]
+      "tailwinds": [
+        "Generative and AI-assisted design tools plus cloud CAD are the first credible challenge to 30-year-old desktop CAD workflows."
+      ]
     },
     {
       "id": "industrial-iot-condition-monitoring",
@@ -45,7 +54,9 @@
         "Samsara — connected operations platform for equipment and fleets",
         "Infinite Uptime — predictive maintenance sensors and analytics from Pune"
       ],
-      "tailwinds": ["Wireless sensor kits now cost under USD 500 per machine and cellular backhaul removes the need for plant IT to touch the network."]
+      "tailwinds": [
+        "Wireless sensor kits now cost under USD 500 per machine and cellular backhaul removes the need for plant IT to touch the network."
+      ]
     },
     {
       "id": "maintenance-cmms-eam",
@@ -56,7 +67,9 @@
         "IBM Maximo — enterprise asset management for heavy industry and utilities",
         "Limble — CMMS for small and mid-size facilities"
       ],
-      "tailwinds": ["Mobile CMMS adoption among technicians who never used desktop software is unlocking the long tail of plants that ran maintenance on clipboards."]
+      "tailwinds": [
+        "Mobile CMMS adoption among technicians who never used desktop software is unlocking the long tail of plants that ran maintenance on clipboards."
+      ]
     },
     {
       "id": "quality-management-qms",
@@ -67,7 +80,9 @@
         "MasterControl — QMS for life sciences and regulated manufacturers",
         "Qualityze — cloud QMS for mid-size manufacturers"
       ],
-      "tailwinds": ["Machine vision inspection has become cheap enough to replace manual sampling, and automotive and aerospace customers now require digital traceability from tier-two suppliers."]
+      "tailwinds": [
+        "Machine vision inspection has become cheap enough to replace manual sampling, and automotive and aerospace customers now require digital traceability from tier-two suppliers."
+      ]
     },
     {
       "id": "supply-chain-planning-procurement",
@@ -78,7 +93,9 @@
         "Kinaxis — supply chain planning and concurrent scenario modelling",
         "Moglix — B2B industrial procurement and supply chain platform from Noida"
       ],
-      "tailwinds": ["Tariff volatility and the pandemic-era shortages made multi-sourcing and scenario planning board-level priorities, funding replacements of spreadsheet-based planning."]
+      "tailwinds": [
+        "Tariff volatility and the pandemic-era shortages made multi-sourcing and scenario planning board-level priorities, funding replacements of spreadsheet-based planning."
+      ]
     },
     {
       "id": "on-demand-contract-manufacturing",
@@ -89,7 +106,9 @@
         "Protolabs — rapid prototyping and low-volume production",
         "Zetwerk — managed contract manufacturing network across India"
       ],
-      "tailwinds": ["AI quoting from CAD files removed the days-long RFQ cycle, and buyers reshoring from China need new supplier networks quickly."]
+      "tailwinds": [
+        "AI quoting from CAD files removed the days-long RFQ cycle, and buyers reshoring from China need new supplier networks quickly."
+      ]
     },
     {
       "id": "erp-for-manufacturers",
@@ -100,7 +119,9 @@
         "Infor — industry-specific cloud ERP",
         "SAP S/4HANA — ERP standard at large manufacturers"
       ],
-      "tailwinds": ["SAP ECC mainstream maintenance ends in 2027, forcing tens of thousands of manufacturers into migrations that integrators cannot staff."]
+      "tailwinds": [
+        "SAP ECC mainstream maintenance ends in 2027, forcing tens of thousands of manufacturers into migrations that integrators cannot staff."
+      ]
     },
     {
       "id": "industrial-automation-plc-scada",
@@ -111,7 +132,9 @@
         "Inductive Automation — Ignition SCADA and HMI platform",
         "Beckhoff — PC-based control and EtherCAT automation"
       ],
-      "tailwinds": ["Software-defined and virtual PLCs running on standard hardware are loosening the hardware lock-in that defined the automation market for forty years."]
+      "tailwinds": [
+        "Software-defined and virtual PLCs running on standard hardware are loosening the hardware lock-in that defined the automation market for forty years."
+      ]
     },
     {
       "id": "ehs-safety-compliance",
@@ -122,7 +145,9 @@
         "VelocityEHS — environment, health and safety software",
         "Cority — EHS and occupational health platform"
       ],
-      "tailwinds": ["EU CSRD and India's BRSR reporting require plant-level emissions and safety data that most manufacturers still collect in spreadsheets."]
+      "tailwinds": [
+        "EU CSRD and India's BRSR reporting require plant-level emissions and safety data that most manufacturers still collect in spreadsheets."
+      ]
     },
     {
       "id": "additive-manufacturing-3d-printing",
@@ -133,7 +158,9 @@
         "EOS — industrial metal and polymer laser sintering systems",
         "Imaginarium — 3D printing service bureau in Mumbai"
       ],
-      "tailwinds": ["Metal and polymer printing costs dropped enough for aerospace and medical parts to be printed in production volumes, and defence supply chains fund it for spare parts."]
+      "tailwinds": [
+        "Metal and polymer printing costs dropped enough for aerospace and medical parts to be printed in production volumes, and defence supply chains fund it for spare parts."
+      ]
     },
     {
       "id": "industrial-distribution-mro",
@@ -144,7 +171,35 @@
         "Fastenal — fasteners and industrial supplies with on-site vending",
         "IndiaMART — B2B marketplace connecting Indian industrial buyers and suppliers"
       ],
-      "tailwinds": ["Procurement teams are consolidating thousands of MRO suppliers onto digital punch-out catalogues, and Amazon Business is pressuring distributor margins."]
+      "tailwinds": [
+        "Procurement teams are consolidating thousands of MRO suppliers onto digital punch-out catalogues, and Amazon Business is pressuring distributor margins."
+      ]
+    },
+    {
+      "id": "machine-tools-cnc-tooling",
+      "label": "Machine tools, CNC & tooling",
+      "description": "Lathes, machining centres, grinders, cutting tools and fixtures bought by every metalworking plant, sold by machine builders through dealer networks.",
+      "examples": [
+        "DMG MORI — CNC machining centres and turning machines",
+        "Haas Automation — affordable CNC machines for job shops",
+        "Ace Micromatic — largest Indian machine tool group, from Bangalore"
+      ],
+      "tailwinds": [
+        "Reshoring and PLI-funded plants in India need new machining capacity, and machine-tool orders follow factory starts with about a one-year lag."
+      ]
+    },
+    {
+      "id": "frontline-workforce-skills",
+      "label": "Frontline workforce & skills",
+      "description": "Digital work instructions, skills matrices, training and knowledge capture for operators and technicians on the plant floor.",
+      "examples": [
+        "Poka — connected worker app for factory training and knowledge sharing",
+        "Augmentir — AI connected-worker platform for skills and work instructions",
+        "Disprz — frontline skilling and LMS from Chennai"
+      ],
+      "tailwinds": [
+        "Retiring operators take undocumented know-how with them, and the US expects over two million unfilled manufacturing jobs by 2030."
+      ]
     }
   ],
   "customer_types": {

@@ -12,7 +12,12 @@
     "The global contact-centre outsourcing industry employs several million people, with over a million in India and the Philippines, and is the largest single labour pool exposed to voice and chat automation.",
     "Sub-second speech-to-speech models made phone-quality voice agents viable in 2025, opening the majority of support volume that never went through chat."
   ],
-  "tags": ["fast-moving", "ai-native", "services-heavy", "india-strong"],
+  "tags": [
+    "fast-moving",
+    "ai-native",
+    "services-heavy",
+    "india-strong"
+  ],
   "subsectors": [
     {
       "id": "helpdesk-ticketing",
@@ -23,7 +28,9 @@
         "Freshdesk — helpdesk for mid-market and SMB",
         "Help Scout — shared inbox and knowledge base for small teams"
       ],
-      "tailwinds": ["Incumbents moved to per-resolution AI add-ons priced above USD 1 per ticket, giving challengers room to bundle AI resolution into the base seat."]
+      "tailwinds": [
+        "Incumbents moved to per-resolution AI add-ons priced above USD 1 per ticket, giving challengers room to bundle AI resolution into the base seat."
+      ]
     },
     {
       "id": "ai-support-agents-chatbots",
@@ -34,7 +41,9 @@
         "Decagon — AI agents for support at companies like Notion and Duolingo",
         "Yellow.ai — enterprise conversational AI from Bangalore"
       ],
-      "tailwinds": ["Tool calling lets agents issue refunds and change bookings rather than deflect, which is why buyers now accept per-resolution pricing tied to labour savings."]
+      "tailwinds": [
+        "Tool calling lets agents issue refunds and change bookings rather than deflect, which is why buyers now accept per-resolution pricing tied to labour savings."
+      ]
     },
     {
       "id": "contact-center-ccaas",
@@ -45,7 +54,9 @@
         "Five9 — CCaaS for mid-market and enterprise",
         "Exotel — cloud telephony and contact centre from Bangalore"
       ],
-      "tailwinds": ["On-premise Avaya and Cisco contact centres are reaching end of life, and TRAI's DLT and spam rules in India force telephony vendors to rebuild compliance layers."]
+      "tailwinds": [
+        "On-premise Avaya and Cisco contact centres are reaching end of life, and TRAI's DLT and spam rules in India force telephony vendors to rebuild compliance layers."
+      ]
     },
     {
       "id": "ai-voice-agents",
@@ -56,7 +67,9 @@
         "Vapi — developer platform for building voice agents",
         "Skit.ai — voice AI for collections and customer service from Bangalore"
       ],
-      "tailwinds": ["Voice agent cost fell below USD 0.10 per minute in 2025, under the loaded cost of an Indian BPO agent, for the first time."]
+      "tailwinds": [
+        "Voice agent cost fell below USD 0.10 per minute in 2025, under the loaded cost of an Indian BPO agent, for the first time."
+      ]
     },
     {
       "id": "agent-assist-quality-coaching",
@@ -67,7 +80,9 @@
         "Observe.AI — conversation intelligence for contact centres, founded in Bangalore",
         "MaestroQA — quality assurance and coaching for support teams"
       ],
-      "tailwinds": ["LLMs can score 100 percent of calls against rubrics, replacing the 1-2 percent sample that QA teams could manually review."]
+      "tailwinds": [
+        "LLMs can score 100 percent of calls against rubrics, replacing the 1-2 percent sample that QA teams could manually review."
+      ]
     },
     {
       "id": "customer-success-retention",
@@ -78,7 +93,9 @@
         "ChurnZero — customer success software for subscription businesses",
         "Vitally — customer success for B2B SaaS teams"
       ],
-      "tailwinds": ["Net revenue retention became the key SaaS valuation metric after 2022, and leaner CS teams need automation to cover more accounts per manager."]
+      "tailwinds": [
+        "Net revenue retention became the key SaaS valuation metric after 2022, and leaner CS teams need automation to cover more accounts per manager."
+      ]
     },
     {
       "id": "voice-of-customer-surveys",
@@ -89,7 +106,9 @@
         "Medallia — customer and employee experience management",
         "Chattermill — AI analysis of customer feedback and support conversations"
       ],
-      "tailwinds": ["LLMs extract themes from every ticket, review and call transcript, making surveys with single-digit response rates a weaker source of insight than the existing conversation data."]
+      "tailwinds": [
+        "LLMs extract themes from every ticket, review and call transcript, making surveys with single-digit response rates a weaker source of insight than the existing conversation data."
+      ]
     },
     {
       "id": "knowledge-base-self-service",
@@ -100,7 +119,9 @@
         "Guru — internal knowledge and AI answers for support and sales teams",
         "Khoros — online communities and social customer care"
       ],
-      "tailwinds": ["AI agent accuracy depends on knowledge base quality, so companies are funding documentation rewrites they neglected for a decade."]
+      "tailwinds": [
+        "AI agent accuracy depends on knowledge base quality, so companies are funding documentation rewrites they neglected for a decade."
+      ]
     },
     {
       "id": "bpo-outsourced-support",
@@ -111,7 +132,9 @@
         "TaskUs — outsourced support and content moderation for tech companies",
         "iEnergizer — Indian BPO serving gaming, healthcare and e-commerce clients"
       ],
-      "tailwinds": ["Clients are demanding outcome-based contracts and AI-augmented seats, forcing BPOs to buy or build automation rather than add headcount."]
+      "tailwinds": [
+        "Clients are demanding outcome-based contracts and AI-augmented seats, forcing BPOs to buy or build automation rather than add headcount."
+      ]
     },
     {
       "id": "field-service-management",
@@ -122,7 +145,9 @@
         "Salesforce Field Service — dispatch and mobile workforce management",
         "Zuper — field service management from Chennai"
       ],
-      "tailwinds": ["Connected equipment reports faults before customers call, shifting field service from reactive dispatch to predictive scheduling."]
+      "tailwinds": [
+        "Connected equipment reports faults before customers call, shifting field service from reactive dispatch to predictive scheduling."
+      ]
     },
     {
       "id": "returns-warranty-post-purchase",
@@ -133,7 +158,9 @@
         "AfterShip — shipment tracking and returns platform",
         "ClickPost — logistics intelligence and returns for Indian e-commerce"
       ],
-      "tailwinds": ["Return rates on online apparel run 20-30 percent and Indian e-commerce cash-on-delivery returns make post-purchase automation a margin issue rather than a support nicety."]
+      "tailwinds": [
+        "Return rates on online apparel run 20-30 percent and Indian e-commerce cash-on-delivery returns make post-purchase automation a margin issue rather than a support nicety."
+      ]
     },
     {
       "id": "reviews-reputation-management",
@@ -144,7 +171,21 @@
         "Trustpilot — consumer review platform",
         "Bazaarvoice — product reviews and user-generated content for retailers"
       ],
-      "tailwinds": ["LLM shopping assistants summarise reviews to make recommendations, so review volume and quality now directly affect whether a product is surfaced at all."]
+      "tailwinds": [
+        "LLM shopping assistants summarise reviews to make recommendations, so review volume and quality now directly affect whether a product is surfaced at all."
+      ]
+    },
+    {
+      "id": "customer-onboarding-implementation",
+      "label": "Customer onboarding & implementation",
+      "description": "Implementation project plans, customer-facing portals and professional services automation for B2B software vendors getting new accounts live.",
+      "examples": [
+        "Rocketlane — customer onboarding and PS automation from Chennai",
+        "GuideCX — client onboarding project management"
+      ],
+      "tailwinds": [
+        "Time-to-value is the strongest predictor of renewal at usage-priced SaaS, and hourly-billed implementation teams are being replaced by templated onboarding."
+      ]
     }
   ],
   "customer_types": {

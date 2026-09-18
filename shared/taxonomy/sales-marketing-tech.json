@@ -12,7 +12,12 @@
     "AI SDR products collapsed the cost of a personalised outbound email to near zero, which is destroying reply rates and creating demand for better targeting and channels beyond email.",
     "Google's AI Overviews and chat assistants are cutting organic click-through on informational searches, pushing budgets toward brand, creator and AI-search visibility."
   ],
-  "tags": ["fast-moving", "fragmented", "global", "india-strong"],
+  "tags": [
+    "fast-moving",
+    "fragmented",
+    "global",
+    "india-strong"
+  ],
   "subsectors": [
     {
       "id": "crm-sales-execution",
@@ -23,7 +28,9 @@
         "Pipedrive — pipeline-focused CRM for small sales teams",
         "Attio — flexible, data-model-first CRM for startups"
       ],
-      "tailwinds": ["CRMs that agents can populate from email, calls and calendar automatically remove the data-entry tax that made rep adoption the perennial CRM failure mode."]
+      "tailwinds": [
+        "CRMs that agents can populate from email, calls and calendar automatically remove the data-entry tax that made rep adoption the perennial CRM failure mode."
+      ]
     },
     {
       "id": "sales-intelligence-data-enrichment",
@@ -34,7 +41,9 @@
         "Apollo.io — prospecting database with built-in sequencing",
         "Clay — spreadsheet-style enrichment across dozens of data providers"
       ],
-      "tailwinds": ["Waterfall enrichment across many providers plus LLM research agents made static databases like ZoomInfo replaceable, and buyers are shifting to pay-per-credit tools."]
+      "tailwinds": [
+        "Waterfall enrichment across many providers plus LLM research agents made static databases like ZoomInfo replaceable, and buyers are shifting to pay-per-credit tools."
+      ]
     },
     {
       "id": "outbound-ai-sdr",
@@ -45,7 +54,9 @@
         "11x — AI SDR that researches, writes and sends outreach",
         "Instantly — cold email infrastructure and deliverability"
       ],
-      "tailwinds": ["Google and Yahoo's 2024 bulk sender rules and rising spam filtering make deliverability the real bottleneck rather than volume."]
+      "tailwinds": [
+        "Google and Yahoo's 2024 bulk sender rules and rising spam filtering make deliverability the real bottleneck rather than volume."
+      ]
     },
     {
       "id": "conversation-intelligence-revenue-ops",
@@ -56,7 +67,9 @@
         "Clari — revenue forecasting and pipeline inspection",
         "Avoma — meeting assistant and conversation intelligence for sales teams"
       ],
-      "tailwinds": ["Every sales call is now recorded and transcribed by default, so the value moved from capture to acting on it inside the CRM and forecasting."]
+      "tailwinds": [
+        "Every sales call is now recorded and transcribed by default, so the value moved from capture to acting on it inside the CRM and forecasting."
+      ]
     },
     {
       "id": "marketing-automation-customer-engagement",
@@ -67,7 +80,9 @@
         "Klaviyo — email and SMS marketing for e-commerce",
         "CleverTap — mobile engagement and retention platform from Mumbai"
       ],
-      "tailwinds": ["WhatsApp Business API adoption in India, Brazil and Southeast Asia made messaging the highest-open-rate channel, and Meta's per-message pricing changes reshuffle costs every year."]
+      "tailwinds": [
+        "WhatsApp Business API adoption in India, Brazil and Southeast Asia made messaging the highest-open-rate channel, and Meta's per-message pricing changes reshuffle costs every year."
+      ]
     },
     {
       "id": "advertising-adtech-measurement",
@@ -78,7 +93,9 @@
         "AppsFlyer — mobile attribution and measurement",
         "InMobi — mobile advertising platform from Bangalore"
       ],
-      "tailwinds": ["Retail media from Amazon, Walmart and Flipkart is the fastest-growing ad segment, and every retailer with first-party purchase data now wants to sell ads against it."]
+      "tailwinds": [
+        "Retail media from Amazon, Walmart and Flipkart is the fastest-growing ad segment, and every retailer with first-party purchase data now wants to sell ads against it."
+      ]
     },
     {
       "id": "seo-content-ai-search-visibility",
@@ -89,7 +106,9 @@
         "Jasper — AI content generation for marketing teams",
         "Profound — tracks and optimises brand visibility in AI answer engines"
       ],
-      "tailwinds": ["ChatGPT, Perplexity and Google AI Mode now answer a meaningful share of product research queries, and brands have no established playbook or tooling for showing up in them."]
+      "tailwinds": [
+        "ChatGPT, Perplexity and Google AI Mode now answer a meaningful share of product research queries, and brands have no established playbook or tooling for showing up in them."
+      ]
     },
     {
       "id": "attribution-marketing-analytics",
@@ -100,7 +119,9 @@
         "Triple Whale — analytics for Shopify brands",
         "Rockerbox — marketing measurement and attribution"
       ],
-      "tailwinds": ["Loss of user-level tracking pushed brands back to statistical media mix models, which open-source tools from Meta and Google made cheap to run."]
+      "tailwinds": [
+        "Loss of user-level tracking pushed brands back to statistical media mix models, which open-source tools from Meta and Google made cheap to run."
+      ]
     },
     {
       "id": "creator-influencer-affiliate",
@@ -111,7 +132,9 @@
         "CreatorIQ — influencer marketing platform for large brands",
         "Grin — creator management for e-commerce brands"
       ],
-      "tailwinds": ["Creator marketing spend passed USD 30 billion globally and Indian brands now allocate double-digit percentages of digital budgets to creators with no standard measurement."]
+      "tailwinds": [
+        "Creator marketing spend passed USD 30 billion globally and Indian brands now allocate double-digit percentages of digital budgets to creators with no standard measurement."
+      ]
     },
     {
       "id": "abm-events-demand-generation",
@@ -122,7 +145,9 @@
         "Demandbase — account-based marketing and advertising",
         "Goldcast — B2B webinar and event platform"
       ],
-      "tailwinds": ["B2B buyers do most research before contacting sales, so identifying in-market accounts from anonymous signals is the main lever demand teams have left."]
+      "tailwinds": [
+        "B2B buyers do most research before contacting sales, so identifying in-market accounts from anonymous signals is the main lever demand teams have left."
+      ]
     },
     {
       "id": "cpq-commissions-sales-comp",
@@ -133,7 +158,9 @@
         "CaptivateIQ — sales commission management",
         "Everstage — sales commissions and incentive platform from Chennai"
       ],
-      "tailwinds": ["Usage-based and hybrid pricing at SaaS companies broke spreadsheet commission plans, and ASC 606 requires commission expenses to be capitalised and tracked."]
+      "tailwinds": [
+        "Usage-based and hybrid pricing at SaaS companies broke spreadsheet commission plans, and ASC 606 requires commission expenses to be capitalised and tracked."
+      ]
     },
     {
       "id": "conversational-messaging-whatsapp",
@@ -144,7 +171,35 @@
         "Wati — WhatsApp Business API platform for SMBs",
         "Bird — omnichannel messaging and communications platform"
       ],
-      "tailwinds": ["WhatsApp has over 500 million Indian users and Meta's push into business messaging, payments and RCS makes chat the default commerce channel for SMBs there."]
+      "tailwinds": [
+        "WhatsApp has over 500 million Indian users and Meta's push into business messaging, payments and RCS makes chat the default commerce channel for SMBs there."
+      ]
+    },
+    {
+      "id": "loyalty-referrals-retention",
+      "label": "Loyalty, referrals & retention",
+      "description": "Points programmes, referral schemes, subscriptions and win-back campaigns for retailers, D2C brands and consumer apps.",
+      "examples": [
+        "Capillary Technologies — loyalty programmes for large retailers, founded in Bangalore",
+        "Yotpo — reviews, loyalty and SMS for e-commerce brands",
+        "Smile.io — loyalty and referral programmes for Shopify stores"
+      ],
+      "tailwinds": [
+        "Acquisition costs rose after ad-tracking loss, so brands shifted budget to loyalty and referral, and Indian retail chains now run points programmes with hundreds of millions of members."
+      ]
+    },
+    {
+      "id": "web-analytics-cro-personalisation",
+      "label": "Web analytics, CRO & personalisation",
+      "description": "Site analytics, A/B testing, heatmaps and on-site personalisation for growth and e-commerce teams.",
+      "examples": [
+        "Optimizely — experimentation and digital experience platform",
+        "VWO — A/B testing and conversion optimisation from Delhi",
+        "Hotjar — heatmaps and session recordings"
+      ],
+      "tailwinds": [
+        "Google Analytics 4's forced migration and cookie limits sent teams looking for first-party analytics, and AI can now generate and run page variants without an analyst."
+      ]
     }
   ],
   "customer_types": {

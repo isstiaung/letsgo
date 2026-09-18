@@ -12,7 +12,12 @@
     "In-person formats are back: Thursday, Timeleft, Pear and run-club dating drew waitlists in 2024-25 and Hinge is funding IRL meetups through its One More Hour program.",
     "Age and identity verification became mandatory in the UK (Online Safety Act, July 2025) and is spreading via US state laws, giving verified-only apps a regulatory moat."
   ],
-  "tags": ["consumer-scale", "winner-take-most", "global", "india-strong"],
+  "tags": [
+    "consumer-scale",
+    "winner-take-most",
+    "global",
+    "india-strong"
+  ],
   "subsectors": [
     {
       "id": "mainstream-swipe-apps",
@@ -55,7 +60,7 @@
     },
     {
       "id": "irl-events-singles-experiences",
-      "label": "In-person events and singles experiences",
+      "label": "In-person singles events",
       "description": "Organized dinners, run clubs, speed dating, mixers and group trips for singles. Operators combine an app for booking with venue partnerships.",
       "examples": [
         "Timeleft — books strangers into dinners for six in 300+ cities",
@@ -68,7 +73,7 @@
     },
     {
       "id": "premium-matchmaking-concierge",
-      "label": "Premium matchmaking and concierge",
+      "label": "Premium human matchmaking",
       "description": "Human matchmakers charging $5,000 to $100,000+ for curated introductions, plus assisted matchmaking tiers inside matrimony sites. Labor-intensive, high-margin per client.",
       "examples": [
         "Tawkify — US matchmaking service with human matchmakers and a $10k+ package",
@@ -81,12 +86,12 @@
     },
     {
       "id": "safety-verification-background-checks",
-      "label": "Safety, verification and background checks",
+      "label": "Verification and safety tooling",
       "description": "Identity and age verification, photo verification, criminal-record checks and in-date safety features. Mostly sold to dating platforms rather than users directly.",
       "examples": [
         "Persona — identity verification API used by dating and marketplace apps",
         "Yoti — age-estimation technology deployed on Instagram, OnlyFans and dating platforms",
-        "Garbo — nonprofit background-check tool that integrated with Match Group apps before closing in 2023"
+        "Match Group Trust & Safety — in-house ID verification and Garbo-style background checks rolled out across Tinder and Hinge"
       ],
       "tailwinds": [
         "Tinder rolled out government-ID verification to all US users in 2024 and the UK's Online Safety Act made age assurance compulsory in July 2025, so verification is now a line item for every dating app."
@@ -94,7 +99,7 @@
     },
     {
       "id": "relationship-coaching-couples-apps",
-      "label": "Relationship coaching and couples apps",
+      "label": "Couples apps and coaching",
       "description": "Apps and services for people already in relationships: daily questions, therapist-designed courses, couples counseling and marriage prep.",
       "examples": [
         "Paired — couples app with daily questions and therapist-written content, 1M+ subscribers",
@@ -120,7 +125,7 @@
     },
     {
       "id": "friendship-platonic-connection",
-      "label": "Friendship and platonic connection",
+      "label": "Friendship and platonic apps",
       "description": "Apps and event series for making friends as an adult, moving cities or finding activity partners. Monetization is weaker than dating but retention can be higher.",
       "examples": [
         "Bumble For Friends — Bumble's standalone friendship app launched in 2023",
@@ -146,7 +151,7 @@
     },
     {
       "id": "breakups-divorce-transitions",
-      "label": "Breakups, divorce and relationship transitions",
+      "label": "Divorce and breakup services",
       "description": "Services for ending relationships: online divorce filing, mediation, co-parenting logistics and breakup recovery content. Unglamorous, but high urgency and willingness to pay.",
       "examples": [
         "Hello Divorce — online divorce platform with flat-fee legal and financial help",

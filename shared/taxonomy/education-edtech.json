@@ -3,101 +3,190 @@
   "label": "Education & edtech",
   "description": "K-12 schooling and tutoring, test prep, higher education, language learning, early childhood, study abroad and the software, content, fintech and administration that schools and learners buy.",
   "examples": [
-    "Physics Wallah — Indian test prep company that grew from YouTube to offline centers and an IPO",
+    "Physics Wallah — Indian test prep company that listed in November 2025 at about USD 5 billion",
     "Duolingo — language learning app with over 130 million monthly users",
-    "Coursera — online courses and degrees from universities",
-    "Instructure — maker of the Canvas learning management system"
+    "Coursera — online courses and degrees from universities"
   ],
   "tailwinds": [
     "Physics Wallah's 2025 IPO and Byju's collapse together reset Indian edtech toward hybrid, low-price test prep instead of high-ticket sales-driven models",
     "Chegg lost over 95 percent of its value after ChatGPT, and US federal ESSER pandemic funding for schools expired in September 2024, cutting the budgets many edtech vendors sold into",
     "India's 2024 coaching center guidelines barred enrolling students under 16 and NEET drew 2.3 million applicants for about 110,000 medical seats"
   ],
-  "tags": ["consumer-scale", "india-strong", "fragmented", "long-sales-cycle"],
+  "tags": [
+    "consumer-scale",
+    "india-strong",
+    "fragmented",
+    "long-sales-cycle"
+  ],
   "subsectors": [
     {
       "id": "k12-test-prep-tutoring",
       "label": "K-12 test prep & tutoring",
       "description": "Coaching for JEE, NEET, board exams, SAT and similar, delivered offline, online and hybrid. Operated by coaching chains, online-first brands and millions of local tutors.",
-      "examples": ["Physics Wallah — low-price JEE and NEET prep with over 100 offline centers", "Allen Career Institute — Kota-based coaching chain", "Kumon — after-school math and reading franchise"],
-      "tailwinds": ["Allen and Aakash both shifted to hybrid models after Physics Wallah proved Rs 4,000 a year courses can produce top ranks, collapsing the price of test prep"]
+      "examples": [
+        "Physics Wallah — low-price JEE and NEET prep with over 100 offline centers",
+        "Allen Career Institute — Kota-based coaching chain",
+        "Kumon — after-school math and reading franchise"
+      ],
+      "tailwinds": [
+        "Allen and Aakash both shifted to hybrid models after Physics Wallah proved Rs 4,000 a year courses can produce top ranks, collapsing the price of test prep"
+      ]
     },
     {
       "id": "k12-school-software-lms",
       "label": "K-12 school software & LMS",
       "description": "Learning management, classroom tools, student information systems and integrated school platforms. Operated by LMS vendors, Google and Microsoft, and school-partnership companies.",
-      "examples": ["Instructure Canvas — LMS used across K-12 and higher education", "Teachmint — Indian school operating system for teaching and administration", "LEAD — Indian integrated curriculum and technology for private schools"],
-      "tailwinds": ["The end of ESSER funding in 2024 forced US districts to cut vendors, while India's 1.4 million schools remain largely undigitized outside the top private tier"]
+      "examples": [
+        "Instructure Canvas — LMS used across K-12 and higher education",
+        "Teachmint — Indian school operating system for teaching and administration",
+        "LEAD — Indian integrated curriculum and technology for private schools"
+      ],
+      "tailwinds": [
+        "The end of ESSER funding in 2024 forced US districts to cut vendors, while India's 1.4 million schools remain largely undigitized outside the top private tier"
+      ]
     },
     {
       "id": "higher-education-online-degrees",
       "label": "Higher education & online degrees",
       "description": "Online degrees, MOOCs, university partnerships and executive education. Operated by online program managers, MOOC platforms and universities themselves.",
-      "examples": ["Coursera — courses and degrees from universities and companies", "upGrad — Indian online degrees and executive programs", "Emeritus — executive education with top business schools"],
-      "tailwinds": ["2U's 2024 bankruptcy ended the revenue-share OPM model, while India's UGC rules now let universities offer fully online degrees and the US faces a demographic enrollment cliff from 2025"]
+      "examples": [
+        "Coursera — courses and degrees from universities and companies",
+        "upGrad — Indian online degrees and executive programs",
+        "Emeritus — executive education with top business schools"
+      ],
+      "tailwinds": [
+        "2U's 2024 bankruptcy ended the revenue-share OPM model, while India's UGC rules now let universities offer fully online degrees and the US faces a demographic enrollment cliff from 2025"
+      ]
     },
     {
       "id": "language-learning",
       "label": "Language learning",
       "description": "Apps, tutoring marketplaces and test prep for English, foreign languages and exams like IELTS. Operated by consumer app companies and tutor marketplaces.",
-      "examples": ["Duolingo — gamified language app with over 130 million monthly users", "Preply — marketplace for live language tutors", "Cambly — on-demand English conversation with native speakers"],
-      "tailwinds": ["Duolingo's AI conversation practice and its growth to 130 million monthly users compressed the market, while English test prep for migration remains a large paid segment in India"]
+      "examples": [
+        "Duolingo — gamified language app with over 130 million monthly users",
+        "Preply — marketplace for live language tutors",
+        "Cambly — on-demand English conversation with native speakers"
+      ],
+      "tailwinds": [
+        "Duolingo's AI conversation practice and its growth to 130 million monthly users compressed the market, while English test prep for migration remains a large paid segment in India"
+      ]
     },
     {
       "id": "early-childhood-preschool",
       "label": "Early childhood & preschool",
       "description": "Preschools, daycare, parenting content and developmental toys. Operated by preschool chains, daycare software vendors and play-based product brands.",
-      "examples": ["Brightwheel — daycare management and parent communication software", "KLAY — Indian corporate daycare and preschool chain", "Lovevery — stage-based play kits by subscription"],
-      "tailwinds": ["US childcare costs exceed public college tuition in most states, and Indian employers with over 50 staff must provide creche access under the Maternity Benefit Act"]
+      "examples": [
+        "Brightwheel — daycare management and parent communication software",
+        "KLAY — Indian corporate daycare and preschool chain",
+        "Lovevery — stage-based play kits by subscription"
+      ],
+      "tailwinds": [
+        "US childcare costs exceed public college tuition in most states, and Indian employers with over 50 staff must provide creche access under the Maternity Benefit Act"
+      ]
     },
     {
       "id": "study-abroad-admissions-loans",
       "label": "Study abroad, admissions & education loans",
       "description": "Counselling, applications, test prep, visas and loans for students going overseas. Operated by counselling platforms, lenders and recruitment agents.",
-      "examples": ["Leap Scholar — Indian study abroad counselling, test prep and loans", "MPOWER Financing — no-cosigner loans for international students", "ApplyBoard — recruitment platform for international student admissions"],
-      "tailwinds": ["Canada cut study permits by 35 percent in 2024 and further in 2025, and Australia and the UK tightened rules, redirecting 1.3 million Indian students abroad toward Germany, Ireland and the US"]
+      "examples": [
+        "Leap Scholar — Indian study abroad counselling, test prep and loans",
+        "MPOWER Financing — no-cosigner loans for international students",
+        "ApplyBoard — recruitment platform for international student admissions"
+      ],
+      "tailwinds": [
+        "Canada cut study permits by 35 percent in 2024 and further in 2025, and Australia and the UK tightened rules, redirecting 1.3 million Indian students abroad toward Germany, Ireland and the US"
+      ]
     },
     {
       "id": "ai-tutors-assessment",
-      "label": "AI tutors & assessment",
-      "description": "AI tutoring, automated grading, lesson planning assistants and AI writing detection. Operated by nonprofits, AI-native startups and incumbent assessment companies.",
-      "examples": ["Khanmigo — Khan Academy's AI tutor for students and teachers", "MagicSchool — AI lesson planning and grading assistant for teachers", "Turnitin — plagiarism and AI writing detection"],
-      "tailwinds": ["OpenAI and Google launched free education tiers and study modes in 2025, so standalone AI tutors must win on curriculum alignment and school distribution rather than model quality"]
+      "label": "Assessment, proctoring & AI tutoring",
+      "description": "Standardised testing, online proctoring, automated grading and AI tutoring for students and teachers. Operated by assessment companies, nonprofits and AI-native startups.",
+      "examples": [
+        "Pearson — GRE, PTE and school assessment provider",
+        "Khanmigo — Khan Academy's AI tutor for students and teachers",
+        "Turnitin — plagiarism and AI writing detection"
+      ],
+      "tailwinds": [
+        "OpenAI and Google launched free education tiers and study modes in 2025, so standalone AI tutors must win on curriculum alignment and school distribution rather than model quality"
+      ]
     },
     {
       "id": "education-fintech-fees",
       "label": "Education fintech & fee collection",
       "description": "School fee financing and collection, student loans and payment plans. Operated by fintech NBFCs and loan servicers.",
-      "examples": ["GrayQuest — monthly fee financing for Indian schools", "Jodo — fee collection and instalment plans for schools and colleges", "Nelnet — US student loan servicing and school payment plans"],
-      "tailwinds": ["Indian private school fees rose 10 to 15 percent a year and lenders like GrayQuest now partner with thousands of schools to convert annual fees into monthly EMIs"]
+      "examples": [
+        "GrayQuest — monthly fee financing for Indian schools",
+        "Jodo — fee collection and instalment plans for schools and colleges",
+        "Nelnet — US student loan servicing and school payment plans"
+      ],
+      "tailwinds": [
+        "Indian private school fees rose 10 to 15 percent a year and lenders like GrayQuest now partner with thousands of schools to convert annual fees into monthly EMIs"
+      ]
     },
     {
       "id": "school-operations-admin",
       "label": "School operations, ERP & compliance",
       "description": "Admissions, attendance, transport, accreditation records and ERP for schools and universities. Operated by education ERP vendors and university system integrators.",
-      "examples": ["Ellucian — ERP for universities", "Entab — Indian school ERP for CBSE and ICSE schools", "Veracross — student information system for independent schools"],
-      "tailwinds": ["India's NEP 2020 and the APAAR student ID rollout require schools to maintain digital records for every student, and NAAC accreditation for colleges is moving to a data-driven binary system"]
+      "examples": [
+        "Ellucian — ERP for universities",
+        "Entab — Indian school ERP for CBSE and ICSE schools",
+        "Veracross — student information system for independent schools"
+      ],
+      "tailwinds": [
+        "India's NEP 2020 and the APAAR student ID rollout require schools to maintain digital records for every student, and NAAC accreditation for colleges is moving to a data-driven binary system"
+      ]
+    },
+    {
+      "id": "special-needs-learning-support",
+      "label": "Special needs & learning support",
+      "description": "Therapy, assessment and schooling for children with autism, ADHD, dyslexia and other learning differences, plus inclusion tools for mainstream schools. Operated by therapy clinic chains, special schools and assistive technology vendors.",
+      "examples": [
+        "Learning Matters — Indian clinic chain for developmental therapy",
+        "Understood — US nonprofit resources for learning and thinking differences",
+        "Cadabams — Indian mental health and child development centers"
+      ],
+      "tailwinds": [
+        "India's RPwD Act 2016 and NEP 2020 require inclusive education, and diagnosed autism and ADHD prevalence in Indian cities rose several-fold as screening improved, with almost no organised therapy supply outside metros"
+      ]
     },
     {
       "id": "curriculum-content-publishing",
       "label": "Curriculum, content & publishing",
       "description": "Textbooks, digital curriculum, supplementary content and adaptive learning products. Operated by publishers, curriculum companies and content marketplaces.",
-      "examples": ["Pearson — education publisher and assessment company", "S Chand — Indian textbook publisher", "Amplify — US K-8 digital curriculum"],
-      "tailwinds": ["NCERT rewrote textbooks across grades under NEP 2020 and US states adopting science-of-reading laws forced districts to replace literacy curricula"]
+      "examples": [
+        "Pearson — education publisher and assessment company",
+        "S Chand — Indian textbook publisher",
+        "Amplify — US K-8 digital curriculum"
+      ],
+      "tailwinds": [
+        "NCERT rewrote textbooks across grades under NEP 2020 and US states adopting science-of-reading laws forced districts to replace literacy curricula"
+      ]
     },
     {
       "id": "teacher-tools-professional-development",
       "label": "Teacher tools & professional development",
       "description": "Lesson resources, classroom engagement, teacher training and certification. Operated by resource marketplaces, engagement tools and training providers.",
-      "examples": ["Teachers Pay Teachers — marketplace for teacher-created resources, owned by IXL", "Kahoot — game-based classroom quizzes", "Nearpod — interactive lesson delivery"],
-      "tailwinds": ["India's NEP 2020 requires 50 hours of continuous professional development per teacher per year, and the DIKSHA platform has trained over 10 million teachers"]
+      "examples": [
+        "Teachers Pay Teachers — marketplace for teacher-created resources, owned by IXL",
+        "Kahoot — game-based classroom quizzes",
+        "Nearpod — interactive lesson delivery"
+      ],
+      "tailwinds": [
+        "India's NEP 2020 requires 50 hours of continuous professional development per teacher per year, and the DIKSHA platform has trained over 10 million teachers"
+      ]
     },
     {
       "id": "coding-stem-enrichment",
       "label": "Coding, STEM & kids enrichment",
       "description": "After-school coding, math, robotics and AI literacy for children, online and in centers. Operated by online class companies, franchise centers and nonprofits.",
-      "examples": ["Cuemath — Indian online math tutoring for kids", "Outschool — marketplace for live online kids classes", "BrightChamps — coding and financial literacy classes for kids"],
-      "tailwinds": ["After WhiteHat Jr shut down in 2023, the category reset, but China made AI education compulsory in schools from 2025 and a US executive order pushed K-12 AI literacy"]
+      "examples": [
+        "Cuemath — Indian online math tutoring for kids",
+        "Outschool — marketplace for live online kids classes",
+        "BrightChamps — coding and financial literacy classes for kids"
+      ],
+      "tailwinds": [
+        "After WhiteHat Jr shut down in 2023, the category reset, but China made AI education compulsory in schools from 2025 and a US executive order pushed K-12 AI literacy"
+      ]
     }
   ],
   "customer_types": {

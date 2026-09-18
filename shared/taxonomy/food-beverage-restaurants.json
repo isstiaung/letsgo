@@ -5,99 +5,201 @@
   "examples": [
     "Zomato — Indian food delivery and dining platform, also runs Blinkit and Hyperpure",
     "Toast — point-of-sale, payments and payroll for over 130,000 restaurant locations",
-    "Rebel Foods — operates cloud kitchens and internet-first brands like Faasos and Behrouz",
-    "Sysco — largest foodservice distributor in North America"
+    "Rebel Foods — operates cloud kitchens and internet-first brands like Faasos and Behrouz"
   ],
   "tailwinds": [
     "California's FAST Act set a USD 20 minimum wage for fast-food workers in April 2024, and restaurant labor now exceeds 30 percent of revenue at many US chains",
     "Swiggy's November 2024 IPO and Zomato's profitability confirmed food delivery as a durable category in India with over 20 million monthly transacting users each",
     "GLP-1 drugs are used by roughly 1 in 8 US adults, and grocery baskets of users show measurable drops in snacks, sweets and alcohol"
   ],
-  "tags": ["fragmented", "consumer-scale", "services-heavy", "india-strong"],
+  "tags": [
+    "fragmented",
+    "consumer-scale",
+    "services-heavy",
+    "india-strong"
+  ],
   "subsectors": [
+    {
+      "id": "qsr-chains-franchising",
+      "label": "Restaurant chains & QSR franchising",
+      "description": "Multi-unit quick-service, cafe and casual dining brands and the master franchisees that operate them, from site selection to supply chain and unit economics. Operated by global QSR brands, listed Indian franchisees and homegrown chains.",
+      "examples": [
+        "Jubilant FoodWorks — master franchisee for Dominos in India with over 2,000 stores",
+        "Haldirams — Indian snacks and restaurant group valued at about USD 10 billion in its 2025 stake sale",
+        "Wow Momo — homegrown Indian QSR chain with over 600 outlets"
+      ],
+      "tailwinds": [
+        "Temasek and Alpha Wave bought into Haldirams at a USD 10 billion valuation in 2025, and QSR chains in India are adding over 1,000 stores a year while single-outlet restaurants churn"
+      ]
+    },
     {
       "id": "restaurant-pos-operations",
       "label": "Restaurant POS & operations software",
       "description": "Point-of-sale, kitchen display, online ordering, payments and the integrated fintech that rides on top. Operated by vertical SaaS vendors that increasingly earn most revenue from payments.",
-      "examples": ["Toast — restaurant POS with payments, payroll and capital", "Petpooja — POS and billing used by over 80,000 Indian restaurants", "Square for Restaurants — POS for small and mid-size restaurants"],
-      "tailwinds": ["Toast's shift to earning most gross profit from payment processing rather than subscriptions showed restaurant POS is a fintech business, drawing new entrants"]
+      "examples": [
+        "Toast — restaurant POS with payments, payroll and capital",
+        "Petpooja — POS and billing used by over 80,000 Indian restaurants",
+        "Square for Restaurants — POS for small and mid-size restaurants"
+      ],
+      "tailwinds": [
+        "Toast's shift to earning most gross profit from payment processing rather than subscriptions showed restaurant POS is a fintech business, drawing new entrants"
+      ]
     },
     {
       "id": "food-delivery-aggregators",
       "label": "Food delivery aggregators",
       "description": "Consumer apps that take restaurant orders and run delivery fleets, charging restaurants 15 to 30 percent commission. Operated by a few scale players per country.",
-      "examples": ["Swiggy — Indian food delivery, quick commerce and dining out", "DoorDash — largest US food delivery platform", "Deliveroo — UK and European food delivery"],
-      "tailwinds": ["Zomato and Swiggy both launched 10-minute food delivery in 2024-25 with curated menus, pulling restaurant supply toward standardized, kitchen-ready formats"]
+      "examples": [
+        "Swiggy — Indian food delivery, quick commerce and dining out",
+        "DoorDash — largest US food delivery platform",
+        "Deliveroo — UK and European food delivery"
+      ],
+      "tailwinds": [
+        "Zomato and Swiggy both launched 10-minute food delivery in 2024-25 with curated menus, pulling restaurant supply toward standardized, kitchen-ready formats"
+      ]
     },
     {
       "id": "cloud-kitchens-virtual-brands",
       "label": "Cloud kitchens & virtual brands",
       "description": "Delivery-only kitchens running multiple brands from one location, and kitchen real estate leased to operators. Operated by multi-brand operators and kitchen landlords.",
-      "examples": ["Rebel Foods — 450+ cloud kitchens running dozens of brands", "Curefoods — Indian cloud kitchen group with EatFit and Sharief Bhai", "CloudKitchens — leases delivery-only kitchen space to restaurant operators"],
-      "tailwinds": ["Delivery orders now make up over 20 percent of restaurant transactions in metro India, making dine-in real estate optional for new brands"]
+      "examples": [
+        "Rebel Foods — 450+ cloud kitchens running dozens of brands",
+        "Curefoods — Indian cloud kitchen group with EatFit and Sharief Bhai",
+        "CloudKitchens — leases delivery-only kitchen space to restaurant operators"
+      ],
+      "tailwinds": [
+        "Delivery orders now make up over 20 percent of restaurant transactions in metro India, making dine-in real estate optional for new brands"
+      ]
     },
     {
       "id": "foodservice-distribution",
       "label": "Foodservice distribution & sourcing",
       "description": "Wholesale supply of ingredients, packaging and consumables to restaurants, hotels and canteens. Operated by broadline distributors, cash-and-carry chains and B2B startups.",
-      "examples": ["Hyperpure — Zomato's B2B ingredient supply to restaurants", "US Foods — broadline foodservice distributor", "Jumbotail — B2B grocery wholesale for Indian kiranas and eateries"],
-      "tailwinds": ["Hyperpure grew to over Rs 1,000 crore in quarterly revenue by 2025, proving delivery platforms can monetize restaurant procurement"]
+      "examples": [
+        "Hyperpure — Zomato's B2B ingredient supply to restaurants",
+        "US Foods — broadline foodservice distributor",
+        "Jumbotail — B2B grocery wholesale for Indian kiranas and eateries"
+      ],
+      "tailwinds": [
+        "Hyperpure grew to over Rs 1,000 crore in quarterly revenue by 2025, proving delivery platforms can monetize restaurant procurement"
+      ]
+    },
+    {
+      "id": "institutional-catering-corporate-food",
+      "label": "Institutional catering & corporate food",
+      "description": "Cafeterias and canteens in offices, hospitals, schools, factories and airlines, run by contract caterers, plus the ordering and subsidy software around them. Operated by global facilities groups, regional caterers and cafeteria tech startups.",
+      "examples": [
+        "Compass Group — largest contract catering company globally",
+        "HungerBox — Indian corporate cafeteria ordering and vendor management platform",
+        "Sodexo — food services and facilities management"
+      ],
+      "tailwinds": [
+        "Return-to-office mandates from 2024 refilled corporate cafeterias, and Indian IT parks and GCCs feed over 5 million employees a day through contracted caterers"
+      ]
     },
     {
       "id": "back-of-house-inventory-procurement",
       "label": "Back-of-house inventory & procurement",
       "description": "Recipe costing, inventory counts, supplier ordering and invoice reconciliation for kitchens. Operated by SaaS vendors selling to multi-unit groups and independents.",
-      "examples": ["Restaurant365 — accounting and inventory for restaurant groups", "MarketMan — inventory and purchasing software", "Choco — ordering app connecting restaurants and suppliers"],
-      "tailwinds": ["US food-away-from-home prices rose about 30 percent from 2020 to 2025, making food cost control the difference between profit and loss for independents"]
+      "examples": [
+        "Restaurant365 — accounting and inventory for restaurant groups",
+        "MarketMan — inventory and purchasing software",
+        "Choco — ordering app connecting restaurants and suppliers"
+      ],
+      "tailwinds": [
+        "US food-away-from-home prices rose about 30 percent from 2020 to 2025, making food cost control the difference between profit and loss for independents"
+      ]
     },
     {
       "id": "restaurant-staffing-scheduling",
       "label": "Restaurant staffing, scheduling & payroll",
       "description": "Shift scheduling, tip management, on-demand staffing and hourly payroll for high-turnover kitchens. Operated by scheduling SaaS, staffing marketplaces and POS vendors.",
-      "examples": ["7shifts — scheduling and team management for restaurants", "Instawork — on-demand hourly staffing marketplace", "Homebase — scheduling and payroll for hourly teams"],
-      "tailwinds": ["US restaurant employee turnover runs around 75 percent per year, and predictive scheduling laws in New York, Oregon and Chicago require advance notice of shifts"]
+      "examples": [
+        "7shifts — scheduling and team management for restaurants",
+        "Instawork — on-demand hourly staffing marketplace",
+        "Homebase — scheduling and payroll for hourly teams"
+      ],
+      "tailwinds": [
+        "US restaurant employee turnover runs around 75 percent per year, and predictive scheduling laws in New York, Oregon and Chicago require advance notice of shifts"
+      ]
     },
     {
       "id": "guest-loyalty-reservations",
       "label": "Reservations, loyalty & guest marketing",
       "description": "Table booking, waitlists, first-party ordering, loyalty programs and CRM that reduce dependence on aggregators. Operated by reservation networks and restaurant marketing SaaS.",
-      "examples": ["OpenTable — restaurant reservations network", "Dineout — Swiggy's dining out and table reservation service in India", "Thanx — loyalty and CRM for restaurant chains"],
-      "tailwinds": ["Restaurants pay 15 to 30 percent commission on aggregator orders, pushing chains to invest in owned apps and loyalty to move repeat customers off marketplaces"]
+      "examples": [
+        "OpenTable — restaurant reservations network",
+        "Dineout — Swiggy's dining out and table reservation service in India",
+        "Thanx — loyalty and CRM for restaurant chains"
+      ],
+      "tailwinds": [
+        "Restaurants pay 15 to 30 percent commission on aggregator orders, pushing chains to invest in owned apps and loyalty to move repeat customers off marketplaces"
+      ]
     },
     {
       "id": "packaged-food-brands",
       "label": "Packaged food brands",
       "description": "Snacks, staples, frozen and ready-to-eat foods sold through modern trade, quick commerce and kiranas. Operated by FMCG majors and challenger brands.",
-      "examples": ["Yoga Bar — Indian protein bars and oats, acquired by ITC", "The Whole Truth — clean-label protein bars and snacks", "Oatly — oat milk brand"],
-      "tailwinds": ["Quick commerce apps became the launch channel for Indian packaged food brands, with Blinkit and Zepto driving over 30 percent of sales for many new snack brands"]
+      "examples": [
+        "Yoga Bar — Indian protein bars and oats, acquired by ITC",
+        "The Whole Truth — clean-label protein bars and snacks",
+        "Oatly — oat milk brand"
+      ],
+      "tailwinds": [
+        "Quick commerce apps became the launch channel for Indian packaged food brands, with Blinkit and Zepto driving over 30 percent of sales for many new snack brands"
+      ]
     },
     {
       "id": "beverages-coffee-alcohol",
       "label": "Beverages, coffee & alcohol",
       "description": "Coffee chains, craft beverages, energy drinks, spirits and non-alcoholic alternatives. Operated by beverage majors, cafe chains and craft producers.",
-      "examples": ["Blue Tokai — Indian specialty coffee roaster and cafe chain", "Celsius — energy drink brand distributed by PepsiCo", "Athletic Brewing — non-alcoholic craft beer"],
-      "tailwinds": ["Non-alcoholic beer became the fastest growing beer segment in the US and Europe, and Indian cafe chains like Third Wave and Blue Tokai raised growth capital to open hundreds of stores"]
+      "examples": [
+        "Blue Tokai — Indian specialty coffee roaster and cafe chain",
+        "Celsius — energy drink brand distributed by PepsiCo",
+        "Athletic Brewing — non-alcoholic craft beer"
+      ],
+      "tailwinds": [
+        "Non-alcoholic beer became the fastest growing beer segment in the US and Europe, and Indian cafe chains like Third Wave and Blue Tokai raised growth capital to open hundreds of stores"
+      ]
     },
     {
       "id": "food-safety-compliance-licensing",
       "label": "Food safety, compliance & licensing",
       "description": "FSSAI and health department licensing, HACCP records, temperature logs, allergen labelling and audit readiness. Operated by compliance SaaS, testing labs and consultants.",
-      "examples": ["Zenput — operational compliance and food safety checklists for chains", "FoodDocs — digital HACCP and food safety plans", "SafetyChain — food safety and quality management for manufacturers"],
-      "tailwinds": ["FDA's FSMA 204 rule requires lot-level traceability records for foods on the Food Traceability List, and FSSAI began mandating digital hygiene ratings for high-risk food businesses"]
+      "examples": [
+        "Zenput — operational compliance and food safety checklists for chains",
+        "FoodDocs — digital HACCP and food safety plans",
+        "SafetyChain — food safety and quality management for manufacturers"
+      ],
+      "tailwinds": [
+        "FDA's FSMA 204 rule requires lot-level traceability records for foods on the Food Traceability List, and FSSAI began mandating digital hygiene ratings for high-risk food businesses"
+      ]
     },
     {
       "id": "alternative-protein-food-science",
       "label": "Alternative protein & food science",
       "description": "Plant-based, fermentation-derived and cultivated meat and dairy, plus ingredient science like sugar reduction. Operated by well-funded startups and ingredient majors.",
-      "examples": ["Impossible Foods — plant-based burger using heme protein", "Perfect Day — precision-fermented whey protein", "Eat Just — plant-based egg and cultivated chicken"],
-      "tailwinds": ["US plant-based meat retail sales fell for three straight years through 2024, so the category is now competing on price and taste rather than novelty"]
+      "examples": [
+        "Impossible Foods — plant-based burger using heme protein",
+        "Perfect Day — precision-fermented whey protein",
+        "Eat Just — plant-based egg and cultivated chicken"
+      ],
+      "tailwinds": [
+        "US plant-based meat retail sales fell for three straight years through 2024, so the category is now competing on price and taste rather than novelty"
+      ]
     },
     {
       "id": "kitchen-automation-equipment",
       "label": "Kitchen automation & equipment",
       "description": "Robotic fryers, automated dosa and pizza makers, smart ovens and commercial kitchen equipment. Operated by equipment OEMs and robotics startups selling to chains.",
-      "examples": ["Miso Robotics — Flippy robotic fry station used by White Castle", "Mukunda Foods — Indian maker of automated dosa and wok machines", "Middleby — commercial kitchen equipment conglomerate"],
-      "tailwinds": ["Chipotle, Sweetgreen and Wendy's all deployed automation pilots in 2024-25 as labor costs exceeded 30 percent of sales"]
+      "examples": [
+        "Miso Robotics — Flippy robotic fry station used by White Castle",
+        "Mukunda Foods — Indian maker of automated dosa and wok machines",
+        "Middleby — commercial kitchen equipment conglomerate"
+      ],
+      "tailwinds": [
+        "Chipotle, Sweetgreen and Wendy's all deployed automation pilots in 2024-25 as labor costs exceeded 30 percent of sales"
+      ]
     }
   ],
   "customer_types": {

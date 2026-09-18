@@ -12,11 +12,16 @@
     "The FTC's updated COPPA rule (finalized January 2025) and app-store age-verification laws in Utah and Texas (2025) rewrote what any kids' product must do about data and parental consent.",
     "Birth rates hit record lows in the US (1.6) and India (2.0) while IVF cycles keep rising, so per-child spending is up even as the number of children falls."
   ],
-  "tags": ["consumer-scale", "regulated", "fragmented", "services-heavy"],
+  "tags": [
+    "consumer-scale",
+    "regulated",
+    "fragmented",
+    "services-heavy"
+  ],
   "subsectors": [
     {
       "id": "fertility-pregnancy",
-      "label": "Fertility, pregnancy and postpartum",
+      "label": "Fertility and pregnancy",
       "description": "Cycle tracking, fertility clinics and financing, IVF benefits, prenatal care apps and postpartum support. Clinics and benefit managers earn most of the revenue; apps are the top of the funnel.",
       "examples": [
         "Flo — period and pregnancy tracking app with 70M monthly users",
@@ -25,6 +30,19 @@
       ],
       "tailwinds": [
         "Over 20 US states now mandate some fertility coverage and 40%+ of large employers offer IVF benefits (Mercer 2024), turning fertility from out-of-pocket into a reimbursed service."
+      ]
+    },
+    {
+      "id": "maternity-newborn-pediatric-care",
+      "label": "Maternity and pediatric care",
+      "description": "Maternity hospitals, birth centers, pediatric clinics and urgent care, lactation and newborn support. Hospital chains own the delivery; clinics and telehealth fight over the first two years of visits.",
+      "examples": [
+        "Cloudnine — Indian chain of 30+ maternity and pediatric hospitals",
+        "Brave Care — US pediatric urgent-care clinics with an app for same-day visits",
+        "Summer Health — text-a-pediatrician subscription with answers in minutes"
+      ],
+      "tailwinds": [
+        "US pediatric practices lost 10%+ of physicians to retirement and hospital employment since 2019, so parents wait days for a sick visit and pay for text and urgent-care alternatives."
       ]
     },
     {
@@ -68,7 +86,7 @@
     },
     {
       "id": "nanny-babysitter-marketplaces",
-      "label": "Nanny, babysitter and backup-care marketplaces",
+      "label": "Nanny and babysitter marketplaces",
       "description": "Matching families with sitters, nannies and au pairs, plus employer-paid backup care when regular care falls through. Trust, background checks and payroll tax are the hard parts.",
       "examples": [
         "Care.com — largest caregiver marketplace, owned by IAC",
@@ -98,11 +116,24 @@
       "description": "Apps, kits and classes for ages 0-10: phonics, math, coding, languages and school readiness. High parental willingness to pay, but churn when the child ages out.",
       "examples": [
         "Lingokids — English-learning app for kids with 100M+ downloads",
-        "Osmo — physical-digital learning kits for iPad, owned by Byju's",
+        "Osmo — physical-digital learning kits for iPad",
         "Khan Academy Kids — free early-learning app from Khan Academy"
       ],
       "tailwinds": [
         "India's NEP 2020 formalized foundational literacy and numeracy for ages 3-8 and the 2023 curriculum framework, creating demand for structured early-learning content in vernacular languages."
+      ]
+    },
+    {
+      "id": "kids-activities-camps-enrichment",
+      "label": "Kids' activities, camps and classes",
+      "description": "After-school classes, sports leagues, summer camps, music and coding clubs and the booking software they run on. Local, seasonal, and mostly still sold by email and paper forms.",
+      "examples": [
+        "Outschool — marketplace for live online classes for kids, 1M+ learners",
+        "Sawyer — registration and payments software for children's activity providers",
+        "Kidzee — Zee Learn's preschool and activity franchise with 2,000+ centers in India"
+      ],
+      "tailwinds": [
+        "US parents spent $30B+ on youth sports in 2024 and camp enrollment passed pre-pandemic levels, while providers still take registrations by spreadsheet and Venmo."
       ]
     },
     {
@@ -120,7 +151,7 @@
     },
     {
       "id": "family-logistics-scheduling",
-      "label": "Family logistics and household coordination",
+      "label": "Family logistics apps",
       "description": "Shared calendars, chore and grocery lists, carpools, family location and meal planning. Widely used but historically hard to monetize beyond a few dollars a month.",
       "examples": [
         "Cozi — shared family calendar and lists app",
@@ -159,7 +190,7 @@
     },
     {
       "id": "special-needs-pediatric-therapy",
-      "label": "Special needs and pediatric therapy",
+      "label": "Pediatric therapy and special needs",
       "description": "Autism (ABA), speech, occupational and behavioral therapy for children, delivered in clinics, homes, schools and by telehealth. Insurance-reimbursed with heavy documentation.",
       "examples": [
         "Cortica — autism care provider combining medical, ABA and developmental therapy",

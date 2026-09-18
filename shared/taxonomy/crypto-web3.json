@@ -12,7 +12,12 @@
     "Stablecoin supply passed $250B in 2025 and Stripe paid $1.1B for Bridge, so stablecoin payments moved from crypto-native use to mainstream fintech and cross-border payroll.",
     "Tokenized treasuries (BlackRock BUIDL, Franklin Templeton, Ondo) crossed $5B and Robinhood launched tokenized US stocks in Europe in 2025, giving real-world assets a working on-chain distribution channel."
   ],
-  "tags": ["regulated", "fast-moving", "global", "winner-take-most"],
+  "tags": [
+    "regulated",
+    "fast-moving",
+    "global",
+    "winner-take-most"
+  ],
   "subsectors": [
     {
       "id": "exchanges-brokerage-trading",
@@ -29,7 +34,7 @@
     },
     {
       "id": "stablecoins-payments-remittance",
-      "label": "Stablecoins, payments and remittance",
+      "label": "Stablecoins and payments",
       "description": "Dollar-pegged tokens and the rails that use them for cross-border payments, payroll, merchant settlement and treasury. Issuers earn yield on reserves; orchestrators earn on flows.",
       "examples": [
         "Tether — issuer of USDT with $150B+ in circulation and multi-billion-dollar annual profit",
@@ -55,7 +60,7 @@
     },
     {
       "id": "defi-protocols-onchain-finance",
-      "label": "DeFi protocols and on-chain finance",
+      "label": "DeFi and on-chain finance",
       "description": "Lending, trading, derivatives and yield protocols run by smart contracts and governed by tokens. Volumes concentrate in a handful of protocols on Ethereum, Solana and their L2s.",
       "examples": [
         "Uniswap — largest decentralized exchange, $2T+ cumulative volume",
@@ -67,8 +72,21 @@
       ]
     },
     {
+      "id": "prediction-markets",
+      "label": "Prediction markets",
+      "description": "Venues where users trade contracts on election, sports and news outcomes. Regulated as derivatives in the US; on-chain versions run globally. Volume exploded around the 2024 US election.",
+      "examples": [
+        "Polymarket — on-chain prediction market that handled $3B+ on the 2024 US election",
+        "Kalshi — CFTC-regulated US prediction exchange that won the right to list election contracts in 2024",
+        "Manifold — play-money prediction market used for forecasting research"
+      ],
+      "tailwinds": [
+        "A 2024 US court ruling let Kalshi list election contracts and Polymarket's election volume made it a mainstream news source, while sports contracts turned prediction markets into a sportsbook competitor in 2025."
+      ]
+    },
+    {
       "id": "l1-l2-blockchain-infrastructure",
-      "label": "L1 and L2 blockchain infrastructure",
+      "label": "Base chains and rollups",
       "description": "Base chains and rollups that sell blockspace: Ethereum and its L2s, Solana, and app-specific chains. Funded by foundations and token treasuries; competition is on fees and developer mindshare.",
       "examples": [
         "Base — Coinbase's Ethereum L2, the largest rollup by activity",
@@ -81,7 +99,7 @@
     },
     {
       "id": "developer-tooling-nodes-data",
-      "label": "Developer tooling, nodes and data",
+      "label": "Developer tooling and nodes",
       "description": "Node providers, indexers, oracles, analytics dashboards and smart-contract security firms. The AWS-and-Datadog layer of crypto, sold as SaaS to protocol teams.",
       "examples": [
         "Alchemy — node and developer platform serving most major web3 apps",
@@ -94,7 +112,7 @@
     },
     {
       "id": "tokenization-rwa",
-      "label": "Tokenization and real-world assets",
+      "label": "Tokenized real-world assets",
       "description": "Putting treasuries, funds, private credit, real estate and stocks on-chain for 24/7 settlement. Asset managers, banks and specialist issuers compete; distribution is the hard part.",
       "examples": [
         "Ondo Finance — tokenized US treasuries and yield products",
@@ -107,7 +125,7 @@
     },
     {
       "id": "wallets-consumer-apps-onboarding",
-      "label": "Wallets, consumer apps and onboarding",
+      "label": "Wallets and consumer apps",
       "description": "Self-custody wallets, embedded wallets for apps, fiat on-ramps and consumer-facing crypto apps. Distribution is via app stores, which still restrict crypto features.",
       "examples": [
         "MetaMask — leading Ethereum browser and mobile wallet, 100M+ users",
@@ -120,7 +138,7 @@
     },
     {
       "id": "compliance-analytics-tax",
-      "label": "Compliance, blockchain analytics and tax",
+      "label": "Compliance, analytics and tax",
       "description": "Transaction monitoring, sanctions screening, travel-rule messaging and tax reporting for exchanges, banks, governments and individuals. Mandatory spend as regulation lands.",
       "examples": [
         "Chainalysis — blockchain analytics used by law enforcement and exchanges",
@@ -146,7 +164,7 @@
     },
     {
       "id": "nft-gaming-consumer-culture",
-      "label": "NFTs, gaming and consumer culture",
+      "label": "NFTs, memecoins and gaming",
       "description": "Digital collectibles, on-chain games, memecoins, creator tokens and social protocols. Highly cyclical; the 2021 NFT boom collapsed but memecoins and Pudgy Penguins found mainstream retail.",
       "examples": [
         "OpenSea — NFT marketplace that led the 2021 cycle",
@@ -159,7 +177,7 @@
     },
     {
       "id": "depin-decentralized-physical-networks",
-      "label": "DePIN and decentralized physical networks",
+      "label": "Decentralized physical networks",
       "description": "Token-incentivized networks of real hardware: wireless hotspots, GPUs, storage, mapping cameras and energy. Tokens bootstrap supply; revenue must come from real customers.",
       "examples": [
         "Helium — decentralized wireless network with a mobile carrier and IoT coverage",
@@ -168,6 +186,19 @@
       ],
       "tailwinds": [
         "GPU scarcity for AI in 2023-25 gave decentralized compute networks (Render, Akash, io.net) real paying demand for the first time, rather than purely token-subsidized usage."
+      ]
+    },
+    {
+      "id": "crypto-data-research-media",
+      "label": "Market data, research and media",
+      "description": "Price feeds, token analytics, research reports, newsletters and news sites that the whole industry reads and pays for. Revenue from subscriptions, API access and advertising; trust and coverage speed decide winners.",
+      "examples": [
+        "CoinGecko — token price and market data aggregator with a paid API",
+        "Messari — crypto research and data platform sold to funds and protocols",
+        "The Block — crypto news and research outlet with data dashboards"
+      ],
+      "tailwinds": [
+        "Institutional entry after the 2024 ETF approvals created a paying research audience, and CoinGecko and CoinMarketCap APIs now feed wallets, tax tools and exchanges as a utility layer."
       ]
     }
   ],

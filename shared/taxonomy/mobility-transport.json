@@ -12,91 +12,181 @@
     "Waymo crossed 250,000 paid driverless rides a week in 2025 and Tesla, Zoox and Chinese operators are launching, making robotaxi economics a near-term reality rather than a research project.",
     "Congestion pricing (New York from 2025), low-emission zones and FASTag-based tolling create new priced mobility layers and data streams."
   ],
-  "tags": ["consumer-scale", "capital-intensive", "regulated", "india-strong"],
+  "tags": [
+    "consumer-scale",
+    "capital-intensive",
+    "regulated",
+    "india-strong"
+  ],
   "subsectors": [
     {
       "id": "ride-hailing-taxis",
       "label": "Ride-hailing & taxis",
       "description": "App-based cabs, bike taxis and auto-rickshaws plus traditional taxi fleets; two or three players per market with thin, incentive-driven margins.",
-      "examples": ["Ola — Indian ride-hailing company that pivoted heavily into EVs", "Lyft — second-largest US ride-hailing platform", "Bolt — Estonian ride-hailing and scooter operator across Europe and Africa"],
-      "tailwinds": ["Indian states are legalising bike taxis and allowing zero-commission driver models (Namma Yatri on ONDC), reshaping unit economics."]
+      "examples": [
+        "Ola — Indian ride-hailing company that pivoted heavily into EVs",
+        "Lyft — second-largest US ride-hailing platform",
+        "Bolt — Estonian ride-hailing and scooter operator across Europe and Africa"
+      ],
+      "tailwinds": [
+        "Indian states are legalising bike taxis and allowing zero-commission driver models (Namma Yatri on ONDC), reshaping unit economics."
+      ]
     },
     {
       "id": "micromobility-shared-2w",
       "label": "Micromobility & shared two-wheelers",
       "description": "Shared e-bikes, scooters and mopeds for short urban trips, run by operators with city permits.",
-      "examples": ["Lime — largest shared e-scooter and e-bike operator globally", "Yulu — Bangalore-based shared e-bike service for commuters and delivery riders", "Tier Mobility — European shared scooter operator merged with Dott"],
-      "tailwinds": ["Gig delivery riders in India increasingly rent e-bikes daily rather than own petrol bikes, giving shared fleets a B2B utilisation base."]
+      "examples": [
+        "Lime — largest shared e-scooter and e-bike operator globally",
+        "Yulu — Bangalore-based shared e-bike service for commuters and delivery riders",
+        "Tier Mobility — European shared scooter operator merged with Dott"
+      ],
+      "tailwinds": [
+        "Gig delivery riders in India increasingly rent e-bikes daily rather than own petrol bikes, giving shared fleets a B2B utilisation base."
+      ]
     },
     {
       "id": "public-transit-technology",
       "label": "Public transit technology",
       "description": "Bus and metro operations, real-time tracking, ticketing, demand-responsive transit and fleet planning for transit agencies and private bus operators.",
-      "examples": ["Chalo — Indian bus tracking and ticketing app working with city transport corporations", "Via — on-demand transit software and operations for cities", "Swiftly — transit data and real-time passenger information platform"],
-      "tailwinds": ["India's PM e-Bus Sewa funds 10,000 electric city buses under gross-cost contracts, and US agencies received historic IIJA transit funding through 2026."]
+      "examples": [
+        "Chalo — Indian bus tracking and ticketing app working with city transport corporations",
+        "Via — on-demand transit software and operations for cities",
+        "Swiftly — transit data and real-time passenger information platform"
+      ],
+      "tailwinds": [
+        "India's PM e-Bus Sewa funds 10,000 electric city buses under gross-cost contracts, and US agencies received historic IIJA transit funding through 2026."
+      ]
     },
     {
       "id": "intercity-travel-booking",
       "label": "Intercity bus, rail & air booking",
       "description": "Online booking and operator software for long-distance buses, trains and flights, plus the inventory systems behind them.",
-      "examples": ["redBus — India's largest bus ticketing platform, part of MakeMyTrip", "ixigo — Indian train, flight and bus booking app", "Trainline — European rail and coach booking platform"],
-      "tailwinds": ["Indian Railways carries 20M+ passengers a day with IRCTC as a single digital gateway, and intercity bus operators are still mostly offline."]
+      "examples": [
+        "redBus — India's largest bus ticketing platform, part of MakeMyTrip",
+        "ixigo — Indian train, flight and bus booking app",
+        "Trainline — European rail and coach booking platform"
+      ],
+      "tailwinds": [
+        "Indian Railways carries 20M+ passengers a day with IRCTC as a single digital gateway, and intercity bus operators are still mostly offline."
+      ]
     },
     {
       "id": "parking-tolling-curb-management",
       "label": "Parking, tolling & curb management",
       "description": "Parking apps and operators, toll collection, congestion pricing and curb allocation for cities, malls and highway authorities.",
-      "examples": ["Park+ — Indian parking, FASTag and car-services app", "SpotHero — US parking reservation marketplace", "Flowbird — parking meters and urban mobility payment systems"],
-      "tailwinds": ["India is moving from FASTag to GNSS-based barrier-free tolling from 2025, and NYC's congestion charge is the first in the US."]
+      "examples": [
+        "Park+ — Indian parking, FASTag and car-services app",
+        "SpotHero — US parking reservation marketplace",
+        "Flowbird — parking meters and urban mobility payment systems"
+      ],
+      "tailwinds": [
+        "India is moving from FASTag to GNSS-based barrier-free tolling from 2025, and NYC's congestion charge is the first in the US."
+      ]
     },
     {
       "id": "autonomous-vehicles-robotaxi",
       "label": "Autonomous vehicles & robotaxis",
       "description": "Self-driving software stacks, robotaxi operators and autonomous trucking, from full-stack players to perception and simulation suppliers.",
-      "examples": ["Zoox — Amazon-owned purpose-built robotaxi", "Wayve — UK end-to-end learned driving software licensed to OEMs", "Minus Zero — Bangalore autonomous-driving startup focused on camera-only stacks"],
-      "tailwinds": ["End-to-end neural driving stacks (Tesla FSD v12, Wayve) cut the cost of expanding to new cities from years of mapping to months of data collection."]
+      "examples": [
+        "Zoox — Amazon-owned purpose-built robotaxi",
+        "Wayve — UK end-to-end learned driving software licensed to OEMs",
+        "Minus Zero — Bangalore autonomous-driving startup focused on camera-only stacks"
+      ],
+      "tailwinds": [
+        "End-to-end neural driving stacks (Tesla FSD v12, Wayve) cut the cost of expanding to new cities from years of mapping to months of data collection."
+      ]
     },
     {
       "id": "fleet-management-commercial",
       "label": "Fleet management & operations",
       "description": "Tools and operators for managing cab, delivery, bus and corporate fleets: telematics, driver management, maintenance, fuel and compliance.",
-      "examples": ["Geotab — telematics platform with millions of connected vehicles", "Everest Fleet — Indian fleet operator supplying cars and drivers to Uber", "Fleetio — fleet maintenance and management software"],
-      "tailwinds": ["Ride-hailing platforms in India are shifting supply toward organised fleet operators with EVs, which need financing, charging and driver-management tooling."]
+      "examples": [
+        "Geotab — telematics platform with millions of connected vehicles",
+        "Fleetio — fleet maintenance and management software",
+        "Revel — New York fast-charging network operator that wound down its EV ride-hailing fleet in 2025"
+      ],
+      "tailwinds": [
+        "Ride-hailing platforms in India are shifting supply toward organised fleet operators with EVs, which need financing, charging and driver-management tooling."
+      ]
     },
     {
       "id": "car-rental-subscription-sharing",
       "label": "Car rental, subscription & peer-to-peer sharing",
       "description": "Daily rentals, monthly subscriptions and peer-to-peer car sharing for consumers and businesses.",
-      "examples": ["Turo — peer-to-peer car sharing marketplace", "Zoomcar — Indian self-drive car rental and sharing", "Hertz — global car rental company"],
-      "tailwinds": ["Car ownership among urban millennials in India and the US is being deferred by cost, and OEMs are experimenting with subscription and leasing channels."]
+      "examples": [
+        "Turo — peer-to-peer car sharing marketplace",
+        "Zoomcar — Indian self-drive car rental and sharing",
+        "Hertz — global car rental company"
+      ],
+      "tailwinds": [
+        "Car ownership among urban millennials in India and the US is being deferred by cost, and OEMs are experimenting with subscription and leasing channels."
+      ]
     },
     {
       "id": "ev-fleet-mobility-services",
       "label": "EV ride and delivery fleets",
       "description": "Electric cab, auto and two-wheeler fleets built for ride-hailing and delivery, with financing, charging and battery operations bundled.",
-      "examples": ["Zypp Electric — Indian EV two-wheeler fleet for last-mile delivery riders", "Revel — New York EV ride-hailing and fast-charging company", "Lithium Urban Technologies — Indian electric corporate cab fleet"],
-      "tailwinds": ["EV running costs are roughly a third of petrol per km in India, which matters most for high-utilisation commercial vehicles, and delivery platforms have pledged full electrification by 2030."]
+      "examples": [
+        "Zypp Electric — Indian EV two-wheeler fleet for last-mile delivery riders",
+        "Everest Fleet — Indian fleet operator supplying electric and CNG cars with drivers to Uber",
+        "Lithium Urban Technologies — Indian electric corporate cab fleet"
+      ],
+      "tailwinds": [
+        "EV running costs are roughly a third of petrol per km in India, which matters most for high-utilisation commercial vehicles, and delivery platforms have pledged full electrification by 2030."
+      ]
     },
     {
       "id": "corporate-employee-transport",
       "label": "Corporate & employee transport",
       "description": "Managed shuttle and cab programs for offices, IT parks and factories, with routing, safety and billing software.",
-      "examples": ["MoveInSync — Indian employee transport automation platform", "Routematic — Indian corporate commute management", "WeDriveU — US corporate and campus shuttle operator"],
-      "tailwinds": ["Return-to-office mandates and Indian rules on late-night women employee transport make managed commute a compliance line item for large employers."]
+      "examples": [
+        "MoveInSync — Indian employee transport automation platform",
+        "Routematic — Indian corporate commute management",
+        "WeDriveU — US corporate and campus shuttle operator"
+      ],
+      "tailwinds": [
+        "Return-to-office mandates and Indian rules on late-night women employee transport make managed commute a compliance line item for large employers."
+      ]
     },
     {
       "id": "mapping-location-data",
       "label": "Mapping, routing & location data",
       "description": "Maps, geocoding, routing APIs, traffic data and address systems that every mobility product depends on.",
-      "examples": ["Mapbox — developer mapping and navigation SDKs", "MapmyIndia — Indian mapping company with government and automotive contracts", "HERE Technologies — automotive-grade maps owned by German carmakers"],
-      "tailwinds": ["India's 2021 geospatial policy liberalised mapping for domestic companies, and DIGIPIN gives every location a digital address code."]
+      "examples": [
+        "Mapbox — developer mapping and navigation SDKs",
+        "MapmyIndia — Indian mapping company with government and automotive contracts",
+        "HERE Technologies — automotive-grade maps owned by German carmakers"
+      ],
+      "tailwinds": [
+        "India's 2021 geospatial policy liberalised mapping for domestic companies, and DIGIPIN gives every location a digital address code."
+      ]
     },
     {
       "id": "road-safety-driver-monitoring",
       "label": "Road safety & driver monitoring",
       "description": "Dashcams, driver-monitoring AI, driver training and licensing tools for fleets, insurers and governments.",
-      "examples": ["Netradyne — AI dashcam company with a large Bangalore engineering team", "Lytx — video telematics for fleet safety", "Nauto — driver distraction detection for commercial fleets"],
-      "tailwinds": ["India records 150,000+ road deaths a year, and its 2019 Motor Vehicles Act plus insurer telematics discounts create buyers for safety tech."]
+      "examples": [
+        "Netradyne — AI dashcam company with a large Bangalore engineering team",
+        "Lytx — video telematics for fleet safety",
+        "Nauto — driver distraction detection for commercial fleets"
+      ],
+      "tailwinds": [
+        "India records 150,000+ road deaths a year, and its 2019 Motor Vehicles Act plus insurer telematics discounts create buyers for safety tech."
+      ]
+    },
+    {
+      "id": "traffic-management-enforcement",
+      "label": "Traffic management & enforcement",
+      "description": "Adaptive signal control, intersection analytics, enforcement cameras and e-challan systems sold to city authorities and traffic police.",
+      "examples": [
+        "Videonetics — Indian AI traffic management deployed at Bengaluru intersections",
+        "Miovision — intersection sensors and signal analytics for cities",
+        "Iteris — traffic management and smart-mobility infrastructure in the US"
+      ],
+      "tailwinds": [
+        "India's e-challan system issues tens of millions of camera-based fines a year, and Bengaluru's 165-intersection adaptive signal rollout shows cities buying AI enforcement at scale."
+      ]
     }
   ],
   "customer_types": {

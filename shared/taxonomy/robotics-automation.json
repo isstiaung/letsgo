@@ -12,7 +12,12 @@
     "Amazon crossed one million deployed robots in 2025 and warehouse labour shortages in the US, Japan and Europe make robots-as-a-service cheaper than the workers they replace.",
     "India installs under 10,000 industrial robots a year against China's roughly 280,000, so a robot-density catch-up under PLI-funded factories is a decade-long demand curve."
   ],
-  "tags": ["capital-intensive", "hardware", "fast-moving", "long-sales-cycle"],
+  "tags": [
+    "capital-intensive",
+    "hardware",
+    "fast-moving",
+    "long-sales-cycle"
+  ],
   "subsectors": [
     {
       "id": "industrial-arms-cobots",
@@ -23,7 +28,9 @@
         "Universal Robots — collaborative robot arms, owned by Teradyne",
         "KUKA — industrial robots for automotive and general industry"
       ],
-      "tailwinds": ["Chinese arm makers cut prices by half, and no-code programming lets small shops deploy cobots without a system integrator."]
+      "tailwinds": [
+        "Chinese arm makers cut prices by half, and no-code programming lets small shops deploy cobots without a system integrator."
+      ]
     },
     {
       "id": "warehouse-fulfillment-robotics",
@@ -34,7 +41,9 @@
         "Locus Robotics — collaborative picking robots sold as a service",
         "Addverb — warehouse robots and fixed automation from Noida"
       ],
-      "tailwinds": ["Same-day delivery expectations force dense urban fulfilment, and RaaS pricing moved the purchase from capex to opex approvals."]
+      "tailwinds": [
+        "Same-day delivery expectations force dense urban fulfilment, and RaaS pricing moved the purchase from capex to opex approvals."
+      ]
     },
     {
       "id": "humanoids-general-purpose",
@@ -45,7 +54,9 @@
         "Agility Robotics — Digit humanoid for warehouse tote handling",
         "Unitree — low-cost humanoids and quadrupeds from China"
       ],
-      "tailwinds": ["Unitree sells a humanoid for under USD 20,000, collapsing hardware cost, while Tesla Optimus and Figure attract capital for the software problem."]
+      "tailwinds": [
+        "Unitree sells a humanoid for under USD 20,000, collapsing hardware cost, while Tesla Optimus and Figure attract capital for the software problem."
+      ]
     },
     {
       "id": "robot-foundation-models-software",
@@ -56,7 +67,9 @@
         "NVIDIA Isaac — simulation and robotics development platform",
         "Foxglove — observability and visualisation for robotics data"
       ],
-      "tailwinds": ["Open models like pi-zero and open datasets like Open X-Embodiment let startups train manipulation policies without owning a robot factory."]
+      "tailwinds": [
+        "Open models like pi-zero and open datasets like Open X-Embodiment let startups train manipulation policies without owning a robot factory."
+      ]
     },
     {
       "id": "autonomous-mobile-service-robots",
@@ -67,7 +80,9 @@
         "Ati Motors — industrial autonomous tuggers and forklifts from Bangalore",
         "Serve Robotics — sidewalk delivery robots for Uber Eats"
       ],
-      "tailwinds": ["Lidar and depth camera costs fell below USD 500, and hospitality and hospital labour shortages make delivery and cleaning robots pay back within two years."]
+      "tailwinds": [
+        "Lidar and depth camera costs fell below USD 500, and hospitality and hospital labour shortages make delivery and cleaning robots pay back within two years."
+      ]
     },
     {
       "id": "drones-aerial-robotics",
@@ -78,7 +93,9 @@
         "Zipline — drone delivery of medical supplies and consumer goods",
         "ideaForge — Indian drone manufacturer for defence and enterprise"
       ],
-      "tailwinds": ["India banned drone imports and launched a drone PLI in 2022, and US restrictions on DJI created a protected domestic market for Skydio-class vendors."]
+      "tailwinds": [
+        "India banned drone imports and launched a drone PLI in 2022, and US restrictions on DJI created a protected domestic market for Skydio-class vendors."
+      ]
     },
     {
       "id": "surgical-medical-robotics",
@@ -89,7 +106,9 @@
         "CMR Surgical — modular Versius surgical robot",
         "SS Innovations — SSi Mantra surgical robot made in India at a fraction of da Vinci's price"
       ],
-      "tailwinds": ["Intuitive's core patents expired, and Indian and Chinese systems priced under USD 1 million are opening tier-two hospitals that could never afford da Vinci."]
+      "tailwinds": [
+        "Intuitive's core patents expired, and Indian and Chinese systems priced under USD 1 million are opening tier-two hospitals that could never afford da Vinci."
+      ]
     },
     {
       "id": "agricultural-robotics",
@@ -100,18 +119,9 @@
         "Monarch Tractor — electric autonomous tractor",
         "Niqo Robotics — AI spot-spraying robots from Bangalore"
       ],
-      "tailwinds": ["Herbicide resistance and bans on common chemicals make mechanical and precision weeding economical, and farm labour costs in the US and Europe keep rising."]
-    },
-    {
-      "id": "rpa-intelligent-automation",
-      "label": "RPA & intelligent automation",
-      "description": "Software robots that automate repetitive back-office tasks in ERP, banking and insurance systems, now merging with LLM agents.",
-      "examples": [
-        "UiPath — robotic process automation and agentic automation platform",
-        "Automation Anywhere — RPA and AI agents for enterprise processes",
-        "Microsoft Power Automate — RPA and workflow automation bundled with Microsoft 365"
-      ],
-      "tailwinds": ["LLM agents can handle unstructured documents and exceptions that broke rule-based bots, reviving stalled RPA programmes at banks and insurers."]
+      "tailwinds": [
+        "Herbicide resistance and bans on common chemicals make mechanical and precision weeding economical, and farm labour costs in the US and Europe keep rising."
+      ]
     },
     {
       "id": "robot-components-actuators-sensors",
@@ -122,7 +132,9 @@
         "Ouster — digital lidar sensors",
         "Schunk — grippers and end-of-arm tooling"
       ],
-      "tailwinds": ["Humanoid programmes need tens of thousands of low-cost actuators, and China's dominance in gears and motors is pushing Western and Indian buyers to seek alternative suppliers."]
+      "tailwinds": [
+        "Humanoid programmes need tens of thousands of low-cost actuators, and China's dominance in gears and motors is pushing Western and Indian buyers to seek alternative suppliers."
+      ]
     },
     {
       "id": "autonomous-vehicles",
@@ -133,7 +145,9 @@
         "Kodiak Robotics — autonomous trucking",
         "Minus Zero — autonomous driving software startup from Bangalore"
       ],
-      "tailwinds": ["Waymo passed hundreds of thousands of paid rides a week in 2025, proving unit economics, while trucking fleets face driver shortages and hours-of-service limits."]
+      "tailwinds": [
+        "Waymo passed hundreds of thousands of paid rides a week in 2025, proving unit economics, while trucking fleets face driver shortages and hours-of-service limits."
+      ]
     },
     {
       "id": "robotics-integration-raas-services",
@@ -142,9 +156,37 @@
       "examples": [
         "Formant — cloud fleet management and remote operations for robot deployments",
         "Vention — modular automation hardware and design-to-deploy platform",
-        "Rapid Robotics — robots-as-a-service for machine tending"
+        "Rapid Robotics — robots-as-a-service for machine tending, acquired by RobCo in 2025"
       ],
-      "tailwinds": ["Most mid-size factories lack robotics engineers, and RaaS contracts with remote teleoperation fallback let them adopt automation without hiring."]
+      "tailwinds": [
+        "Most mid-size factories lack robotics engineers, and RaaS contracts with remote teleoperation fallback let them adopt automation without hiring."
+      ]
+    },
+    {
+      "id": "construction-mining-robotics",
+      "label": "Construction & mining robotics",
+      "description": "Autonomous earthmoving, layout, bricklaying and haulage robots for job sites and mines where labour is scarce and tasks are repetitive.",
+      "examples": [
+        "Built Robotics — autonomous pile driving and excavation attachments",
+        "Dusty Robotics — robots that print building layouts on construction floors",
+        "Caterpillar — autonomous haul trucks running in mines worldwide"
+      ],
+      "tailwinds": [
+        "Construction has the weakest productivity growth of any major industry and a US shortage of several hundred thousand workers, while mines already run fully autonomous haul fleets."
+      ]
+    },
+    {
+      "id": "inspection-maintenance-robots",
+      "label": "Inspection & maintenance robots",
+      "description": "Climbing, legged and crawler robots that inspect boilers, tanks, pipelines and plants so people stay out of confined and hazardous spaces.",
+      "examples": [
+        "Gecko Robotics — wall-climbing robots inspecting boilers and storage tanks",
+        "ANYbotics — legged robots for industrial plant inspection",
+        "Boston Dynamics — Spot quadruped used for site and plant inspection"
+      ],
+      "tailwinds": [
+        "Ageing power plants, refineries and pipelines need more frequent inspection, and insurers now accept robot sensor data in place of human confined-space entry."
+      ]
     }
   ],
   "customer_types": {

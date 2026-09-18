@@ -12,7 +12,12 @@
     "Private equity bought into top-30 US accounting firms for the first time (Baker Tilly, Grant Thornton, Citrin Cooperman in 2024-25), and Arizona's alternative business structure let KPMG open a law firm in February 2025.",
     "Every billable-hour business is being repriced by AI: Harvey, Fieldguide and DataSnipper sell tools that do junior associate and audit staff work at a fraction of the cost."
   ],
-  "tags": ["services-heavy", "fragmented", "ai-native", "global"],
+  "tags": [
+    "services-heavy",
+    "fragmented",
+    "ai-native",
+    "global"
+  ],
   "subsectors": [
     {
       "id": "accounting-bookkeeping-firms",
@@ -42,7 +47,7 @@
     },
     {
       "id": "audit-assurance-technology",
-      "label": "Audit, assurance and controls technology",
+      "label": "Audit and assurance",
       "description": "Financial statement audits, SOC 2 and internal controls, plus software that extracts and tests evidence. Regulators (PCAOB, NFRA) set standards; Big 4 and mid-tier firms perform the work.",
       "examples": [
         "DataSnipper — Excel plug-in that automates audit evidence matching, used by all Big 4",
@@ -55,7 +60,7 @@
     },
     {
       "id": "management-strategy-consulting",
-      "label": "Management and strategy consulting",
+      "label": "Management consulting",
       "description": "Strategy, operations and transformation projects sold to executives, plus expert networks and freelance consultant marketplaces that unbundle the model.",
       "examples": [
         "McKinsey & Company — strategy consulting with 45,000 employees",
@@ -67,8 +72,34 @@
       ]
     },
     {
+      "id": "it-services-systems-integration",
+      "label": "IT services and systems integration",
+      "description": "Application development, cloud migration, ERP implementation and managed IT delivered by large integrators and thousands of regional shops. India's largest services export; priced per person-month, now under AI pressure.",
+      "examples": [
+        "Accenture — largest IT services and consulting firm, $65B revenue",
+        "Tata Consultancy Services — India's largest IT services company with 600,000 employees",
+        "Persistent Systems — Pune-based mid-size IT services firm growing 15%+ a year"
+      ],
+      "tailwinds": [
+        "Infosys, TCS and Wipro all reported flat or falling headcount in 2024-25 for the first time while revenue held, as AI coding tools cut the people needed per project and clients demand outcome pricing."
+      ]
+    },
+    {
+      "id": "transaction-advisory-due-diligence",
+      "label": "Deal advisory and due diligence",
+      "description": "M&A advice, valuations, financial and commercial due diligence, restructuring and the data rooms and diligence tools that support deals. Investment banks, Big 4 advisory arms and boutiques compete on sector expertise.",
+      "examples": [
+        "Houlihan Lokey — largest mid-market M&A and restructuring advisor by deal count",
+        "Kroll — valuation, due diligence and risk advisory firm",
+        "Datasite — virtual data room platform used in 15,000+ deals a year"
+      ],
+      "tailwinds": [
+        "Private equity holds $2.5T+ of dry powder and record unsold portfolio companies (Bain 2025), so diligence volume runs ahead of closed deals and advisors sell more work per transaction."
+      ]
+    },
+    {
       "id": "marketing-creative-agencies",
-      "label": "Marketing, creative and digital agencies",
+      "label": "Marketing and creative agencies",
       "description": "Brand, performance marketing, content, PR and web agencies from holding companies to freelancers. Retainers and project fees; margin depends on utilization.",
       "examples": [
         "Publicis Groupe — largest ad holding company by market cap, heavy on data via Epsilon and Sapient",
@@ -81,7 +112,7 @@
     },
     {
       "id": "legal-services-legaltech",
-      "label": "Legal services and legal tech",
+      "label": "Law firms and legal services",
       "description": "Law firms, alternative legal providers, document services for individuals and SMBs, and AI tools for drafting and review. Regulated by bar rules on ownership and practice.",
       "examples": [
         "Harvey — AI assistant for law firms, valued at $5B+ in 2025",
@@ -94,7 +125,7 @@
     },
     {
       "id": "recruiting-hr-consulting-staffing",
-      "label": "Recruiting, HR consulting and staffing firms",
+      "label": "Recruiting and staffing firms",
       "description": "Executive search, contingent recruiting, temp staffing and HR advisory. Fees are a percentage of salary or markup on hours; volume tracks hiring cycles.",
       "examples": [
         "Randstad — largest global staffing firm",
@@ -107,7 +138,7 @@
     },
     {
       "id": "practice-management-firm-software",
-      "label": "Practice management software for firms",
+      "label": "Practice management software",
       "description": "Workflow, client portals, document collection, e-signature and billing for accounting, tax and legal practices. Sold per seat to firms of 2-200 people.",
       "examples": [
         "TaxDome — all-in-one practice management for tax and accounting firms",
@@ -120,7 +151,7 @@
     },
     {
       "id": "psa-time-billing-resource-management",
-      "label": "PSA, time tracking and resource management",
+      "label": "Services automation and billing",
       "description": "Professional services automation: project accounting, utilization, time and expense, and invoicing for consultancies, agencies and IT services firms. The back office of billable work.",
       "examples": [
         "Kantata — PSA platform formed from Mavenlink and Kimble",
@@ -133,7 +164,7 @@
     },
     {
       "id": "engineering-architecture-services",
-      "label": "Engineering, architecture and technical consulting",
+      "label": "Engineering and architecture firms",
       "description": "Design and engineering services for infrastructure, buildings and industrial projects, plus the project-controls software they run on. Long contracts, often government-funded.",
       "examples": [
         "AECOM — global infrastructure engineering and consulting firm",
@@ -159,7 +190,7 @@
     },
     {
       "id": "compliance-corporate-secretarial",
-      "label": "Compliance, entity management and corporate secretarial",
+      "label": "Entity compliance and secretarial",
       "description": "Company formation, registered agent, annual filings, board minutes, licenses and beneficial-ownership reporting. Boring, recurring, regulated in every jurisdiction.",
       "examples": [
         "CSC (Corporation Service Company) — registered agent and entity management for 90% of the Fortune 500",

@@ -12,7 +12,12 @@
     "India's Telecommunications Act 2023 and the 2025 satcom licensing framework opened spectrum-assignment and satellite-broadband rules that had been frozen for a decade, and Starlink, OneWeb and Jio-SES all hold or are pursuing Indian licenses.",
     "The US BEAD program is disbursing $42.5B for rural broadband, and AT&T and Verizon are retiring copper networks by 2029, forcing a once-in-a-generation swap of legacy infrastructure."
   ],
-  "tags": ["regulated", "capital-intensive", "hardware", "india-strong"],
+  "tags": [
+    "regulated",
+    "capital-intensive",
+    "hardware",
+    "india-strong"
+  ],
   "subsectors": [
     {
       "id": "mobile-operators-mvno",
@@ -42,7 +47,7 @@
     },
     {
       "id": "towers-fiber-infrastructure",
-      "label": "Towers, fiber backbone and data-center interconnect",
+      "label": "Towers, fiber and subsea",
       "description": "Passive infrastructure owners who lease towers, small-cell sites, dark fiber and subsea capacity to carriers and hyperscalers. Long contracts, real-estate-like economics.",
       "examples": [
         "Indus Towers — India's largest tower company with 230,000+ sites, majority owned by Airtel",
@@ -68,7 +73,7 @@
     },
     {
       "id": "cpaas-messaging-voice-apis",
-      "label": "CPaaS: messaging, voice and verification APIs",
+      "label": "Messaging and voice APIs",
       "description": "Developer-facing APIs for SMS, WhatsApp, RCS, voice calls and OTP verification, sitting on top of carrier interconnects. Margins are squeezed by carrier termination fees.",
       "examples": [
         "Sinch — Swedish CPaaS delivering 900B+ messages a year after acquiring Inteliquent and MessageMedia",
@@ -81,20 +86,33 @@
     },
     {
       "id": "network-software-oss-bss",
-      "label": "Network software, Open RAN and OSS/BSS",
-      "description": "Software that runs carrier networks: radio access software, core networks, provisioning, inventory and service assurance. Historically sold by Ericsson, Nokia, Huawei, Amdocs and Netcracker in multi-year deals.",
+      "label": "OSS/BSS and network software",
+      "description": "Software that runs a carrier: provisioning, inventory, service assurance, packet core and Open RAN software. Sold by Amdocs, Netcracker, Ericsson and Nokia in multi-year deals; challengers sell cloud-native pieces to new networks.",
       "examples": [
-        "Mavenir — cloud-native Open RAN and packet core vendor used by DISH and Deutsche Telekom",
-        "Rakuten Symphony — commercializes the Open RAN stack Rakuten Mobile built in Japan",
-        "Tejas Networks — Tata-owned Indian optical and RAN equipment maker supplying BSNL's 4G network"
+        "Mavenir — cloud-native Open RAN and packet core software used by DISH and Deutsche Telekom",
+        "Rakuten Symphony — sells the Open RAN software stack Rakuten Mobile built in Japan",
+        "Netcracker — NEC-owned OSS/BSS vendor inside most tier-1 carriers"
       ],
       "tailwinds": [
         "AT&T's $14B Open RAN contract with Ericsson (2023) and BSNL's 100,000-site indigenous 4G rollout (2024-25) moved Open RAN from trials to national-scale deployments."
       ]
     },
     {
+      "id": "network-equipment-optical-silicon",
+      "label": "Network equipment and optical gear",
+      "description": "The hardware carriers and ISPs buy: radios, optical transport, routers, fiber cable, customer premises equipment and the chips inside them. A few global vendors plus Indian makers pushed by import restrictions.",
+      "examples": [
+        "Ciena — optical networking equipment for carriers and hyperscalers",
+        "Tejas Networks — Tata-owned Indian optical and RAN equipment maker supplying BSNL's 4G network",
+        "Sterlite Technologies — Indian optical fiber cable manufacturer exporting to 100+ countries"
+      ],
+      "tailwinds": [
+        "India's 2021 telecom PLI scheme and the 2024 ban on untrusted vendors (Huawei, ZTE) pushed carriers toward domestic and allied equipment, and BEAD-funded US builds require Buy America fiber and electronics."
+      ]
+    },
+    {
       "id": "enterprise-networking-sase",
-      "label": "Enterprise WAN, SD-WAN and SASE",
+      "label": "Enterprise WAN and SASE",
       "description": "Managed connectivity and security for multi-site businesses: SD-WAN, secure web gateways, zero-trust access and 5G backup routers. Sold by carriers, security vendors and MSPs.",
       "examples": [
         "Cato Networks — single-vendor SASE platform combining SD-WAN and cloud security",
@@ -107,7 +125,7 @@
     },
     {
       "id": "iot-connectivity-esim",
-      "label": "IoT connectivity and eSIM management",
+      "label": "IoT connectivity and eSIM",
       "description": "SIMs, eSIM platforms and data plans for connected devices such as trackers, meters, vehicles and POS terminals. Vendors aggregate carriers globally and sell per-device subscriptions.",
       "examples": [
         "Hologram — US IoT SIM and connectivity platform covering 200+ countries on one SIM",
@@ -120,7 +138,7 @@
     },
     {
       "id": "spectrum-regulatory-interconnect-compliance",
-      "label": "Spectrum, licensing, lawful intercept and regulatory compliance",
+      "label": "Spectrum and telecom compliance",
       "description": "The compliance layer: spectrum auctions and leasing, number portability, lawful intercept, emergency-call rules, STIR/SHAKEN robocall attestation and DLT template registration in India. Operators and CPaaS vendors must comply; specialist vendors handle it.",
       "examples": [
         "Neustar (TransUnion) — runs US number portability and caller-ID authentication services",
@@ -133,7 +151,7 @@
     },
     {
       "id": "telecom-billing-revenue-assurance",
-      "label": "Telecom billing, charging and revenue assurance",
+      "label": "Billing and revenue assurance",
       "description": "Systems that rate usage, bill subscribers, settle wholesale interconnect and catch revenue leakage. Legacy is Amdocs and Oracle; challengers sell cloud-native charging to MVNOs and IoT providers.",
       "examples": [
         "Amdocs — billing and customer-care software running inside most tier-1 carriers",
@@ -146,11 +164,11 @@
     },
     {
       "id": "field-operations-installation",
-      "label": "Field operations, installation and site maintenance",
+      "label": "Field installation and maintenance",
       "description": "Technicians who install fiber drops, fix towers, splice cables and maintain generators, plus the scheduling, workforce and inspection software behind them. Very labor-heavy and contractor-driven.",
       "examples": [
         "Dycom Industries — largest US contractor for fiber construction and cable installation",
-        "Sterlite Technologies — Indian optical fiber maker that also builds and maintains fiber networks for operators",
+        "MasTec — US infrastructure contractor building wireless and fiber networks for carriers",
         "Salesforce Field Service — scheduling and dispatch software widely used by cable and telecom installers"
       ],
       "tailwinds": [
@@ -159,7 +177,7 @@
     },
     {
       "id": "private-5g-neutral-host",
-      "label": "Private 5G, neutral host and in-building wireless",
+      "label": "Private 5G and in-building wireless",
       "description": "Dedicated cellular networks for factories, ports, mines, hospitals and stadiums, and shared in-building systems that carry all carriers' signals. Sold by equipment vendors, integrators and specialist startups.",
       "examples": [
         "Celona — private 5G/LTE appliances using CBRS spectrum for enterprises",
