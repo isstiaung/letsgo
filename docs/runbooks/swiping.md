@@ -10,7 +10,7 @@ order: 3
 
 | Deck | Unlocks when |
 |---|---|
-| **Industries** (56 cards) | Always available. |
+| **Industries** (79 cards) | Always available. |
 | An industry's **sub-sectors and customer types** (about 22 cards) | You both said yes to that industry. |
 | An **opportunity deck** (8 to 12 cards per sub-sector × customer type) | Generated after you both finished the industry's deck and one of you pressed **Generate decks**. See [Opportunity decks](./opportunity-decks.md). |
 
