@@ -28,6 +28,9 @@ for (const f of files) {
   lines.push(
     `INSERT OR REPLACE INTO nodes (id, level, kind, parent_id, industry_id, label, description, meta, sort, generated, hidden) VALUES (${q(indId)}, 1, 'industry', NULL, ${q(indId)}, ${q(ind.label)}, ${q(ind.description)}, ${q(JSON.stringify({ examples: ind.examples, tailwinds: ind.tailwinds, tags: ind.tags }))}, ${sortI++}, 0, 0);`,
   );
+  // Sub-sectors that were removed from the JSON are hidden, not deleted: swipes on them stay harmless and history intact.
+  const keep = ind.subsectors.map((sub) => q(`sub:${ind.id}/${sub.id}`)).join(", ");
+  lines.push(`UPDATE nodes SET hidden = 1 WHERE kind = 'subsector' AND industry_id = ${q(indId)} AND id NOT LIKE 'sub:%/custom-%' AND id NOT IN (${keep});`);
   let s = 0;
   for (const sub of ind.subsectors) {
     const id = `sub:${ind.id}/${sub.id}`;

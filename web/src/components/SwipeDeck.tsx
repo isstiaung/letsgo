@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform, type PanInfo } from "framer-motion";
 import { Check, X, Star, MessageSquarePlus, Undo2 } from "lucide-react";
 import type { CardView, SwipeDirection } from "@letsgo/shared";
-import { CUSTOMER_TYPE_LABEL } from "@letsgo/shared";
+import { CUSTOMER_TYPE_LABEL, CUSTOMER_TYPES } from "@letsgo/shared";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -10,7 +10,9 @@ import { cn } from "@/lib/utils";
 export function CardBody({ card, compact }: { card: CardView; compact?: boolean }) {
   const meta = card.meta as any;
   const levelTone = card.kind === "industry" ? "bg-l1" : card.kind === "opportunity" ? "bg-l3" : "bg-l2";
-  const kindLabel = card.kind === "industry" ? "Industry" : card.kind === "subsector" ? "Sub-sector" : card.kind === "customer" ? "Customer type" : "Opportunity";
+  const kindLabel = card.kind === "industry" ? "Industry" : card.kind === "subsector" ? "Sub-sector" : card.kind === "customer" ? "Who you'd sell to" : "Opportunity";
+  const ct = card.kind === "customer" ? CUSTOMER_TYPES.find((c) => c.id === String(meta.customer_type)) : undefined;
+  const industryLabel = card.path.find((p) => p.kind === "industry")?.label ?? card.path[0]?.label;
   return (
     <div className="flex flex-col h-full">
       <div className="flex items-center gap-2 mb-3">
@@ -18,8 +20,16 @@ export function CardBody({ card, compact }: { card: CardView; compact?: boolean 
         <span className="text-xs text-ink-2">{kindLabel}</span>
         {card.path.length > 0 && <span className="text-xs text-ink-3 truncate">· {card.path.map((p) => p.kind === "path" ? CUSTOMER_TYPE_LABEL[String((card.meta as any).customer_type)] ?? "" : p.label).filter(Boolean).join(" › ")}</span>}
       </div>
-      <h2 className={cn("display font-semibold leading-tight", compact ? "text-xl" : "text-2xl md:text-3xl")}>{card.label}</h2>
-      {card.kind === "opportunity" ? (
+      {card.kind === "customer" && <p className="text-sm text-ink-2 mb-1">Would you sell to…</p>}
+      <h2 className={cn("display font-semibold leading-tight", compact ? "text-xl" : "text-2xl md:text-3xl")}>{card.label}{card.kind === "customer" && industryLabel ? <span className="text-ink-3 font-medium"> in {industryLabel.toLowerCase()}?</span> : null}</h2>
+      {card.kind === "customer" ? (
+        <div className="card-scroll mt-4 space-y-3 text-sm leading-relaxed">
+          {ct && <p className="text-ink-2">{ct.definition}</p>}
+          <Row k="In this industry, that means" v={card.description} />
+          {ct && <Row k="How you'd sell" v={ct.sell} />}
+          <p className="text-xs text-ink-3">Yes means you'd be happy building for this kind of buyer here. It's not about the sub-sectors; those are their own cards.</p>
+        </div>
+      ) : card.kind === "opportunity" ? (
         <div className="card-scroll mt-4 space-y-3 text-sm leading-relaxed">
           <Row k="Who" v={meta.who} />
           <Row k="Today" v={meta.today} />

@@ -1,12 +1,13 @@
+/** The eight kinds of buyer. Swiped once per matched industry: "would you sell to this kind of buyer here?" */
 export const CUSTOMER_TYPES = [
-  { id: "b2b-enterprise", label: "B2B enterprise" },
-  { id: "b2b-mid-market", label: "B2B mid-market" },
-  { id: "b2b-smb", label: "B2B SMB" },
-  { id: "b2c", label: "B2C" },
-  { id: "b2b2c", label: "B2B2C" },
-  { id: "prosumer", label: "Prosumer" },
-  { id: "government", label: "Government / public sector" },
-  { id: "marketplace", label: "Marketplace / two-sided" },
+  { id: "b2b-enterprise", label: "B2B enterprise", definition: "Large organisations, thousands of staff, buying through procurement.", sell: "Sales-led: 6 to 12 month cycles, security and legal reviews, contracts in the six figures. Few customers, each one big." },
+  { id: "b2b-mid-market", label: "B2B mid-market", definition: "Companies of roughly 100 to 2,000 people with real budgets but no procurement army.", sell: "Inside sales with demos, 1 to 3 month cycles, annual contracts in the tens of thousands." },
+  { id: "b2b-smb", label: "B2B SMB", definition: "Small businesses, owner-run, 1 to 100 people.", sell: "High-velocity: self-serve or a short call, monthly pricing, churn is the enemy. Thousands of customers needed." },
+  { id: "b2c", label: "B2C", definition: "Individuals paying for themselves.", sell: "Consumer growth: app stores, content, paid acquisition or virality. Small tickets, huge volume, retention is everything." },
+  { id: "b2b2c", label: "B2B2C", definition: "You sell to a business that puts you in front of its customers.", sell: "Partnership-led: one deal opens a whole customer base, but the partner owns the relationship and the pace." },
+  { id: "prosumer", label: "Prosumer", definition: "Individuals who buy like professionals: serious hobbyists, freelancers, power users.", sell: "Product-led: credit card, community and word of mouth, expanding into teams later." },
+  { id: "government", label: "Government / public sector", definition: "Ministries, agencies, states, municipalities, public institutions.", sell: "Tenders and empanelment, long cycles, relationships and compliance matter more than product polish. Very sticky once in." },
+  { id: "marketplace", label: "Marketplace / two-sided", definition: "You match supply and demand and take a cut.", sell: "Liquidity first: seed one side by hand in one city or niche, then the other. Take rate, not subscription." },
 ] as const;
 export type CustomerTypeId = (typeof CUSTOMER_TYPES)[number]["id"];
 export const CUSTOMER_TYPE_LABEL: Record<string, string> = Object.fromEntries(
