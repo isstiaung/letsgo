@@ -200,6 +200,66 @@
       "tailwinds": [
         "Coding agents need reproducible, sandboxed environments to run and test code, turning cloud dev environments from a convenience into agent infrastructure."
       ]
+    },
+    {
+      "id": "website-builders-web-hosting",
+      "label": "Website builders & hosting",
+      "description": "NAICS 518, Crunchbase Web Hosting/Web Design/Domain Registrar, GICS Internet Services.",
+      "examples": [
+        "Webflow — visual website builder",
+        "Hostinger — web hosting"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "cdn-edge-dns-infrastructure",
+      "label": "CDN, edge & DNS",
+      "description": "Crunchbase CDN/DNS, GICS Internet Services.",
+      "examples": [
+        "Cloudflare — CDN, DNS and edge",
+        "Bunny.net — CDN and edge storage"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "cms-digital-experience-platforms",
+      "label": "CMS & digital experience",
+      "description": "C.",
+      "examples": [
+        "Contentful — headless CMS",
+        "Sanity — content platform"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "email-infrastructure-clients",
+      "label": "Email infrastructure & clients",
+      "description": "C.",
+      "examples": [
+        "Resend — email API for developers",
+        "Superhuman — email client"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "code-quality-static-analysis-codemods",
+      "label": "Code quality & codemods",
+      "description": "F.",
+      "examples": [
+        "SonarSource — code quality and security analysis",
+        "Semgrep — pattern-based static analysis and autofix"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "in-app-guidance-adaptive-ui-sdks",
+      "label": "In-app guidance & adaptive UI",
+      "description": "F (`in-app-personalisation-adaptive-ui-sdks`).",
+      "examples": [
+        "Pendo — in-app guides and product analytics",
+        "Apptimize (Airship) — mobile A/B testing and feature control"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

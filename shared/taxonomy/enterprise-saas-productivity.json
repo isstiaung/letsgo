@@ -200,6 +200,69 @@
       "tailwinds": [
         "AI assistants need every file indexed with permissions intact, making content platforms the retrieval layer rather than a shared drive."
       ]
+    },
+    {
+      "id": "design-creative-software",
+      "label": "Design & creative software",
+      "description": "Crunchbase Design group (Graphic, UX, Product Design), YC tag Design Tools and \"Engineering, Product and Design\" industry.",
+      "examples": [
+        "Figma — collaborative design",
+        "Canva — visual design platform"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "translation-localization",
+      "label": "Translation & localisation",
+      "description": "C (`translation-localization`, Crunchbase Translation Service, NAICS 541930), L (`translation-localization-language-services`, same parent) and H (`localisation-translation-services`, proposed under professional-services).",
+      "examples": [
+        "DeepL — machine translation",
+        "Smartling — localization platform",
+        "RWS Group — language services and localisation software"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "fpa-financial-planning-analysis",
+      "label": "FP&A & planning",
+      "description": "C (Probable, CB Insights office-of-the-CFO) and L (same id).",
+      "examples": [
+        "Pigment — business planning",
+        "Cube — FP&A on spreadsheets",
+        "Anaplan — enterprise planning"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "ucaas-business-phone-systems",
+      "label": "UCaaS & business phone",
+      "description": "C (same id, proposed under telecom-connectivity.",
+      "examples": [
+        "Dialpad — AI business communications",
+        "RingCentral — cloud phone and UCaaS",
+        "Aircall — cloud phone system"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "document-ai-intelligent-processing",
+      "label": "Document AI & IDP",
+      "description": "C.",
+      "examples": [
+        "Rossum — document processing AI",
+        "Reducto — document parsing for LLM pipelines"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "product-management-roadmapping",
+      "label": "Product management & roadmapping",
+      "description": "F.",
+      "examples": [
+        "Productboard — customer-driven product management",
+        "Aha! — roadmapping and idea management"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

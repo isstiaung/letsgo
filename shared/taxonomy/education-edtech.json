@@ -187,6 +187,48 @@
       "tailwinds": [
         "After WhiteHat Jr shut down in 2023, the category reset, but China made AI education compulsory in schools from 2025 and a US executive order pushed K-12 AI literacy"
       ]
+    },
+    {
+      "id": "private-school-chains-microschools",
+      "label": "Private schools & microschools",
+      "description": "NAICS 6111, Crunchbase Charter Schools/Primary Education.",
+      "examples": [
+        "Guidepost Montessori — Montessori school network",
+        "Prenda — microschool network"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "adult-hobby-creative-learning-personal-development",
+      "label": "Personal development & hobby learning",
+      "description": "C (`personal-development-self-improvement`: Crunchbase Personal Development, NAICS 611699) and L (`creator-classes-adult-hobby-learning`, proposed under consumer-social-communities).",
+      "examples": [
+        "Mindvalley — personal-growth courses",
+        "MasterClass — celebrity-taught classes",
+        "Domestika — creative courses"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "academic-publishing-research-tools",
+      "label": "Academic publishing & research tools",
+      "description": "H (`research-tools-scientific-literature`) and L (`academic-research-scientific-publishing`).",
+      "examples": [
+        "Springer Nature — scientific publishing",
+        "Cactus Communications — research editing and AI tools, India",
+        "Elicit — AI research assistant over papers"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "libraries-archives-collection-software",
+      "label": "Libraries & archives",
+      "description": "L.",
+      "examples": [
+        "OverDrive — library e-lending (Libby)",
+        "Bibliotheca — library self-service and RFID"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

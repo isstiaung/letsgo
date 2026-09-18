@@ -200,6 +200,47 @@
       "tailwinds": [
         "US H-1B fee increases and multi-year backlogs at USCIS and consulates keep employers and applicants paying for prepared filings and status tracking."
       ]
+    },
+    {
+      "id": "litigation-finance",
+      "label": "Litigation finance",
+      "description": "C (`litigation-finance`: GICS Specialized Finance, CB Insights Legal Tech) and L (`litigation-finance-legal-claims`).",
+      "examples": [
+        "Burford Capital — litigation funder",
+        "Legalist — litigation finance",
+        "LegalPay — litigation and interim finance, India"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "ai-governance-audit",
+      "label": "AI governance & audit",
+      "description": "H.",
+      "examples": [
+        "Credo AI — AI governance and compliance platform",
+        "Holistic AI — AI risk management and audits"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "third-party-supplier-risk-management",
+      "label": "Third-party & supplier risk",
+      "description": "L.",
+      "examples": [
+        "EcoVadis — supplier sustainability ratings",
+        "Avetta — contractor prequalification and risk"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "ethics-whistleblowing-internal-audit",
+      "label": "Ethics, whistleblowing & internal audit",
+      "description": "L.",
+      "examples": [
+        "NAVEX — ethics hotlines and compliance",
+        "AuditBoard — audit, risk and compliance platform"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

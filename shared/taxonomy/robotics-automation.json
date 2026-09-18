@@ -187,6 +187,46 @@
       "tailwinds": [
         "Ageing power plants, refineries and pipelines need more frequent inspection, and insurers now accept robot sensor data in place of human confined-space entry."
       ]
+    },
+    {
+      "id": "consumer-home-robotics",
+      "label": "Consumer & home robots",
+      "description": "C (`consumer-home-robots`: CB Insights Consumer Robots) and H (`consumer-home-robotics`).",
+      "examples": [
+        "Roborock — robot vacuums and mops",
+        "Matic — indoor mapping home robot"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "exoskeletons-wearable-robotics",
+      "label": "Exoskeletons",
+      "description": "H.",
+      "examples": [
+        "Hypershell — consumer hiking exoskeleton",
+        "German Bionic — industrial lifting exoskeleton"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "sidewalk-delivery-robots",
+      "label": "Delivery robots",
+      "description": "H.",
+      "examples": [
+        "Starship Technologies — sidewalk delivery network",
+        "Serve Robotics — sidewalk robots for food delivery"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "simulation-synthetic-environments",
+      "label": "Simulation for autonomy",
+      "description": "H plus Crunchbase Simulation.",
+      "examples": [
+        "Applied Intuition — vehicle-intelligence simulation and tooling",
+        "Duality AI — Falcon digital-twin simulation"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

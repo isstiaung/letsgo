@@ -187,6 +187,16 @@
       "tailwinds": [
         "Carriers are moving outsourcing contracts from per-FTE pricing to outcome pricing, forcing BPOs to automate claims intake and policy servicing with AI."
       ]
+    },
+    {
+      "id": "behavioural-wellness-linked-insurance",
+      "label": "Behaviour-linked insurance",
+      "description": "F.",
+      "examples": [
+        "Vitality — rewards-based health and life insurance",
+        "YuLife — wellbeing-linked group life insurance"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

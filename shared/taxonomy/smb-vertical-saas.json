@@ -187,6 +187,17 @@
       "tailwinds": [
         "Adyen, Stripe and Razorpay all launched platform-embedded card issuing and lending in 2023-24, so a 20-person vertical SaaS can offer loans without a banking license."
       ]
+    },
+    {
+      "id": "franchising-franchise-systems",
+      "label": "Franchising & franchise systems",
+      "description": "L (this id) and C (`franchising-franchise-management`, proposed under professional-services: NAICS 533110, Crunchbase Franchise).",
+      "examples": [
+        "FranConnect — franchise management software",
+        "Delightree — franchise operations app",
+        "Franchise India — franchise consulting and expos"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

@@ -200,6 +200,68 @@
       "tailwinds": [
         "AI training data deals such as Reddit's USD 60 million a year with Google and licensing lawsuits by the New York Times and Getty made rights tracking a revenue function, not a cost center"
       ]
+    },
+    {
+      "id": "generative-video-image-models",
+      "label": "Generative video, image & 3D",
+      "description": "C (`generative-media-tools`: YC tag Generative AI, CB Insights) and H (`generative-video-image-models`).",
+      "examples": [
+        "Runway — Gen-4 video models and editor",
+        "Luma AI — Dream Machine and Ray3 video models",
+        "Midjourney — image generation"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "animation-vfx-post-production",
+      "label": "Animation, VFX & post-production",
+      "description": "NAICS 512191, Crunchbase Animation/Motion Capture and Video group.",
+      "examples": [
+        "DNEG — VFX and animation studio",
+        "Wonder Dynamics — AI VFX tools (Autodesk)"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "virtual-production-motion-capture",
+      "label": "Virtual production & mocap",
+      "description": "H plus Crunchbase Motion Capture (C's Video group row).",
+      "examples": [
+        "Disguise — real-time virtual production servers",
+        "Move AI — markerless AI motion capture"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "book-publishing-ebooks-web-fiction",
+      "label": "Book publishing & web fiction",
+      "description": "C (this id: NAICS 513130, Crunchbase EBooks/Publishing, GICS Publishing) and F (`book-publishing-trade`).",
+      "examples": [
+        "Inkitt — data-driven fiction publisher",
+        "Pratilipi — Indian-language storytelling platform",
+        "Penguin Random House — largest trade publisher"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "comics-animation-webtoons",
+      "label": "Comics, webtoons & animation IP",
+      "description": "Crunchbase Comics/Animation, NAICS 513/512.",
+      "examples": [
+        "Webtoon Entertainment — webtoon platform",
+        "Dashtoon — AI-assisted comics (India)"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "photography-stock-media",
+      "label": "Photography & stock media",
+      "description": "Crunchbase Photography/Photo Sharing, NAICS 541920.",
+      "examples": [
+        "Snappr — on-demand photographers",
+        "Pixieset — photographer client galleries"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

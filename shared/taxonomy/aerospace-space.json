@@ -187,6 +187,16 @@
       "tailwinds": [
         "US fractional and charter flight hours hit records after 2020, and India has 100+ registered business jets with helicopter and seaplane policies opening new routes."
       ]
+    },
+    {
+      "id": "space-stations-lunar-human-spaceflight",
+      "label": "Space stations & human spaceflight",
+      "description": "Crunchbase Space Travel, CB Insights Space Tech.",
+      "examples": [
+        "Vast — commercial space station",
+        "Intuitive Machines — lunar landers"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

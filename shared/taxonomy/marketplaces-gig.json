@@ -187,6 +187,27 @@
       "tailwinds": [
         "Generative AI made fake listings, reviews and IDs cheap in 2023-25, and the FTC's 2024 fake-review rule fines platforms up to $51,744 per violation."
       ]
+    },
+    {
+      "id": "furniture-appliance-rental-subscriptions",
+      "label": "Furniture & appliance rental",
+      "description": "L.",
+      "examples": [
+        "Rentomojo — furniture and appliance rental, India",
+        "Grover — consumer electronics subscriptions, Europe"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "industrial-auctions-asset-disposition",
+      "label": "Auctions & liquidation",
+      "description": "L (this id) and C (`auctions-liquidation`, proposed under retail-ecommerce: Crunchbase Auctions, NAICS 561990).",
+      "examples": [
+        "RB Global — industrial equipment auctions (Ritchie Bros)",
+        "B-Stock — B2B liquidation marketplace",
+        "Copart — online vehicle auctions"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

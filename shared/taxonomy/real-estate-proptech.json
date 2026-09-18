@@ -187,6 +187,26 @@
       "tailwinds": [
         "Indian Grade A warehousing absorption passed 50M sq ft a year, and data-centre capacity in India is set to double by 2027, both bottlenecked on land, power and approvals."
       ]
+    },
+    {
+      "id": "real-estate-investment-management-reits",
+      "label": "RE investment management & REITs",
+      "description": "GICS Equity REITs and RE Operating Companies, Crunchbase Real Estate Investment.",
+      "examples": [
+        "Juniper Square — investment management for RE funds",
+        "Agora — real-estate investment management platform"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "home-inspection-appraisal-valuation",
+      "label": "Home inspection & valuation",
+      "description": "L.",
+      "examples": [
+        "Inspectify — home inspection marketplace",
+        "Reggora — appraisal management software"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

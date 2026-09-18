@@ -200,6 +200,26 @@
       "tailwinds": [
         "Retiring operators take undocumented know-how with them, and the US expects over two million unfilled manufacturing jobs by 2030."
       ]
+    },
+    {
+      "id": "engineering-simulation-cae",
+      "label": "Engineering simulation & CAE",
+      "description": "C (`engineering-simulation-digital-twins`: Crunchbase Simulation, CB Insights Digital Twins) and H (`ai-physics-simulation-cae`), same examples in both.",
+      "examples": [
+        "Luminary Cloud — GPU-native CFD/FEA SaaS",
+        "PhysicsX — AI-native engineering simulation"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "digital-twins-operations",
+      "label": "Digital twins",
+      "description": "H plus CB Insights Digital Twins map (cited by C).",
+      "examples": [
+        "Willow — digital twin platform for buildings and infrastructure",
+        "Bentley Systems — iTwin infrastructure twins"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

@@ -200,6 +200,58 @@
       "tailwinds": [
         "India's MCA21 v3 portal made every ROC filing digital and India has 1.7M+ active companies with mandatory annual filings, while the US Corporate Transparency Act's beneficial-ownership reporting rules flipped on and off through 2024-25."
       ]
+    },
+    {
+      "id": "testing-inspection-certification",
+      "label": "Testing, inspection & certification",
+      "description": "C (same id, proposed under manufacturing-industrial: NAICS 541380, Crunchbase Quality Assurance, GICS Research & Consulting) and L (same id, here).",
+      "examples": [
+        "SGS — testing, inspection and certification",
+        "UL Solutions — safety certification and testing",
+        "QIMA — supply-chain quality control and audits"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "managed-service-providers-msp-tooling",
+      "label": "MSPs & MSP tooling",
+      "description": "L plus GICS Technology Distributors.",
+      "examples": [
+        "NinjaOne — endpoint management for MSPs",
+        "Pax8 — cloud marketplace for MSPs"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "small-business-brokerage-acquisitions",
+      "label": "SMB brokerage & acquisitions",
+      "description": "L (this id) and C (`business-brokerage-ma-marketplaces`, proposed under wealth-capital-markets).",
+      "examples": [
+        "BizBuySell — business-for-sale marketplace",
+        "Baton — SMB valuation and sale platform",
+        "Acquire.com — startup acquisition marketplace"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "restructuring-insolvency-wind-down",
+      "label": "Restructuring & wind-down",
+      "description": "L.",
+      "examples": [
+        "SimpleClosure — startup wind-down platform",
+        "Alvarez & Marsal — restructuring advisory"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "procurement-outsourcing-gpos",
+      "label": "Procurement services & GPOs",
+      "description": "L.",
+      "examples": [
+        "GEP — procurement software and outsourcing",
+        "Omnia Partners — group purchasing organisation"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

@@ -200,6 +200,16 @@
       "tailwinds": [
         "Snowflake, BigQuery and DuckDB added native geospatial types, moving location analysis from specialist GIS desktops into the warehouse."
       ]
+    },
+    {
+      "id": "ux-research-platforms",
+      "label": "UX research platforms",
+      "description": "F plus Crunchbase Usability Testing (cited in C's Design group row).",
+      "examples": [
+        "UserTesting — remote video usability testing",
+        "Maze — rapid product research and prototype tests"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

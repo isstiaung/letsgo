@@ -187,6 +187,37 @@
       "tailwinds": [
         "India issued BIS quality control orders on toys, electronics, footwear and more since 2021, and the EU General Product Safety Regulation from December 2024 requires a responsible person in the EU for every consumer product"
       ]
+    },
+    {
+      "id": "household-cleaning-home-care-brands",
+      "label": "Household & cleaning brands",
+      "description": "C (`household-cleaning-products`: GICS Household Products, NAICS 3256, CB Insights Drug Store/CPG) and F (`home-care-cleaning-laundry`).",
+      "examples": [
+        "Blueland — refillable cleaning tablets",
+        "Grove Collaborative — sustainable household goods",
+        "Earth Breeze — laundry detergent sheets"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "boats-rvs-powersports",
+      "label": "Boats, RVs & powersports",
+      "description": "GICS Leisure Products, NAICS 3366/336214, Crunchbase Recreational Vehicles/Boating.",
+      "examples": [
+        "Arc Boats — electric boats",
+        "Lightship — electric travel trailers"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "retail-execution-field-marketing",
+      "label": "Retail execution & field marketing",
+      "description": "L.",
+      "examples": [
+        "Advantage Solutions — retail merchandising and sampling",
+        "Trax — computer-vision shelf analytics"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

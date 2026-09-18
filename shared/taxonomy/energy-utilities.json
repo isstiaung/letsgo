@@ -187,6 +187,78 @@
       "tailwinds": [
         "India's ALMM list and cell-level domestic-content rules from 2026 plus US IRA 45X credits reward local factories, and Indian module capacity crossed 100 GW."
       ]
+    },
+    {
+      "id": "energy-retail-supply",
+      "label": "Energy retail & supply",
+      "description": "NAICS 221122, GICS Electric Utilities, CB Insights.",
+      "examples": [
+        "Octopus Energy — retail supplier and Kraken platform",
+        "Arcadia — community solar and utility data"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "gas-utilities-lpg-cooking-fuel",
+      "label": "Gas utilities & cooking fuel",
+      "description": "GICS Gas Utilities, NAICS 2212.",
+      "examples": [
+        "PayGo Energy — smart-meter pay-as-you-go LPG",
+        "KOKO Networks — bioethanol cooking-fuel network"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "fuel-retail-stations-delivery",
+      "label": "Fuel retail & delivery",
+      "description": "C (`fuel-retail-distribution`: GICS Oil & Gas Refining & Marketing, NAICS 457) and L (this id).",
+      "examples": [
+        "Alimentation Couche-Tard — Circle K fuel and convenience",
+        "Repos Energy — doorstep diesel delivery, India",
+        "Booster — mobile fuel delivery to fleets"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "coal-uranium-nuclear-fuel",
+      "label": "Coal, uranium & nuclear fuel",
+      "description": "GICS Coal & Consumable Fuels, NAICS 2121, Crunchbase Fossil Fuels.",
+      "examples": [
+        "Coal India — largest coal miner",
+        "General Matter — HALEU uranium enrichment ($900M DOE award)"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "hydropower-marine-energy",
+      "label": "Hydropower & ocean energy",
+      "description": "C (`hydropower-marine-energy`: Crunchbase Hydroelectric, GICS Renewable Electricity) and H (`ocean-wave-tidal-energy`).",
+      "examples": [
+        "Natel Energy — fish-safe hydro turbines",
+        "Orbital Marine Power — tidal turbines",
+        "CorPower Ocean — wave energy converters"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "off-grid-solar-energy-access",
+      "label": "Off-grid solar & energy access",
+      "description": "Crunchbase Solar, CB Insights India Tech.",
+      "examples": [
+        "Sun King — PAYG solar home systems",
+        "d.light — off-grid solar products"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "airborne-wind-space-solar",
+      "label": "Airborne wind & space solar",
+      "description": "H.",
+      "examples": [
+        "Aetherflux — space solar via infrared lasers",
+        "Kitepower — airborne wind energy systems"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

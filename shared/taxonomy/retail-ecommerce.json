@@ -200,6 +200,37 @@
       "tailwinds": [
         "The end of US de minimis in 2025 means every international shipment now needs tariff classification and duty collection, up from near zero paperwork before"
       ]
+    },
+    {
+      "id": "convenience-general-merchandise-chains",
+      "label": "Convenience & value retail chains",
+      "description": "GICS Broadline Retail and Consumer Staples Merchandise Retail, NAICS 455/445131.",
+      "examples": [
+        "7-Eleven — convenience chain",
+        "Apna Mart — franchise-led omnichannel grocery chain in tier-2/3 India ($25M Series B, 2025)"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "vending-unattended-retail",
+      "label": "Vending & unattended retail",
+      "description": "C.",
+      "examples": [
+        "Nayax — unattended payments",
+        "Daalchini — smart vending (India)"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "cashback-coupons-deals",
+      "label": "Cashback, coupons & deals",
+      "description": "C (`coupons-cashback-price-comparison`: Crunchbase Coupons/Price Comparison) and L (`cashback-coupons-deals`).",
+      "examples": [
+        "Ibotta — cashback on grocery receipts",
+        "CashKaro — cashback and coupons, India",
+        "Honey (PayPal) — coupon browser extension"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

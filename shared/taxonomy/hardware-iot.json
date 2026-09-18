@@ -200,6 +200,68 @@
       "tailwinds": [
         "UPI soundboxes and Android POS terminals put payment hardware in tens of millions of Indian shops, and retailers refresh handheld fleets on five-year cycles."
       ]
+    },
+    {
+      "id": "ai-native-consumer-devices",
+      "label": "AI wearables & ambient devices",
+      "description": "C (`ai-wearable-companion-devices`), F (`ai-wearables-ambient-assistants`), H (`ai-native-consumer-devices`).",
+      "examples": [
+        "Plaud — AI voice recorder and note-taker",
+        "Limitless — pendant that records and recalls conversations",
+        "Rabbit — r1 pocket AI device"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "pcs-servers-storage-hardware",
+      "label": "PCs, servers & storage hardware",
+      "description": "GICS Technology Hardware, Storage & Peripherals, NAICS 3341, Crunchbase Computer/Data Storage.",
+      "examples": [
+        "Supermicro — AI servers",
+        "Oxide Computer — rack-scale cloud computers"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "it-hardware-resellers-device-lifecycle",
+      "label": "IT resellers & device lifecycle",
+      "description": "L plus GICS Technology Distributors (C names IT distributors, resellers and MSPs as missing).",
+      "examples": [
+        "CDW — IT hardware and services reseller",
+        "Workwize — IT equipment lifecycle for remote teams"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "energy-harvesting-ambient-iot",
+      "label": "Energy harvesting & battery-free IoT",
+      "description": "H (this id) and F (`energy-harvesting-embedded-generation`, proposed under energy-utilities).",
+      "examples": [
+        "Wiliot — battery-free Bluetooth IoT pixels",
+        "Exeger — Powerfoyle indoor solar cells",
+        "Pavegen — kinetic energy floor tiles"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "novel-sensing-imaging-components",
+      "label": "Novel sensing & imaging",
+      "description": "H.",
+      "examples": [
+        "Vayyar — 4D imaging radar-on-chip",
+        "Metalenz — meta-optics for cameras and polarisation sensing"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "desktop-prosumer-3d-printing",
+      "label": "Desktop 3D printing",
+      "description": "H.",
+      "examples": [
+        "Bambu Lab — high-speed consumer 3D printers",
+        "Formlabs — prosumer resin and SLS printers"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

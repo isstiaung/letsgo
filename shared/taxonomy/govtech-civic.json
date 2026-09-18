@@ -187,6 +187,26 @@
       "tailwinds": [
         "The US Infrastructure Investment and Jobs Act ties funding to asset inventories and condition data that most small cities have never digitised."
       ]
+    },
+    {
+      "id": "urban-planning-zoning-land-use",
+      "label": "Urban planning & zoning",
+      "description": "NAICS 925, Crunchbase Smart Cities, CB Insights Smart Cities.",
+      "examples": [
+        "UrbanFootprint — urban planning analytics",
+        "Symbium — zoning and permitting rules engine"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "corrections-inmate-services-reentry",
+      "label": "Corrections & reentry",
+      "description": "L.",
+      "examples": [
+        "Securus Technologies — inmate communications",
+        "Recidiviz — data tools for corrections agencies"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

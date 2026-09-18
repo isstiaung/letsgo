@@ -200,6 +200,46 @@
       "tailwinds": [
         "India's 2022 Battery Waste Management Rules set producer take-back targets from 2024-25, and the EU battery regulation mandates recycled-content minimums from 2031."
       ]
+    },
+    {
+      "id": "ebikes-personal-micromobility",
+      "label": "E-bikes & personal micromobility",
+      "description": "YC tag Micro-Mobility, Crunchbase Electric Vehicle, CB Insights Personal Transportation.",
+      "examples": [
+        "Rad Power Bikes — DTC e-bikes",
+        "Cowboy — connected e-bikes (acquired by ReBirth, 2025)"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "roadside-assistance-towing",
+      "label": "Roadside assistance & towing",
+      "description": "C.",
+      "examples": [
+        "Urgently — digital roadside assistance",
+        "HONK — towing dispatch network"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "ev-retrofit-conversion",
+      "label": "EV retrofit & conversion",
+      "description": "F.",
+      "examples": [
+        "e-Trio — retrofit EV kits in India",
+        "Lunaz — electrified classic and commercial vehicles"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "microcars-new-vehicle-formats",
+      "label": "Microcars & new vehicle formats",
+      "description": "F.",
+      "examples": [
+        "City Transformer — folding electric microcar",
+        "Micro — Microlino bubble car"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

@@ -200,6 +200,16 @@
       "tailwinds": [
         "Google's Local Services Ads and AI Overviews now capture the first screen of every 'plumber near me' search, so review platforms are racing to become booking layers rather than directories."
       ]
+    },
+    {
+      "id": "laundry-dry-cleaning-services",
+      "label": "Laundry & dry cleaning",
+      "description": "C (`laundry-dry-cleaning`: NAICS 8123, Crunchbase Laundry) and L (this id).",
+      "examples": [
+        "Rinse — laundry and dry-cleaning pickup",
+        "UClean — laundromat franchise (India)"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

@@ -200,6 +200,27 @@
       "tailwinds": [
         "Double-extortion ransomware in 2024-2025 made immutable backups and tested recovery a cyber-insurance underwriting requirement."
       ]
+    },
+    {
+      "id": "consumer-security-identity-protection",
+      "label": "Consumer security & identity protection",
+      "description": "C (`consumer-security-vpn-identity-protection`: Crunchbase consumer Cyber Security/Privacy) and L (this id).",
+      "examples": [
+        "Nord Security — VPN and password manager",
+        "Gen Digital — Norton, LifeLock and Avast",
+        "Aura — identity-theft protection"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "privacy-enhancing-technologies",
+      "label": "Privacy-enhancing technologies",
+      "description": "H.",
+      "examples": [
+        "Zama — fully homomorphic encryption tooling",
+        "Fortanix — confidential computing and key management"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

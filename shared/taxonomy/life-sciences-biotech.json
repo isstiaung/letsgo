@@ -200,6 +200,37 @@
       "tailwinds": [
         "Antimicrobial limits in livestock (EU ban on preventive antibiotics from 2022, India's 2019 colistin ban) push demand toward vaccines and diagnostics on farms."
       ]
+    },
+    {
+      "id": "synthetic-biology-biomanufacturing",
+      "label": "Synthetic biology & biomanufacturing",
+      "description": "C (YC Industrial Bio, CB Insights Synthetic Biology, Crunchbase) and H (same id).",
+      "examples": [
+        "Ginkgo Bioworks — cell-programming platform",
+        "Solugen — bio-based chemicals",
+        "Cradle — generative AI protein engineering"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "ai-for-science-autonomous-labs",
+      "label": "AI science & autonomous labs",
+      "description": "H.",
+      "examples": [
+        "Lila Sciences — autonomous AI science factories",
+        "Periodic Labs — AI scientists for materials discovery"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "blood-plasma-organ-tissue-supply",
+      "label": "Blood, plasma, organs & tissue",
+      "description": "L.",
+      "examples": [
+        "TransMedics — organ care and transport system",
+        "CSL Plasma — plasma collection centres"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

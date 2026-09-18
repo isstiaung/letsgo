@@ -200,6 +200,46 @@
       "tailwinds": [
         "The Inflation Reduction Act made clean energy tax credits transferable, creating a credit-sale market that reached about USD 30 billion in 2024"
       ]
+    },
+    {
+      "id": "environmental-monitoring-air-quality",
+      "label": "Environmental monitoring & air quality",
+      "description": "NAICS 924/541380, Crunchbase Environmental Engineering and Pollution Control, CB Insights climate maps.",
+      "examples": [
+        "Aclima — hyperlocal air-quality mapping",
+        "Clarity Movement — air-quality sensor networks"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "weather-intelligence-forecasting",
+      "label": "Weather intelligence & forecasting",
+      "description": "CB Insights climate and insurtech maps, Crunchbase Weather.",
+      "examples": [
+        "Tomorrow.io — weather satellites and forecasting",
+        "WindBorne Systems — balloon-based weather data"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "wildfire-climate-adaptation",
+      "label": "Wildfire & climate adaptation",
+      "description": "C.",
+      "examples": [
+        "Pano AI — wildfire detection cameras",
+        "BurnBot — robotic prescribed burns"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "weather-modification-geoengineering",
+      "label": "Weather modification & geoengineering",
+      "description": "H.",
+      "examples": [
+        "Rainmaker — drone-based cloud seeding",
+        "Stardust Solutions — stratospheric aerosol injection R&D"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

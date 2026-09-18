@@ -200,6 +200,47 @@
       "tailwinds": [
         "Google Analytics 4's forced migration and cookie limits sent teams looking for first-party analytics, and AI can now generate and run page variants without an analyst."
       ]
+    },
+    {
+      "id": "market-research-consumer-insights",
+      "label": "Market research & insights",
+      "description": "C (same id, proposed under enterprise-saas-productivity: Crunchbase Market Research/Consumer Research, NAICS 541910, GICS Research & Consulting) and L (same id, here).",
+      "examples": [
+        "Zappi — automated consumer research",
+        "NielsenIQ — consumer measurement",
+        "Prolific — research participant platform"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "pr-communications-media-relations",
+      "label": "PR & communications",
+      "description": "L.",
+      "examples": [
+        "Cision — PR software and PR Newswire",
+        "Muck Rack — media relations platform"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "partnerships-channel-prm",
+      "label": "Partnerships & channel",
+      "description": "L.",
+      "examples": [
+        "Crossbeam — partner ecosystem platform",
+        "PartnerStack — partner and affiliate programme management"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "competitive-market-intelligence-monitoring",
+      "label": "Competitive & web monitoring",
+      "description": "F.",
+      "examples": [
+        "Visualping — website change detection and alerts",
+        "Klue — competitive intelligence platform"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

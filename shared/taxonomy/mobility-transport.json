@@ -187,6 +187,16 @@
       "tailwinds": [
         "India's e-challan system issues tens of millions of camera-based fines a year, and Bengaluru's 165-intersection adaptive signal rollout shows cities buying AI enforcement at scale."
       ]
+    },
+    {
+      "id": "driving-schools-drivers-on-demand",
+      "label": "Driving schools & on-demand drivers",
+      "description": "L.",
+      "examples": [
+        "Aceable — online driver education",
+        "DriveU — on-demand professional drivers, India"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

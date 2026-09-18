@@ -200,6 +200,66 @@
       "tailwinds": [
         "Gold at record prices grew organised gold-loan books over 25% a year, and RBI's 2025 gold-loan directions standardise loan-to-value limits by ticket size."
       ]
+    },
+    {
+      "id": "crowdfunding-rewards-equity",
+      "label": "Rewards & equity crowdfunding",
+      "description": "Crunchbase Crowdfunding/Funding Platform, NAICS 523.",
+      "examples": [
+        "Kickstarter — rewards crowdfunding",
+        "Wefunder — equity crowdfunding"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "gift-cards-stored-value-rewards",
+      "label": "Gift cards & stored value",
+      "description": "Crunchbase Gift Card, NAICS 522320.",
+      "examples": [
+        "Runa — digital gift-card infrastructure",
+        "Tremendous — payouts and rewards"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "equipment-finance-leasing",
+      "label": "Equipment finance & leasing",
+      "description": "GICS Specialized Finance, NAICS 532, Crunchbase Leasing.",
+      "examples": [
+        "Clicklease — small-ticket equipment leasing",
+        "Vartana — B2B point-of-sale financing"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "trade-export-finance",
+      "label": "Trade & export finance",
+      "description": "GICS Specialized Finance, CB Insights fintech maps.",
+      "examples": [
+        "Drip Capital — export invoice financing",
+        "Vayana — supply-chain finance network (India)"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "billing-subscription-revenue-infra",
+      "label": "Billing & subscription infra",
+      "description": "C.",
+      "examples": [
+        "Chargebee — subscription billing",
+        "Metronome — usage-based billing"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "chit-funds-rosca-savings-circles",
+      "label": "Chit funds & savings circles",
+      "description": "L.",
+      "examples": [
+        "Shriram Chits — India's largest chit fund",
+        "MoneyFellows — digital savings circles, Egypt"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

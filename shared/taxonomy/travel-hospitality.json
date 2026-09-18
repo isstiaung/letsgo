@@ -200,6 +200,17 @@
       "tailwinds": [
         "The EU's ETIAS travel authorization is scheduled to begin in late 2026 and US and Schengen visa appointment backlogs for Indians stretched to months, creating demand for processing services"
       ]
+    },
+    {
+      "id": "medical-wellness-tourism",
+      "label": "Medical & wellness tourism",
+      "description": "F (`wellness-medical-tourism`, here) and L (`medical-tourism-international-patients`, proposed under healthcare-delivery).",
+      "examples": [
+        "Bookimed — medical tourism booking platform",
+        "HealthTrip — medical travel platform, India",
+        "SHA Wellness Clinic — medical wellness resort"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

@@ -187,6 +187,37 @@
       "tailwinds": [
         "SECURE 2.0 (2022) requires most new US plans to auto-enrol from 2025, and India's NPS assets crossed 12 lakh crore rupees with a new minors' scheme launched in 2024."
       ]
+    },
+    {
+      "id": "cap-tables-equity-management",
+      "label": "Cap tables & equity management",
+      "description": "L (this id) and C (Carta inside `venture-capital-accelerators-startup-tooling`).",
+      "examples": [
+        "Carta — cap table and fund administration",
+        "Qapita — equity management, Singapore and India"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "venture-capital-accelerators-angel-networks",
+      "label": "VC, accelerators & angel networks",
+      "description": "C (`venture-capital-accelerators-startup-tooling`: Crunchbase Venture Capital/Angel Investment/Incubators, NAICS 523910) and L (`accelerators-studios-angel-networks`).",
+      "examples": [
+        "AngelList — venture infrastructure",
+        "Y Combinator — startup accelerator",
+        "LetsVenture — angel and syndicate platform, India"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "transfer-agents-investor-relations",
+      "label": "Transfer agents & investor relations",
+      "description": "L.",
+      "examples": [
+        "Computershare — share registry and transfer agent",
+        "KFin Technologies — registrar and transfer agent, India"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

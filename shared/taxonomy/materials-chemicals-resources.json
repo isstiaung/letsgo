@@ -200,6 +200,37 @@
       "tailwinds": [
         "Post-2022 volatility in energy and metals produced record trader profits and forced mid-size traders to replace spreadsheets with CTRM systems, while CBAM adds an emissions data field to every physical trade."
       ]
+    },
+    {
+      "id": "next-gen-materials-biofabrication",
+      "label": "Biofabricated materials",
+      "description": "H.",
+      "examples": [
+        "Modern Synthesis — bacterial-cellulose textile",
+        "Spiber — brewed protein fibre"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "textile-recycling-fiber-to-fiber",
+      "label": "Textile-to-textile recycling",
+      "description": "H.",
+      "examples": [
+        "Syre — recycled polyester at hyperscale",
+        "Circ — polycotton separation and recycling"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "atmospheric-water-point-of-use",
+      "label": "Atmospheric water & point-of-use",
+      "description": "H (this id, here) and F (`point-of-use-off-grid-desalination`, proposed under climate-sustainability).",
+      "examples": [
+        "SOURCE Global — solar hydropanels making drinking water",
+        "Uravu Labs — renewable-energy atmospheric water",
+        "QuenchSea — hand-powered portable desalinator"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

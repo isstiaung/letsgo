@@ -200,6 +200,67 @@
       "tailwinds": [
         "Agents that browse and fill forms need anti-bot handling and stable browser sessions, and publisher crawler blocks since 2024 made clean web access a paid layer."
       ]
+    },
+    {
+      "id": "computer-vision-platforms",
+      "label": "Computer vision platforms",
+      "description": "H plus Crunchbase Computer Vision.",
+      "examples": [
+        "Roboflow — dataset-to-deployment vision platform",
+        "Landing AI — visual inspection and vision agents"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "search-retrieval-recommendation-apis",
+      "label": "Search & recommendation APIs",
+      "description": "H plus YC tag Search (C flags it partial).",
+      "examples": [
+        "Exa — neural web search API for AI agents",
+        "Algolia — hosted search and recommendations"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "world-models-spatial-intelligence",
+      "label": "World models & spatial AI",
+      "description": "H.",
+      "examples": [
+        "World Labs — Marble generative 3D world model",
+        "Decart — real-time interactive video/world models"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "data-centres-colocation-cooling",
+      "label": "Data centres, colocation & cooling",
+      "description": "Proposed by all of C (`data-centres-colocation-cooling` under devtools-infra), H (`data-center-infrastructure-cooling-power` under ai-infra-tooling) and L (`data-centers-colocation-dc-infrastructure` under telecom-connectivity).",
+      "examples": [
+        "Crusoe — AI data-centre developer",
+        "LiquidStack — immersion and direct-to-chip liquid cooling",
+        "Equinix — colocation and interconnection"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "speech-enhancement-accent-conversion",
+      "label": "Speech enhancement & accent conversion",
+      "description": "F (this id, ai-infra-tooling) and H (`accent-speech-enhancement`, customer-support-cx).",
+      "examples": [
+        "Sanas — real-time accent translation for call centres",
+        "Krisp — noise cancellation and accent conversion SDK"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "real-time-interpretation-translation",
+      "label": "Real-time interpretation",
+      "description": "F.",
+      "examples": [
+        "Timekettle — translator earbuds",
+        "Wordly — AI interpretation for meetings and events"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

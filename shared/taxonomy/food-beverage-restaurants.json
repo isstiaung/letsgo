@@ -200,6 +200,47 @@
       "tailwinds": [
         "Chipotle, Sweetgreen and Wendy's all deployed automation pilots in 2024-25 as labor costs exceeded 30 percent of sales"
       ]
+    },
+    {
+      "id": "meat-poultry-seafood-processing",
+      "label": "Meat & poultry processing",
+      "description": "NAICS 3116, GICS Packaged Foods & Meats, Crunchbase Food Processing.",
+      "examples": [
+        "Licious — D2C fresh meat (India)",
+        "ButcherBox — meat subscription"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "meal-kits-prepared-meals",
+      "label": "Meal kits & prepared meals",
+      "description": "C (`meal-kits-prepared-meals`: Crunchbase Cooking/Recipes, CB Insights Food Replacement) and L (`meal-kits-prepared-meals-home-cooks`).",
+      "examples": [
+        "HelloFresh — meal kits and Factor prepared meals",
+        "CookUnity — chef-prepared meal subscription",
+        "Shef — home-cook marketplace"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "food-waste-shelf-life-tech",
+      "label": "Food waste & shelf-life tech",
+      "description": "CB Insights food-tech maps, Crunchbase Food Processing.",
+      "examples": [
+        "Too Good To Go — surplus-food marketplace",
+        "Apeel — produce shelf-life coating"
+      ],
+      "tailwinds": []
+    },
+    {
+      "id": "food-ingredients-flavours",
+      "label": "Food ingredients & flavours",
+      "description": "C.",
+      "examples": [
+        "Givaudan — flavours and fragrances",
+        "Shiru — AI-discovered food ingredients"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {

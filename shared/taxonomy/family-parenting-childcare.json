@@ -200,6 +200,16 @@
       "tailwinds": [
         "US autism diagnosis rates rose to 1 in 31 children (CDC 2025) and all 50 states mandate ABA coverage, while therapist shortages leave families on 6-12 month waitlists."
       ]
+    },
+    {
+      "id": "genealogy-family-history-consumer-dna",
+      "label": "Genealogy & family history",
+      "description": "L.",
+      "examples": [
+        "Ancestry — family-history records and DNA",
+        "Storyworth — life-story books from weekly prompts"
+      ],
+      "tailwinds": []
     }
   ],
   "customer_types": {
