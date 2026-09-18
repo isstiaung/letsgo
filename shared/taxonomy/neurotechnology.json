@@ -1,0 +1,184 @@
+{
+  "id": "neurotechnology",
+  "label": "Neurotechnology & BCI",
+  "description": "Devices and software that read from or write to the nervous system: implanted and wearable brain interfaces, neuromodulation, neuroprosthetics, diagnostics, rehabilitation and the neural data and models behind them.",
+  "examples": [
+    "Neuralink — implantable BCI for people with paralysis, $650M raised at a $9B pre-money valuation in June 2025",
+    "Synchron — Stentrode endovascular BCI implanted through blood vessels, $200M Series D in November 2025",
+    "Precision Neuroscience — Layer 7 thin-film cortical array, the first next-generation BCI to win FDA 510(k) clearance in April 2025"
+  ],
+  "tailwinds": [
+    "Regulators moved first-in-kind BCIs toward market in 2025: FDA cleared Precision's Layer 7 in April, approved Paradromics' Connect-One speech-restoration study in November, and Science Corp's PRIMA retinal implant won CE mark and launched in Europe.",
+    "Capital arrived at scale: Neuralink $650M (June 2025), Synchron $200M (November 2025), Science Corp $230M Series C, and Merge Labs' $252M OpenAI-led seed (January 2026).",
+    "Neural data became a regulated category: Colorado (April 2024) and California's SB 1223 (September 2024) classed it as sensitive personal data, and UNESCO adopted the first global neurotechnology ethics recommendation in November 2025."
+  ],
+  "tags": [
+    "regulated",
+    "hardware",
+    "capital-intensive",
+    "long-sales-cycle"
+  ],
+  "subsectors": [
+    {
+      "id": "implantable-bci",
+      "label": "Implantable BCI",
+      "description": "Cortical, endovascular and intracranial interfaces that decode movement intent and speech for people with paralysis or ALS; about a dozen companies are in first-in-human trials.",
+      "examples": [
+        "Neuralink — N1 implant placed by a surgical robot",
+        "Paradromics — Connexus BCI, first implant June 2026 and real-time speech decoding in September 2026",
+        "Synchron — Stentrode delivered through the jugular vein without open brain surgery"
+      ],
+      "tailwinds": [
+        "FDA approved Paradromics' Connect-One study in November 2025, the first IDE for speech restoration with a fully implantable BCI, and the first implant followed in June 2026."
+      ]
+    },
+    {
+      "id": "non-invasive-bci-research-platforms",
+      "label": "Non-invasive BCI & EEG platforms",
+      "description": "EEG, fNIRS and ultrasound headsets and SDKs sold to labs, enterprises and developers who need brain signals without surgery.",
+      "examples": [
+        "Kernel — Flow TD-fNIRS headset for brain measurement",
+        "Emotiv — EEG headsets and analysis software",
+        "Nexstem — Bengaluru 19-electrode Instinct EEG headset with on-board AI, $3.5M raised from InfoEdge and Gruhas"
+      ],
+      "tailwinds": [
+        "Merge Labs' $252M OpenAI-led seed (January 2026) for ultrasound and molecular non-surgical interfaces put high-bandwidth non-invasive BCI on the venture map."
+      ]
+    },
+    {
+      "id": "consumer-neuro-wearables-focus",
+      "label": "Consumer neuro wearables",
+      "description": "Headbands, earbuds and EEG headphones sold to consumers for meditation, focus and stress, typically $200-$500 with an app subscription.",
+      "examples": [
+        "Muse (InteraXon) — EEG meditation and sleep headband",
+        "Neurable — EEG headphones that track focus"
+      ],
+      "tailwinds": [
+        "Colorado's and California's 2024 neural-data laws now apply to consumer headbands, forcing brands to add consent and deletion flows, while Meta's Neural Band (September 2025) normalised wearing a neural sensor daily."
+      ]
+    },
+    {
+      "id": "sleep-dream-neurotech",
+      "label": "Sleep & dream neurotech",
+      "description": "Closed-loop headbands that read EEG and apply sound, electrical or ultrasound stimulation to speed sleep onset, deepen slow-wave sleep or induce lucid dreams. Cross-ref mental-health-wellness/sleep-stress-wearables-biofeedback.",
+      "examples": [
+        "Elemind — acoustic closed-loop neurostimulation headband priced at $349",
+        "Somnee — 15-minute tACS sleep headband from UC Berkeley neuroscientists including Matthew Walker",
+        "Prophetic — Halo focused-ultrasound lucid-dreaming headband in development"
+      ],
+      "tailwinds": [
+        "Elemind's 2024 clinical trial cut time to fall asleep by an average of 48% in 76% of participants, the first consumer neurostimulation device with trial-backed sleep claims."
+      ]
+    },
+    {
+      "id": "implantable-neuromodulation",
+      "label": "Implantable neuromodulation",
+      "description": "Deep brain, responsive and vagus nerve stimulators implanted for epilepsy, Parkinson's, depression and pain, plus next-generation graphene and minimally invasive electrodes.",
+      "examples": [
+        "NeuroPace — RNS responsive neurostimulation for epilepsy",
+        "Inbrain Neuroelectronics — graphene-based neural interfaces",
+        "Motif Neurotech — pea-sized implant for treatment-resistant depression"
+      ],
+      "tailwinds": [
+        "Medtronic's BrainSense adaptive DBS won FDA approval in February 2025, the first closed-loop deep brain stimulation for Parkinson's, resetting the bar for the whole category."
+      ]
+    },
+    {
+      "id": "non-invasive-neuromodulation-therapeutics",
+      "label": "Non-invasive neuromodulation",
+      "description": "Wearable tDCS, transcutaneous spinal, peripheral nerve and focused-ultrasound devices prescribed or sold for depression, tremor, spinal cord injury and migraine.",
+      "examples": [
+        "Flow Neuroscience — tDCS headset for depression cleared in the UK and EU",
+        "Cala Health — wrist-worn neuromodulation for essential tremor",
+        "Onward Medical — ARC-EX transcutaneous spinal stimulation, FDA cleared and on sale in the US"
+      ],
+      "tailwinds": [
+        "ARC-EX became the first FDA-cleared device to restore hand function after spinal cord injury (December 2024), and Flow's home tDCS is used in NHS pilot programmes."
+      ]
+    },
+    {
+      "id": "neuroprosthetics-sensory-restoration",
+      "label": "Neuroprosthetics & restoration",
+      "description": "Implants that restore sight, hearing, touch or limb control by stimulating the retina, cochlea, nerves or spinal cord.",
+      "examples": [
+        "Science Corporation — PRIMA retinal implant, CE marked and launched in Europe in 2025",
+        "Cochlear — cochlear hearing implants",
+        "Onward Medical — ARC-IM implanted spinal cord stimulation in clinical trials"
+      ],
+      "tailwinds": [
+        "The New England Journal of Medicine published PRIMA's restoration of central vision in geographic atrophy in October 2025, and Science raised $230M to commercialise it across 30 European countries."
+      ]
+    },
+    {
+      "id": "neurodiagnostics-brain-monitoring",
+      "label": "Neurodiagnostics & monitoring",
+      "description": "Point-of-care EEG, AI reading of EEG and MRI, and brain-mapping software used in ICUs, neurology clinics and neurosurgery.",
+      "examples": [
+        "Ceribell — point-of-care EEG and seizure detection, listed on Nasdaq in October 2024",
+        "Beacon Biosignals — EEG analytics and sleep biomarkers for trials",
+        "BrainSightAI — Bengaluru connectomics brain mapping for neurosurgery, $5M pre-Series A"
+      ],
+      "tailwinds": [
+        "Ceribell's October 2024 IPO showed public-market appetite for neurodiagnostics, and its AI seizure detection reports 95% sensitivity for status epilepticus at the bedside."
+      ]
+    },
+    {
+      "id": "neuro-rehabilitation-devices",
+      "label": "Neuro-rehabilitation devices",
+      "description": "BCI-driven and wearable stimulation devices that retrain movement after stroke, spinal injury or neurological disease, sold to rehab hospitals and patients.",
+      "examples": [
+        "Neurolutions — IpsiHand BCI for stroke hand rehabilitation",
+        "Cionic — Neural Sleeve for gait in MS and stroke"
+      ],
+      "tailwinds": [
+        "IpsiHand became the first FDA-authorised BCI device in 2021, and with over 1.5 million new strokes a year in India rehab demand far outstrips physiotherapist supply."
+      ]
+    },
+    {
+      "id": "cognitive-assessment-digital-biomarkers",
+      "label": "Cognitive assessment & biomarkers",
+      "description": "Digital cognitive screening, speech and gait biomarkers and eye tracking used to detect dementia, concussion and ADHD earlier in primary care.",
+      "examples": [
+        "Linus Health — digital cognitive assessment platform",
+        "Altoida — AR-based digital biomarkers for cognition"
+      ],
+      "tailwinds": [
+        "Lecanemab (July 2023) and donanemab (July 2024) approvals made early Alzheimer's detection actionable, so primary care now needs cheap cognitive screening before referral."
+      ]
+    },
+    {
+      "id": "neural-electrodes-implant-components",
+      "label": "Electrodes & implant components",
+      "description": "High-density electrode arrays, thin-film and soft materials, ASICs, hermetic packaging and surgical robots supplied to BCI and neuromodulation companies.",
+      "examples": [
+        "Blackrock Neurotech — Utah arrays used in most human BCI studies",
+        "Axoft — soft, flexible neural implants"
+      ],
+      "tailwinds": [
+        "Precision's 1,024-electrode thin-film array cleared the FDA in April 2025, making high-channel-count flexible electrodes a proven regulatory path for component suppliers."
+      ]
+    },
+    {
+      "id": "neural-data-decoding-models",
+      "label": "Neural data & decoding models",
+      "description": "Foundation models and decoding software trained on EEG, ECoG and intracortical data, plus the data platforms and neural-data privacy tooling around them.",
+      "examples": [
+        "Piramidal — EEG foundation model",
+        "Synchron — Chiral neural foundation model built on Stentrode data"
+      ],
+      "tailwinds": [
+        "Colorado (April 2024) and California SB 1223 (September 2024) made neural data sensitive personal information, and UNESCO's November 2025 recommendation gives every neurotech vendor a consent and deletion obligation."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Hospital systems, neurology and rehab networks and medtech incumbents (Medtronic, Abbott, Boston Scientific) that buy or license devices, electrodes and decoding software after multi-year trials.",
+    "b2b-mid-market": "Regional rehab clinics, sleep centres and neurosurgery groups buying point-of-care EEG, brain-mapping software and rehab devices.",
+    "b2b-smb": "Individual neurology, psychiatry and physiotherapy practices prescribing home tDCS or renting a rehab device; small and reimbursement-dependent.",
+    "b2c": "Consumers buying sleep, focus and meditation headbands at $200-$550, and patients paying out of pocket for home neuromodulation.",
+    "b2b2c": "Insurers, employers and digital-health programmes that bundle a sleep or depression device into a care plan.",
+    "prosumer": "Neuroscience labs, biohackers and developers buying Emotiv, OpenBCI, Nexstem and Kernel hardware and SDKs.",
+    "government": "Defence research agencies (DARPA, DRDO), national health systems (NHS, CMS) and India's DST that fund trials and set reimbursement.",
+    "marketplace": "Rare here: no meaningful marketplace; distribution runs through medtech distributors, hospital procurement and direct e-commerce."
+  }
+}

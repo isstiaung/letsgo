@@ -1,0 +1,215 @@
+{
+  "id": "capital-goods-machinery",
+  "label": "Capital goods & machinery",
+  "description": "The OEMs and the equipment itself: electrical gear, turbines and gensets, industrial and process machinery, construction, mining and farm equipment, rolling stock, HVAC, material handling and the rental, resale and parts businesses around them, as distinct from the factory software and robots covered elsewhere.",
+  "examples": [
+    "Siemens — electrical equipment, drives, rail and industrial machinery across Siemens AG, Siemens Energy and Siemens Mobility",
+    "Caterpillar — world's largest maker of construction and mining equipment, engines and gensets",
+    "Thermax — Pune-based maker of boilers, chillers, heat pumps and industrial water systems"
+  ],
+  "tailwinds": [
+    "Lead times for large power transformers stretched past two years by 2024 and US transformer prices rose over 60% since 2020, while the four largest hyperscalers guided over USD 300B of 2025 capex for data centres that need switchgear, gensets, chillers and turbines on delivery schedules the OEMs cannot meet.",
+    "India's FY26 Union Budget set capital expenditure at Rs 11.2 lakh crore with Rs 2.52 lakh crore for Indian Railways, following the 2023 orders for 1,200 Siemens 9,000 HP locomotives and 80 Titagarh-BHEL Vande Bharat trainsets worth about Rs 24,000 crore including 35 years of maintenance.",
+    "The US raised Section 232 tariffs on steel and aluminium to 50% in June 2025 and India's CEV Stage V emission norms for construction equipment took effect in January 2025, both forcing OEM redesigns, price increases and a shift of buyers toward rental and used equipment."
+  ],
+  "tags": [
+    "capital-intensive",
+    "hardware",
+    "long-sales-cycle",
+    "india-strong"
+  ],
+  "subsectors": [
+    {
+      "id": "electrical-equipment-transformers-switchgear",
+      "label": "Transformers, switchgear & cables",
+      "description": "Power and distribution transformers, switchgear, cables and substations for grids, industry and data centres, the physical bottleneck of electrification; the equipment counterpart to grid-transmission-distribution under energy-utilities.",
+      "examples": [
+        "Hitachi Energy — transformers, HVDC and grid equipment",
+        "CG Power — Mumbai-listed maker of transformers, switchgear and motors",
+        "Heron Power — solid-state transformer startup that raised a USD 140M Series B backed by a16z and Breakthrough Energy"
+      ],
+      "tailwinds": [
+        "Large-transformer lead times passed two years in 2024 and Hitachi Energy alone committed over USD 6B to new grid-equipment capacity in 2024-2025, with order books sold out for years."
+      ]
+    },
+    {
+      "id": "electric-motors-drives-generators",
+      "label": "Motors, drives & generators",
+      "description": "Industrial electric motors, variable-frequency drives, alternators and power electronics that move and convert most of the world's electricity, sold to OEMs, plants and utilities.",
+      "examples": [
+        "ABB — motors, drives and electrification products",
+        "Nidec — Japanese motor maker from appliances to EV traction",
+        "Bharat Bijlee — Mumbai-listed maker of motors, transformers and drives"
+      ],
+      "tailwinds": [
+        "Motors consume about 45% of global electricity and the EU's IE4 efficiency mandate for 75-200 kW motors from July 2023, mirrored by India's BEE star ratings, forces replacement of tens of millions of older units."
+      ]
+    },
+    {
+      "id": "power-generation-turbines-gensets",
+      "label": "Turbines, engines & gensets",
+      "description": "Gas, steam and hydro turbines, large generators and diesel or gas gensets for utilities, industry and backup power, built by a handful of OEMs with multi-year order books.",
+      "examples": [
+        "GE Vernova — gas turbines, wind and grid equipment spun out of GE in 2024",
+        "Cummins India — listed maker of diesel and gas engines and gensets",
+        "BHEL — state-owned maker of thermal, hydro and nuclear power plant equipment"
+      ],
+      "tailwinds": [
+        "GE Vernova and Siemens Energy sold out gas-turbine slots into 2028 on data-centre demand during 2025, and India's data-centre capacity is set to double by 2027, so backup gensets and captive turbines are on allocation."
+      ]
+    },
+    {
+      "id": "industrial-process-machinery-oems",
+      "label": "Industrial & process machinery",
+      "description": "Boilers, heat exchangers, packaging lines, food and pharma process equipment, welding and ethanol plants sold as engineered capital projects rather than catalogue items; the equipment counterpart to the software in manufacturing-industrial.",
+      "examples": [
+        "Thermax — boilers, chillers and industrial water and air systems from Pune",
+        "Krones — German bottling and packaging lines",
+        "Praj Industries — Pune-based ethanol, biofuel and brewery plant engineering"
+      ],
+      "tailwinds": [
+        "India's E20 ethanol blending target was met in 2025 and the 2024 Bharat Small Reactors plan, US CHIPS fabs and pharma reshoring all order engineered process equipment years ahead of commissioning."
+      ]
+    },
+    {
+      "id": "pumps-valves-compressors-flow",
+      "label": "Pumps, valves & compressors",
+      "description": "Flow-control equipment for water, oil and gas, chemicals, buildings and factories, sold through distributors with a long aftermarket tail of seals and spares.",
+      "examples": [
+        "Kirloskar Brothers — Pune-based pump maker since 1888",
+        "Elgi Equipments — Coimbatore air-compressor maker selling in over 100 countries",
+        "Xylem — water pumps, treatment and metering equipment"
+      ],
+      "tailwinds": [
+        "India's Jal Jeevan Mission had connected over 15 crore rural households by 2025 and each scheme buys pumps and valves, while the EU Ecodesign rules and US DOE pump efficiency standards force upgrades in installed fleets."
+      ]
+    },
+    {
+      "id": "construction-equipment-oems",
+      "label": "Construction equipment OEMs",
+      "description": "Excavators, loaders, cranes, backhoes and road machinery made by global and Indian OEMs and sold through dealers; India is the third-largest market and the fleet is going electric and telematics-connected.",
+      "examples": [
+        "JCB — backhoe loaders and excavators, India's largest construction equipment brand",
+        "Action Construction Equipment — NSE-listed Indian maker of cranes, backhoes and forklifts",
+        "Volvo CE — excavators, loaders and electric compact machines"
+      ],
+      "tailwinds": [
+        "India's CEV Stage V emission norms took effect in January 2025 with the market above 130,000 units a year, and JCB, Volvo CE and Caterpillar all launched battery-electric compact machines for city sites with diesel bans."
+      ]
+    },
+    {
+      "id": "mining-quarrying-equipment",
+      "label": "Mining & quarrying equipment",
+      "description": "Drill rigs, haul trucks, crushers, grinding mills and underground machinery for mines and quarries, where the aftermarket and automation retrofits earn more than the initial sale.",
+      "examples": [
+        "Epiroc — Swedish mining drills, rock excavation and automation",
+        "Sandvik — mining equipment, rock tools and crushing",
+        "Komatsu — mining trucks and shovels, including the former Joy Global"
+      ],
+      "tailwinds": [
+        "India's National Critical Mineral Mission was approved in January 2025 with Rs 16,300 crore and coal production crossed 1 billion tonnes in FY25, while copper and lithium demand for electrification has miners ordering autonomous haulage fleets."
+      ]
+    },
+    {
+      "id": "agricultural-machinery-tractors",
+      "label": "Tractors & farm machinery",
+      "description": "Tractors, harvesters, implements and irrigation equipment made by global and Indian OEMs; the fuller OEM entry for farm-equipment-robotics under agriculture-agtech.",
+      "examples": [
+        "Mahindra & Mahindra — world's largest tractor maker by volume",
+        "Escorts Kubota — Faridabad tractor and construction equipment maker, renamed in 2022 after Kubota became its largest shareholder",
+        "Deere & Company — John Deere tractors, harvesters and precision-ag systems"
+      ],
+      "tailwinds": [
+        "India's domestic tractor sales hit a record of about 940,000 units in FY25 on a strong monsoon, and TREM IV emission norms for tractors above 50 HP since January 2023 add electronics that only scale OEMs can absorb."
+      ]
+    },
+    {
+      "id": "rail-rolling-stock-equipment",
+      "label": "Rail rolling stock & equipment",
+      "description": "Locomotives, coaches, metro trainsets, wagons, wheels and signalling equipment; the OEM counterpart to the operators in ports-rail-intermodal, with Indian Railways the largest single buyer in the world.",
+      "examples": [
+        "Titagarh Rail Systems — Kolkata-based maker of wagons, metro coaches and Vande Bharat trainsets",
+        "Alstom — trains, metros and signalling with major plants in India",
+        "Wabtec — locomotives, brakes and rail components"
+      ],
+      "tailwinds": [
+        "Indian Railways' FY26 capex of Rs 2.52 lakh crore funds Vande Bharat, Kavach signalling and wagon orders, and Titagarh's order book held 1,280 Vande Bharat coaches as of March 2026."
+      ]
+    },
+    {
+      "id": "hvac-refrigeration-equipment",
+      "label": "HVAC & refrigeration equipment",
+      "description": "Chillers, rooftop units, VRF systems, cold-chain refrigeration and data-centre cooling made by HVAC OEMs; the equipment counterpart to the contractors and retrofit finance covered elsewhere.",
+      "examples": [
+        "Carrier — HVAC and refrigeration equipment maker",
+        "Blue Star — Mumbai-listed commercial air conditioning and cold-chain equipment maker",
+        "Vertiv — data-centre cooling and power equipment"
+      ],
+      "tailwinds": [
+        "The US AIM Act moved new equipment to low-GWP A2L refrigerants from 1 January 2025 and liquid cooling for AI racks became standard in 2025, while India's PLI scheme for air conditioners and a 2024 heatwave drove record commercial AC orders."
+      ]
+    },
+    {
+      "id": "material-handling-lifting-equipment",
+      "label": "Forklifts, cranes & material handling",
+      "description": "Forklifts, cranes, hoists, conveyors and warehouse trucks sold or leased to factories, ports and warehouses; the equipment behind warehouse-fulfillment-robotics under robotics-automation.",
+      "examples": [
+        "Toyota Material Handling — world's largest forklift maker",
+        "KION Group — Linde and STILL forklifts and warehouse automation",
+        "Godrej Material Handling — India's largest forklift maker, part of Godrej & Boyce"
+      ],
+      "tailwinds": [
+        "Electric models are now the large majority of new forklift orders worldwide and India's Grade A and B warehousing stock passed 400 million sq ft in 2024, driving both replacement and electrification cycles."
+      ]
+    },
+    {
+      "id": "equipment-rental-leasing",
+      "label": "Equipment rental & leasing",
+      "description": "Renting and leasing construction, industrial and access equipment with the fleet management, telematics and financing around it; the fuller entry for equipment-rental-telematics under construction-built-environment.",
+      "examples": [
+        "United Rentals — world's largest equipment rental company with about USD 15.3B of 2024 revenue",
+        "Ashtead — Sunbelt Rentals in the US and UK",
+        "Sanghvi Movers — India's largest crane rental company"
+      ],
+      "tailwinds": [
+        "US rental penetration of construction equipment passed 55% after 2022 as tariffs and rates made ownership dearer, and India's rental share is under 10%, leaving the gap the global majors have already filled."
+      ]
+    },
+    {
+      "id": "used-equipment-auctions-marketplaces",
+      "label": "Used equipment auctions & marketplaces",
+      "description": "Auctions, dealer listings and online marketplaces for second-hand machinery, tractors and trucks, plus inspections, valuation and financing for used assets.",
+      "examples": [
+        "RB Global — Ritchie Bros and IronPlanet equipment auctions",
+        "Sandhills Global — Machinery Trader and TractorHouse listings",
+        "Tractor Junction — Indian marketplace for new and used tractors and farm equipment"
+      ],
+      "tailwinds": [
+        "RB Global's USD 7B purchase of IAA in 2023 and OEM price increases after the 2025 US tariffs pushed more buyers to used equipment, while telematics histories make remote valuation credible for the first time."
+      ]
+    },
+    {
+      "id": "spare-parts-aftermarket-service",
+      "label": "Spare parts & aftermarket service",
+      "description": "OEM and independent parts distribution, remanufacturing, service contracts and field technicians for installed machinery, usually the highest-margin line in every OEM's accounts.",
+      "examples": [
+        "Caterpillar Reman — remanufactured engines and components sold through Cat dealers",
+        "Motion Industries — industrial replacement parts and bearings distributor owned by Genuine Parts",
+        "Parts Town — OEM parts for foodservice and HVAC equipment"
+      ],
+      "tailwinds": [
+        "Service earns the large majority of Otis's operating profit and Caterpillar targets USD 28B of services revenue by 2026, while right-to-repair laws such as Colorado's 2023 agricultural equipment act force OEMs to open parts and diagnostics to independents."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Utilities, hyperscalers, Indian Railways and metro corporations, steel and cement groups, mining majors and EPC contractors buying turbines, transformers, rolling stock and fleets on multi-year tenders.",
+    "b2b-mid-market": "Regional contractors, mid-size plants, hospital and mall developers, cold-chain operators and rental companies buying machines, chillers and forklifts through dealers with financing attached.",
+    "b2b-smb": "Farmers, small builders, job shops and workshops buying a tractor, backhoe, compressor or pump through a dealer and a loan, price-sensitive and served by used equipment and rental.",
+    "b2c": "Rare here: individual farmers count as smallholder businesses; there is no consumer purchase of capital goods beyond garden and home tools covered elsewhere.",
+    "b2b2c": "Dealers and rental yards that finance, service and rent OEM machines to end users, and EPC firms that specify equipment their clients will own.",
+    "prosumer": "Rare here: hobby farmers and small landowners buying compact tractors and used machinery online.",
+    "government": "Indian Railways, BHEL and NTPC, state discoms, public works departments, defence and municipal water boards, the largest buyers of rolling stock, transformers, pumps and construction fleets through tenders.",
+    "marketplace": "Used equipment auctions like RB Global, listing sites like Machinery Trader and Tractor Junction, and rental marketplaces that match idle fleets to sites."
+  }
+}

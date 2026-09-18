@@ -1,0 +1,213 @@
+{
+  "id": "leisure-attractions-recreation",
+  "label": "Leisure, attractions & recreation",
+  "description": "Places people pay to visit for fun and the businesses that build and run them: theme and water parks, zoos and aquariums, museums, immersive attractions, family entertainment centres, cruise lines, destination resorts and timeshare, ski and golf, adventure parks, and the ride makers and ticketing software behind them.",
+  "examples": [
+    "Merlin Entertainments — Legoland, Madame Tussauds and Sea Life operator",
+    "Wonderla Holidays — listed Indian amusement park chain with five parks",
+    "Royal Caribbean Group — cruise lines"
+  ],
+  "tailwinds": [
+    "Six Flags and Cedar Fair merged on 1 July 2024 into an USD 8 billion company with 42 parks, and Universal opened Epic Universe in Orlando on 22 May 2025, its first new US park in 25 years",
+    "Universal confirmed a GBP 5 billion resort in Bedfordshire in April 2025 for 2031 with GBP 1.3 billion of UK infrastructure support, and Disney committed USD 60 billion of parks capex over ten years in September 2023",
+    "India's Cruise Bharat Mission launched in September 2024 targets 1 million cruise passengers a year by 2029, while Wonderla opened Bhubaneswar in May 2024 and Chennai in December 2025"
+  ],
+  "tags": [
+    "capital-intensive",
+    "consumer-scale",
+    "services-heavy",
+    "india-strong"
+  ],
+  "subsectors": [
+    {
+      "id": "theme-parks-water-parks-operators",
+      "label": "Theme parks & water parks",
+      "description": "Owning and operating amusement parks, water parks and snow parks, from global IP-driven resorts to regional day-trip parks. Operated by Disney and Universal at the top, listed regional chains in the middle and single-park family owners at the bottom; booking marketplaces stay in travel-hospitality under tours-activities-experiences.",
+      "examples": [
+        "Merlin Entertainments — Legoland parks and global attractions",
+        "Wonderla Holidays — five Indian amusement parks, listed on NSE and BSE",
+        "Imagicaa — listed operator of the Khopoli theme, water and snow parks"
+      ],
+      "tailwinds": [
+        "Six Flags and Cedar Fair closed their merger on 1 July 2024, creating a 42-park operator with an USD 8 billion enterprise value, while Wonderla added Bhubaneswar in May 2024 and Chennai in December 2025"
+      ]
+    },
+    {
+      "id": "zoos-aquariums-wildlife-parks",
+      "label": "Zoos, aquariums & wildlife parks",
+      "description": "Zoos, aquariums, safari parks and marine parks that combine admission, memberships and conservation funding. Most zoos are municipal or non-profit; the private layer is a few listed marine-park groups and aquarium chains.",
+      "examples": [
+        "United Parks & Resorts — SeaWorld and Busch Gardens operator",
+        "Mandai Wildlife Group — Singapore Zoo, Night Safari and Bird Paradise",
+        "Ripley Entertainment — aquariums and Believe It or Not attractions"
+      ],
+      "tailwinds": [
+        "SeaWorld Entertainment renamed itself United Parks & Resorts in February 2024 to signal a shift from animal shows to rides and resorts, and Mandai opened Bird Paradise in 2023 and Rainforest Wild Asia in 2025"
+      ]
+    },
+    {
+      "id": "museums-galleries-heritage-attractions",
+      "label": "Museums, galleries & heritage",
+      "description": "Museums, galleries, heritage sites and franchised concept museums, plus the ticketing, guide, membership and collections software they buy. Public institutions dominate, with a growing private layer of franchised attractions and vendors.",
+      "examples": [
+        "Museum of Illusions — franchised attraction in over 50 cities",
+        "Smartify — museum audio guide and collections app",
+        "Cuseum — digital membership cards and engagement tools for museums"
+      ],
+      "tailwinds": [
+        "The Louvre drew 9 million visitors in 2025 and in January 2025 announced the Louvre New Renaissance renovation with a separate entrance and timed capacity, pushing large museums toward paid, managed visits"
+      ]
+    },
+    {
+      "id": "immersive-experiential-attractions",
+      "label": "Immersive & experiential attractions",
+      "description": "Purpose-built immersive art installations, projection and LED venues, pop-up experiential museums and the producers behind them. Operated by venture-backed experience companies and venue owners; concert promoters stay in events-ticketing.",
+      "examples": [
+        "Meow Wolf — immersive art venues, opened Houston in 2024",
+        "Sphere Entertainment — Las Vegas Sphere LED venue",
+        "Fever — experiences platform and Candlelight concert producer"
+      ],
+      "tailwinds": [
+        "Sphere opened in Las Vegas in September 2023 at a cost of about USD 2.3 billion, and Meow Wolf announced a New York location in 2025 after opening Houston in 2024"
+      ]
+    },
+    {
+      "id": "family-entertainment-centres-arcades",
+      "label": "Family entertainment centres & arcades",
+      "description": "Arcades, eatertainment venues and indoor play centres that earn on games, food and parties. Operated by listed chains, franchised arcade brands and mall-based operators in India.",
+      "examples": [
+        "Dave & Buster's — arcade and dining chain",
+        "Timezone (TEEG) — over 250 arcades in six countries including India"
+      ],
+      "tailwinds": [
+        "Dave & Buster's bought Main Event for USD 835 million in 2022 and now runs over 200 venues, proving eatertainment can scale as a chain rather than a mall tenant"
+      ]
+    },
+    {
+      "id": "competitive-socialising-bowling-vr",
+      "label": "Competitive socialising & VR venues",
+      "description": "Bowling, tech mini golf, darts, escape rooms, VR arcades and axe throwing sold as a night out with food and drink. Operated by listed bowling groups, venture-backed venue brands and franchisees; bars without a game belong to regulated-substances-nightlife.",
+      "examples": [
+        "Lucky Strike Entertainment — over 365 bowling centres, formerly Bowlero",
+        "Puttshack — tech-enabled mini golf venues",
+        "Sandbox VR — location-based VR venues"
+      ],
+      "tailwinds": [
+        "Bowlero rebranded as Lucky Strike Entertainment on 12 December 2024 to reposition 365 bowling centres as competitive-socialising venues with food and drink revenue"
+      ]
+    },
+    {
+      "id": "cruise-lines-expedition-river",
+      "label": "Cruise lines, river & expedition",
+      "description": "Ocean, river and expedition cruise operators that sell cabins, onboard spend and shore excursions. Operated by three global groups plus regional and luxury lines; the ships are built and crewed by the maritime-shipping-ocean sector.",
+      "examples": [
+        "Royal Caribbean Group — Royal Caribbean, Celebrity and Silversea cruise lines",
+        "Viking — river and ocean cruise line, listed on NYSE in May 2024",
+        "Cordelia Cruises — Mumbai-based cruise line sailing from Indian ports"
+      ],
+      "tailwinds": [
+        "Viking raised about USD 1.54 billion in its May 2024 NYSE IPO, and India's Cruise Bharat Mission of September 2024 targets 1 million cruise passengers a year by 2029 with new terminals at Mumbai, Chennai and Kochi"
+      ]
+    },
+    {
+      "id": "destination-resorts-holiday-parks",
+      "label": "Destination resorts & holiday parks",
+      "description": "Self-contained resorts, holiday villages and indoor water-park lodges where the property is the destination rather than a place to sleep. Operated by resort chains and private-equity-owned park groups; city and business hotels stay in travel-hospitality.",
+      "examples": [
+        "Center Parcs — six holiday villages in the UK and Ireland owned by Brookfield",
+        "Great Wolf Resorts — indoor water-park lodges",
+        "Club Med — all-inclusive resort operator"
+      ],
+      "tailwinds": [
+        "Blackstone bought 65 percent of Great Wolf Resorts at a USD 2.9 billion valuation in 2019 and the chain has since opened lodges in Arizona, Maryland, Florida and Texas, showing that a drive-to resort format can be rolled out like a chain"
+      ]
+    },
+    {
+      "id": "timeshare-vacation-ownership",
+      "label": "Timeshare & vacation ownership",
+      "description": "Selling points-based or deeded vacation ownership, financing the purchase and running the resorts and exchange networks. Operated by hotel-brand spinouts and India's Club Mahindra; a sales-heavy business with consumer-finance economics.",
+      "examples": [
+        "Marriott Vacations Worldwide — timeshare resorts and exchange",
+        "Hilton Grand Vacations — vacation ownership, bought Bluegreen in 2024",
+        "Mahindra Holidays — Club Mahindra vacation ownership in India"
+      ],
+      "tailwinds": [
+        "Hilton Grand Vacations completed its USD 1.5 billion acquisition of Bluegreen Vacations on 17 January 2024, consolidating the US timeshare market into three large operators"
+      ]
+    },
+    {
+      "id": "ski-resorts-snow-recreation",
+      "label": "Ski resorts & snow recreation",
+      "description": "Mountain resorts selling lift access, lessons, rentals and lodging, plus indoor snow venues. Operated by two multi-resort pass companies in North America, alpine cooperatives in Europe and small state or private operators in India.",
+      "examples": [
+        "Vail Resorts — ski resorts and the Epic Pass",
+        "Alterra Mountain Company — Ikon Pass resorts"
+      ],
+      "tailwinds": [
+        "Multi-resort passes sold before the season now make up over 60 percent of Vail Resorts' lift revenue, shifting the business from weather-dependent day tickets to subscription-like advance sales"
+      ]
+    },
+    {
+      "id": "golf-courses-clubs-simulators",
+      "label": "Golf courses, clubs & simulators",
+      "description": "Owning and managing golf courses and private clubs, plus indoor simulator bars and driving-range entertainment. Operated by club management companies and venue brands; golf equipment sits in sports-fitness.",
+      "examples": [
+        "Troon — golf course and club management",
+        "Invited (ClubCorp) — private golf and country clubs",
+        "Five Iron Golf — indoor golf simulator venues"
+      ],
+      "tailwinds": [
+        "Topgolf Callaway agreed in November 2025 to sell 60 percent of Topgolf to Leonard Green at a USD 1.1 billion valuation, a year after announcing the split, showing the venue business trades separately from equipment"
+      ]
+    },
+    {
+      "id": "adventure-parks-activity-centres",
+      "label": "Adventure parks & activity centres",
+      "description": "Trampoline parks, ropes courses, zip lines, climbing centres and outdoor adventure parks sold by the hour or day. Operated by franchised chains and standalone parks; guided treks and expeditions sit in sports-fitness under outdoor-adventure-recreation.",
+      "examples": [
+        "Sky Zone — about 300 trampoline parks under CircusTrix",
+        "Go Ape — treetop ropes and zip-line courses in the UK and US",
+        "Della Adventure Park — 36-acre adventure park at Lonavala, opened 2013"
+      ],
+      "tailwinds": [
+        "Sky Zone grew to about 300 parks after Palladium Equity bought parent CircusTrix in 2021, proving the trampoline park is a franchisable format rather than a fad"
+      ]
+    },
+    {
+      "id": "attraction-ticketing-queuing-operations",
+      "label": "Attraction ticketing & operations software",
+      "description": "Ticketing, virtual queuing, point of sale, waivers, memberships and capacity management for parks, zoos, museums and venues. Operated by listed vendors, venture-backed platforms and the in-house teams of the biggest parks.",
+      "examples": [
+        "accesso — ticketing and virtual queuing, listed on LSE",
+        "ROLLER — venue management software for over 3,000 attractions",
+        "Convious — Amsterdam-based ticketing and e-commerce for leisure venues"
+      ],
+      "tailwinds": [
+        "Disney relaunched paid queue-skipping as Lightning Lane Multi Pass in July 2024, making queue monetisation a core revenue line that every park operator now wants software for"
+      ]
+    },
+    {
+      "id": "rides-attraction-design-manufacturing",
+      "label": "Ride design & manufacturing",
+      "description": "Designing and building roller coasters, dark rides, water slides and full attractions for park operators. A small global set of specialist manufacturers and design studios; general machinery makers sit in capital-goods-machinery.",
+      "examples": [
+        "Intamin — roller coaster and ride manufacturer",
+        "Mack Rides — German family maker of coasters and water rides",
+        "Falcon's Beyond — attraction design and IP company listed on Nasdaq"
+      ],
+      "tailwinds": [
+        "Epic Universe opened on 22 May 2025 with rides from Mack, Intamin, Sansei and Dynamic Attractions, and Universal's GBP 5 billion UK resort confirmed in April 2025 gives manufacturers a pipeline to 2031"
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Disney, Universal, Merlin, Six Flags, the three cruise groups and Vail Resorts buying rides, ticketing, food and beverage, queue and CRM systems.",
+    "b2b-mid-market": "Regional park chains like Wonderla and Imagicaa, zoo and museum groups, resort and timeshare operators, ski areas and golf management companies.",
+    "b2b-smb": "Single family entertainment centres, trampoline parks, escape rooms, mini golf venues, independent museums and small adventure parks buying POS, waivers and online booking.",
+    "b2c": "Families, friend groups and tourists buying tickets, season passes, cabins and packages, with Indian tier 2 park visitors and first-time cruisers the fastest growing cohorts.",
+    "b2b2c": "Selling through OTAs and experience marketplaces, corporate outings, school trips, hotel packages and credit-card offers that bundle admission.",
+    "prosumer": "Rare here: freelance attraction designers and independent tour guides who buy their own tools; the sector is venue-led.",
+    "government": "Municipal zoos and museums, state tourism boards, port authorities building cruise terminals and state governments leasing park land or subsidising resorts.",
+    "marketplace": "Attraction and experience marketplaces, tee-time and lift-ticket booking platforms and cruise resellers that take a commission per booking; the general experience marketplaces are catalogued in travel-hospitality."
+  }
+}

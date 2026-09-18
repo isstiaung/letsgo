@@ -1,0 +1,215 @@
+{
+  "id": "physical-security",
+  "label": "Physical security",
+  "description": "Protecting people, property and cash in the physical world: manned guarding, video surveillance and analytics, access control and locks, alarm monitoring, cash logistics, screening, security software and consumer security products.",
+  "examples": [
+    "Verkada — cloud cameras, access control and sensors; $5.8B valuation (Dec 2025) on $1B of annualized bookings and 30,000 customers",
+    "Allied Universal — largest security services firm in North America with about 800,000 employees after buying G4S in 2021",
+    "Aditya Infotech (CP Plus) — India's largest video surveillance brand, listed Aug 2025 after a Rs 1,300 crore IPO subscribed 100 times"
+  ],
+  "tailwinds": [
+    "Cloud-native security hardware became a venture category: Verkada reached $5.8B (Dec 2025) and Flock Safety $7.5B (Sep 2025) then $8.4B (Apr 2026), both selling cameras plus recurring software.",
+    "The US FCC barred new authorizations of Hikvision and Dahua equipment in Nov 2022 and NDAA Section 889 bans them from federally funded projects, redirecting camera demand to Western and Indian OEMs; India's MeitY made STQC certification mandatory for CCTV from April 2025.",
+    "Guarding consolidated into giants: Allied Universal bought G4S for about $5.3B in 2021 and Securitas bought Stanley Security for $3.2B in 2022, while labour at 60%+ of revenue pushes operators toward remote video guarding and workforce software."
+  ],
+  "tags": [
+    "services-heavy",
+    "hardware",
+    "fragmented",
+    "regulated"
+  ],
+  "subsectors": [
+    {
+      "id": "manned-guarding-services",
+      "label": "Manned guarding services",
+      "description": "Uniformed guards, patrols, reception security and facility protection sold by the hour; a labour business where the margin is in scheduling, retention and compliance. The fuller entry for defense-public-safety / private-security-guarding.",
+      "examples": [
+        "Allied Universal — largest security services company in North America, about 800,000 employees",
+        "SIS Ltd — Indian security and facility services group with 250,000+ guards",
+        "Securitas — Swedish guarding and security technology group operating in 40+ countries"
+      ],
+      "tailwinds": [
+        "India's PSARA licensing (2005 act, state rules tightened through 2023) and US state guard-card mandates put a compliance burden on every operator, which is why guarding software (Belfry, Trackforce) is now a venture category."
+      ]
+    },
+    {
+      "id": "video-surveillance-cameras-vms",
+      "label": "Video surveillance & VMS",
+      "description": "IP cameras, recorders, video management software and cloud video subscriptions for businesses, cities and homes. Verkada and Axis sell cloud and premium; Hikvision and CP Plus sell volume.",
+      "examples": [
+        "Verkada — cloud-managed cameras with a subscription per device, $5.8B valuation",
+        "Aditya Infotech (CP Plus) — India's largest surveillance brand, listed on NSE and BSE in Aug 2025",
+        "Axis Communications — Canon-owned network camera maker, the premium standard in enterprise"
+      ],
+      "tailwinds": [
+        "Verkada passed $1B in annualized bookings across 30,000 customers by Dec 2025, proving hardware-plus-subscription works in physical security."
+      ]
+    },
+    {
+      "id": "ai-video-analytics-remote-guarding",
+      "label": "AI video & remote guarding",
+      "description": "Software that watches camera feeds for weapons, intrusion, loitering, theft and safety events, and remote guarding centres where humans intervene over a speaker; replaces night guards with cameras plus a monitoring seat. The home for LLM-powered video security and retail loss prevention analytics.",
+      "examples": [
+        "Coram AI — LLM-powered video security on existing IP cameras, $13.8M Series A led by Battery Ventures (Jan 2025) then a $35M Series B",
+        "Ambient.ai — computer-vision threat detection for enterprise security operations centres",
+        "Deep Sentinel — cameras monitored by live guards who intervene in real time"
+      ],
+      "tailwinds": [
+        "Coram AI raised $13.8M in Jan 2025 and $35M soon after, as vision-language models made natural-language search across camera footage a shipping feature rather than a demo."
+      ]
+    },
+    {
+      "id": "access-control-smart-locks",
+      "label": "Access control & smart locks",
+      "description": "Door controllers, badges, mobile credentials, biometrics, wireless locks and visitor management for offices, apartments and coworking. Assa Abloy and HID dominate; cloud challengers sell subscriptions.",
+      "examples": [
+        "Assa Abloy — world's largest lock group and owner of HID credentials",
+        "Brivo — cloud access control sold as a subscription per door",
+        "Spintly — Goa-based wireless mesh access control, raised $8M"
+      ],
+      "tailwinds": [
+        "Apple Wallet and Google Wallet employee badges (2022 onward) plus wireless mesh hardware that cuts installation cost by up to 80% (Spintly) are moving access control from wired panels to phone-first subscriptions."
+      ]
+    },
+    {
+      "id": "alarm-monitoring-central-stations",
+      "label": "Alarm monitoring & central stations",
+      "description": "Intrusion and fire alarms, the UL-listed central stations that receive signals and dispatch police, and the monitoring platforms behind dealers. Recurring monthly revenue valued at a multiple by acquirers.",
+      "examples": [
+        "ADT — 6M+ monitored subscribers, partly owned by Google",
+        "Alarm.com — cloud platform powering monitoring and automation for thousands of dealers",
+        "Securitas Technology — the former Stanley Security, bought for $3.2B in 2022"
+      ],
+      "tailwinds": [
+        "False-alarm ordinances now fine owners in most large US cities and video verification became a dispatch condition in cities such as Salt Lake City, so monitoring is moving from signal-only to video-verified."
+      ]
+    },
+    {
+      "id": "cash-in-transit-atm-logistics",
+      "label": "Cash-in-transit & ATM logistics",
+      "description": "Armoured vehicles, cash processing, ATM replenishment and maintenance, smart safes and cash recycling for banks and retailers. Duopolies in most countries; India has a listed leader.",
+      "examples": [
+        "Brink's — global cash logistics and ATM management, about $5B revenue",
+        "CMS Info Systems — India's largest cash logistics company, NSE-listed",
+        "Loomis — Swedish cash handling and ATM services group"
+      ],
+      "tailwinds": [
+        "RBI's 2018 cash logistics standards (GPS, armed escorts, cassette swaps) forced small Indian CIT players out and consolidated the market around CMS and Brink's, while US retailers moved to smart safes that count deposits in store."
+      ]
+    },
+    {
+      "id": "perimeter-weapons-screening",
+      "label": "Perimeter security & weapons screening",
+      "description": "Fences, radar, thermal and intrusion sensors for critical sites, plus walk-through weapons detection, X-ray and trace detection for venues, schools and airports.",
+      "examples": [
+        "Evolv Technologies — AI walk-through weapons screening used by stadiums and schools",
+        "Smiths Detection — X-ray, CT and trace detection for airports and borders",
+        "Senstar — perimeter intrusion detection sensors and fence systems"
+      ],
+      "tailwinds": [
+        "The FTC's Nov 2024 settlement over Evolv's accuracy claims set disclosure rules for AI screening marketing, while US schools kept buying: ZeroEyes raised $53M in 2024 for gun detection on existing cameras."
+      ]
+    },
+    {
+      "id": "guard-management-software",
+      "label": "Guard management software",
+      "description": "Scheduling, timekeeping, guard tours, incident reports, billing and payroll for security contractors, whose margins depend on filling shifts and invoicing accurately. Vertical SaaS with payroll-style economics.",
+      "examples": [
+        "Belfry — scheduling, payroll and billing for security contractors, $12M Series A (Jan 2025) and $20M raised",
+        "Trackforce Valiant — security workforce management with guard tour and reporting",
+        "TEAM Software (WorkWave) — back-office software for security and cleaning contractors"
+      ],
+      "tailwinds": [
+        "Belfry's $12M Series A led by Base10 in Jan 2025 and WorkWave's roll-up of TEAM Software show investors treating the thousands of US security contractors as an underserved vertical."
+      ]
+    },
+    {
+      "id": "consumer-home-security-products",
+      "label": "Consumer home security products",
+      "description": "DIY alarm kits, video doorbells, cameras, smart locks and personal safety apps sold direct with optional monitoring. The fuller product view of home-local-services / home-security-smart-home, which keeps the installer angle.",
+      "examples": [
+        "SimpliSafe — DIY security systems with optional professional monitoring",
+        "Ring — Amazon's video doorbells and cameras",
+        "Godrej Security Solutions — Indian safes, home cameras and locks from Godrej & Boyce"
+      ],
+      "tailwinds": [
+        "Amazon dropped Ring's police-request tool in Jan 2024 and had raised Ring's basic plan to $4.99 a month in 2023, showing consumer security now monetises through cloud plans rather than hardware."
+      ]
+    },
+    {
+      "id": "event-executive-protection",
+      "label": "Event security & executive protection",
+      "description": "Crowd management and stadium security, close protection for executives and public figures, travel risk and duty-of-care services. Rare skills, high hourly rates, and demand that spikes after incidents.",
+      "examples": [
+        "Contemporary Services Corporation — crowd management and security for US stadiums and the Super Bowl",
+        "Pinkerton — executive protection and risk services under Securitas",
+        "Crisis24 (GardaWorld) — travel risk, intelligence and protective services"
+      ],
+      "tailwinds": [
+        "After the Dec 2024 killing of UnitedHealthcare's CEO, US companies disclosed sharply higher executive security spend in 2025 proxy filings and protective-intelligence vendors reported record demand."
+      ]
+    },
+    {
+      "id": "safes-vaults-covert-storage",
+      "label": "Safes, vaults & covert storage",
+      "description": "Home and gun safes, bank vaults, lockers, and disguised or diversion storage that hides valuables in plain sight, the physical answer to real-world encryption. Sold through retail, e-commerce and security dealers.",
+      "examples": [
+        "Vaultek — biometric and smart gun safes sold direct",
+        "SentrySafe — fire and water safes under Master Lock (Fortune Brands)",
+        "Gunnebo — safes, vaults and entrance control for banks and retail"
+      ],
+      "tailwinds": [
+        "Michigan (Feb 2024) and Colorado enacted firearm safe-storage laws and Colorado's 2024 firearms excise tax funds safe-storage programs, making gun safes a compliance purchase rather than a discretionary one."
+      ]
+    },
+    {
+      "id": "security-systems-integrators",
+      "label": "Security systems integrators",
+      "description": "Firms that design, install and service cameras, access control and alarms across sites for enterprises and government; where most security hardware is actually sold. Roll-ups by private equity.",
+      "examples": [
+        "Convergint — largest independent security integrator, backed by Leonard Green",
+        "Everon — commercial security integration, formerly ADT Commercial, bought by GTCR for $1.6B in 2023",
+        "Johnson Controls — building security, fire and access under the Tyco brands"
+      ],
+      "tailwinds": [
+        "GTCR's $1.6B carve-out of ADT Commercial into Everon (2023) and Convergint's serial acquisitions show integrators are the consolidation layer of physical security."
+      ]
+    },
+    {
+      "id": "corporate-security-gsoc-intelligence",
+      "label": "Corporate security & GSOC software",
+      "description": "Global security operations centres, protective intelligence, threat monitoring, mass notification and critical-event management for large companies' chief security officers.",
+      "examples": [
+        "Ontic — protective intelligence platform, $230M Series C",
+        "Everbridge — critical event management, taken private by Thoma Bravo for $1.8B in 2024",
+        "Dataminr — real-time event detection from public data"
+      ],
+      "tailwinds": [
+        "Thoma Bravo's $1.8B Everbridge take-private (2024) and Ontic's $230M Series C show corporate security budgets buying software, not just guards."
+      ]
+    },
+    {
+      "id": "security-robots-drones-patrol",
+      "label": "Security robots & patrol drones",
+      "description": "Autonomous ground robots, robot dogs and drones that patrol sites, respond to alarms and act as first responders for police and campuses; sold as robot-as-a-service.",
+      "examples": [
+        "Knightscope — autonomous security robots on subscription, Nasdaq-listed",
+        "Asylon — robot dogs and drone patrols, $24M Series B",
+        "Flock Safety — drone-as-first-responder after acquiring Aerodome in 2024"
+      ],
+      "tailwinds": [
+        "The FAA's Part 108 proposal (Aug 2025) for routine beyond-visual-line-of-sight flights, and waivers already granted to police drone-as-first-responder programs, let one operator cover many sites."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Chief security officers at banks, retailers, data centres, hospitals and logistics firms buying guarding contracts, integrated video and access, and GSOC software across hundreds of sites.",
+    "b2b-mid-market": "Regional retailers, warehouses, schools, hospitals and property managers buying a few hundred cameras and doors plus a guarding or remote-monitoring contract, usually through an integrator.",
+    "b2b-smb": "Convenience stores, car dealerships, clinics, construction sites and small offices buying cloud cameras, alarms, a night-shift guard or a smart safe.",
+    "b2c": "Homeowners and renters buying doorbells, alarm kits, safes and disguised storage, plus monitoring subscriptions at $5 to $50 a month.",
+    "b2b2c": "Insurers, telcos and homebuilders bundling alarms and cameras, and property managers issuing mobile credentials to residents.",
+    "prosumer": "Rare here: gun owners, collectors and off-grid hobbyists who buy pro-grade cameras, safes and NVRs for home use.",
+    "government": "Police, transit agencies, airports, schools and municipalities buying licence-plate readers, drones, screening lanes and perimeter systems, plus treasury cash and vault logistics.",
+    "marketplace": "Guard shift marketplaces and integrator lead marketplaces exist but are thin; most volume flows through dealers and integrators."
+  }
+}

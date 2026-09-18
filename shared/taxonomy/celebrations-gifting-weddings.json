@@ -1,0 +1,211 @@
+{
+  "id": "celebrations-gifting-weddings",
+  "label": "Weddings, celebrations & gifting",
+  "description": "Weddings from planning to honeymoon, plus birthdays, parties and festivals and the gifting economy around them: flowers, cakes, cards, party supplies, registries, corporate gifting and gift cards.",
+  "examples": [
+    "The Knot Worldwide — wedding planning and vendor marketplace owning The Knot, WeddingWire and Bodas.net across 16 countries",
+    "Meragi — Bengaluru full-stack wedding planning, decor and photography, $9.1M Series A led by Accel (Jul 2024)",
+    "Bakingo — Indian online bakery on dark kitchens, $16M from Faering Capital (Nov 2023) and a Rs 100 crore Series B (Aug 2026)"
+  ],
+  "tailwinds": [
+    "Indian weddings are a roughly $130B market (Jefferies, 2024), the country's second-largest consumer category after food and grocery, and the government's Wed in India push (Nov 2023) targets destination weddings that leak to Thailand and the UAE.",
+    "The average US wedding cost about $33,000 in 2024 across roughly 2M weddings (The Knot Real Weddings Study), and cash and honeymoon funds now sit on most registries, moving gifting online.",
+    "Party City liquidated all of its roughly 700 stores in Dec 2024 while Spirit Halloween's pop-up model grew past 1,500 locations, and Coresight sized US corporate gifting at $242B in 2021 growing to $306B by 2024."
+  ],
+  "tags": [
+    "consumer-scale",
+    "fragmented",
+    "india-strong",
+    "services-heavy"
+  ],
+  "subsectors": [
+    {
+      "id": "wedding-planning-vendor-marketplaces",
+      "label": "Wedding planning marketplaces",
+      "description": "Vendor discovery, reviews, checklists, websites and guest management for couples, monetised by vendor listings and ads. The fuller entry for events-ticketing / weddings-private-events.",
+      "examples": [
+        "The Knot Worldwide — The Knot, WeddingWire and Bodas.net vendor marketplaces",
+        "WedMeGood — Indian wedding vendor discovery and planning platform",
+        "Joy (withjoy.com) — wedding websites, invitations and registry"
+      ],
+      "tailwinds": [
+        "Permira and Spectrum merged WeddingWire with The Knot's parent XO Group in a $933M deal (2018), and WedMeGood replicated the vendor-listings model in India."
+      ]
+    },
+    {
+      "id": "wedding-planners-planner-software",
+      "label": "Wedding planners & planner tools",
+      "description": "Full-stack planners that design and execute the event, and the CRM, proposal and timeline software independent planners and photographers run on.",
+      "examples": [
+        "Meragi — full-stack wedding planning, decor and photography in India, $9.1M Series A led by Accel",
+        "HoneyBook — client management, proposals and payments for wedding pros and creatives, $2.4B valuation in 2021",
+        "Aisle Planner — planning and business software for wedding planners"
+      ],
+      "tailwinds": [
+        "Meragi raised $9.1M in Jul 2024 and a further Rs 28.68 crore in 2026 from Accel, Peak XV and DG Daiwa on a full-stack model, while HoneyBook reached a $2.4B valuation in 2021 on wedding and creative professionals."
+      ]
+    },
+    {
+      "id": "wedding-registries-group-gifting",
+      "label": "Registries & group gifting",
+      "description": "Gift registries, cash funds, honeymoon funds and group gifting where the platform earns retail margin or a fee on cash.",
+      "examples": [
+        "Zola — wedding registry, website and planning tools",
+        "Honeyfund — cash and honeymoon registry"
+      ],
+      "tailwinds": [
+        "Zola raised $100M at a $600M valuation (2018) and expanded from registry into invitations, websites and vendor search, showing the registry is the wedge into the whole wedding wallet."
+      ]
+    },
+    {
+      "id": "wedding-photography-video",
+      "label": "Wedding photography & video",
+      "description": "Photographers, videographers and the gallery, album, ordering and AI-culling tools they use; one of the largest wedding vendor lines after venue and catering.",
+      "examples": [
+        "Pixieset — client galleries, ordering and website tools for photographers",
+        "ShootProof — photo delivery and print ordering for wedding photographers",
+        "Aftershoot — AI culling and editing for wedding photographers"
+      ],
+      "tailwinds": [
+        "AI culling and editing tools (Aftershoot, Imagen) since 2023 let a wedding photographer cut a 5,000-frame edit from days to hours, and couples now pay for reels and same-day edits on top of albums."
+      ]
+    },
+    {
+      "id": "wedding-venues-banquet-halls",
+      "label": "Wedding venues & banquet halls",
+      "description": "Banquet halls, farmhouses, hotels, barns and marriage gardens rented per event, and the marketplaces and software that fill them; the largest single wedding line item.",
+      "examples": [
+        "Wedding Spot (Cvent) — venue search and pricing marketplace",
+        "Peerspace — hourly venue rental marketplace for events and shoots",
+        "IHCL (Taj Weddings) — Indian hotel group's dedicated wedding program"
+      ],
+      "tailwinds": [
+        "Average US venue spend passed $12,000 in 2024 (The Knot) and Indian hotel groups now report weddings among their fastest-growing banquet demand since 2022."
+      ]
+    },
+    {
+      "id": "destination-weddings-honeymoons",
+      "label": "Destination weddings & honeymoons",
+      "description": "All-inclusive resort weddings, destination packages and honeymoon travel sold by resorts, tour operators and travel agencies; the wedding half of travel-hospitality / mice-weddings-group-travel.",
+      "examples": [
+        "Sandals Resorts — all-inclusive Caribbean resorts built around weddings and honeymoons",
+        "Karisma Hotels & Resorts — Mexico and Caribbean destination wedding resorts"
+      ],
+      "tailwinds": [
+        "Prime Minister Modi's Wed in India appeal (Nov 2023) asked families to keep destination weddings at home, and Uttarakhand and Rajasthan launched wedding-tourism promotions in 2024 to catch that demand."
+      ]
+    },
+    {
+      "id": "gifting-platforms-corporate-gifting",
+      "label": "Gifting platforms & corporate gifting",
+      "description": "Consumer gifting marketplaces and B2B platforms that send gifts to employees, customers and prospects at scale with tax and logistics handled.",
+      "examples": [
+        "Snappy — corporate gifting platform where recipients choose their gift, $70M Series C (2021)",
+        "Sendoso — B2B sending platform for sales and marketing gifts",
+        "IGP.com — Indian gifting marketplace for flowers, cakes and personalised gifts"
+      ],
+      "tailwinds": [
+        "Coresight sized US corporate gifting at $242B in 2021 growing to $306B by 2024, and Snappy's $70M Series C (2021) funded the choose-your-own-gift model that beats logo swag."
+      ]
+    },
+    {
+      "id": "flowers-floristry-delivery",
+      "label": "Flowers & floristry",
+      "description": "Cut-flower farming and wholesale, florist networks, same-day delivery and occasion-driven e-commerce; perishable, peak-driven (Valentine's, Mother's Day, Diwali) and margin-thin.",
+      "examples": [
+        "1-800-Flowers.com — floral and gift e-commerce group that also owns Harry & David",
+        "Ferns N Petals — Indian flowers, cakes and gifting brand with hundreds of outlets",
+        "FlowerAura — Indian flower and gift delivery under FA Gifts, sister brand to Bakingo"
+      ],
+      "tailwinds": [
+        "FA Gifts (FlowerAura and Bakingo) took Rs 100 crore from Faering Capital in Aug 2026, and quick-commerce apps (Blinkit, Zepto) added flowers and cakes in 2024, compressing delivery from next-day to minutes."
+      ]
+    },
+    {
+      "id": "cakes-bakeries-confectionery",
+      "label": "Cakes, bakeries & confectionery",
+      "description": "Celebration cakes, dessert chains, chocolates and sweets; cloud-kitchen bakeries in India, cookie and cupcake chains in the US.",
+      "examples": [
+        "Bakingo — Indian online bakery on dark kitchens, $16M from Faering (2023) and Rs 100 crore Series B (2026)",
+        "Crumbl — US cookie franchise past 1,000 stores",
+        "Theobroma — Mumbai bakery chain acquired by ChrysCapital in 2025"
+      ],
+      "tailwinds": [
+        "Bakingo planned to double from 75 to 150 dark kitchens after its Nov 2023 raise and Crumbl passed 1,000 franchised stores by 2024, both proving single-category celebration formats scale."
+      ]
+    },
+    {
+      "id": "greeting-cards-stationery-invitations",
+      "label": "Cards, stationery & invitations",
+      "description": "Greeting cards, printed and digital invitations, personalised stationery and gift wrap, from Hallmark's card aisle to Paperless Post's paid e-vites.",
+      "examples": [
+        "Moonpig — LSE-listed personalised cards and gifts",
+        "Paperless Post — digital invitations and cards with paid designs",
+        "Archies — Indian greeting card and gift retailer"
+      ],
+      "tailwinds": [
+        "Moonpig listed in London in Feb 2021 at about GBP 1.2B and Papier raised $50M (2021) for personalised stationery, while Evite and Paperless Post monetised invitations that used to be free."
+      ]
+    },
+    {
+      "id": "party-supplies-decor-rentals",
+      "label": "Party supplies, decor & rentals",
+      "description": "Balloons, tableware, themed decor, tents, furniture and AV rented or sold for parties and weddings, plus the rental-business software behind it; Party City's collapse reopened the category.",
+      "examples": [
+        "Oriental Trading — party supplies and novelties, owned by Berkshire Hathaway",
+        "Goodshuffle Pro — inventory, quoting and payments software for event rental companies"
+      ],
+      "tailwinds": [
+        "Party City's second Chapter 11 in Dec 2024 wound down about 700 stores, leaving Walmart, Target, Amazon and pop-ups to absorb a multi-billion-dollar party aisle."
+      ]
+    },
+    {
+      "id": "kids-parties-entertainers",
+      "label": "Kids' parties & entertainers",
+      "description": "Birthday venues, play centres, magicians, mascots and party packages, booked by parents through venues and entertainer marketplaces.",
+      "examples": [
+        "Chuck E. Cheese (CEC Entertainment) — kids' party and arcade venues",
+        "GigSalad — marketplace for booking entertainers and party performers",
+        "The Bash — entertainer and vendor booking marketplace"
+      ],
+      "tailwinds": [
+        "CEC Entertainment emerged from Chapter 11 in Dec 2020 and remodelled hundreds of stores by 2024 around parties and trampolines, showing birthdays remain the anchor for family venues."
+      ]
+    },
+    {
+      "id": "festival-seasonal-commerce",
+      "label": "Festival & seasonal commerce",
+      "description": "Halloween, Christmas, Diwali, Eid and Lunar New Year goods and pop-up retail; demand concentrated into weeks, so inventory timing is the business.",
+      "examples": [
+        "Spirit Halloween — 1,500+ seasonal pop-up stores each autumn",
+        "Balsam Hill — DTC artificial Christmas trees and decor"
+      ],
+      "tailwinds": [
+        "Spirit Halloween opened 1,500+ pop-ups in 2024 and added Spirit Christmas stores, while Flipkart and Amazon's Diwali sales (Sep to Oct 2024) drove about Rs 1 lakh crore of e-commerce GMV in a month (Datum Intelligence)."
+      ]
+    },
+    {
+      "id": "gift-cards-experience-gifting",
+      "label": "Gift cards & experience gifts",
+      "description": "Closed-loop and open-loop gift cards, digital vouchers and experience gifts (dinners, skydives, stays) sold through retailers, employers and marketplaces; breakage and float are the profit.",
+      "examples": [
+        "Blackhawk Network — gift-card issuance and distribution across retail and digital",
+        "Virgin Experience Days — UK experience gift vouchers",
+        "Pine Labs (Qwikcilver) — Indian gift-card platform behind Woohoo and most retail gift cards"
+      ],
+      "tailwinds": [
+        "US gift-card spending exceeds $200B a year, and RBI's prepaid instrument rules allow Indian gift cards up to Rs 10,000 without KYC, which keeps corporate gifting frictionless."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "HR and sales teams at large companies buying corporate gifting, gift-card programs and holiday campaigns for thousands of employees and customers, plus hotel chains and retailers buying wedding and festival demand.",
+    "b2b-mid-market": "Regional hotel groups, banquet-hall chains, catering companies and gifting resellers buying venue marketing, rental software and bulk gift cards.",
+    "b2b-smb": "Wedding planners, photographers, florists, bakers, decorators and entertainers buying leads, CRM, galleries and rental software; the vendor long tail is the largest buyer group.",
+    "b2c": "Couples and families spending about $33,000 on a US wedding or Rs 12 lakh and up on an Indian one, and everyone buying flowers, cakes, cards and gifts for birthdays and festivals.",
+    "b2b2c": "Employers and banks giving gift cards and gifting credits to staff and cardholders, and hotels or resorts selling wedding packages through planners.",
+    "prosumer": "Semi-professional planners, home bakers, balloon artists and Instagram decorators who sell through marketplaces and buy supplies at trade prices.",
+    "government": "Rare here: state tourism boards promoting destination weddings (Wed in India, Uttarakhand) and municipal licensing of venues and fireworks.",
+    "marketplace": "Vendor marketplaces (The Knot, WedMeGood, GigSalad) and gifting marketplaces (IGP, Ferns N Petals) are the proven models; take rates are low so most add own-brand products."
+  }
+}

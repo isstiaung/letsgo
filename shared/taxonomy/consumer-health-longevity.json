@@ -1,0 +1,215 @@
+{
+  "id": "consumer-health-longevity",
+  "label": "Consumer health & longevity",
+  "description": "Health that the individual buys and manages for themselves rather than receives from a hospital: preventive testing and body scans, longevity clinics and biotech, GLP-1 and metabolic care, chronic-condition programs, dental, nutrition, supplements, sleep, wearables, behaviour-linked insurance and traditional medicine.",
+  "examples": [
+    "Function Health — 160-plus biomarker lab-testing membership, valued at $2.5B in Nov 2025",
+    "Hims & Hers — DTC telehealth for weight loss, hair, sexual and hormone health, about $1.5B revenue in 2024",
+    "Ultrahuman — Bengaluru smart-ring and CGM maker, Rs 565 Cr revenue and first profit in FY25"
+  ],
+  "tailwinds": [
+    "India's semaglutide patent expired in March 2026 and Sun, Dr Reddy's, Zydus, Torrent and others launched generics within weeks, turning GLP-1 weight care from an imported drug costing Rs 15,000-plus a month into a mass-market Indian prescription.",
+    "Function Health reached a $2.5B valuation (Nov 2025) and Neko Health raised $700M at about $7B (Jul 2026), showing consumers will pay cash for preventive testing that insurers do not cover.",
+    "ICMR's 2023 Lancet study counted 101M Indians with diabetes and 136M with pre-diabetes, making chronic metabolic disease a consumer purchase problem, not only a hospital one."
+  ],
+  "tags": [
+    "consumer-scale",
+    "regulated",
+    "fast-moving",
+    "global"
+  ],
+  "subsectors": [
+    {
+      "id": "preventive-diagnostics-full-body-screening",
+      "label": "Preventive diagnostics & body scans",
+      "description": "Cash-pay biomarker panels, whole-body MRI and clinic-based scans sold as annual memberships to people who are not yet sick; run by venture-backed membership brands and scan-clinic chains, with lab work outsourced to Quest, LabCorp and Indian lab chains. The lab operators themselves sit in healthcare-delivery/diagnostics-labs-imaging.",
+      "examples": [
+        "Function Health — 160-plus biomarker membership at $365 a year, bought Ezra's full-body MRI in May 2025",
+        "Prenuvo — whole-body MRI scan clinics in North America",
+        "Neko Health — Swedish full-body scan clinics, $700M raise in Jul 2026 to open in Manhattan"
+      ],
+      "tailwinds": [
+        "Function cut Ezra's full-body MRI from $1,495 to $499 after the May 2025 acquisition, and Neko's Jul 2026 round at about $7B funds its first US clinic."
+      ]
+    },
+    {
+      "id": "longevity-clinics-wellness-retreats",
+      "label": "Longevity clinics & retreats",
+      "description": "Physician-led longevity centres, concierge memberships and medical wellness resorts selling diagnostics-led programs at $5,000 to $100,000 a year; operated by clinic chains and luxury hospitality groups, with the travel packaging and facilitators in travel-hospitality.",
+      "examples": [
+        "Fountain Life — US longevity centres combining full-body MRI, genomics and concierge medicine",
+        "Lanserhof — medical wellness resorts in Germany, Austria and the UK",
+        "Ananda in the Himalayas — Ayurveda and wellness retreat in Uttarakhand selling multi-week programs"
+      ],
+      "tailwinds": [
+        "The Global Wellness Institute put wellness tourism at $830B in 2023 and expects $1.4T by 2027, with medical and diagnostics-led retreats the premium end."
+      ]
+    },
+    {
+      "id": "longevity-biotech-geroscience",
+      "label": "Longevity biotech & geroscience",
+      "description": "Companies developing drugs, cellular reprogramming and senolytics to slow or reverse aging; a handful of very well-funded labs plus academic spinouts, none with an approved aging drug yet. Discovery tooling, CROs and manufacturing stay in life-sciences-biotech.",
+      "examples": [
+        "Altos Labs — cellular rejuvenation research launched with $3B in Jan 2022",
+        "Retro Biosciences — Sam Altman-backed company aiming to add ten healthy years of life",
+        "NewLimit — epigenetic reprogramming to restore youthful cell function"
+      ],
+      "tailwinds": [
+        "Altos Labs launched in Jan 2022 with $3B, the largest biotech seed round ever, and Retro Biosciences raised $180M from Sam Altman the same year, both before any aging drug has been approved."
+      ]
+    },
+    {
+      "id": "glp1-weight-metabolic-care",
+      "label": "GLP-1 & weight management",
+      "description": "Telehealth prescribing, compounded and branded GLP-1s, coaching and maintenance programs for obesity; run by DTC telehealth brands and employer programs in the US and, from 2026, by Indian pharma generics and clinic chains. The drugs' makers sit in life-sciences-biotech.",
+      "examples": [
+        "Ro — GLP-1 weight-loss telehealth (Ro Body) with home lab draws",
+        "Found — medically guided weight-care program with prescribing and coaching",
+        "Noom — behaviour-change weight program that added GLP-1 prescribing in 2023"
+      ],
+      "tailwinds": [
+        "Lilly launched Mounjaro in India in March 2025 and Indian semaglutide generics followed the March 2026 patent expiry; in the US Hims & Hers grew to about $1.5B revenue in 2024 largely on compounded GLP-1s."
+      ]
+    },
+    {
+      "id": "chronic-condition-programs-cardiometabolic",
+      "label": "Chronic-condition programs",
+      "description": "Coach-plus-app programs for type-2 diabetes, hypertension, pre-diabetes and heart health, sold to employers and insurers or direct to patients; run by listed digital-health firms in the US and app-plus-glucometer companies in India. Provider-side risk contracts sit in healthcare-delivery/value-based-care-population-health.",
+      "examples": [
+        "Omada Health — virtual diabetes, hypertension and weight programs, listed on Nasdaq in June 2025",
+        "Virta Health — nutrition-led type-2 diabetes reversal paid by employers and plans",
+        "Fitterfly — Indian diabetes digital therapeutics, acquired by PB Healthcare in Nov 2025"
+      ],
+      "tailwinds": [
+        "Omada's June 2025 Nasdaq IPO and PB Healthcare's Nov 2025 purchase of Fitterfly gave the category its first exits since Livongo's $18.5B sale to Teladoc in 2020."
+      ]
+    },
+    {
+      "id": "dental-aligners-oral-care",
+      "label": "Dental, aligners & oral care",
+      "description": "Dental clinic chains and DSOs, clear aligners, dental AI and oral-care products bought by consumers; dominated by private-equity-backed DSOs in the US and fast-growing clinic chains in India. Practice software stays in smb-vertical-saas/dental-medical-practices.",
+      "examples": [
+        "Align Technology — Invisalign clear aligners and iTero intraoral scanners",
+        "Clove Dental — 650-plus dental clinics across 26 Indian cities",
+        "Overjet — AI that reads dental X-rays for dentists and insurers"
+      ],
+      "tailwinds": [
+        "Clove Dental raised $116M from Investcorp and QIA (2022-23) and adds about 100 clinics a year, while SmileDirectClub's 2023 collapse pushed aligners back into dentist-supervised channels."
+      ]
+    },
+    {
+      "id": "personalised-nutrition-lab-interpretation",
+      "label": "Personalised nutrition & lab interpretation",
+      "description": "Apps and programs that turn blood tests, CGM data, microbiome results and food or product scans into plain-language guidance and meal-level consequences; run by test-plus-app subscription companies, AI coaching apps and food-scoring apps.",
+      "examples": [
+        "Zoe — nutrition program built on microbiome, blood-fat and glucose testing",
+        "InsideTracker — blood biomarker analysis with food and habit recommendations",
+        "HealthifyMe — Indian AI nutrition and calorie-coaching app"
+      ],
+      "tailwinds": [
+        "Dexcom's Stelo (Aug 2024) and Abbott's Lingo (Sept 2024) made continuous glucose monitors over-the-counter in the US, giving nutrition apps a real-time signal without a prescription."
+      ]
+    },
+    {
+      "id": "consumer-genomics-biological-age",
+      "label": "Consumer genomics & biological age",
+      "description": "Direct-to-consumer whole-genome, polygenic-risk, pharmacogenomic and epigenetic-clock testing sold as wellness products; run by DTC testing brands with accredited lab partners. Clinical sequencing and diagnostics sit in life-sciences-biotech/genomics-molecular-diagnostics.",
+      "examples": [
+        "Nucleus Genomics — whole-genome consumer testing with disease-risk scores",
+        "TruDiagnostic — epigenetic biological-age testing",
+        "Mapmygenome — Hyderabad genomics, microbiome and epigenetic-age tests"
+      ],
+      "tailwinds": [
+        "23andMe's March 2025 bankruptcy and $305M rescue by founder Anne Wojcicki's TTAM reset the category from one-off ancestry kits toward recurring clinical-grade testing."
+      ]
+    },
+    {
+      "id": "supplements-nutraceuticals",
+      "label": "Science-led supplements & nutraceuticals",
+      "description": "Vitamins, protein, probiotics, NAD+ precursors and clinically studied ingredients sold DTC and through pharmacies; a fragmented market of thousands of brands with a few science-positioned leaders. The fuller entry lives here; consumer-brands-dtc/health-wellness-supplements points across.",
+      "examples": [
+        "AG1 — daily greens-and-vitamin powder subscription",
+        "Thorne — practitioner-grade supplements, taken private by L Catterton in 2024",
+        "Wellbeing Nutrition — Indian DTC supplements brand backed by Hindustan Unilever"
+      ],
+      "tailwinds": [
+        "L Catterton bought Thorne for about $680M (deal closed 2024), and India's FSSAI nutraceutical regulations (2022 amendments) forced health-claim substantiation on a market that had been mostly unregulated."
+      ]
+    },
+    {
+      "id": "sleep-health-apnea-care",
+      "label": "Sleep health & apnea care",
+      "description": "Home sleep tests, CPAP and nerve-stimulation implants, smart mattresses and sleep clinics for the roughly 1B people with sleep apnea; run by device makers, DTC sleep-test services and clinic chains. Stress and general sleep-tracking wearables sit in mental-health-wellness/sleep-stress-wearables-biofeedback.",
+      "examples": [
+        "ResMed — CPAP devices and sleep software, about $5B revenue",
+        "Inspire Medical Systems — implanted hypoglossal-nerve stimulation for sleep apnea",
+        "Eight Sleep — temperature-controlled smart mattress with sleep coaching"
+      ],
+      "tailwinds": [
+        "The FDA approved Lilly's Zepbound for obstructive sleep apnea in Dec 2024, the first drug for the condition, pulling apnea diagnosis into the GLP-1 and consumer-health funnel."
+      ]
+    },
+    {
+      "id": "wearable-driven-health-coaching",
+      "label": "Wearable-driven health coaching",
+      "description": "Rings, straps and patches whose subscription is the product: readiness, HRV, blood glucose and now blood-test overlays with coaching on top; run by hardware-plus-membership companies. Fitness-first wearables and connected gym hardware sit in sports-fitness/connected-fitness-wearables.",
+      "examples": [
+        "Oura — smart ring with membership, $11B valuation in Oct 2025",
+        "Whoop — subscription health strap with recovery and strain coaching",
+        "Ultrahuman — Bengaluru smart ring and M1 CGM patch"
+      ],
+      "tailwinds": [
+        "Oura raised $900M at $11B in Oct 2025 after selling 5.5M rings, and Ultrahuman turned profitable in FY25 on Rs 565 Cr revenue, up nearly five times."
+      ]
+    },
+    {
+      "id": "behaviour-linked-insurance-rewards",
+      "label": "Behaviour-linked insurance & rewards",
+      "description": "Premium discounts, cashback and gamified rewards tied to steps, gym visits, sleep and screenings, sold inside health and life policies or as standalone reward apps; run by insurers and reward-platform vendors. Core underwriting and group benefits sit in insurance/health-insurance-benefits.",
+      "examples": [
+        "Vitality — Discovery's rewards-based health and life insurance in the UK, South Africa and Asia",
+        "YuLife — UK group life insurance with a gamified wellbeing app",
+        "Aditya Birla Health Insurance — HealthReturns cashback tied to Active Dayz and heart score"
+      ],
+      "tailwinds": [
+        "IRDAI's 2020 wellness guidelines let Indian insurers reward healthy behaviour with discounts and cashback, the rule Aditya Birla's Activ Health product is built on."
+      ]
+    },
+    {
+      "id": "ayurveda-ayush-complementary-medicine",
+      "label": "Ayurveda & complementary medicine",
+      "description": "Ayurveda, homeopathy, TCM, chiropractic and naturopathy as products, clinics and telehealth; in India a government-backed AYUSH system with large FMCG players and DTC brands, elsewhere franchised chiropractic and TCM chains.",
+      "examples": [
+        "Patanjali Ayurved — Ayurvedic FMCG and medicines at national scale",
+        "Kapiva — DTC Ayurvedic juices, supplements and telehealth",
+        "The Joint Corp — Nasdaq-listed chiropractic clinic franchise, US"
+      ],
+      "tailwinds": [
+        "India's Ministry of AYUSH put the sector at $43.4B in 2023, up from $2.85B in 2014, and the WHO opened its Global Centre for Traditional Medicine in Jamnagar in 2022."
+      ]
+    },
+    {
+      "id": "mens-health-telehealth-dtc",
+      "label": "Men's health telehealth",
+      "description": "Hair loss, erectile dysfunction, testosterone and sexual wellness sold DTC with asynchronous prescribing and subscription shipments; run by scaled telehealth brands in the US and UK and younger DTC brands in India.",
+      "examples": [
+        "Hims & Hers — men's health telehealth and products, about $1.5B revenue in 2024",
+        "Numan — UK men's health telehealth",
+        "Bold Care — Indian men's sexual-wellness brand"
+      ],
+      "tailwinds": [
+        "Hims & Hers grew revenue 69% to about $1.48B in 2024, showing asynchronous prescribing for embarrassing conditions is a durable consumer subscription."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Large employers, health insurers and pharma companies buying chronic-condition, weight or wellness programs for members, or sponsoring GLP-1 coverage.",
+    "b2b-mid-market": "Regional insurers, hospital chains adding a longevity or dental service line, and mid-size employers buying screening days and reward platforms.",
+    "b2b-smb": "Dental clinics, Ayurveda practitioners, dietitians and independent longevity doctors buying test kits, aligner systems and coaching software.",
+    "b2c": "The main buyer: individuals paying cash for a biomarker membership, a GLP-1 subscription, a ring, a supplement or a clinic visit.",
+    "b2b2c": "Insurers, employers and wearable brands bundling a nutrition, sleep or chronic-care program into their own product.",
+    "prosumer": "Biohackers, athletes and quantified-self users buying CGMs, epigenetic tests and lab panels well beyond what a doctor would order.",
+    "government": "Rare here: public health systems buy screening and diabetes programs at population scale (NHS, India's NPCDCS), but most of the sector is private cash-pay.",
+    "marketplace": "Platforms matching consumers to labs, clinics, dietitians and Ayurveda doctors, and retailers aggregating supplement brands."
+  }
+}

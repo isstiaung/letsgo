@@ -1,0 +1,192 @@
+{
+  "id": "trust-safety-integrity",
+  "label": "Trust, safety & brand protection",
+  "description": "Vendors and tools that find and remove what is fake or harmful online, including impersonation, counterfeits, piracy, abusive content, fraudulent accounts, deepfakes and scams, and that prove what is real.",
+  "examples": [
+    "Doppel — AI social engineering and brand impersonation defence, $70M Series C at a $600M+ valuation in November 2025",
+    "Red Points — automated detection and takedown of counterfeits, piracy and impersonation for brands on a flat-fee model",
+    "Hive — moderation and AI-generated-content detection APIs used by Reddit, Bumble and hundreds of platforms"
+  ],
+  "tailwinds": [
+    "Regulation made this mandatory spend: the EU DSA applied to all platforms from February 2024, UK Online Safety Act duties took effect in 2025, and EU AI Act Article 50 deepfake labelling applies from 2 August 2026.",
+    "India's IT Rules amendment (in force 20 February 2026) requires labels and machine-readable provenance on synthetic media plus a 3-hour takedown window, and the US TAKE IT DOWN Act (May 2025) requires 48-hour removal of intimate deepfakes from May 2026.",
+    "Investors followed: Doppel tripled its valuation to $600M+ in six months (November 2025), MarqVision raised $48M led by Peak XV (September 2025), and Memcyco raised $37M for real-time impersonation defence."
+  ],
+  "tags": [
+    "regulated",
+    "fast-moving",
+    "ai-native",
+    "global"
+  ],
+  "subsectors": [
+    {
+      "id": "online-brand-protection-digital-risk",
+      "label": "Brand protection & digital risk",
+      "description": "Detecting and taking down fake websites, phishing domains, cloned apps, fake social accounts and executive impersonation; sold to security teams as digital risk protection rather than to IP lawyers.",
+      "examples": [
+        "Doppel — agentic takedowns of impersonation across web, social and app stores",
+        "Memcyco — real-time detection of website impersonation and the users it targets",
+        "Bolster — CheckPhish phishing and fake-site detection, 6.5B+ URLs scanned",
+        "ZeroFox — external cybersecurity and digital risk protection, taken private by Haveli for about $350M in 2024"
+      ],
+      "tailwinds": [
+        "LLM-generated phishing sites and voice-cloned executives made impersonation cheap in 2024-25; Doppel reported a 400% rise in enterprise customers since January 2024."
+      ]
+    },
+    {
+      "id": "counterfeit-marketplace-enforcement",
+      "label": "Counterfeit & marketplace enforcement",
+      "description": "Finding counterfeit listings, grey-market sellers and copied product images across Amazon, Shopee, Meesho and social commerce, filing takedowns, and authenticating physical goods.",
+      "examples": [
+        "Red Points — flat-fee unlimited detection and takedown across marketplaces, social and ads",
+        "MarqVision — AI IP protection with 350+ brand customers, $48M Series B led by Peak XV",
+        "Corsearch — trademark lifecycle, brand protection and offline investigations since 1949",
+        "Entrupy — AI authentication of luxury bags and sneakers with a 99.86% claimed accuracy"
+      ],
+      "tailwinds": [
+        "The EU DSA (February 2024) made marketplaces liable for tracing sellers, and the FTC's fake-review rule (October 2024) added fines of up to $51,744 per violation."
+      ]
+    },
+    {
+      "id": "anti-piracy-content-takedowns",
+      "label": "Anti-piracy & content takedowns",
+      "description": "Monitoring and removing pirated video, courses, software and books, DRM and watermarking for streams, and live-sports piracy blocking. Fuller entry for the mention in media-entertainment-creators/rights-licensing-royalties.",
+      "examples": [
+        "MUSO — piracy measurement data and takedowns, tracking 216B piracy-site visits in 2024",
+        "Irdeto — content protection and anti-piracy for broadcasters and OTT",
+        "VdoCipher — Indian video DRM and anti-piracy used by 7,000+ e-learning and OTT platforms"
+      ],
+      "tailwinds": [
+        "Live-sports rights holders won dynamic site-blocking orders in India, the UK and Italy in 2024-25, and India's 3-hour takedown rule (February 2026) forces platforms to buy automated enforcement."
+      ]
+    },
+    {
+      "id": "content-moderation-ai-platforms",
+      "label": "Content moderation platforms",
+      "description": "Multimodal classifiers and APIs that flag nudity, violence, hate, CSAM and AI-generated content in text, image, video, audio and live streams for platforms that cannot build their own.",
+      "examples": [
+        "Hive — moderation and AI-content detection APIs at $6 per 1,000 image checks",
+        "ActiveFence — harmful-content intelligence and moderation tooling",
+        "Unitary — video and image moderation models"
+      ],
+      "tailwinds": [
+        "The EU DSA's risk-assessment and transparency duties (February 2024) and Australia's under-16 ban (December 2025) made every mid-size platform a buyer of moderation APIs."
+      ]
+    },
+    {
+      "id": "platform-fraud-account-integrity",
+      "label": "Fraud & account integrity",
+      "description": "Fake account creation, bots, review and engagement fraud, promo abuse and account takeover on consumer platforms. Fuller entry for cybersecurity/fraud-bot-abuse-prevention and marketplaces-gig/trust-safety-fraud-for-marketplaces.",
+      "examples": [
+        "Sift — fraud and abuse decisioning for marketplaces and fintechs",
+        "Arkose Labs — bot and account-takeover defence",
+        "Bureau — Bengaluru identity and fraud decisioning for Indian fintechs and marketplaces"
+      ],
+      "tailwinds": [
+        "AI agents and scrapers now generate a majority of traffic at many sites, and the FTC's October 2024 fake-review rule made review fraud a fined offence."
+      ]
+    },
+    {
+      "id": "deepfake-synthetic-media-detection",
+      "label": "Deepfake & synthetic media detection",
+      "description": "Real-time detection of AI-generated faces, voices and video for banks, call centres, newsrooms and platforms.",
+      "examples": [
+        "Reality Defender — multimodal deepfake detection APIs",
+        "Pindrop — voice deepfake and liveness detection for contact centres",
+        "GetReal Security — forensic analysis of generative-AI media, $17.5M Series A led by Forgepoint",
+        "Kroop AI — Bengaluru deepfake detection tools for image, video and voice"
+      ],
+      "tailwinds": [
+        "Generative deepfakes broke selfie KYC in 2024, and India's IT Rules (February 2026) plus EU AI Act Article 50 (August 2026) require platforms to detect and label synthetic media."
+      ]
+    },
+    {
+      "id": "content-provenance-watermarking-c2pa",
+      "label": "Content provenance & watermarking",
+      "description": "Cryptographic content credentials (C2PA), invisible watermarks and likeness registries that prove where an image, video or product came from and whether AI touched it.",
+      "examples": [
+        "Truepic — C2PA founding member, provenance and secure capture",
+        "Digimarc — digital watermarking and content identification",
+        "Steg.AI — forensic watermarking for media"
+      ],
+      "tailwinds": [
+        "Google Pixel 10 (August 2025) became the first phone to sign every photo with C2PA at capture, and India's February 2026 rules mandate machine-readable provenance metadata on synthetic media."
+      ]
+    },
+    {
+      "id": "consumer-scam-protection",
+      "label": "Consumer scam protection",
+      "description": "Caller ID and spam blocking, scam-message detection, identity-theft monitoring and scam-recovery services sold to consumers and bundled by banks and telcos.",
+      "examples": [
+        "Truecaller — caller ID and spam blocking with India as its largest market",
+        "Aura — consumer identity, scam and financial protection",
+        "Norton (Gen Digital) — Genie AI scam detection inside consumer security suites"
+      ],
+      "tailwinds": [
+        "FBI IC3 logged $16.6B in reported US cybercrime losses in 2024, up 33%, and RBI's MuleHunter.AI (December 2024) and DoT's Sanchar Saathi made scam calls and mule accounts a national priority in India."
+      ]
+    },
+    {
+      "id": "misinformation-news-credibility",
+      "label": "Misinformation & news credibility",
+      "description": "Source reliability ratings, fact-checking, narrative and influence-operation intelligence, and bias comparison tools for readers, advertisers and governments.",
+      "examples": [
+        "NewsGuard — reliability ratings for news sites and audits of AI chatbots",
+        "Ground News — bias and coverage comparison across outlets",
+        "Graphika — network analysis of influence operations",
+        "BOOM — Mumbai IFCN-certified fact-checking newsroom with a WhatsApp tipline"
+      ],
+      "tailwinds": [
+        "Meta ended US third-party fact-checking in January 2025 and Logically went into administration in July 2025, so the category is re-forming around AI-model audits, advertiser brand safety and community notes rather than platform contracts."
+      ]
+    },
+    {
+      "id": "trust-safety-ops-compliance-tooling",
+      "label": "T&S operations & compliance tooling",
+      "description": "Case management, review queues, policy engines, appeals and DSA or OSA transparency reporting used by trust and safety teams themselves.",
+      "examples": [
+        "Cinder — T&S case management and investigation platform",
+        "Checkstep — moderation workflow with DSA statements of reasons and transparency reports",
+        "Tremau — T&S platform built for DSA and OSA compliance"
+      ],
+      "tailwinds": [
+        "DSA transparency reports and statements of reasons (February 2024) and Ofcom's OSA risk assessments (2025) turned T&S operations from spreadsheets into audited systems."
+      ]
+    },
+    {
+      "id": "kids-online-safety-age-appropriate-design",
+      "label": "Kids' safety & age assurance",
+      "description": "Age assurance, parental consent, CSAM detection and age-appropriate defaults for games, social apps and AI products. Cross-ref family-parenting-childcare/kids-devices-parental-controls.",
+      "examples": [
+        "k-ID — age classification, verification and parental consent across 200+ jurisdictions",
+        "Thorn — Safer CSAM hash matching and classifiers for platforms",
+        "Yoti — age estimation used by Instagram and OnlyFans"
+      ],
+      "tailwinds": [
+        "UK OSA age checks (July 2025), Australia's under-16 ban (December 2025) and the US TAKE IT DOWN Act's 48-hour removal duty (from May 2026) each set a hard compliance date for platforms with minors."
+      ]
+    },
+    {
+      "id": "moderation-workforce-wellbeing",
+      "label": "Moderation workforce & wellbeing",
+      "description": "Outsourced human review teams, moderator training and the clinical wellbeing programmes required after lawsuits over moderator PTSD; the labour side of trust and safety, much of it in India, the Philippines and Kenya.",
+      "examples": [
+        "TaskUs — outsourced content moderation and T&S teams",
+        "Zevo Health — Dublin trauma-informed wellbeing programmes for T&S and moderation teams"
+      ],
+      "tailwinds": [
+        "Meta's $52M moderator PTSD settlement (2020) and the 2023-25 Kenya lawsuits against Meta and Sama made wellbeing a contractual requirement in T&S outsourcing."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Global brands, banks and social platforms with in-house T&S, security or brand teams buying takedown, moderation and detection platforms on annual contracts, often through the CISO or general counsel.",
+    "b2b-mid-market": "D2C brands, regional marketplaces, ed-tech and OTT services buying flat-fee brand protection, moderation APIs or video DRM.",
+    "b2b-smb": "Small sellers and creators buying per-takedown or self-serve brand protection and anti-piracy; low contract value, high volume.",
+    "b2c": "Consumers paying for scam blocking, identity monitoring and bias-comparison news apps, or using free tiers like Truecaller and Ground News.",
+    "b2b2c": "Telcos, banks and device makers bundling scam protection and content credentials for their customers, as Google did with C2PA on Pixel 10.",
+    "prosumer": "Journalists, OSINT researchers and fact-checkers paying for detection, provenance and narrative-intelligence tools.",
+    "government": "Regulators (Ofcom, the European Commission, MeitY), election bodies and law enforcement buying CSAM detection, influence-operation monitoring and deepfake forensics.",
+    "marketplace": "Rare here: platforms are the buyers; the closest marketplace is the outsourced moderation and takedown-service ecosystem."
+  }
+}

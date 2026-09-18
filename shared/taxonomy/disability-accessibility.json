@@ -1,0 +1,213 @@
+{
+  "id": "disability-accessibility",
+  "label": "Disability & accessibility",
+  "description": "Products, services and software for the 1.3B people with disabilities: hearing and vision aids, prosthetics and wheelchairs, exoskeletons, digital accessibility compliance, communication devices, captioning and interpreting, disability service providers and their software, employment, travel, benefits and adaptive input.",
+  "examples": [
+    "Ottobock — prosthetics, orthotics and wheelchairs, EUR 4.2B Frankfurt IPO in Oct 2025",
+    "Sonova — Phonak hearing aids and audiology retail",
+    "Deque Systems — axe digital accessibility testing tools and audits"
+  ],
+  "tailwinds": [
+    "The European Accessibility Act applied from 28 June 2025 to e-commerce, banking, devices and transport, and the US ADA Title II web rule (Apr 2024, WCAG 2.1 AA) binds state and local governments from April 2027.",
+    "Ottobock's EUR 4.2B IPO in Oct 2025 was Germany's largest in over a year, and the FDA's Oct 2022 rule made hearing aids over-the-counter in the US.",
+    "Australia's NDIS spends A$40B-plus a year on individually funded plans, and India's RPwD Act 2016 reserves 4% of government jobs and mandates accessible public buildings and websites."
+  ],
+  "tags": [
+    "regulated",
+    "hardware",
+    "services-heavy",
+    "fragmented"
+  ],
+  "subsectors": [
+    {
+      "id": "hearing-aids-audiology",
+      "label": "Hearing aids & audiology",
+      "description": "Prescription and OTC hearing aids, audiology clinics and cochlear implants; a five-company device oligopoly plus retail audiology chains and, since 2022, consumer-electronics entrants.",
+      "examples": [
+        "Sonova — Phonak hearing aids and audiology retail",
+        "Starkey — US hearing-aid maker",
+        "Jabra Enhance (GN) — over-the-counter hearing aids"
+      ],
+      "tailwinds": [
+        "The FDA's OTC hearing-aid rule (Oct 2022) let adults buy aids without an exam, and Apple's AirPods Pro 2 hearing-aid feature was FDA-authorised in Sept 2024."
+      ]
+    },
+    {
+      "id": "vision-assistive-technology",
+      "label": "Vision assistive technology",
+      "description": "AI and human visual-assistance apps, wearable readers, screen readers and magnifiers for blind and low-vision people; run by device makers, app companies and nonprofits.",
+      "examples": [
+        "OrCam — wearable AI reading and recognition device",
+        "Be My Eyes — volunteer and AI visual-assistance app",
+        "Envision — smart glasses and app for blind users"
+      ],
+      "tailwinds": [
+        "Be My Eyes shipped GPT-4-based Be My AI in 2023, giving hundreds of thousands of blind users scene description without waiting for a volunteer."
+      ]
+    },
+    {
+      "id": "prosthetics-orthotics-wheelchairs",
+      "label": "Prosthetics, orthotics & wheelchairs",
+      "description": "Prosthetic limbs, bionics, orthoses, power and manual wheelchairs and complex rehab seating; listed OEMs, dealer networks and low-cost charitable makers in India. Home stairlifts and ramps stay in elder-care-aging/home-modification-mobility-equipment.",
+      "examples": [
+        "Ottobock — global prosthetics leader, listed in Frankfurt Oct 2025",
+        "Permobil — power wheelchairs and seating",
+        "BMVSS (Jaipur Foot) — free low-cost prosthetic limbs fitted across India"
+      ],
+      "tailwinds": [
+        "Ottobock raised EUR 808M at a EUR 4.2B valuation in Oct 2025, the largest German IPO in over a year, priced on prosthetics reimbursement in 45 countries."
+      ]
+    },
+    {
+      "id": "exoskeletons-assistive-robotics",
+      "label": "Exoskeletons & assistive robotics",
+      "description": "Powered exoskeletons for spinal-cord injury and stroke rehab, self-balancing walkers and robotic mobility aids; small medtech firms with reimbursement as the gating factor. Industrial exoskeletons sit in robotics-automation.",
+      "examples": [
+        "Wandercraft — self-balancing walking exoskeleton",
+        "Lifeward (ReWalk) — personal exoskeletons for spinal-cord injury",
+        "Ekso Bionics — rehabilitation exoskeletons for clinics"
+      ],
+      "tailwinds": [
+        "US Medicare set a national payment of about $91,000 for personal exoskeletons in 2024 (HCPCS K1007), the first routine reimbursement path for the category."
+      ]
+    },
+    {
+      "id": "digital-accessibility-compliance-testing",
+      "label": "Digital accessibility compliance",
+      "description": "Automated and manual WCAG testing, remediation, audits and VPATs sold to enterprises facing ADA, EAA and Section 508 exposure; run by tooling vendors and consultancies. Generic GRC sits in legal-compliance/compliance-automation-grc.",
+      "examples": [
+        "Deque Systems — axe testing tools and accessibility audits",
+        "AudioEye — Nasdaq-listed web accessibility platform",
+        "Evinced — AI-based accessibility testing for developers"
+      ],
+      "tailwinds": [
+        "The EAA applied from 28 June 2025 and US ADA web-accessibility lawsuits have run above 4,000 a year since 2021 (UsableNet), making compliance a budgeted line item."
+      ]
+    },
+    {
+      "id": "aac-speech-communication-tech",
+      "label": "AAC & speech technology",
+      "description": "Speech-generating devices, eye-gaze systems, picture-based AAC apps and speech recognition for atypical speech; run by device OEMs and app companies, largely insurance and school funded.",
+      "examples": [
+        "Tobii Dynavox — eye-gaze speech-generating devices",
+        "Avaz — picture-based AAC app from India with 75,000-plus users",
+        "Voiceitt — speech recognition for impaired speech"
+      ],
+      "tailwinds": [
+        "Apple added Personal Voice and Live Speech to iOS 17 in 2023, putting AAC-style features on every iPhone and pushing specialist vendors up-market."
+      ]
+    },
+    {
+      "id": "captioning-interpreting-relay",
+      "label": "Captioning, interpreting & relay",
+      "description": "Live captioning, sign-language interpreting in person and by video, relay services and captioned telephony; a mix of FCC-funded relay providers, listed caption vendors and AI apps.",
+      "examples": [
+        "Sorenson — video relay and sign-language interpreting",
+        "Ai-Media — ASX-listed captioning company",
+        "Nagish — AI captioned phone calls for deaf users"
+      ],
+      "tailwinds": [
+        "The FCC's Telecommunications Relay Services fund pays providers about $1.5B a year, and its 2024 rules allowed fully automatic speech recognition for captioned telephone service."
+      ]
+    },
+    {
+      "id": "cognitive-neurodivergent-support",
+      "label": "Cognitive & neurodivergent tools",
+      "description": "Planners, reading and focus tools, and coaching for ADHD, dyslexia, autism and cognitive disability; consumer apps and school-bought software. Clinical ADHD and autism care sits in mental-health-wellness/child-adolescent-family.",
+      "examples": [
+        "Tiimo — visual planner for ADHD and autism",
+        "Speechify — text-to-speech reading app",
+        "Inflow — ADHD self-management app"
+      ],
+      "tailwinds": [
+        "The CDC counted 15.5M US adults with ADHD in 2023, about half diagnosed in adulthood, a market that clinical services alone cannot serve."
+      ]
+    },
+    {
+      "id": "disability-service-providers",
+      "label": "Disability service providers",
+      "description": "Home and community support, supported living, day programs and support-worker marketplaces for people with intellectual, physical and psychosocial disabilities; funded by NDIS, Medicaid HCBS and state budgets.",
+      "examples": [
+        "Sevita — US home and community-based disability services",
+        "Aruma — Australian NDIS provider",
+        "Hireup — NDIS-registered support-worker marketplace, Australia"
+      ],
+      "tailwinds": [
+        "The NDIS supports about 660,000 participants at A$40B-plus a year, and 2024 reforms set an 8% annual growth target that pushes providers toward efficiency software."
+      ]
+    },
+    {
+      "id": "disability-care-management-software",
+      "label": "Disability care software",
+      "description": "Electronic records, rostering, NDIS and Medicaid billing and incident reporting for disability providers; vertical SaaS distinct from home-care software in elder-care-aging.",
+      "examples": [
+        "Therap Services — records and billing for intellectual-disability providers, US",
+        "ShiftCare — NDIS care-management software, Australia"
+      ],
+      "tailwinds": [
+        "US Medicaid's Electronic Visit Verification mandate (21st Century Cures Act, enforced from 2021 for personal care and 2023 for home health) forced every HCBS provider onto software."
+      ]
+    },
+    {
+      "id": "disability-employment-inclusion",
+      "label": "Disability employment & inclusion",
+      "description": "Hiring platforms, workplace-accommodation services and supported-employment providers connecting disabled and neurodivergent talent with employers; startups, social enterprises and government-funded schemes.",
+      "examples": [
+        "Mentra — neurodivergent talent platform, US",
+        "Atypical Advantage — India's largest livelihood platform for persons with disabilities",
+        "Inclusively — workplace accommodation and hiring platform"
+      ],
+      "tailwinds": [
+        "India's RPwD Act 2016 reserves 4% of government posts for people with disabilities, and US Section 503 sets a 7% utilisation goal for federal contractors."
+      ]
+    },
+    {
+      "id": "accessible-travel-mobility-transport",
+      "label": "Accessible travel & transport",
+      "description": "Wheelchair-accessible vehicles, accessible trip booking, indoor navigation and paratransit; van converters, travel platforms and wayfinding apps.",
+      "examples": [
+        "BraunAbility — wheelchair-accessible vehicles and lifts",
+        "Wheel the World — accessible travel booking platform",
+        "WHILL — personal electric mobility devices"
+      ],
+      "tailwinds": [
+        "US DOT's Dec 2024 rule on wheelchair handling followed airlines mishandling more than 11,000 wheelchairs in 2023, setting training and repair obligations."
+      ]
+    },
+    {
+      "id": "disability-benefits-navigation-advocacy",
+      "label": "Benefits navigation & advocacy",
+      "description": "Helping people claim disability benefits, appeal denials and manage NDIS plans; representation firms, legal-tech and plan managers paid on contingency or per plan.",
+      "examples": [
+        "Atticus — disability benefits and claims help, US",
+        "Allsup — SSDI representation services"
+      ],
+      "tailwinds": [
+        "US SSDI initial claims are denied about two-thirds of the time and the SSA backlog passed 1M pending initial claims in 2024, feeding representation firms."
+      ]
+    },
+    {
+      "id": "adaptive-gaming-input-hardware",
+      "label": "Adaptive gaming & input",
+      "description": "Adaptive controllers, switches, eye-trackers and accessible game design; platform holders and small hardware makers.",
+      "examples": [
+        "Microsoft — Xbox Adaptive Controller",
+        "Sony — Access controller for PlayStation 5",
+        "Byowave — modular Proteus controller"
+      ],
+      "tailwinds": [
+        "Sony shipped the Access controller in Dec 2023, five years after Microsoft's Xbox Adaptive Controller (2018), making adaptive input a first-party product on both consoles."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Large enterprises, banks and retailers buying digital accessibility compliance, hospital systems buying hearing and prosthetic supply, and airlines buying accessible ground handling.",
+    "b2b-mid-market": "Disability service providers with 100-2,000 staff, school districts and audiology chains buying care software, AAC devices and training.",
+    "b2b-smb": "Single-site NDIS providers, independent audiologists, prosthetists and interpreters buying rostering, billing and equipment.",
+    "b2c": "Disabled people and families paying out of pocket or through plans for hearing aids, wheelchairs, apps and travel.",
+    "b2b2c": "Insurers, NDIS plan managers and employers funding devices, support workers and accommodations for members and staff.",
+    "prosumer": "Rare here: independent support workers and interpreters buy their own scheduling and captioning tools.",
+    "government": "The dominant payer: NDIS, Medicaid HCBS, Veterans Affairs, state vocational rehab and India's RPwD schemes fund most devices and services.",
+    "marketplace": "Platforms matching people to support workers, interpreters, accessible vehicles and trips."
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "id": "advertising-adtech",
+  "label": "Advertising & adtech",
+  "description": "The technology and media businesses that plan, buy, sell, deliver, verify and measure advertising across programmatic, retail media, connected TV, out-of-home, radio, print, affiliate, influencer, in-game and AI-answer channels.",
+  "examples": [
+    "The Trade Desk — independent demand-side platform for programmatic display, CTV and retail media",
+    "Vistar Media — programmatic digital out-of-home platform acquired by T-Mobile for USD 600 million in March 2025",
+    "Pixis — Bengaluru and San Francisco AI marketing platform for creative, targeting and budget automation"
+  ],
+  "tailwinds": [
+    "Judge Brinkema ruled in April 2025 that Google illegally monopolised publisher ad servers and ad exchanges and in September 2026 ordered global behavioural remedies, including Prebid integrations and shared bid data, opening the supply side to independent vendors.",
+    "Google abandoned third-party cookie deprecation in July 2024, leaving advertisers with a mixed identity landscape that funds contextual targeting, clean rooms and incrementality measurement; DoubleVerify paid USD 85 million for Rockerbox in March 2025 to add outcome measurement.",
+    "Ad dollars are moving to new inventory: T-Mobile bought Vistar (USD 600 million) and Blis in 2025, ProRata raised a USD 40 million Series B in September 2025 to sell ads inside AI answers, and Amazon Prime Video switched to ads by default in January 2024."
+  ],
+  "tags": [
+    "fast-moving",
+    "winner-take-most",
+    "global",
+    "india-strong"
+  ],
+  "subsectors": [
+    {
+      "id": "programmatic-dsp-ssp-exchanges",
+      "label": "Programmatic DSPs, SSPs & exchanges",
+      "description": "Real-time auction infrastructure that lets buyers bid on impressions across the open web and apps, plus the ad servers and agency workflow around it; the fuller home for what media-entertainment-creators lists as ad-tech media monetisation. Operated by a few large independents, walled gardens and many mid-size platforms.",
+      "examples": [
+        "The Trade Desk — independent DSP with over USD 2 billion in annual revenue",
+        "StackAdapt — multichannel programmatic platform that raised USD 235 million in February 2025",
+        "InMobi — Bengaluru mobile advertising platform and exchange"
+      ],
+      "tailwinds": [
+        "The September 2026 remedies in United States v. Google require AdX to bid into rival publisher ad servers on equal terms and integrate with Prebid, the first structural opening of the exchange layer in a decade."
+      ]
+    },
+    {
+      "id": "retail-commerce-media-networks",
+      "label": "Retail & commerce media",
+      "description": "Sponsored listings, on-site display and off-site targeting sold by retailers, delivery apps and marketplaces on first-party purchase data, and the auction and ad-serving vendors that power them; the vendor-side entry for the retail-media sub-sector in retail-ecommerce. Operated by retailer ad units and commerce-media platforms.",
+      "examples": [
+        "Criteo — commerce media platform running retail media for Walmart, Target and others",
+        "Topsort — auction-based retail media APIs for marketplaces and retailers"
+      ],
+      "tailwinds": [
+        "Retail media passed USD 150 billion globally in 2024 and Flipkart, Zepto, Blinkit and Swiggy all launched or scaled ad platforms in 2024-2025, making it the fastest-growing ad channel in India."
+      ]
+    },
+    {
+      "id": "ctv-streaming-advertising",
+      "label": "CTV & streaming advertising",
+      "description": "Ad insertion, ad-supported streaming tiers, FAST channels and the measurement stack for connected TV, where streaming audiences meet TV-style buying. Operated by streaming ad platforms, CTV operating systems and channel-delivery vendors.",
+      "examples": [
+        "Roku — CTV operating system and ad platform",
+        "Amagi — Bengaluru cloud playout, FAST channel and server-side ad insertion vendor",
+        "Wurl (AppLovin) — CTV distribution and ad-tech for streamers"
+      ],
+      "tailwinds": [
+        "Amazon made Prime Video ad-supported by default in January 2024 and Netflix's ad tier reached over 94 million monthly users by May 2025, roughly doubling premium CTV inventory in eighteen months."
+      ]
+    },
+    {
+      "id": "ooh-dooh-advertising",
+      "label": "Out-of-home & DOOH",
+      "description": "Billboards, transit, airport and street-furniture media, the digital screens and programmatic layer that make them buyable in real time, and marketplaces where a small business can rent a local physical ad space by the week. Operated by media owners, DOOH SSPs and self-serve OOH marketplaces; a USD 40 billion-plus global market.",
+      "examples": [
+        "Vistar Media — programmatic DOOH SSP across 1.1 million screens, acquired by T-Mobile for USD 600 million",
+        "AdQuick — self-serve marketplace to plan, buy and measure 1.6 million-plus OOH placements across 38 countries",
+        "Laqshya Media Group — Mumbai OOH media owner with airport, transit and billboard assets and INR 494 crore FY25 revenue"
+      ],
+      "tailwinds": [
+        "T-Mobile closed its USD 600 million Vistar acquisition on 5 March 2025 and then bought Blis, pairing DOOH inventory with carrier location data; DOOH is now about a third of OOH spend and Laqshya grew revenue 57 percent in FY25."
+      ]
+    },
+    {
+      "id": "radio-audio-podcast-advertising",
+      "label": "Radio, audio & podcast ads",
+      "description": "Broadcast radio networks, streaming audio and podcast advertising with dynamic ad insertion and attribution. Operated by radio broadcasters, audio ad servers and podcast measurement firms.",
+      "examples": [
+        "iHeartMedia — largest US radio broadcaster and podcast publisher with about USD 3.8 billion revenue",
+        "Entertainment Network India — operator of Radio Mirchi, India's largest private FM network",
+        "AdsWizz (SiriusXM) — audio ad serving and programmatic marketplace"
+      ],
+      "tailwinds": [
+        "India's FM Phase III auctions and the 2024-2025 policy push toward digital radio, plus podcast ad revenue passing USD 2 billion in the US in 2024, keep audio a measurable and growing buy while linear radio reaches about 90 percent of US adults weekly."
+      ]
+    },
+    {
+      "id": "print-direct-mail-promotional",
+      "label": "Print, direct mail & promo",
+      "description": "Newspaper and magazine advertising, programmatic direct mail, branded merchandise and print-on-demand marketing collateral. Operated by print publishers, direct-mail APIs, promotional-products distributors and web-to-print platforms.",
+      "examples": [
+        "Lob — API for programmatic direct mail and address verification",
+        "Cimpress (Vistaprint) — web-to-print marketing materials with about USD 3.3 billion revenue",
+        "4imprint — promotional products distributor with about USD 1.3 billion revenue"
+      ],
+      "tailwinds": [
+        "US direct mail still draws around USD 40 billion a year and print-on-demand consolidated when Printful and Printify merged in November 2024, while Indian print ad revenue stayed above INR 15,000 crore in 2024 on regional-language titles."
+      ]
+    },
+    {
+      "id": "affiliate-partnership-marketing",
+      "label": "Affiliate & partnership marketing",
+      "description": "Networks and SaaS that track, pay and manage performance partners such as publishers, coupon sites, cashback apps and content creators paid per sale. Operated by partnership platforms, affiliate networks and Indian content-monetisation networks.",
+      "examples": [
+        "impact.com — partnership management platform for affiliates, creators and B2B partners",
+        "Partnerize — affiliate and partner marketing platform for enterprise brands",
+        "Cuelinks — Indian affiliate network that monetises publisher and creator links"
+      ],
+      "tailwinds": [
+        "Commerce content and cashback grew as retailers shifted budgets to pay-per-sale: US affiliate spend passed USD 10 billion in 2024 and Indian quick-commerce and e-commerce players run affiliate programmes through networks and creator link tools."
+      ]
+    },
+    {
+      "id": "influencer-creator-marketing-platforms",
+      "label": "Influencer & creator marketing",
+      "description": "Discovery, campaign management, payments and measurement for brands working with creators, plus the agencies and creator networks that package them; the consolidated vendor home for the influencer fragments in media, consumer-social, fashion and consumer-brands. Operated by influencer SaaS, talent agencies and Indian creator-marketing platforms.",
+      "examples": [
+        "CreatorIQ — enterprise creator marketing platform",
+        "Grin — creator management software for DTC brands",
+        "Kofluence — Bengaluru AI-led influencer marketing platform"
+      ],
+      "tailwinds": [
+        "India's influencer marketing industry crossed INR 3,000 crore in 2024 per EY and the ASCI influencer disclosure guidelines (2021, tightened 2023 for finance and health) made compliance tooling part of every campaign."
+      ]
+    },
+    {
+      "id": "ad-verification-fraud-brand-safety",
+      "label": "Ad verification & brand safety",
+      "description": "Viewability, invalid-traffic detection, brand-suitability classification and made-for-advertising site filtering that tell buyers what they actually got. Operated by listed verification firms, bot-defence vendors and Indian full-funnel fraud specialists.",
+      "examples": [
+        "DoubleVerify — media verification and performance measurement, USD 85 million Rockerbox buyer",
+        "HUMAN Security — bot and ad fraud defence",
+        "mFilterIt — Gurugram ad fraud and traffic validation platform"
+      ],
+      "tailwinds": [
+        "The ANA's 2023 programmatic transparency study found about 15 percent of spend going to made-for-advertising sites, and MMA India reports 62 percent of digital ad fraud in India occurs on mobile, keeping verification budgets mandatory."
+      ]
+    },
+    {
+      "id": "ad-measurement-attribution-incrementality",
+      "label": "Measurement, attribution & incrementality",
+      "description": "Mobile measurement partners, marketing mix models, geo experiments and outcome measurement that decide where the next dollar goes; the ad-side counterpart to sales-marketing-tech's attribution analytics. Operated by MMPs, causal-measurement startups and Indian attribution vendors.",
+      "examples": [
+        "AppsFlyer — mobile attribution and measurement partner",
+        "Haus — geo-experiment incrementality and causal MMM platform",
+        "Measured — incrementality testing and media planning for DTC brands"
+      ],
+      "tailwinds": [
+        "Apple's ATT (2021) and the collapse of user-level tracking pushed brands to experiments and MMM; DoubleVerify's USD 85 million Rockerbox purchase in March 2025 and Google's open-sourced Meridian MMM (January 2025) mark the shift."
+      ]
+    },
+    {
+      "id": "clean-rooms-contextual-targeting",
+      "label": "Clean rooms, identity & contextual",
+      "description": "Post-cookie targeting: data clean rooms and identity resolution that match first-party data privately, and contextual AI that targets page and video content instead of people. Operated by identity-graph incumbents, confidential-computing startups and contextual ad networks.",
+      "examples": [
+        "LiveRamp — identity resolution and data clean rooms",
+        "Decentriq — confidential-computing data clean rooms",
+        "Seedtag — contextual AI advertising"
+      ],
+      "tailwinds": [
+        "Google's July 2024 decision to keep third-party cookies while Safari and Firefox block them, plus WPP's 2025 acquisition of InfoSum, made clean rooms and contextual signals the default for privacy-safe targeting."
+      ]
+    },
+    {
+      "id": "ad-creative-automation-genai",
+      "label": "Creative automation & gen-AI ads",
+      "description": "Generating, resizing, versioning and testing ad creative at scale with AI, including dynamic creative optimisation and brand-compliance checks. Operated by creative-automation SaaS and AI ad studios, several from Bengaluru.",
+      "examples": [
+        "Smartly — creative and media automation across social platforms",
+        "Rocketium — Bengaluru creative automation that produced 200,000-plus versions a year for Amazon",
+        "Pencil — generative AI ad creative and prediction"
+      ],
+      "tailwinds": [
+        "Meta's Advantage+ and Google's Performance Max made creative volume the main lever advertisers still control, and Meta said in 2025 it aims to fully automate ad creation by end-2026, forcing brands to industrialise creative supply."
+      ]
+    },
+    {
+      "id": "in-game-immersive-advertising",
+      "label": "In-game & immersive ads",
+      "description": "Intrinsic placements inside games, rewarded video and ad formats for virtual worlds and XR, measured with viewability standards adapted for 3D. Operated by in-game ad networks and mobile game monetisation platforms.",
+      "examples": [
+        "Anzu — intrinsic in-game advertising backed by Sony and WPP",
+        "Frameplay — intrinsic in-game ads with IAB-aligned measurement"
+      ],
+      "tailwinds": [
+        "The IAB and MRC published intrinsic in-game measurement guidelines in 2022 and gaming passed 3.3 billion players in 2024, giving brands an audited way to buy the largest under-monetised attention pool."
+      ]
+    },
+    {
+      "id": "ai-answer-engine-advertising",
+      "label": "Advertising in AI answers",
+      "description": "Ad units, sponsored answers and attribution inside chatbots, answer engines and AI-native apps, plus the publisher revenue shares behind them. Operated by AI answer-engine startups and monetisation SDKs for AI apps.",
+      "examples": [
+        "ProRata.ai — Gist Answers and Gist Ads placing native ads next to AI answers, USD 40 million Series B",
+        "Koah — ad monetisation SDK for consumer AI apps"
+      ],
+      "tailwinds": [
+        "ProRata closed a USD 40 million Series B in September 2025 with 700-plus publishers, and OpenAI and Perplexity both began testing ads or sponsored answers in 2025, opening a channel that did not exist two years earlier."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "CMOs and agency holding companies (WPP, Publicis, the merged Omnicom-IPG) buying DSP seats, verification, clean rooms and measurement on annual master agreements worth millions.",
+    "b2b-mid-market": "DTC brands, regional retailers, game studios and app developers spending USD 1-50 million a year who buy self-serve programmatic, incrementality tools, influencer SaaS and creative automation.",
+    "b2b-smb": "Local businesses, franchises and small e-commerce sellers buying a billboard week on an OOH marketplace, sponsored listings, radio spots or an affiliate programme through self-serve tools.",
+    "b2c": "Rare here: consumers are the audience, not the buyer; the closest case is ad-free or paid tiers sold to avoid ads.",
+    "b2b2c": "Retailers, telcos, streamers and publishers embedding ad platforms that sell their audiences to brands, the retail-media and CTV model.",
+    "prosumer": "Creators and podcasters running their own sponsorships, dynamic ad insertion and affiliate links through creator-side tools.",
+    "government": "Public-sector campaigns and elections buying OOH, radio and digital through agencies; regulators such as the DOJ, CCI and ASCI shape the market more than they buy from it.",
+    "marketplace": "Two-sided by nature: exchanges, DOOH SSPs, OOH marketplaces matching small advertisers to local media owners, affiliate networks and influencer marketplaces."
+  }
+}

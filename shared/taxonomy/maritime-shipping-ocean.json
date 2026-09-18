@@ -1,0 +1,212 @@
+{
+  "id": "maritime-shipping-ocean",
+  "label": "Maritime, shipping & ocean",
+  "description": "Everything that moves on, sits beside or works under the sea: shipping lines and vessel owners, ports and terminals, shipyards, ship managers and crews, maritime software, ocean data, offshore services, marine insurance, inland waterways, ship recycling and the blue economy.",
+  "examples": [
+    "Maersk — container shipping line and terminal operator",
+    "Adani Ports — India's largest private port operator",
+    "Great Eastern Shipping — India's largest private owner of tankers and bulk carriers"
+  ],
+  "tailwinds": [
+    "Red Sea attacks since December 2023 pushed most Asia-Europe container traffic around the Cape of Good Hope, adding 10 to 14 days per voyage and absorbing roughly a tenth of global container capacity",
+    "Shipping entered the EU Emissions Trading System in January 2024, with 100 percent of intra-EU voyage emissions payable from 2026, and FuelEU Maritime fuel-intensity limits applied from January 2025",
+    "India's February 2025 budget created a Rs 25,000 crore Maritime Development Fund and revamped shipbuilding assistance, on top of the Rs 76,220 crore Vadhavan mega-port approved in June 2024"
+  ],
+  "tags": [
+    "capital-intensive",
+    "regulated",
+    "global",
+    "india-strong"
+  ],
+  "subsectors": [
+    {
+      "id": "container-liner-shipping",
+      "label": "Container shipping lines",
+      "description": "Scheduled container services between hub ports, the alliances that pool ships and the feeder operators that connect smaller ports. Ten carriers control over 80 percent of global slot capacity; booking cargo onto these ships is freight forwarding, which lives in logistics-supply-chain.",
+      "examples": [
+        "Maersk — Danish container line and Gemini alliance partner",
+        "Hapag-Lloyd — German container line with 290-ship Gemini network",
+        "Shipping Corporation of India — state-owned carrier across container, tanker and bulk"
+      ],
+      "tailwinds": [
+        "Maersk and Hapag-Lloyd launched the Gemini Cooperation in February 2025 with 290 ships and 3.4 million TEU on a hub-and-spoke network that hit 92 percent schedule reliability in its first month"
+      ]
+    },
+    {
+      "id": "tanker-bulk-tramp-shipping",
+      "label": "Tankers, bulk carriers & chartering",
+      "description": "Crude, product and gas tankers and dry bulk carriers fixed voyage by voyage on the spot market, plus the shipbrokers, charterers and freight derivatives that price them. Operated by listed owners, family shipping houses and brokers like Clarksons.",
+      "examples": [
+        "Great Eastern Shipping — India's largest private tanker and dry bulk owner",
+        "Frontline — one of the largest crude tanker owners",
+        "Clarksons — largest shipbroker and freight data house"
+      ],
+      "tailwinds": [
+        "The G7 oil price cap of December 2022 and successive EU sanctions packages that listed hundreds of shadow-fleet tankers by 2025 split the tanker market into compliant and dark fleets with very different rates and insurers"
+      ]
+    },
+    {
+      "id": "ports-terminals-operators",
+      "label": "Ports & terminal operators",
+      "description": "Owning and running container, bulk, liquid and cruise terminals, including cranes, yard automation, tugs and pilotage. Concessions run 30 years and sit with a handful of global operators and Indian groups; rail freight and inland container depots stay in logistics-supply-chain under ports-rail-intermodal.",
+      "examples": [
+        "JSW Infrastructure — 13 Indian ports and terminals with 183 million tonnes of capacity, listed October 2023",
+        "DP World — Dubai-based global terminal operator",
+        "PSA International — Singapore-based container terminal operator"
+      ],
+      "tailwinds": [
+        "India's cabinet approved the Rs 76,220 crore Vadhavan port in June 2024 to handle ultra-large container ships at over 20 metres draft, the largest greenfield port the country has ever sanctioned"
+      ]
+    },
+    {
+      "id": "shipbuilding-repair-yards",
+      "label": "Shipbuilding & ship repair",
+      "description": "Building commercial and naval vessels and the dry docks and repair yards that keep them in class. China, Korea and Japan build over 90 percent of world tonnage; India is trying to build a shipbuilding industry with subsidies and clusters.",
+      "examples": [
+        "Cochin Shipyard — India's largest shipbuilder with a Rs 21,100 crore order book in June 2025",
+        "HD Hyundai Heavy Industries — world's largest shipbuilder",
+        "Damen Shipyards — Dutch builder of tugs, workboats and ferries"
+      ],
+      "tailwinds": [
+        "India's February 2025 budget added large ships to the infrastructure harmonised master list and revamped the Shipbuilding Financial Assistance Policy, with Cochin Shipyard's order book at Rs 21,100 crore by June 2025"
+      ]
+    },
+    {
+      "id": "ship-management-crewing",
+      "label": "Ship management & crewing",
+      "description": "Third-party technical management, crew supply, payroll and welfare for owners who do not run their own fleets. Operated by large Asia-based managers, and India supplies over a tenth of the world's seafarers.",
+      "examples": [
+        "Synergy Marine Group — Singapore-based ship manager employing about 31,000 seafarers",
+        "Anglo-Eastern — ship management with a large Indian officer base",
+        "V.Group — ship management and crew supply"
+      ],
+      "tailwinds": [
+        "The BIMCO and ICS Seafarer Workforce Report projects a shortfall of 89,510 officers by 2026, making crew retention the binding constraint on fleet growth"
+      ]
+    },
+    {
+      "id": "maritime-software-digitalisation",
+      "label": "Maritime software & digitalisation",
+      "description": "Voyage optimisation, fleet performance, emissions reporting, port-call coordination, vessel tracking and maintenance software sold to owners, charterers, ports and regulators. Operated by data vendors, class-society spinouts and venture-backed startups.",
+      "examples": [
+        "ZeroNorth — voyage, bunker and emissions optimisation",
+        "Windward — AI vessel risk and behaviour analytics",
+        "Spire Maritime — satellite AIS vessel tracking data"
+      ],
+      "tailwinds": [
+        "The IMO made electronic Maritime Single Windows mandatory for all ports from 1 January 2024, and EU ETS reporting from the same month forces every ship over 5,000 GT to produce verified per-voyage emissions data"
+      ]
+    },
+    {
+      "id": "ocean-data-monitoring-robotics",
+      "label": "Ocean data & marine robotics",
+      "description": "Uncrewed surface and underwater vehicles, buoy networks, sensors and seabed mapping sold to navies, weather agencies, offshore developers and researchers. Operated by robotics startups and survey companies.",
+      "examples": [
+        "Saildrone — uncrewed surface vehicles for ocean data",
+        "Sofar Ocean — Spotter buoy network and weather routing",
+        "Bedrock Ocean Exploration — autonomous seafloor survey"
+      ],
+      "tailwinds": [
+        "Only about a quarter of the ocean floor had been mapped by 2024 against the Seabed 2030 target of the whole seabed, and offshore wind developers now pay for survey data by the square kilometre"
+      ]
+    },
+    {
+      "id": "offshore-vessels-subsea-services",
+      "label": "Offshore & subsea services",
+      "description": "Offshore support vessels, subsea construction, survey, installation and decommissioning for oil and gas and offshore wind. Operated by vessel owners, subsea contractors and survey firms; offshore wind farm development itself sits in energy-utilities.",
+      "examples": [
+        "Subsea7 — subsea engineering and installation",
+        "Tidewater — largest offshore support vessel fleet",
+        "Greatship (India) — offshore vessels and rigs owned by Great Eastern Shipping"
+      ],
+      "tailwinds": [
+        "India's cabinet approved a Rs 7,453 crore viability gap scheme for its first 1 GW of offshore wind in June 2024, creating demand for installation vessels and survey work that does not yet exist in the country"
+      ]
+    },
+    {
+      "id": "marine-insurance-pi-clubs",
+      "label": "Marine insurance & P&I",
+      "description": "Hull, cargo, war-risk and liability cover, with mutual P&I clubs insuring about 90 percent of world tonnage for third-party liabilities. Operated by the International Group clubs, Lloyd's syndicates and a small set of underwriting-analytics vendors.",
+      "examples": [
+        "Gard — largest P&I club by tonnage",
+        "NorthStandard — P&I club formed by the 2023 merger of North and Standard Club",
+        "Concirrus — marine underwriting analytics"
+      ],
+      "tailwinds": [
+        "The MV Dali's destruction of Baltimore's Key Bridge on 26 March 2024 produced insured loss estimates of USD 1 billion to 4 billion, the largest marine insurance loss in history"
+      ]
+    },
+    {
+      "id": "inland-waterways-coastal-shipping",
+      "label": "Inland waterways & coastal shipping",
+      "description": "Barges, river vessels, ro-ro ferries and coastal container feeders that move cargo along rivers and coasts instead of roads. Operated by barge companies and coastal carriers, with India's national waterways run by the Inland Waterways Authority of India.",
+      "examples": [
+        "Kirby Corporation — largest US inland tank barge operator",
+        "Shreyas Shipping — Indian coastal container carrier in the Transworld group"
+      ],
+      "tailwinds": [
+        "Cargo on India's national waterways passed 130 million tonnes in FY24 and the Jal Vahak scheme launched in December 2024 reimburses 35 percent of operating cost for cargo shifted from road and rail to water"
+      ]
+    },
+    {
+      "id": "seafarer-training-maritime-education",
+      "label": "Seafarer training & certification",
+      "description": "Pre-sea cadet academies, STCW certification courses, bridge and engine simulators, e-learning and competence management for crews. Operated by ship managers' own academies, private institutes and maritime software groups.",
+      "examples": [
+        "Anglo-Eastern Maritime Academy — cadet training campus at Karjat, Maharashtra",
+        "OneOcean — Lloyd's Register crew training and competence software that absorbed Ocean Technologies Group"
+      ],
+      "tailwinds": [
+        "India's registered seafarer count roughly doubled from 2017 to about 300,000 by 2024, and every officer needs STCW revalidation every five years, keeping training demand structural"
+      ]
+    },
+    {
+      "id": "ship-recycling-decommissioning",
+      "label": "Ship recycling",
+      "description": "Buying end-of-life ships for cash and dismantling them for steel at beaching yards in India, Bangladesh, Pakistan and Turkey. Alang in Gujarat, with 183 yards, handles over a third of the world's recycled tonnage.",
+      "examples": [
+        "GMS — largest cash buyer of ships for recycling",
+        "Priya Blue Industries — Alang recycler with Hong Kong Convention compliance"
+      ],
+      "tailwinds": [
+        "The Hong Kong Convention on ship recycling entered into force on 26 June 2025, forcing yards to hold statements of compliance and shipowners to carry inventories of hazardous materials"
+      ]
+    },
+    {
+      "id": "blue-economy-ocean-sustainability",
+      "label": "Blue economy & ocean biotech",
+      "description": "Seaweed farming, ocean carbon removal, marine biotech, marine protected areas and ocean-based materials. Fish and shrimp farming sit in agriculture-agtech under livestock-dairy-aquaculture; this is the newer, venture-backed layer.",
+      "examples": [
+        "Sea6 Energy — Bangalore seaweed cultivation for biostimulants and bioplastics",
+        "Captura — direct ocean carbon capture",
+        "Ebb Carbon — electrochemical ocean alkalinity enhancement"
+      ],
+      "tailwinds": [
+        "The High Seas Treaty reached its 60th ratification on 19 September 2025 and enters into force on 17 January 2026, creating the first legal framework for marine protected areas and genetic resources beyond national waters"
+      ]
+    },
+    {
+      "id": "marine-fuels-decarbonisation",
+      "label": "Marine fuels & decarbonisation",
+      "description": "Bunker supply, methanol, ammonia and LNG fuelling, wind-assisted propulsion, batteries and retrofits that cut fuel per tonne-mile. Operated by bunker traders, engine makers and clean-tech startups.",
+      "examples": [
+        "Norsepower — rotor sails with 38 installed and 46 on order",
+        "Monjasa — global bunker fuel supplier",
+        "Amogy — ammonia-to-power systems for ships"
+      ],
+      "tailwinds": [
+        "Maersk took delivery of Ane Maersk, its first large methanol-capable container ship, in January 2024, and FuelEU Maritime has penalised carbon-intensive fuel on EU voyages since January 2025"
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Container lines like Maersk and MSC, large shipowners, port operators like Adani Ports and DP World, oil majors chartering tankers and P&I clubs buying data and software.",
+    "b2b-mid-market": "Regional owners with 5 to 50 vessels, third-party ship managers, single-port terminal operators, shipyards and bunker traders.",
+    "b2b-smb": "Small tramp owners, barge and coastal operators, ship chandlers, crewing agents, marine surveyors and port agents that run on spreadsheets and WhatsApp.",
+    "b2c": "Rare here: seafarers buying their own courses or remittance tools and recreational boaters; cruise passengers belong to leisure-attractions-recreation.",
+    "b2b2c": "Reaching seafarers through manning agencies and ship managers that bundle training, insurance, payroll cards and welfare apps into employment.",
+    "prosumer": "Rare here: independent surveyors, freelance captains and naval architects buying their own design or inspection software.",
+    "government": "Port authorities and port trusts, navies and coast guards, maritime administrations like DG Shipping, the Inland Waterways Authority of India and classification societies acting for flag states.",
+    "marketplace": "Chartering and shipbroking platforms, bunker and spares procurement marketplaces, crew hiring platforms and cash buyers matching ships to recycling yards."
+  }
+}

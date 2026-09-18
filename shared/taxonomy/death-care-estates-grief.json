@@ -1,0 +1,215 @@
+{
+  "id": "death-care-estates-grief",
+  "label": "Death care, estates & legacy",
+  "description": "Everything that happens around a death: funeral homes and cremation, cemeteries, pre-need and funeral insurance, wills and probate, estate administration, digital legacy, memorialisation, grief support, body donation and repatriation, and last rites in India.",
+  "examples": [
+    "Service Corporation International — largest US funeral and cemetery operator, about $4B revenue and 1,900 locations under Dignity Memorial",
+    "Empathy — bereavement and estate-settlement platform sold through insurers and employers, $72M Series C (May 2025) and $162M raised",
+    "Anthyesti — Kolkata-founded Indian funeral services company running hearse, freezer box, priest and cremation logistics in seven cities"
+  ],
+  "tailwinds": [
+    "The US cremation rate passed 60% in 2023 and the NFDA projects 82% by 2045, collapsing the average funeral ticket and forcing operators toward direct cremation, pre-need and memorial products.",
+    "Empathy's $72M Series C (May 2025), Farewill's sale to Dignity (agreed Oct 2024, completed Feb 2025) and Everstory's private-equity roll-up of 380+ cemeteries show both venture and PE money in a global death-care industry estimated at $147B.",
+    "Cerulli estimates $124T will change hands in the US through 2048, and India's roughly 10M deaths a year are handled almost entirely by unorganised providers, so wills, probate and last-rites services are being built for the first time."
+  ],
+  "tags": [
+    "regulated",
+    "fragmented",
+    "services-heavy",
+    "consumer-scale"
+  ],
+  "subsectors": [
+    {
+      "id": "funeral-homes-cremation-operators",
+      "label": "Funeral homes & crematoria",
+      "description": "Funeral homes, crematoria and the chains that roll them up; arrangement, embalming, viewing, transport and cremation charged per case. The fuller entry for spirituality-faith / death-funeral-grief and the funeral half of elder-care-aging / hospice-end-of-life-death-care.",
+      "examples": [
+        "Service Corporation International — 1,900 funeral homes and cemeteries under Dignity Memorial",
+        "Carriage Services — NYSE-listed funeral home and cemetery operator",
+        "Dignity plc — UK's largest funeral operator, taken private in 2023"
+      ],
+      "tailwinds": [
+        "The FTC opened a review of the Funeral Rule in 2022 aimed at mandatory online price disclosure, which pushes traditional funeral homes into price competition with direct-cremation brands."
+      ]
+    },
+    {
+      "id": "direct-cremation-online-arranging",
+      "label": "Direct cremation & online arranging",
+      "description": "No-service cremation arranged online or by phone at a fraction of a traditional funeral, with the body collected and ashes returned; marketing-led brands sitting on top of contracted crematoria.",
+      "examples": [
+        "Tulip Cremation — online direct cremation brand of Foundation Partners Group",
+        "Pure Cremation — UK direct cremation provider with its own crematoria",
+        "Farewill — UK online cremation, wills and probate, acquired by Dignity for GBP 12.9M in 2024"
+      ],
+      "tailwinds": [
+        "UK direct cremations rose from about 3% of funerals in 2019 to about 20% by 2023 (SunLife Cost of Dying), and the CMA's 2021 funerals order requires published price lists, which favours transparent online brands."
+      ]
+    },
+    {
+      "id": "cemeteries-memorial-parks",
+      "label": "Cemeteries & memorial parks",
+      "description": "Burial plots, columbaria, mausolea and perpetual-care trusts; land-heavy, regulated by state trust rules, with revenue booked decades before use.",
+      "examples": [
+        "Everstory Partners — 380+ cemeteries and funeral homes, formerly StoneMor",
+        "Park Lawn Corporation — cemetery and funeral operator taken private for about C$1.2B in 2024",
+        "Service Corporation International — largest US cemetery owner"
+      ],
+      "tailwinds": [
+        "Park Lawn's 2024 take-private by Viridian and Homesteaders and Axar's 2022 buyout of StoneMor show cemeteries valued as long-duration trust assets rather than service businesses."
+      ]
+    },
+    {
+      "id": "funeral-products-caskets-urns",
+      "label": "Caskets, urns & memorial products",
+      "description": "Caskets, urns, cremation equipment, headstones, keepsakes and printed memorial goods sold through funeral homes or direct to families.",
+      "examples": [
+        "Matthews International — caskets, cremation equipment and bronze memorials",
+        "Batesville — casket and urn maker sold by Hillenbrand to LongView for $761M in 2023",
+        "Titan Casket — DTC caskets sold online and through Costco"
+      ],
+      "tailwinds": [
+        "Hillenbrand exited Batesville in 2023 as casket volumes fell with cremation, while Titan Casket's Costco listing showed families will buy a casket online for a fraction of the funeral-home price."
+      ]
+    },
+    {
+      "id": "pre-need-funeral-insurance",
+      "label": "Pre-need & funeral insurance",
+      "description": "Pre-paid funeral contracts, pre-need life policies and final-expense insurance that fund a future funeral; sold by funeral homes, agents and, in South Africa and India, by banks and MFIs.",
+      "examples": [
+        "Homesteaders Life — largest US pre-need funeral insurer, sold through funeral homes",
+        "Lincoln Heritage — final-expense life insurance sold through its Funeral Advantage program",
+        "AVBOB — South African mutual selling funeral cover and running its own funeral homes"
+      ],
+      "tailwinds": [
+        "Homesteaders co-led the C$1.2B Park Lawn buyout in 2024, tying pre-need capital directly to operators, and the UK FCA brought pre-paid funeral plans under regulation in July 2022, wiping out weak providers."
+      ]
+    },
+    {
+      "id": "funeral-home-software",
+      "label": "Funeral home software",
+      "description": "Case management, arrangement, obituary websites, tribute video, payments and e-signature for the roughly 19,000 US funeral homes, most still on paper. Vertical SaaS plus payments.",
+      "examples": [
+        "Passare — cloud case management and family collaboration for funeral homes",
+        "Tribute Technology — funeral websites, obituaries and payments across thousands of homes",
+        "Tukios — tribute videos and websites for funeral homes"
+      ],
+      "tailwinds": [
+        "Obituary networks (Legacy.com, Tribute Technology) and Passare's cloud case management show the vertical finally digitising a decade after other local services, with payments as the revenue line."
+      ]
+    },
+    {
+      "id": "wills-estate-planning-online",
+      "label": "Wills & estate planning",
+      "description": "Online wills, trusts, powers of attorney and end-of-life planning, sold direct, through employers and via charities' legacy-giving programs; the consumer alternative to a $2,000 lawyer. The fuller entry for the estate half of elder-care-aging / estate-financial-fraud-protection.",
+      "examples": [
+        "Trust & Will — online wills and trusts with 1M+ users",
+        "Yellow (getyellow.in) — Bangalore will-making app and post-demise legal formalities platform",
+        "FreeWill — free online wills distributed by nonprofits to capture legacy gifts"
+      ],
+      "tailwinds": [
+        "Cerulli's $124T US wealth transfer through 2048 and the roughly two-thirds of Americans without a will (Caring.com 2024 survey) make estate planning a distribution game for insurers, employers and charities."
+      ]
+    },
+    {
+      "id": "probate-estate-administration",
+      "label": "Probate & estate administration",
+      "description": "Settling an estate after death: probate filings, asset inventory, creditor notices, tax and distribution, done by lawyers today and increasingly by software and concierge services sold through insurers.",
+      "examples": [
+        "Empathy — after-loss admin and estate settlement offered by life insurers and employers, $162M raised",
+        "Atticus — probate and estate settlement software for executors",
+        "Exizent — UK probate and estate administration platform for law firms"
+      ],
+      "tailwinds": [
+        "Empathy's $72M Series C in May 2025 and UK launch in Dec 2025 came as US probate still takes 9 to 18 months per estate and insurers began bundling settlement help with life policies."
+      ]
+    },
+    {
+      "id": "digital-legacy-account-closure",
+      "label": "Digital legacy & account closure",
+      "description": "Notifying banks, utilities, telcos and social platforms of a death, closing or transferring accounts, and vaults for passwords and documents; Apple's Legacy Contact and Google's Inactive Account Manager are the platform features startups build around.",
+      "examples": [
+        "Settld — Manchester-based death notification and account closure service backed by Innovate UK and Techstars",
+        "Everplans — digital vault for wills, passwords and end-of-life instructions",
+        "GoodTrust — digital legacy and memorialisation of online accounts"
+      ],
+      "tailwinds": [
+        "The UK government's Tell Us Once and the banks' Death Notification Service (2018 onward) proved one notification can reach dozens of institutions, the model Settld extends to every account."
+      ]
+    },
+    {
+      "id": "memorialisation-ai-legacy-avatars",
+      "label": "Memorialisation & AI legacy avatars",
+      "description": "Obituaries, memorial pages, funeral livestreams, and interactive avatars built from a person's recordings so family can converse after death; consent, ownership of a dead person's likeness and business durability are the open questions.",
+      "examples": [
+        "Legacy.com — obituaries and memorial pages syndicated through newspapers and funeral homes",
+        "StoryFile — conversational video avatars from recorded interviews, reorganised after a May 2024 Chapter 11",
+        "OneRoom — funeral livestreaming for funeral homes"
+      ],
+      "tailwinds": [
+        "StoryFile's Chapter 11 (May 2024) and HereAfter AI's shutdown (2026) show first-wave griefbots failed on unit economics even as voice-cloning cost fell to near zero, leaving the category open for a durable model."
+      ]
+    },
+    {
+      "id": "grief-support-death-doulas",
+      "label": "Grief support & death doulas",
+      "description": "Bereavement counselling, text-based grief programs, peer communities and end-of-life doulas, paid by families, employers, hospices and insurers.",
+      "examples": [
+        "Help Texts — text-message grief support sold through hospices and employers, formerly Grief Coach",
+        "Untangle — UK grief community app and bereavement support",
+        "Going with Grace — death doula training and end-of-life planning"
+      ],
+      "tailwinds": [
+        "Empathy is distributed as a policy benefit by New York Life, MetLife and other insurers (2023 onward), which put grief support inside insurance and HR budgets rather than out-of-pocket therapy."
+      ]
+    },
+    {
+      "id": "green-burial-alternative-disposition",
+      "label": "Green burial & alternative disposition",
+      "description": "Human composting, alkaline hydrolysis, natural burial grounds, memorial diamonds and solidified remains; regulated state by state.",
+      "examples": [
+        "Recompose — human composting in Seattle, the first licensed operator",
+        "Eterneva — memorial diamonds grown from ashes",
+        "Parting Stone — solidified remains as an alternative to ashes"
+      ],
+      "tailwinds": [
+        "Human composting is legal in a dozen US states after Washington (2019), with New York (2022) and California (effective 2027) the largest, and each new state opens a licence-limited market."
+      ]
+    },
+    {
+      "id": "body-donation-repatriation",
+      "label": "Body donation & repatriation",
+      "description": "Whole-body donation programs that supply medical training and research and cover cremation, and the specialist logistics of moving a body across borders for burial.",
+      "examples": [
+        "Science Care — US whole-body donation program that covers transport and cremation, supplying universities and device makers",
+        "MedCure — AATB-accredited non-transplant tissue bank running body donation",
+        "Rowland Brothers International — UK-based international repatriation of the deceased"
+      ],
+      "tailwinds": [
+        "Texas and Arizona tightened body-broker laws after 2018 FBI raids, making AATB accreditation the buying standard for medical schools and device makers."
+      ]
+    },
+    {
+      "id": "indian-last-rites-services",
+      "label": "Indian last-rites services",
+      "description": "Organised antim sanskar: hearse and freezer box, pandit and samagri, crematorium booking, asthi visarjan and shraddh, sold by phone and app in a market of about 10M deaths a year handled by unorganised vendors.",
+      "examples": [
+        "Anthyesti — end-to-end funeral services from Kolkata, now in Bengaluru, Delhi, Hyderabad and Chennai",
+        "Last Journey — Delhi-based funeral and cremation service with priests and hearse vans",
+        "Sukhant Funeral Management — Mumbai funeral services for all communities"
+      ],
+      "tailwinds": [
+        "Delhi and Mumbai municipal crematoria moved to online slot booking during COVID (2020 to 2021) and stayed digital, and Anthyesti's Shark Tank India appearance put organised funeral services in front of Indian consumers."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Life insurers and employers (New York Life, MetLife) buying bereavement and estate-settlement benefits, and national funeral chains buying software and products across hundreds of locations.",
+    "b2b-mid-market": "Regional funeral home groups, cemetery operators, hospices and law firms buying case management, pre-need programs, probate software and grief services.",
+    "b2b-smb": "Independent funeral homes, crematoria, monument dealers, florists and solo estate lawyers; most of the roughly 19,000 US funeral homes are family-owned.",
+    "b2c": "Families at the moment of a death buying a cremation, plot or last rites, and adults planning ahead with wills, pre-need contracts and digital vaults.",
+    "b2b2c": "Insurers, banks, employers, hospices and charities distributing wills, grief support and settlement help to their customers and members.",
+    "prosumer": "Rare here: death doulas, celebrants and independent pandits who buy tools to run a practice.",
+    "government": "Municipal crematoria and cemeteries, coroners, probate courts and Tell Us Once style notification services, plus state cemetery trust regulators.",
+    "marketplace": "Vendor marketplaces for priests, hearses and funeral homes (Anthyesti-style) and obituary networks; thin margins unless the operator owns the service."
+  }
+}

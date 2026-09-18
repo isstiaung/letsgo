@@ -1,0 +1,214 @@
+{
+  "id": "hobbies-crafts-collectibles",
+  "label": "Hobbies, crafts & collectibles",
+  "description": "What people spend on for the love of it: trading cards and collectibles, tabletop games, crafts and DIY, gardening, photography, books and reading, toys and models, and learning an instrument for fun.",
+  "examples": [
+    "Whatnot — live-shopping marketplace for trading cards, collectibles and fashion, $265M raised at $4.97B (Jan 2025) on more than $3B of 2024 livestream sales",
+    "Asmodee — world's largest board-game publisher (Catan, Ticket to Ride), spun out of Embracer and listed on Nasdaq Stockholm in Feb 2025",
+    "Cricut — consumer cutting machines with a subscription design library, Nasdaq-listed since 2021"
+  ],
+  "tailwinds": [
+    "Collectibles went institutional: Collectors (PSA) was bought for about $850M in 2021, eBay paid $295M for TCGplayer in 2022, and Whatnot raised $265M at $4.97B in Jan 2025 on more than $3B of livestream sales.",
+    "Tabletop and toys re-rated: Asmodee listed on Nasdaq Stockholm (Feb 2025), LEGO revenue rose 13% to DKK 74.3B in 2024, and Pop Mart doubled revenue to about RMB 13B in 2024 on Labubu blind boxes.",
+    "Craft retail shook out: Joann's second Chapter 11 (Jan 2025) closed all of its roughly 800 stores and Michaels bought the Joann brand, while Bambu Lab's $299 A1 Mini (2023) and Cricut's subscription put hobby hardware on a razor-and-blades model."
+  ],
+  "tags": [
+    "consumer-scale",
+    "fragmented",
+    "global"
+  ],
+  "subsectors": [
+    {
+      "id": "trading-cards-grading-authentication",
+      "label": "Trading cards & grading",
+      "description": "Sports and TCG cards (Pokemon, Magic, Topps), grading and authentication, and the card-specific marketplaces; supply is controlled by a few licensors and value by graders.",
+      "examples": [
+        "PSA (Collectors) — card grading and authentication, bought by a Steve Cohen and Nat Turner group in 2021",
+        "Fanatics Collectibles — Topps trading cards under exclusive MLB, NBA and NFL licences",
+        "TCGplayer — trading card marketplace acquired by eBay for $295M in 2022"
+      ],
+      "tailwinds": [
+        "Fanatics took the MLB, NBA and NFL card licences from Panini and Topps (deals announced 2021, MLB from 2026) and PSA graded a record 13M+ items in 2023."
+      ]
+    },
+    {
+      "id": "collectibles-marketplaces-live-auctions",
+      "label": "Collectibles marketplaces & live auctions",
+      "description": "Live-shopping, auction houses and specialist marketplaces for cards, coins, comics, memorabilia and toys; take rates of 8 to 20% on sale price.",
+      "examples": [
+        "Whatnot — live-shopping marketplace for collectibles, $4.97B valuation (Jan 2025)",
+        "Heritage Auctions — largest collectibles auction house, $1B+ annual sales",
+        "eBay — the default collectibles marketplace, owner of TCGplayer and a card authentication program"
+      ],
+      "tailwinds": [
+        "Whatnot's livestream sales passed $3B in 2024 and eBay made collectibles a named growth pillar with authentication for cards over $250 (2023), so the largest generalist and the fastest startup now compete on the same category."
+      ]
+    },
+    {
+      "id": "sneakers-watches-luxury-collectibles",
+      "label": "Sneakers, watches & luxury collectibles",
+      "description": "Resale and authentication of limited sneakers, luxury watches and handbags treated as assets; fashion-beauty / resale-rental-circular-fashion keeps everyday resale.",
+      "examples": [
+        "StockX — sneaker and collectibles resale with authentication",
+        "Chrono24 — luxury watch marketplace with hundreds of thousands of listings",
+        "GOAT — sneaker and apparel resale"
+      ],
+      "tailwinds": [
+        "Secondary watch prices fell about 30% from the 2022 peak by 2024 (WatchCharts), and Rolex launched Certified Pre-Owned through dealers in Dec 2022, pulling authentication in-house."
+      ]
+    },
+    {
+      "id": "art-antiques-auction-houses",
+      "label": "Art, antiques & auction houses",
+      "description": "Fine art, antiques, design and Indian modern art sold at auction and online; a $57.5B global market (Art Basel and UBS, 2025) dominated by Sotheby's, Christie's and Phillips.",
+      "examples": [
+        "Sotheby's — art and luxury auction house, took $1B from Abu Dhabi's ADQ in 2024",
+        "Saffronart — Indian modern and contemporary art auctions",
+        "1stDibs — online marketplace for antiques, vintage design and art"
+      ],
+      "tailwinds": [
+        "Global art sales fell 12% to $57.5B in 2024 (Art Basel and UBS) while online-only sales grew, and ADQ's $1B investment in Sotheby's (2024) financed its shift to luxury and online."
+      ]
+    },
+    {
+      "id": "board-games-tabletop-hobby-gaming",
+      "label": "Board games & tabletop",
+      "description": "Board games, card games, miniatures, RPGs, puzzles and the cafes, conventions and digital tabletop platforms around them; gaming covers video games.",
+      "examples": [
+        "Asmodee — largest board-game publisher and distributor, listed Feb 2025",
+        "Games Workshop — Warhammer miniatures, FTSE 100 member since Dec 2024",
+        "Board Game Arena — Asmodee-owned platform for playing board games online"
+      ],
+      "tailwinds": [
+        "Games Workshop joined the FTSE 100 in Dec 2024 on record Warhammer profits and its Amazon film deal, and Asmodee's Feb 2025 listing valued tabletop as a standalone public category."
+      ]
+    },
+    {
+      "id": "craft-supplies-sewing-yarn",
+      "label": "Craft supplies, sewing & yarn",
+      "description": "Cutting machines, yarn, fabric, beads, paper craft and the retail, subscription and pattern platforms crafters use; after Joann, the US channel is Michaels, Hobby Lobby and Amazon.",
+      "examples": [
+        "Cricut — cutting machines and the Design Space subscription",
+        "Michaels — largest US craft retailer, bought the Joann brand in 2025",
+        "Hobbycraft — UK craft retail chain"
+      ],
+      "tailwinds": [
+        "Joann's Jan 2025 bankruptcy closed all of its roughly 800 stores and about $2B of annual craft sales moved to Michaels, Hobby Lobby, Walmart and Amazon within a year."
+      ]
+    },
+    {
+      "id": "gardening-plants-nurseries",
+      "label": "Gardening, plants & nurseries",
+      "description": "Seeds, plants, pots, tools, fertiliser, indoor-plant DTC and garden centres; home-local-services / pest-lawn-outdoor keeps professional lawn care.",
+      "examples": [
+        "Ugaoo — Pune-based plants and gardening DTC brand with retail stores",
+        "Scotts Miracle-Gro — lawn and garden products, about $3.5B revenue",
+        "Nurserylive — Indian online nursery for plants and seeds"
+      ],
+      "tailwinds": [
+        "The pandemic added 18.3M new US gardeners in 2020 (National Gardening Survey) and indoor-plant DTC brands such as Ugaoo and The Sill turned houseplants into a repeat-purchase category."
+      ]
+    },
+    {
+      "id": "photography-cameras-photo-services",
+      "label": "Photography, cameras & photo services",
+      "description": "Cameras and lenses, used-gear marketplaces, film and labs, photo books and prints, and stock and portfolio tools for hobbyist photographers.",
+      "examples": [
+        "MPB — used camera and lens marketplace across the UK, US and EU",
+        "Shutterfly — photo books, prints and personalised gifts",
+        "KEH Camera — US used camera dealer"
+      ],
+      "tailwinds": [
+        "Fujifilm's X100VI (Feb 2024) stayed backordered for most of the year and CIPA reported camera shipments growing again in 2024 after years of decline, as Gen Z picked up compacts and film."
+      ]
+    },
+    {
+      "id": "books-publishing-bookstores",
+      "label": "Books, publishing & bookstores",
+      "description": "Trade publishing, children's books, bookstores, e-readers and novelty formats (glow-in-the-dark, augmented print); media-entertainment-creators keeps news and newsletters.",
+      "examples": [
+        "Penguin Random House — largest trade publisher, blocked from buying Simon & Schuster in 2022",
+        "Scholastic — children's books and school book fairs",
+        "Crossword Bookstores — Indian bookstore chain"
+      ],
+      "tailwinds": [
+        "Circana BookScan counted about 782M US print units in 2024 with romance and romantasy growing on BookTok, and the DOJ blocked the $2.2B Penguin Random House and Simon & Schuster merger (Nov 2022), keeping five big publishers."
+      ]
+    },
+    {
+      "id": "reading-apps-book-clubs-webnovels",
+      "label": "Reading apps & book clubs",
+      "description": "Serialised fiction, webtoons, social reading and book clubs, reading trackers and discovery for books and independent blogs; monetised by coins, subscriptions and ads.",
+      "examples": [
+        "Webtoon Entertainment — webcomics platform, Nasdaq IPO in June 2024 raising $315M",
+        "Pratilipi — Indian-language stories, comics and audio",
+        "Fable — social reading and book club app"
+      ],
+      "tailwinds": [
+        "Webtoon's $315M Nasdaq IPO (June 2024) and Spotify adding 15 hours of audiobooks a month to Premium (2023) put serial and social reading into public-market and subscription models."
+      ]
+    },
+    {
+      "id": "toys-puzzles-collectible-figures",
+      "label": "Toys, puzzles & collectible figures",
+      "description": "Construction toys, jigsaw puzzles, blind-box and designer figures and the kidult segment that now drives growth; brand licences decide winners.",
+      "examples": [
+        "LEGO — construction toys, DKK 74.3B revenue in 2024",
+        "Pop Mart — blind-box and designer figures behind Labubu, Hong Kong-listed",
+        "Ravensburger — jigsaw puzzles and family games"
+      ],
+      "tailwinds": [
+        "Pop Mart's revenue doubled to about RMB 13B in 2024 and adults became the largest toy-buying age group in the US (Circana 2024), so kidult collectibles now outgrow children's toys."
+      ]
+    },
+    {
+      "id": "model-making-rc-hobby-3d-printing",
+      "label": "Models, RC & 3D printing",
+      "description": "Plastic model kits, model trains, RC cars and aircraft, drones for fun and desktop 3D printers that make the hobby self-supplying.",
+      "examples": [
+        "Bambu Lab — desktop 3D printers, A1 Mini launched at $299 in 2023",
+        "Horizon Hobby — RC vehicles and aircraft brands",
+        "Tamiya — Japanese model kits and RC cars"
+      ],
+      "tailwinds": [
+        "Bambu Lab's $299 A1 Mini (Sep 2023) made multi-colour printing a consumer purchase and pushed Prusa and Creality to cut prices, growing the hobby 3D printing installed base by millions."
+      ]
+    },
+    {
+      "id": "hobby-music-instrument-learning",
+      "label": "Learning an instrument for fun",
+      "description": "Apps, kits and beginner instruments for adults learning piano, guitar or drums as a hobby; music-audio / music-education-lessons keeps teachers, schools and instrument makers.",
+      "examples": [
+        "Simply (Simply Piano, Simply Guitar) — app-based instrument learning, formerly JoyTunes, $50M raised in 2021",
+        "Yousician — Finnish music learning app for guitar, piano and bass",
+        "Fender Play — Fender's guitar lessons subscription"
+      ],
+      "tailwinds": [
+        "Fender said a large share of its 2020 to 2021 guitar sales went to first-time players and built Fender Play to keep them, while JoyTunes raised $50M in 2021 to make app-based lessons the default first teacher."
+      ]
+    },
+    {
+      "id": "diy-power-tools-home-workshop",
+      "label": "DIY tools & home workshop",
+      "description": "Consumer power tools, hand tools, workshop machines, repair kits and the guides and retail that serve home DIYers; construction-built-environment keeps pro trades.",
+      "examples": [
+        "Stanley Black & Decker — DeWalt, Craftsman and Black+Decker tools",
+        "iFixit — repair guides, parts and tool kits",
+        "Harbor Freight Tools — US discount tool retailer with 1,500+ stores"
+      ],
+      "tailwinds": [
+        "The EU Right to Repair Directive (adopted Apr 2024) and US state repair laws (New York 2023, California 2024) oblige makers to sell parts and manuals, growing the repair-kit and guide market iFixit built."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Rare here: licensors (Disney, The Pokemon Company, MLB) and mass retailers (Walmart, Target, Amazon) that decide shelf and licence access for toys, cards and crafts.",
+    "b2b-mid-market": "Regional retail chains, distributors (Asmodee, Alliance), auction houses and school book-fair programs buying inventory, marketplace tooling and grading capacity.",
+    "b2b-smb": "Local game stores, card shops, nurseries, craft shops, camera dealers and independent bookstores buying POS, marketplace listings and wholesale; thousands of them per country.",
+    "b2c": "Hobbyists spending on cards, kits, plants, yarn, cameras, books and printers, with a high-spending tail that buys grading, auctions and limited editions.",
+    "b2b2c": "Employers, schools and libraries funding reading programs, book fairs and maker spaces, and brands sponsoring creator content.",
+    "prosumer": "Card flippers, Etsy sellers, resin and 3D-print sellers, semi-pro photographers and Whatnot streamers who buy gear and inventory to earn.",
+    "government": "Rare here: public libraries and school districts buying books and reading platforms, and customs rules on imported collectibles.",
+    "marketplace": "The proven model: Whatnot, eBay, TCGplayer, StockX, Chrono24, 1stDibs, Etsy and MPB all take a cut of hobby trade; margins are best where authentication is bundled."
+  }
+}

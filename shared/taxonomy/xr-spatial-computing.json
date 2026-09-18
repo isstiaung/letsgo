@@ -1,0 +1,205 @@
+{
+  "id": "xr-spatial-computing",
+  "label": "XR & spatial computing",
+  "description": "Headsets, smart glasses and the optics, input devices, developer tools, 3D content, enterprise applications and venues that put digital things into physical space or people into virtual ones.",
+  "examples": [
+    "Meta Reality Labs — Quest headsets, Ray-Ban Meta glasses and the Ray-Ban Display with the EMG Neural Band",
+    "Even Realities — camera-free display smart glasses, valued at $1B after a $150M round in July 2026",
+    "XREAL — AR glasses and Google's lead Android XR hardware partner, valued at $1B in January 2026"
+  ],
+  "tailwinds": [
+    "Meta Ray-Ban Display shipped on 30 September 2025 at $799 with an EMG wristband, and Samsung's Galaxy XR shipped on 31 October 2025 at $1,799 on Android XR, giving developers two new mainstream platforms in one quarter.",
+    "Smart-glasses makers reached unicorn valuations in 2026: XREAL at $1B after a $100M Series D in January and Even Realities at $1B after $150M from Meituan and Tencent in July.",
+    "Reliance's JioFrames, Gemini-powered glasses with voice control in Hindi, Tamil, Kannada, Telugu and Bengali, are slated for a December 2026 launch priced below Ray-Ban Meta, which would pull XR into the Indian mass market."
+  ],
+  "tags": [
+    "hardware",
+    "fast-moving",
+    "capital-intensive",
+    "global"
+  ],
+  "subsectors": [
+    {
+      "id": "xr-headsets-smart-glasses",
+      "label": "Headsets & smart glasses",
+      "description": "Consumer and enterprise head-worn devices: mixed-reality headsets, display glasses and camera-only AI glasses. Built by platform giants and a new wave of Chinese, US and Indian startups.",
+      "examples": [
+        "Even Realities — G1 and G2 display glasses with no camera",
+        "XREAL — Aura Android XR glasses and the One series of AR glasses",
+        "AjnaLens — Mumbai maker of AjnaXR mixed-reality headsets with orders from the Indian Army and DRDO"
+      ],
+      "tailwinds": [
+        "Meta Ray-Ban Display ($799, September 2025) and Samsung Galaxy XR ($1,799, October 2025) opened two mainstream platforms in a single quarter, and JioFrames is slated for December 2026 in India."
+      ]
+    },
+    {
+      "id": "xr-optics-displays-waveguides",
+      "label": "XR optics & displays",
+      "description": "Waveguides, microLED and micro-OLED panels, eye-tracking cameras and the optical engines that decide the weight, brightness and field of view of glasses. A handful of suppliers gate every glasses launch.",
+      "examples": [
+        "Lumus — reflective waveguides licensed to smart-glasses makers",
+        "Dispelix — Finnish waveguide displays for AR glasses"
+      ],
+      "tailwinds": [
+        "Every display-glasses launch of 2025-26 (Meta, XREAL, Even Realities) depends on waveguide and microLED suppliers, and no volume supplier exists outside a handful of firms."
+      ]
+    },
+    {
+      "id": "xr-input-haptics-sensory",
+      "label": "Input, haptics & sensory interfaces",
+      "description": "Hand, eye, EMG and gesture input, haptic gloves and vests, and scent or force feedback that let people act on and feel virtual things.",
+      "examples": [
+        "bHaptics — haptic vests and gloves for VR",
+        "OVR Technology — ION wearable and Omara scent display for VR and games",
+        "Doublepoint — wrist gesture detection for watches and headsets, acquired by Oura in March 2026"
+      ],
+      "tailwinds": [
+        "Meta shipped the first mass-market EMG wristband, the Neural Band, in September 2025, validating neural and gesture input as a product category rather than a research demo."
+      ]
+    },
+    {
+      "id": "xr-dev-tools-spatial-mapping",
+      "label": "XR dev tools & mapping",
+      "description": "SDKs, engines, visual positioning systems and AR-cloud maps that let developers anchor content to real places and share it between devices.",
+      "examples": [
+        "Niantic Spatial — visual positioning system and geospatial world model, spun out of Niantic in May 2025",
+        "Auki Labs — posemesh collaborative spatial computing deployed in retail stores"
+      ],
+      "tailwinds": [
+        "Niantic sold its games to Scopely for $3.5B in 2025 and spun Niantic Spatial out as a standalone company, signalling that the map, not the game, is the durable asset."
+      ]
+    },
+    {
+      "id": "reality-capture-3d-scanning",
+      "label": "3D capture & reality scanning",
+      "description": "Capturing real spaces and objects as 3D models with phones, LiDAR rigs and 360 cameras, sold to real estate, construction, insurance and e-commerce.",
+      "examples": [
+        "Matterport (CoStar) — 3D capture of buildings for property listings and facilities",
+        "Polycam — phone-based LiDAR and photogrammetry scanning"
+      ],
+      "tailwinds": [
+        "CoStar completed its $1.6B purchase of Matterport in February 2025, folding 3D capture into the largest property-data business, and every iPhone Pro since 2020 ships with LiDAR."
+      ]
+    },
+    {
+      "id": "ai-3d-asset-generation",
+      "label": "AI 3D content generation",
+      "description": "Text-to-3D and image-to-3D models that generate assets and whole scenes for games, XR and product visualisation, replacing hours of manual modelling.",
+      "examples": [
+        "Meshy — AI 3D asset generation for game and XR developers",
+        "Tripo (VAST) — image-to-3D model generation"
+      ],
+      "tailwinds": [
+        "World Labs launched Marble, a commercial generative 3D world model, in November 2025, moving generated scenes from research demo to paid product."
+      ]
+    },
+    {
+      "id": "enterprise-ar-frontline-remote-assist",
+      "label": "Enterprise AR & frontline work",
+      "description": "Head-mounted computers, remote-expert video and AR work instructions for field technicians, factory and warehouse workers. Where most XR revenue is actually earned.",
+      "examples": [
+        "RealWear — rugged head-mounted computers for industrial workers",
+        "TeamViewer Frontline — AR workflows and remote assistance for frontline staff"
+      ],
+      "tailwinds": [
+        "Field-service labour shortages since 2020 pushed manufacturers to remote-expert AR, and Meta's Quest for Business (2023) and Android XR gave enterprise buyers managed platforms."
+      ]
+    },
+    {
+      "id": "xr-training-simulation",
+      "label": "XR training & simulation",
+      "description": "VR and mixed-reality training for corporate, medical, industrial and defence skills; India's skilling programmes and defence are large buyers. Cross-ref defense-public-safety/training-simulation-personnel.",
+      "examples": [
+        "Strivr — enterprise VR training used by Walmart",
+        "Osso VR — surgical and medical device training in VR",
+        "Simulanis — Noida XR training suites for welding, forklift and pharma with 400+ enterprise clients"
+      ],
+      "tailwinds": [
+        "Quest 3S at $299 (October 2024) made per-trainee hardware cheaper than one day of classroom training, and AjnaLens and Simulanis have both won Indian defence and skilling contracts."
+      ]
+    },
+    {
+      "id": "vr-fitness-wellness",
+      "label": "VR fitness & wellness",
+      "description": "Subscription workouts, boxing, rhythm and meditation experiences delivered in headsets.",
+      "examples": [
+        "Supernatural (Meta) — subscription VR workouts",
+        "FitXR — VR boxing, HIIT and dance classes"
+      ],
+      "tailwinds": [
+        "Meta paid about $400M for Supernatural's maker Within in 2023, and Quest 3S at $299 (October 2024) brought the entry price down to a year of gym membership."
+      ]
+    },
+    {
+      "id": "virtual-stores-spatial-commerce",
+      "label": "Virtual stores & spatial commerce",
+      "description": "3D storefronts, product configurators and immersive brand experiences for luxury, furniture and fashion, delivered on web and in headsets. Cross-ref fashion-beauty/virtual-try-on-fit-sizing.",
+      "examples": [
+        "Obsess — virtual store experiences for brands",
+        "Threekit — 3D product configurators and visualisation",
+        "Emperia — virtual stores for luxury retailers"
+      ],
+      "tailwinds": [
+        "Apple Vision Pro (February 2024) and Galaxy XR (October 2025) both launched with retail apps, and Shopify's native 3D product-model support made 3D assets a standard catalogue field."
+      ]
+    },
+    {
+      "id": "social-vr-virtual-worlds",
+      "label": "Social VR & virtual worlds",
+      "description": "Social VR platforms and user-generated virtual worlds where people meet, build and trade as avatars. Fuller entry for consumer-social-communities/gaming-social-virtual-worlds.",
+      "examples": [
+        "VRChat — social VR with user-made worlds and avatars",
+        "Rec Room — cross-platform hangout with user-built rooms"
+      ],
+      "tailwinds": [
+        "Roblox's 2024 launch of real-money economies and Shopify integration showed that virtual worlds can be commerce platforms, not only games."
+      ]
+    },
+    {
+      "id": "location-based-vr-immersive-venues",
+      "label": "Location-based VR & venues",
+      "description": "Franchised free-roam VR arenas, immersive art venues and XR attractions sold as tickets per session. Cross-ref leisure-attractions-recreation.",
+      "examples": [
+        "Sandbox VR — franchised free-roam VR arenas across 80+ sites",
+        "Zero Latency — free-roam VR venues"
+      ],
+      "tailwinds": [
+        "Sandbox VR reported passing 80 locations and $300M in lifetime sales by 2025, proving a franchise model for XR outside the home."
+      ]
+    },
+    {
+      "id": "volumetric-video-telepresence-holographic",
+      "label": "Volumetric video & telepresence",
+      "description": "3D video calling, volumetric capture studios and light-field or holographic displays.",
+      "examples": [
+        "Google Beam — 3D video calling, formerly Project Starline, built with HP",
+        "Looking Glass — holographic displays"
+      ],
+      "tailwinds": [
+        "Google renamed Project Starline to Google Beam at I/O in May 2025 and announced HP-built units for enterprise customers, the first commercial 3D telepresence product."
+      ]
+    },
+    {
+      "id": "xr-device-management-deployment",
+      "label": "XR device management",
+      "description": "Mobile-device management, kiosk mode, content distribution and fleet analytics for headsets deployed in schools, hospitals and factories; the unglamorous layer every enterprise XR rollout needs.",
+      "examples": [
+        "ArborXR — device management for VR and AR headset fleets",
+        "ManageXR — MDM and content distribution for XR fleets"
+      ],
+      "tailwinds": [
+        "Enterprise fleets of thousands of Quest and Pico headsets at retailers and hospital systems made headset MDM a line item once Meta launched Quest for Business in 2023."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Manufacturers, retailers, hospital systems and defence ministries buying headset fleets and training or remote-assist software through 6-12 month pilots; the Indian Army and DRDO are AjnaLens customers.",
+    "b2b-mid-market": "Regional manufacturers, training providers and architecture firms buying capture tools, XR training modules and a few dozen managed headsets.",
+    "b2b-smb": "Rare here: small businesses seldom buy XR beyond a phone-scanning app or a 3D product configurator from a SaaS vendor.",
+    "b2c": "Gamers, fitness users and early adopters buying headsets and glasses at $299-$1,799 and subscribing to fitness or social apps.",
+    "b2b2c": "Brands and retailers that deploy virtual stores, try-on and 3D product models to their shoppers through platforms like Obsess and Threekit.",
+    "prosumer": "Indie XR developers, 3D artists and real estate agents paying for Polycam, Meshy, Unity XR tooling and developer kits.",
+    "government": "Defence and skilling ministries buying simulation and training rigs; India's Skill India programmes and the US Army's IVAS line are among the largest single buyers.",
+    "marketplace": "App stores (Meta Horizon Store, Apple visionOS, Android XR) and 3D asset marketplaces such as Sketchfab that take a cut of content sales."
+  }
+}

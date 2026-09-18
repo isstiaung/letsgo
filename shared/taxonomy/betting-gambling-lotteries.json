@@ -1,0 +1,215 @@
+{
+  "id": "betting-gambling-lotteries",
+  "label": "Betting, gambling & lotteries",
+  "description": "Regulated wagering of every kind, from sportsbooks, casinos and lotteries to fantasy contests and prediction markets, plus the platforms, data feeds, payments, affiliates and responsible-gambling tooling that sit behind the operators.",
+  "examples": [
+    "DraftKings — US online sportsbook, iGaming and daily fantasy operator that bought lottery courier Jackpocket for USD 750M in 2024",
+    "Evolution — Stockholm-listed supplier of live-dealer casino tables and slot content to online operators worldwide",
+    "Delta Corp — India's only listed casino operator, running Deltin casinos in Goa and Sikkim"
+  ],
+  "tailwinds": [
+    "The US Supreme Court struck down PASPA in May 2018; by 2025 sports betting was legal in 38 states plus DC and US commercial gaming revenue hit a record USD 71.9B in 2024 per the American Gaming Association.",
+    "India's Promotion and Regulation of Online Gaming Act, passed 20-22 August 2025 with final rules notified 22 April 2026, banned all online money games; Dream11 paused paid contests on 21 August 2025 (over 90% of its revenue) and the industry that paid 28% GST on deposits since October 2023 is now rebuilding around free-to-play, lotteries, casinos and offshore-facing B2B work.",
+    "Brazil opened a licensed online betting market on 1 January 2025 and US prediction markets went mainstream after Kalshi's October 2024 court win on election contracts, taking it to a USD 22B valuation by mid-2026 with 89% of 2025 fee revenue from sports contracts."
+  ],
+  "tags": [
+    "regulated",
+    "consumer-scale",
+    "winner-take-most",
+    "us-strong"
+  ],
+  "subsectors": [
+    {
+      "id": "online-sportsbooks-igaming-operators",
+      "label": "Online sportsbooks & iGaming operators",
+      "description": "Licensed B2C operators taking sports bets and running online casino games; a handful of brands hold most of each regulated market, and customer acquisition cost is the key number.",
+      "examples": [
+        "DraftKings — US online sportsbook and iGaming operator",
+        "bet365 — privately held UK online sportsbook operating in dozens of licensed markets",
+        "Flutter Entertainment — owner of FanDuel, the largest US online sportsbook by share"
+      ],
+      "tailwinds": [
+        "Brazil's licensed online betting market opened on 1 January 2025 and Missouri's voter-approved sportsbooks launched in December 2025, adding two large new markets in one year."
+      ]
+    },
+    {
+      "id": "igaming-casino-content-suppliers",
+      "label": "iGaming content & casino suppliers",
+      "description": "Studios and aggregators that build live-dealer tables, slots and crash games and license them to operators on revenue share; a B2B layer with software margins.",
+      "examples": [
+        "Evolution — live-dealer casino tables and slots supplied to operators worldwide",
+        "Light & Wonder — casino content and iGaming platform serving land-based and online operators",
+        "Pragmatic Play — slots, live casino and bingo content supplier"
+      ],
+      "tailwinds": [
+        "Seven US states now allow online casino, and iGaming revenue there grew over 25% year on year in 2024, with every new state launch handing suppliers a fresh set of operators to integrate."
+      ]
+    },
+    {
+      "id": "lotteries-lottery-technology",
+      "label": "Lotteries & lottery technology",
+      "description": "State and national lotteries, the systems, terminals and instant tickets behind them, and the courier and digital apps that sell tickets online; a government-licensed business with very large float.",
+      "examples": [
+        "Brightstar Lottery — lottery systems and terminals, renamed from IGT in 2025 after selling its gaming unit to Apollo",
+        "Allwyn — operator of the UK National Lottery since February 2024 and lotteries across Europe",
+        "Future Gaming and Hotel Services — Santiago Martin's lottery distributor across Indian states, best known as the largest buyer of electoral bonds"
+      ],
+      "tailwinds": [
+        "Mega Millions raised its ticket price to USD 5 in April 2025 and DraftKings paid USD 750M for courier app Jackpocket in 2024, showing both the pricing power and the digital-distribution gap in a market with over USD 100B of US annual sales."
+      ]
+    },
+    {
+      "id": "daily-fantasy-pick-em",
+      "label": "Daily fantasy & pick'em",
+      "description": "Paid fantasy contests and player-prop pick'em games that sit between fantasy and betting; huge in India until August 2025 and in a regulatory grey zone in several US states.",
+      "examples": [
+        "PrizePicks — US pick'em fantasy app on player-stat props",
+        "Underdog Fantasy — US fantasy drafts and pick'em contests",
+        "Dream11 — fantasy cricket platform with over 200 million users that paused paid contests after India's August 2025 Act"
+      ],
+      "tailwinds": [
+        "India's August 2025 Online Gaming Act ended paid fantasy overnight, while US states from New York to Michigan issued cease-and-desist orders to pick'em operators in 2023-2025, forcing peer-to-peer redesigns or sportsbook licences."
+      ]
+    },
+    {
+      "id": "sportsbook-platform-providers-b2b",
+      "label": "Sportsbook platform providers",
+      "description": "Turnkey trading, risk management, player-account and content platforms that operators, tribes, lotteries and media brands white-label instead of building.",
+      "examples": [
+        "Kambi — Stockholm-listed sportsbook platform supplying operators in Europe and the Americas",
+        "EveryMatrix — modular iGaming platform and content aggregation for operators",
+        "OpenBet — sportsbook platform serving operators and lotteries, sold by Endeavor in 2025"
+      ],
+      "tailwinds": [
+        "Every new regulated market since Brazil's January 2025 launch brings dozens of licensees who need a compliant platform in months, and lotteries entering sports betting rarely build their own."
+      ]
+    },
+    {
+      "id": "sports-data-odds-integrity",
+      "label": "Sports data, odds & integrity",
+      "description": "Official and scraped live data, odds feeds, streaming rights for betting and the integrity monitoring that leagues and regulators require.",
+      "examples": [
+        "Sportradar — sports data and odds supplier with about EUR 1.1B of 2024 revenue",
+        "Genius Sports — official data partner for the NFL and Premier League, plus integrity services",
+        "Stats Perform — Opta data and AI pricing for sportsbooks and media"
+      ],
+      "tailwinds": [
+        "Official-data mandates written into US state betting laws and the NFL's exclusive data deal with Genius Sports, extended in 2023, turned live data into a licensed input every sportsbook must pay for."
+      ]
+    },
+    {
+      "id": "betting-affiliates-media",
+      "label": "Betting affiliates & media",
+      "description": "Comparison sites, tipster media, newsletters and creator content paid per referred depositing player; a big, quiet acquisition channel for operators.",
+      "examples": [
+        "Better Collective — Copenhagen-listed betting affiliate media group",
+        "Gambling.com Group — Nasdaq-listed affiliate marketing and comparison sites",
+        "Catena Media — affiliate sites for casino and sports betting"
+      ],
+      "tailwinds": [
+        "Operators cut paid marketing after the 2022 US customer-acquisition binge and shifted spend to cost-per-acquisition affiliates, while the UK's 2025 statutory levy and ad rules pushed more marketing into owned media."
+      ]
+    },
+    {
+      "id": "responsible-gambling-compliance-geo",
+      "label": "Responsible gambling & compliance",
+      "description": "Geolocation, self-exclusion, affordability checks, problem-gambling detection and licensing compliance that regulators require of every operator.",
+      "examples": [
+        "GeoComply — geolocation compliance for US online betting and iGaming",
+        "Mindway AI — AI detection of problem gambling behaviour for operators",
+        "Gamban — gambling-blocking software for consumers and treatment providers"
+      ],
+      "tailwinds": [
+        "The UK introduced a statutory gambling levy of up to 1.1% of revenue in April 2025 and capped online slot stakes at GBP 5 (GBP 2 for 18-24s), and India's April 2026 rules created a national online gaming regulator, so compliance tooling is now mandated spend."
+      ]
+    },
+    {
+      "id": "land-based-casinos-resorts",
+      "label": "Casinos & integrated resorts",
+      "description": "Casino floors, hotels, entertainment and food operated under scarce licences; Macau, Las Vegas and Singapore dominate and India has Goa and Sikkim.",
+      "examples": [
+        "MGM Resorts — Las Vegas and regional casino resorts plus BetMGM",
+        "Las Vegas Sands — integrated resorts in Macau and Singapore",
+        "Delta Corp — listed Indian operator of Deltin casinos in Goa and Sikkim"
+      ],
+      "tailwinds": [
+        "The UAE issued its first commercial gaming licence to Wynn's Al Marjan Island resort in October 2024 and New York selected its downstate casino licensees in December 2025, the first large new jurisdictions in a decade."
+      ]
+    },
+    {
+      "id": "horse-racing-pari-mutuel",
+      "label": "Horse racing & pari-mutuel",
+      "description": "Racetracks, totalisator betting, advance-deposit wagering apps and breeding; a legacy business with its own regulatory carve-outs in most countries, including India's turf clubs.",
+      "examples": [
+        "Churchill Downs — Kentucky Derby owner and TwinSpires online wagering",
+        "Tabcorp — Australian totalisator and wagering operator",
+        "1/ST (The Stronach Group) — US racetracks, racing content and wagering technology"
+      ],
+      "tailwinds": [
+        "The US Horseracing Integrity and Safety Authority took over anti-doping enforcement in May 2023, and advance-deposit wagering apps such as TwinSpires now take the majority of US racing handle, moving the business online without new betting licences."
+      ]
+    },
+    {
+      "id": "gaming-machines-slot-suppliers",
+      "label": "Gaming machines & slots",
+      "description": "Slot machines, electronic table games, cabinets and casino management systems sold or leased to casino floors and route operators.",
+      "examples": [
+        "Aristocrat Leisure — Australian slot machine maker and casino content group",
+        "Novomatic — Austrian gaming machine manufacturer and casino operator",
+        "IGT — gaming machines and systems business now majority-owned by Apollo after its 2025 merger with Everi"
+      ],
+      "tailwinds": [
+        "Nevada approved cashless wagering rules in June 2020 and Apollo's 2025 merger of IGT's gaming unit with Everi created a combined machines-plus-payments supplier, so floors are being re-equipped for ticket-less play."
+      ]
+    },
+    {
+      "id": "betting-payments-cashless-wallets",
+      "label": "Betting payments & cashless wallets",
+      "description": "Deposits, withdrawals, cashless casino wallets and fraud tools for operators, where card networks and banks often decline gambling transactions.",
+      "examples": [
+        "Paysafe — payments and digital wallets for iGaming operators",
+        "Sightline Payments — cashless casino wallet and payments platform",
+        "Trustly — bank-account payments used for sportsbook deposits and payouts"
+      ],
+      "tailwinds": [
+        "Instant account-to-account rails such as FedNow (July 2023) and UPI let operators pay out in minutes, while card-network gambling declines still push a large share of deposits to wallets and open-banking rails."
+      ]
+    },
+    {
+      "id": "social-casino-sweepstakes",
+      "label": "Social casino & sweepstakes",
+      "description": "Free-to-play casino games monetised through coin purchases, and sweepstakes casinos that pay out in cash under promotional-sweepstakes law in states without iGaming.",
+      "examples": [
+        "Playtika — social casino and mobile games publisher",
+        "VGW — operator of Chumba Casino and LuckyLand sweepstakes casinos",
+        "SciPlay — social casino studio owned by Light & Wonder"
+      ],
+      "tailwinds": [
+        "Montana, Connecticut and Nevada enacted sweepstakes-casino bans in mid-2025 and New York and New Jersey followed by early 2026, forcing operators of a multi-billion-dollar model to exit states or restructure."
+      ]
+    },
+    {
+      "id": "prediction-markets-event-contracts",
+      "label": "Prediction markets & event contracts",
+      "description": "Exchanges where users trade contracts on sports, election and news outcomes, regulated as derivatives in the US and now contested state by state; the fuller entry for the prediction-markets sub-sector under crypto-web3.",
+      "examples": [
+        "Kalshi — CFTC-regulated prediction exchange valued at USD 22B in 2026 with most volume from sports contracts",
+        "Polymarket — on-chain prediction market that handled over USD 3B on the 2024 US election",
+        "Probo — Indian opinion-trading app that paused real-money contests after the August 2025 Online Gaming Act"
+      ],
+      "tailwinds": [
+        "Kalshi's fee revenue reached USD 263.5M in 2025 (89% from sports) while Massachusetts won an injunction in January 2026 and Nevada forced a July 2026 settlement, so the federal-versus-state fight over whether event contracts are gambling is the defining 2026 issue."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Licensed operators like DraftKings, Flutter, bet365 and MGM, state lotteries and casino resort groups buying platforms, content, data feeds and compliance under regulator scrutiny.",
+    "b2b-mid-market": "Regional casinos, tribal gaming enterprises, racetracks, second-tier online operators and lottery retailers that white-label platforms and buy content on revenue share.",
+    "b2b-smb": "Betting shops, bars with gaming machines, affiliate site owners and tipsters buying odds feeds, marketing tools and geolocation on subscription.",
+    "b2c": "Adult bettors, lottery players and fantasy users acquired with bonuses at very high CAC; the whole sector is age-gated and jurisdiction-gated, and India's online money games are banned since August 2025.",
+    "b2b2c": "Media companies, sports leagues and telecoms embedding sportsbook or lottery products under their own brand, and casinos offering a supplier's cashless wallet to patrons.",
+    "prosumer": "Professional bettors, syndicates and sharp fantasy players paying for pricing models, data and odds-screen tools.",
+    "government": "State lottery agencies, gaming commissions and regulators buying lottery systems, licensing platforms, self-exclusion registers and integrity monitoring through tenders.",
+    "marketplace": "Betting exchanges like Betfair and prediction exchanges like Kalshi and Polymarket that match users against each other for a fee."
+  }
+}

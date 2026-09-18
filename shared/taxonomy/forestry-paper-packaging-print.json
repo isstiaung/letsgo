@@ -1,0 +1,213 @@
+{
+  "id": "forestry-paper-packaging-print",
+  "label": "Forestry, paper, packaging & print",
+  "description": "The fibre value chain from standing timber to finished box, label and printed page: forestry and wood products, pulp and paper mills, tissue, corrugated and folding cartons, flexible and rigid packaging converters, sustainable materials, labels, commercial and on-demand printing, and the machinery and recycled fibre behind them.",
+  "examples": [
+    "Smurfit Westrock — largest paper-based packaging maker, formed July 2024",
+    "ITC Paperboards & Specialty Papers — India's largest paperboard producer",
+    "Cimpress — Vistaprint web-to-print group"
+  ],
+  "tailwinds": [
+    "Smurfit Kappa and WestRock merged on 5 July 2024 into a USD 21 billion group and International Paper closed its GBP 5.8 billion takeover of DS Smith on 30 January 2025, consolidating corrugated on both sides of the Atlantic",
+    "The EU Packaging and Packaging Waste Regulation applies from August 2026 with recyclability-by-design and reuse targets, and the EU Deforestation Regulation applies to large companies from 30 December 2026 after two delays",
+    "ITC bought Aditya Birla Real Estate's Century Pulp and Paper business for Rs 3,498 crore in March 2025, and India's July 2022 single-use plastic ban keeps shifting food and e-commerce packaging to paper"
+  ],
+  "tags": [
+    "capital-intensive",
+    "fragmented",
+    "india-strong",
+    "global"
+  ],
+  "subsectors": [
+    {
+      "id": "commercial-forestry-timberland",
+      "label": "Commercial forestry & timberland",
+      "description": "Owning and managing forests for timber, from timberland REITs to Nordic integrated forest groups and state plantations. Harvest cycles run 25 to 80 years; selling the carbon stored in forests as credits sits in climate-sustainability under nature-based-solutions-land-carbon.",
+      "examples": [
+        "Weyerhaeuser — largest private timberland owner in the US",
+        "Rayonier — timberland REIT",
+        "Stora Enso — Nordic forest owner and wood products group"
+      ],
+      "tailwinds": [
+        "The EU Deforestation Regulation, delayed in December 2024 and again in December 2025, applies to large companies from 30 December 2026 and requires geolocation-level proof that timber, paper and rubber did not come from deforested land"
+      ]
+    },
+    {
+      "id": "forestry-tech-reforestation-services",
+      "label": "Forestry tech & reforestation services",
+      "description": "Timber measurement, harvest planning, seedling supply, replanting and reclaimed-wood sourcing sold to forest owners, mills and landowners recovering from fire. Operated by forestry software startups, nurseries and contractors.",
+      "examples": [
+        "Timbeter — smartphone timber measurement used in 50 countries",
+        "Mast Reforestation — seedlings and post-fire reforestation, formerly DroneSeed",
+        "Cambium — reclaimed wood supply chain"
+      ],
+      "tailwinds": [
+        "US wildfires burned about 8.9 million acres in 2024, more than triple the 2023 total, leaving a replanting backlog that nurseries and reforestation contractors are paid to clear"
+      ]
+    },
+    {
+      "id": "sawmills-lumber-engineered-wood",
+      "label": "Sawmills, lumber & engineered wood",
+      "description": "Sawmills, plywood, MDF, laminates and mass timber such as cross-laminated timber for construction and furniture. Operated by North American lumber giants, European sawmill groups and India's listed panel makers.",
+      "examples": [
+        "West Fraser — largest lumber producer in North America",
+        "Century Plyboards — Indian plywood, MDF and laminates maker",
+        "Binderholz — Austrian sawmill and cross-laminated timber group"
+      ],
+      "tailwinds": [
+        "The 2021 International Building Code allowed mass timber buildings up to 18 storeys in the US, opening mid-rise and tall construction to cross-laminated timber makers"
+      ]
+    },
+    {
+      "id": "pulp-paper-mills-paperboard",
+      "label": "Pulp, paper & paperboard mills",
+      "description": "Integrated mills making pulp, writing and printing paper, packaging board and specialty papers. Operated by a shrinking set of global groups and India's listed paper companies, where demand still grows with education and packaging.",
+      "examples": [
+        "ITC Paperboards & Specialty Papers — India's largest paperboard maker",
+        "JK Paper — Indian office paper and packaging board",
+        "Sappi — dissolving pulp and graphic paper group"
+      ],
+      "tailwinds": [
+        "ITC agreed in March 2025 to buy Aditya Birla Real Estate's Century Pulp and Paper business for Rs 3,498 crore, the largest Indian paper deal in a decade"
+      ]
+    },
+    {
+      "id": "tissue-hygiene-paper-products",
+      "label": "Tissue & hygiene paper",
+      "description": "Toilet tissue, towels, napkins and away-from-home dispensers made from virgin, recycled or bamboo fibre. Operated by two global leaders, private-label mills and challenger brands.",
+      "examples": [
+        "Kimberly-Clark — Kleenex, Scott and Cottonelle tissue brands",
+        "Essity — Tork and Tempo hygiene and tissue brands"
+      ],
+      "tailwinds": [
+        "Kimberly-Clark agreed in November 2025 to buy Kenvue for USD 48.7 billion, folding tissue into a broader health and hygiene portfolio and leaving private-label mills to fight over retailer volume"
+      ]
+    },
+    {
+      "id": "corrugated-cartons-folding-boxes",
+      "label": "Corrugated & folding cartons",
+      "description": "Corrugated shipping boxes, folding cartons and paperboard packaging for e-commerce, FMCG and pharma. Operated by two transatlantic giants after 2024-25 consolidation, listed Indian carton makers and thousands of local box plants.",
+      "examples": [
+        "Smurfit Westrock — corrugated and paperboard packaging in 35 countries",
+        "TCPL Packaging — Indian folding carton and flexible packaging maker",
+        "Packsize — on-demand right-sized box machines for e-commerce"
+      ],
+      "tailwinds": [
+        "International Paper completed its GBP 5.8 billion all-share takeover of DS Smith on 30 January 2025, six months after Smurfit Kappa and WestRock combined into a USD 21 billion group"
+      ]
+    },
+    {
+      "id": "flexible-packaging-laminates-tubes",
+      "label": "Flexible packaging & laminates",
+      "description": "Films, laminates, pouches, tubes and sachets converted for food, personal care and pharma brands. Operated by global converters and India's listed flexible packaging groups; plastics recycling and reuse systems stay in materials-chemicals-resources under plastics-packaging-circularity.",
+      "examples": [
+        "EPL — world's largest laminated tube maker, over 6 billion tubes a year",
+        "Uflex — Indian flexible films and packaging group",
+        "Huhtamaki — fibre and flexible packaging for food"
+      ],
+      "tailwinds": [
+        "Amcor closed its merger with Berry Global on 30 April 2025, and India's Plastic Waste Management rules require minimum recycled content in flexible packaging from 2025-26, forcing converters to re-engineer laminates"
+      ]
+    },
+    {
+      "id": "glass-metal-rigid-containers",
+      "label": "Glass, metal & rigid containers",
+      "description": "Glass bottles, aluminium cans, steel drums, closures and rigid PET for beverages, food, pharma and cosmetics. Operated by global can and glass makers and listed Indian container companies.",
+      "examples": [
+        "Ball Corporation — aluminium beverage cans",
+        "O-I Glass — glass bottles and jars",
+        "AGI Greenpac — Indian glass containers, PET bottles and security closures"
+      ],
+      "tailwinds": [
+        "The EU Packaging and Packaging Waste Regulation sets a 10 percent reusable beverage packaging target for 2030 and requires all packaging to be recyclable by 2030, favouring glass and aluminium formats"
+      ]
+    },
+    {
+      "id": "sustainable-packaging-materials",
+      "label": "Sustainable packaging materials",
+      "description": "Seaweed, fibre, mycelium and compostable films that replace plastic in food service, e-commerce and bottles. Operated by venture-backed materials startups selling to brands facing plastic bans.",
+      "examples": [
+        "Notpla — seaweed-based packaging",
+        "Pulpex — paper bottles backed by Diageo",
+        "Bambrew — Indian compostable plant-fibre films and mailer bags"
+      ],
+      "tailwinds": [
+        "India banned 19 single-use plastic items from 1 July 2022, and the EU PPWR bans single-use plastic for fresh produce under 1.5 kg and hotel toiletries from 2030"
+      ]
+    },
+    {
+      "id": "labels-sleeves-rfid-tags",
+      "label": "Labels, sleeves & RFID tags",
+      "description": "Pressure-sensitive labels, shrink sleeves, in-mould labels and RFID inlays for retail, logistics and pharma. Operated by three global label groups and regional converters.",
+      "examples": [
+        "Avery Dennison — labels and RFID inlays",
+        "CCL Industries — specialty labels and packaging",
+        "Multi-Color Corporation — labels for beverage and consumer brands"
+      ],
+      "tailwinds": [
+        "The EU Battery Regulation requires a digital battery passport with a machine-readable label on every EV and industrial battery from February 2027, the first of several product passports that will need scannable labels"
+      ]
+    },
+    {
+      "id": "commercial-printing-books-direct-mail",
+      "label": "Commercial, book & secure printing",
+      "description": "Books, catalogues, direct mail, transactional statements, cards and secure documents printed at scale for publishers, banks, retailers and governments. Operated by consolidating national printers and India's listed book and secure-print groups.",
+      "examples": [
+        "Quad — commercial printing and marketing services",
+        "Repro India — books printed on demand for publishers and retailers",
+        "Manipal Technologies — secure printing, banking cards and packaging"
+      ],
+      "tailwinds": [
+        "US first-class stamps rose five times between January 2023 and July 2025 to 78 cents while mail volume has more than halved since 2007, pushing printers toward targeted, data-driven mail and books on demand"
+      ]
+    },
+    {
+      "id": "web-to-print-print-on-demand",
+      "label": "Web-to-print & print-on-demand",
+      "description": "Online ordering of business cards, marketing print, photo products and printed merchandise, and print-on-demand fulfilment for creators and e-commerce sellers. Operated by web-to-print platforms and creator fulfilment networks.",
+      "examples": [
+        "Cimpress — Vistaprint web-to-print group",
+        "Printful — print-on-demand fulfilment, merging with Printify",
+        "Printrove — Indian print-on-demand and dropshipping platform"
+      ],
+      "tailwinds": [
+        "Printful and Printify announced their merger in November 2024, combining the two largest print-on-demand networks serving creators and Shopify sellers"
+      ]
+    },
+    {
+      "id": "print-converting-equipment",
+      "label": "Print & converting equipment",
+      "description": "Presses, digital printers, die-cutters, folder-gluers and laminators sold to printers and packaging converters, with service and consumables revenue. Operated by a handful of European and Japanese machine makers plus HP; general industrial machinery sits in capital-goods-machinery.",
+      "examples": [
+        "Bobst — packaging converting and printing machines",
+        "Heidelberg — offset and digital presses",
+        "HP Indigo — digital label and packaging presses"
+      ],
+      "tailwinds": [
+        "drupa 2024, the print industry's first fair in eight years, ran from 28 May to 7 June 2024 in Dusseldorf and set the replacement cycle for presses and converting lines through 2028"
+      ]
+    },
+    {
+      "id": "recovered-paper-fibre-recycling",
+      "label": "Recovered paper & fibre recycling",
+      "description": "Collecting, sorting and trading recovered paper and running recycled-fibre mills that turn it into containerboard and newsprint. Operated by integrated recyclers and India's recycled-paper mills, which import much of their fibre.",
+      "examples": [
+        "Pratt Industries — 100 percent recycled corrugated packaging in the US",
+        "Khanna Paper Mills — Amritsar mill using about 385,000 tonnes of recovered paper a year"
+      ],
+      "tailwinds": [
+        "China's ban on recovered paper imports from January 2021 rerouted tens of millions of tonnes of fibre to India and South-East Asia, making Indian mills the swing buyers of US and European waste paper"
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "FMCG groups like Hindustan Unilever and P&G, Amazon and Flipkart buying boxes, pharma and beverage majors, large publishers and banks buying secure print, and IKEA-scale wood buyers.",
+    "b2b-mid-market": "Regional food and D2C brands, contract packers, textbook publishers, housing developers buying lumber and mid-size printers buying presses.",
+    "b2b-smb": "Local printers and box plants, restaurants and cloud kitchens buying packaging, Shopify and Etsy sellers using print-on-demand and small publishers.",
+    "b2c": "Consumers buying tissue, stationery, photo books and personalised print; rare for forestry and mills, which never touch the end consumer.",
+    "b2b2c": "Packaging and print that reaches consumers inside someone else's product: e-commerce parcels, branded tubes, retailer private-label tissue and creator merchandise.",
+    "prosumer": "Creators, designers and self-published authors ordering short runs and merchandise through web-to-print platforms.",
+    "government": "Forest departments and state forest corporations, government printing presses, election bodies printing ballots and the Central Pollution Control Board enforcing packaging EPR.",
+    "marketplace": "Print-on-demand and web-to-print marketplaces, packaging procurement platforms, timber auctions and recovered-paper trading exchanges."
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "id": "regulated-substances-nightlife",
+  "label": "Alcohol, cannabis, nicotine & nightlife",
+  "description": "Regulated adult consumption as an industry: the producers, distributors, retailers, venues, compliance vendors and alternatives for alcohol, cannabis, hemp and nicotine, and the bars and nightlife where much of it is consumed.",
+  "examples": [
+    "Diageo — world's largest spirits company and majority owner of United Spirits, India's biggest spirits maker",
+    "Dutchie — e-commerce, point-of-sale and payments platform for US cannabis dispensaries",
+    "Philip Morris International — IQOS heated tobacco and ZYN nicotine pouches, the first pouches authorised by the FDA in January 2025"
+  ],
+  "tailwinds": [
+    "A record-low 54% of US adults told Gallup they drink alcohol in August 2025, days after the US Surgeon General's January 2025 advisory linked alcohol to cancer, pushing producers into non-alcoholic lines, cannabis drinks and nicotine pouches.",
+    "The US moved state-regulated medical cannabis to Schedule III in April 2026 under Executive Order 14370 of December 2025, while the November 2025 federal hemp redefinition (effective 12 November 2026) removes intoxicating hemp-THC products from general retail.",
+    "The India-UK trade deal signed in July 2025 halves the 150% duty on Scotch to 75% immediately and 40% over ten years, and Indian states from West Bengal to Odisha have allowed app-based alcohol delivery since 2020, in a market where state excise still sets prices and channels."
+  ],
+  "tags": [
+    "regulated",
+    "fragmented",
+    "consumer-scale",
+    "global"
+  ],
+  "subsectors": [
+    {
+      "id": "alcohol-producers-spirits-beer-wine",
+      "label": "Spirits, beer & wine producers",
+      "description": "The large brand owners and their Indian subsidiaries making whisky, vodka, beer and wine; a scale business built on brands, distribution rights and excise management, with premiumisation the main growth lever.",
+      "examples": [
+        "Diageo — Johnnie Walker, Guinness and majority owner of United Spirits",
+        "Radico Khaitan — listed Indian spirits maker behind Rampur single malt and Magic Moments vodka",
+        "Sula Vineyards — India's largest wine producer, NSE-listed since 2022"
+      ],
+      "tailwinds": [
+        "India's July 2025 trade deal with the UK cuts Scotch duty from 150% to 75% at once, and Indian single malts outsold Scotch in India for the first time in 2023, so premium local spirits are the growth pocket in the world's largest whisky market by volume."
+      ]
+    },
+    {
+      "id": "craft-breweries-distilleries-wineries",
+      "label": "Craft breweries, distilleries & wineries",
+      "description": "Small and mid-size producers selling on provenance, taprooms and direct-to-consumer, in a category where brewery counts peaked and consolidation has begun.",
+      "examples": [
+        "BrewDog — Scottish craft brewer and bar chain",
+        "Bira 91 — Delhi-based craft beer brand sold across India and export markets",
+        "Amrut Distilleries — Bengaluru distiller that put Indian single malt on the map"
+      ],
+      "tailwinds": [
+        "US craft brewery closures exceeded openings for the first time in 2024 per the Brewers Association, so survivors are buying distressed peers, adding hop water and THC drinks, and leaning on taproom margins."
+      ]
+    },
+    {
+      "id": "alcohol-distribution-wholesale",
+      "label": "Alcohol distribution & wholesale",
+      "description": "The mandated middle tier that moves alcohol from producer to retailer, a handful of very large private distributors in the US and state monopolies or licensed wholesalers in most of India.",
+      "examples": [
+        "Southern Glazer's — largest US wine and spirits distributor",
+        "Republic National Distributing Company — second-largest US wine and spirits distributor",
+        "Breakthru Beverage — US and Canadian alcohol distributor"
+      ],
+      "tailwinds": [
+        "The US FTC sued Southern Glazer's in December 2024 under the Robinson-Patman Act over pricing to small retailers, the first such case in decades, and every distributor is now digitising ordering to defend margins."
+      ]
+    },
+    {
+      "id": "alcohol-retail-delivery",
+      "label": "Alcohol retail & delivery",
+      "description": "Liquor stores, superstores and on-demand delivery of alcohol, licensed store by store and state by state, with delivery legal in a growing list of Indian states.",
+      "examples": [
+        "Total Wine & More — largest US independent alcohol retailer",
+        "Gopuff — instant delivery of alcohol and convenience goods in the US",
+        "Living Liquidz — Mumbai liquor retail chain with app-based delivery"
+      ],
+      "tailwinds": [
+        "Uber shut Drizly in March 2024 and folded alcohol into Uber Eats, while Swiggy and Zomato have delivered alcohol in West Bengal and Odisha since 2020 and more states are drafting home-delivery rules, so the channel is consolidating around the big delivery apps."
+      ]
+    },
+    {
+      "id": "alcohol-compliance-b2b-trade",
+      "label": "Alcohol compliance & B2B trade",
+      "description": "Three-tier compliance, excise and shipping-tax filings, B2B ordering between bars and distributors, and payments for a product where credit terms are set by law.",
+      "examples": [
+        "Provi — B2B ordering marketplace between bars, retailers and distributors",
+        "Sovos ShipCompliant — direct-to-consumer alcohol shipping and excise compliance",
+        "Fintech — Tampa-based electronic payments and data for alcohol distributors and retailers"
+      ],
+      "tailwinds": [
+        "Forty-seven US states allow direct-to-consumer wine shipping, each with its own tax and volume caps, and India's 30-plus state excise regimes with annual policy changes make compliance a permanent cost line."
+      ]
+    },
+    {
+      "id": "bars-pubs-nightclubs",
+      "label": "Bars, pubs & nightclubs",
+      "description": "Licensed on-premise venues from neighbourhood pubs to members' clubs and nightclubs, run by chains, independents and hospitality groups; high failure rate, licence-constrained.",
+      "examples": [
+        "Soho House — members' clubs and restaurants across 40-plus cities",
+        "Impresario Entertainment & Hospitality — SOCIAL and Smoke House Deli bar-cafe chain across India",
+        "JD Wetherspoon — listed UK pub chain with about 800 pubs"
+      ],
+      "tailwinds": [
+        "Karnataka extended bar hours in Bengaluru to 1am in 2024 and the UK's late-night levy and business rates changes are closing independents, so scale operators with licences and standardised formats are taking share."
+      ]
+    },
+    {
+      "id": "nightlife-tech-guestlists-discovery",
+      "label": "Nightlife tech, guestlists & discovery",
+      "description": "Table booking, guestlists, event listings, venue menus and the point-of-sale tools built for bars and clubs rather than restaurants.",
+      "examples": [
+        "Discotech — nightclub table booking and guestlist app in over 1,000 venues",
+        "Resident Advisor — electronic music event listings and ticketing",
+        "Untappd — beer discovery app and digital drinks menus for venues"
+      ],
+      "tailwinds": [
+        "Nightclubs are closing at pace, with the UK losing over a third of its clubs between 2020 and 2024, so remaining venues are chasing pre-sold tables and ticketed nights to lock in revenue before the door."
+      ]
+    },
+    {
+      "id": "cannabis-cultivation-multistate-operators",
+      "label": "Cannabis cultivation & multi-state operators",
+      "description": "Licensed growers, processors and vertically integrated multi-state operators in North America and Europe; capital-heavy, taxed under IRS 280E until rescheduling, and priced by state licence supply.",
+      "examples": [
+        "Curaleaf — largest US multi-state cannabis operator",
+        "Green Thumb Industries — US cannabis grower and RISE dispensary operator",
+        "Canopy Growth — Canadian licensed producer with US assets"
+      ],
+      "tailwinds": [
+        "Germany legalised adult possession and home growing on 1 April 2024 and the US reclassified state-regulated medical cannabis to Schedule III in April 2026, which lifts the 280E tax penalty that consumed most operators' cash flow."
+      ]
+    },
+    {
+      "id": "cannabis-retail-ecommerce-tech",
+      "label": "Cannabis retail & e-commerce tech",
+      "description": "Dispensary point-of-sale, online menus, delivery, wholesale marketplaces and loyalty built for a product that cannot use Shopify or Google Ads.",
+      "examples": [
+        "Dutchie — dispensary e-commerce, POS and payments",
+        "Weedmaps — Nasdaq-listed cannabis marketplace and dispensary listings",
+        "LeafLink — wholesale marketplace between cannabis brands and retailers"
+      ],
+      "tailwinds": [
+        "Ohio's adult-use sales began in August 2024 and each new state hands the retail-software vendors hundreds of new dispensaries that must integrate with state track-and-trace before opening."
+      ]
+    },
+    {
+      "id": "cannabis-compliance-testing",
+      "label": "Cannabis compliance & testing",
+      "description": "State-mandated seed-to-sale tracking, licensed testing labs for potency and contaminants, and compliance software for licence renewals and audits.",
+      "examples": [
+        "Metrc — seed-to-sale track-and-trace system used by over 20 US states",
+        "Kaycha Labs — multi-state cannabis and hemp testing laboratory",
+        "Simplifya — cannabis regulatory compliance and licensing software"
+      ],
+      "tailwinds": [
+        "The November 2025 federal hemp redefinition takes effect on 12 November 2026 and every state adult-use law requires third-party testing, so lab capacity and compliance tooling are mandated spend regardless of prices."
+      ]
+    },
+    {
+      "id": "cannabis-finance-payments-real-estate",
+      "label": "Cannabis finance & real estate",
+      "description": "Lenders, sale-leaseback landlords, payment processors and banks serving an industry most card networks and banks still refuse.",
+      "examples": [
+        "Innovative Industrial Properties — NYSE-listed REIT owning cannabis cultivation facilities",
+        "AeroPay — bank-transfer payments for cannabis dispensaries",
+        "Safe Harbor Financial — banking and lending services for cannabis businesses"
+      ],
+      "tailwinds": [
+        "Schedule III status from April 2026 lets operators deduct ordinary expenses for the first time and reopens talks on the SAFER Banking Act, while Visa and Mastercard still block cannabis card payments."
+      ]
+    },
+    {
+      "id": "hemp-cbd-wellness-products",
+      "label": "Hemp, CBD & wellness products",
+      "description": "Non-intoxicating hemp extracts, CBD topicals and ingestibles, and Ayurvedic cannabis medicine in India, where the NDPS Act allows leaf and seed products but not flower or resin.",
+      "examples": [
+        "Charlotte's Web — US hemp-derived CBD products",
+        "Hempstreet — Delhi-based Ayurvedic cannabis medicine company",
+        "Bombay Hemp Company — BOHECO, Indian hemp foods, textiles and medicine"
+      ],
+      "tailwinds": [
+        "The US redefined hemp in November 2025 to exclude intoxicating THC products from 12 November 2026, and Himachal Pradesh moved in September 2024 to permit controlled cannabis cultivation, sorting the CBD market into compliant wellness brands and everyone else."
+      ]
+    },
+    {
+      "id": "tobacco-nicotine-vaping",
+      "label": "Tobacco, nicotine & vaping",
+      "description": "Cigarette majors, nicotine pouches, heated tobacco and vaping hardware, with e-cigarettes banned in India since 2019 and ITC still the dominant cigarette seller.",
+      "examples": [
+        "ITC — India's largest cigarette maker",
+        "Smoore International — Hong Kong-listed vaping hardware manufacturer",
+        "Lucy — US nicotine gum and pouch brand"
+      ],
+      "tailwinds": [
+        "The FDA authorised 20 ZYN nicotine pouch products in January 2025 and the UK banned disposable vapes on 1 June 2025, so the category is shifting from vapes to pouches and heated tobacco under tightening rules."
+      ]
+    },
+    {
+      "id": "non-alcoholic-adult-beverages",
+      "label": "Non-alcoholic adult drinks",
+      "description": "Alcohol-free beer, spirits and aperitifs, functional and cannabis-infused drinks that borrow bar occasions without the excise, sold through the same distributors and venues.",
+      "examples": [
+        "Athletic Brewing — best-selling US non-alcoholic beer brand",
+        "Lyre's — non-alcoholic spirits sold in over 60 countries",
+        "Coolberg — Mumbai-based non-alcoholic beer brand"
+      ],
+      "tailwinds": [
+        "Non-alcoholic beer was the fastest-growing beer category in the US in 2024 and Athletic Brewing raised USD 50M that year to add capacity, as the Gallup drinking rate fell to a record-low 54% in 2025."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Beverage majors like Diageo, AB InBev and United Spirits, tobacco companies like PMI and ITC, and multi-state cannabis operators buying compliance, distribution and trade-marketing tools at group level.",
+    "b2b-mid-market": "Regional distributors, craft brewery groups, pub chains, dispensary chains and hospitality groups like Impresario buying ordering, POS, compliance and staffing tools.",
+    "b2b-smb": "Independent bars, liquor stores, single dispensaries, taprooms and small distilleries, cash-driven and licence-bound, buying delivery, menu and compliance software on small monthly plans.",
+    "b2c": "Adult drinkers, cannabis consumers and nicotine users, age-gated and geo-gated everywhere; brand-led categories where delivery apps and pouches are winning share from bars and cigarettes.",
+    "b2b2c": "Delivery apps such as Swiggy, Zomato and Uber Eats, ride-hailing and event platforms that put alcohol or nightlife booking in front of their users, and payment providers embedded in dispensary checkouts.",
+    "prosumer": "Home brewers, cocktail hobbyists and sommeliers buying kits, courses and equipment; small but brand-loyal.",
+    "government": "State excise departments and liquor corporations like TASMAC and Kerala's KSBC, cannabis regulators buying track-and-trace, and public-health bodies funding cessation and harm-reduction programmes.",
+    "marketplace": "B2B trade marketplaces like Provi and LeafLink, consumer discovery like Weedmaps and Untappd, and nightlife booking marketplaces like Discotech."
+  }
+}

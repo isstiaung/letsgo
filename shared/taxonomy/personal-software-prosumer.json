@@ -1,0 +1,209 @@
+{
+  "id": "personal-software-prosumer",
+  "label": "Personal software & prosumer tools",
+  "description": "Software an individual buys for their own life and work: notes, email and calendar clients, browsers and launchers, personal finance, photos and files, personal automation, consumer AI assistants, study tools, privacy tools, journaling and the creative utilities prosumers pay for themselves.",
+  "examples": [
+    "Obsidian — local-first markdown knowledge base with a plugin ecosystem, paid by individuals for sync and publish",
+    "Raycast — launcher, AI and automation layer for Mac, Windows and iOS sold on a personal subscription",
+    "Monarch — household finance and budgeting app that raised a USD 75 million Series B in May 2025 after Mint shut down"
+  ],
+  "tailwinds": [
+    "Intuit shut down Mint in January 2024 and pushed users to Credit Karma, and Monarch raised USD 75 million at about USD 850 million in May 2025 as budgeting subscribers moved to paid apps.",
+    "Big software is paying up for personal tools: Atlassian bought The Browser Company for USD 610 million in September 2025, Grammarly bought Superhuman and renamed itself Superhuman in October 2025, and Meta acquired Limitless in late 2025.",
+    "OpenAI launched the ChatGPT Atlas browser in October 2025 and Perplexity launched Comet in July 2025, restarting browser competition, while California's Delete Act DROP platform opened on 1 January 2026 with data brokers required to process deletions from 1 August 2026."
+  ],
+  "tags": [
+    "consumer-scale",
+    "fast-moving",
+    "global",
+    "ai-native"
+  ],
+  "subsectors": [
+    {
+      "id": "personal-finance-management",
+      "label": "Personal finance management",
+      "description": "Budgeting, account aggregation, net-worth tracking, subscription cancelling and money coaching apps paid for by households; the buyer is the individual, unlike bank-sold PFM in fintech-payments. Operated by subscription apps, bank-linked aggregators and Indian account-aggregator apps.",
+      "examples": [
+        "Monarch — household budgeting and net-worth app, USD 75 million Series B in May 2025",
+        "YNAB — zero-based budgeting app with a paid annual subscription",
+        "INDmoney — Indian net-worth tracking and investing super app"
+      ],
+      "tailwinds": [
+        "Mint closed in January 2024 leaving millions of users to paid alternatives, and India's Account Aggregator framework crossed 100 million consents by 2025, letting apps pull bank, MF and insurance data with user consent."
+      ]
+    },
+    {
+      "id": "notes-pkm-thinking-tools",
+      "label": "Notes & personal knowledge",
+      "description": "Local-first, outliner, graph and object-based notes that individuals use to think and remember, with sync, publish and AI features sold as personal plans. Operated by small profitable teams and indie developers rather than enterprise vendors.",
+      "examples": [
+        "Obsidian — markdown knowledge base with 2,000-plus community plugins",
+        "Capacities — object-based notes and personal knowledge studio"
+      ],
+      "tailwinds": [
+        "Obsidian made its commercial licence free in February 2025 and Notion's AI and consumer tiers pushed rivals to differentiate on local-first data and privacy, a durable wedge as people fear feeding personal notes to hosted AI."
+      ]
+    },
+    {
+      "id": "email-calendar-clients",
+      "label": "Email & calendar clients",
+      "description": "Paid inbox and calendar apps for individuals and small teams that layer speed, triage, time-blocking and AI drafting over Gmail and Microsoft accounts. Operated by venture-backed client makers and indie apps that charge USD 10-30 a month.",
+      "examples": [
+        "Superhuman — fast email client acquired by Grammarly in 2025, whose parent then took the Superhuman name",
+        "Amie — calendar, tasks and email in one personal app",
+        "Akiflow — time-blocking planner that pulls tasks from every tool"
+      ],
+      "tailwinds": [
+        "Grammarly bought Superhuman in July 2025 and rebranded the whole company Superhuman in October 2025, validating the paid personal-productivity client as a category worth building a suite around."
+      ]
+    },
+    {
+      "id": "browsers-launchers-desktop-utilities",
+      "label": "Browsers, launchers & utilities",
+      "description": "New browsers with built-in agents, privacy browsers, command-bar launchers, window managers and the Mac and Windows utility subscriptions individuals pay for. Operated by browser startups, launcher makers and utility bundles.",
+      "examples": [
+        "Brave — privacy browser and search with over 80 million monthly users",
+        "The Browser Company (Atlassian) — maker of Arc and Dia, acquired for USD 610 million in September 2025",
+        "Raycast — Mac and Windows launcher with AI and extensions"
+      ],
+      "tailwinds": [
+        "Atlassian paid USD 610 million for The Browser Company in September 2025, OpenAI shipped ChatGPT Atlas in October 2025 and Perplexity launched Comet in July 2025, the first real browser fight since Chrome's launch."
+      ]
+    },
+    {
+      "id": "photo-file-management-personal-cloud",
+      "label": "Photos, files & personal cloud",
+      "description": "Photo libraries, backup, deduplication, encrypted storage and file organisation that individuals pay for instead of or alongside Google and Apple storage. Operated by encrypted-cloud startups, desktop photo managers and open-source projects.",
+      "examples": [
+        "Ente — end-to-end encrypted photo backup and sharing",
+        "Mylio Photos — photo library manager that organises across devices without a cloud"
+      ],
+      "tailwinds": [
+        "Google Photos ended free unlimited storage in June 2021 and Apple and Google now sell storage to more than a billion people, so any user with 200 GB of photos is a paying customer someone can win with privacy or organisation."
+      ]
+    },
+    {
+      "id": "personal-automation-personal-apis",
+      "label": "Personal automation & APIs",
+      "description": "Applets, workflows and connectors that let one person wire their own apps, devices and accounts together, increasingly as a personal API an LLM agent can call. Operated by consumer automation services, developer-friendly workflow tools and agent-integration startups.",
+      "examples": [
+        "IFTTT — applet automation across consumer apps and smart devices",
+        "Pipedream — workflow automation and integrations for individual developers",
+        "Composio — tool-calling integrations that let AI agents act on a person's apps"
+      ],
+      "tailwinds": [
+        "Anthropic's Model Context Protocol (November 2024) and OpenAI's app and connector support in 2025 gave every AI client a standard way to reach a user's calendar, email and files, turning personal integrations into an agent feature."
+      ]
+    },
+    {
+      "id": "consumer-ai-assistants-answer-engines",
+      "label": "Consumer AI assistants & search",
+      "description": "General-purpose chat assistants, answer engines and ad-free paid search that individuals subscribe to; AI companions sit in dating-relationships. Operated by frontier labs and independent search startups.",
+      "examples": [
+        "OpenAI — ChatGPT consumer assistant with paid Plus and Pro tiers",
+        "Perplexity — answer engine and Comet browser",
+        "Kagi — paid, ad-free search engine"
+      ],
+      "tailwinds": [
+        "ChatGPT passed 800 million weekly users in 2025 and consumer AI subscriptions became the fastest-growing line in app-store revenue, while Google's AI Overviews cut publisher clicks and pushed users toward chat-first search."
+      ]
+    },
+    {
+      "id": "personal-ai-memory-wearable-assistants",
+      "label": "Personal AI memory & wearables",
+      "description": "Software and pendants that record, transcribe and recall a person's conversations, screen and day, then answer questions about them; the software half of the AI wearables that hardware-iot covers. Operated by memory-app startups, several now inside big tech.",
+      "examples": [
+        "Limitless (Meta) — pendant and app that records and recalls conversations, acquired by Meta",
+        "Bee (Amazon) — wearable AI memory assistant acquired by Amazon in July 2025"
+      ],
+      "tailwinds": [
+        "Meta acquired Limitless and Amazon acquired Bee in 2025, and Meta's Ray-Ban glasses passed two million units, making always-on personal memory a platform race rather than an indie niche."
+      ]
+    },
+    {
+      "id": "study-memory-tools",
+      "label": "Study & memory tools",
+      "description": "Flashcards, spaced repetition, note-to-quiz and AI study apps bought by students and self-learners themselves; test-prep coaching lives in education-edtech. Operated by consumer study apps and open-source projects.",
+      "examples": [
+        "Quizlet — flashcards and AI study tools used by tens of millions of students",
+        "RemNote — spaced-repetition notes for students",
+        "Knowt — AI notes-to-flashcards app for students"
+      ],
+      "tailwinds": [
+        "LLMs turn any lecture or PDF into flashcards and quizzes at near-zero cost, and Anki-style spaced repetition (FSRS scheduling, 2023) now ships in mainstream apps, moving study tools from niche to default for exam-bound students."
+      ]
+    },
+    {
+      "id": "consumer-privacy-tools",
+      "label": "Consumer privacy tools",
+      "description": "Encrypted mail, drive and VPN, data-broker removal, tracker blocking and private messaging that individuals pay for to reduce their exposure. Operated by privacy-brand suites and removal services; password managers live in digital-identity-verification.",
+      "examples": [
+        "Proton — encrypted mail, calendar, drive, VPN and pass suite with over 100 million accounts",
+        "DeleteMe — subscription data-broker removal",
+        "Mullvad — flat-fee VPN that keeps no customer accounts"
+      ],
+      "tailwinds": [
+        "California's Delete Act DROP platform opened to consumers on 1 January 2026 with brokers required to process requests from 1 August 2026, and the National Public Data breach (2.9 billion records, August 2024) drove record sign-ups for removal services."
+      ]
+    },
+    {
+      "id": "journaling-quantified-self",
+      "label": "Journaling & quantified self",
+      "description": "Journals, habit trackers, mood logs and dashboards that correlate sleep, steps, screen time and moods from wearables and apps for one person. Operated by indie subscription apps and small studios, some owned by larger software companies.",
+      "examples": [
+        "Day One (Automattic) — journaling app with end-to-end encryption",
+        "Exist — correlates mood with sleep, activity and app data from wearables"
+      ],
+      "tailwinds": [
+        "Wearables passed 500 million units a year and Apple Health, Google Health Connect and Oura opened data APIs, giving indie apps free, rich personal data streams to build on."
+      ]
+    },
+    {
+      "id": "prosumer-creative-utilities",
+      "label": "Prosumer creative utilities",
+      "description": "Illustration, photo, audio and video tools individuals buy outright or by subscription for their own creative work, distinct from team design suites in enterprise-saas-productivity. Operated by indie studios and creative-software companies, increasingly folded into larger platforms.",
+      "examples": [
+        "Procreate — iPad illustration app sold as a one-time purchase",
+        "Descript — text-based audio and video editor for podcasters and creators",
+        "Affinity (Canva) — Photo, Designer and Publisher, made free by Canva in October 2025"
+      ],
+      "tailwinds": [
+        "Canva made the Affinity suite free in October 2025 and Apple acquired Pixelmator in 2024-2025, resetting prices and pushing indie tools toward AI features and niches that the platforms do not serve."
+      ]
+    },
+    {
+      "id": "writing-dictation-assistants",
+      "label": "Writing & dictation assistants",
+      "description": "Grammar, rewriting, voice dictation and accent tools that sit in every text field for individuals. Operated by writing-assistant incumbents and voice-first startups.",
+      "examples": [
+        "Superhuman (Grammarly) — writing assistant across apps, now under the Superhuman name",
+        "Wispr Flow — AI voice dictation that raised a USD 30 million Series A in June 2025"
+      ],
+      "tailwinds": [
+        "Speech models reached near-human accuracy for dictation by 2024 and Wispr Flow raised USD 30 million in June 2025, making voice-first writing a consumer subscription rather than an accessibility feature."
+      ]
+    },
+    {
+      "id": "reading-rss-content-curation",
+      "label": "Reading, RSS & curation",
+      "description": "Read-it-later, highlights, RSS readers, newsletter inboxes and curation tools individuals use to manage what they read and keep. Operated by small subscription products and indie developers.",
+      "examples": [
+        "Readwise — reading, highlights and read-later app",
+        "Feedly — RSS reader and news aggregation for individuals and teams"
+      ],
+      "tailwinds": [
+        "Mozilla shut down Pocket in July 2025, sending its users to paid alternatives, and newsletter platforms such as Substack (over 5 million paid subscriptions) made personal reading queues worth managing."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Rare here: companies rarely buy personal tools centrally; the exception is enterprise licences for password or writing tools that started as personal purchases.",
+    "b2b-mid-market": "Small companies standardising on a client or launcher because their staff already pay for it, buying team plans of 10-200 seats.",
+    "b2b-smb": "Solo founders, agencies and small studios buying team tiers of notes, calendar, creative and automation tools out of the same card as their personal subscriptions.",
+    "b2c": "Individuals paying USD 5-30 a month or a one-off USD 10-100 for a notes app, budget app, VPN, dictation or illustration tool; the core buyer for this sector.",
+    "b2b2c": "Banks, telcos and device makers bundling privacy, storage, budgeting or AI assistants for their customers, and app-store and device bundles such as Setapp.",
+    "prosumer": "Knowledge workers, students, creators and developers who pay for the pro tier and evangelise it; the wedge most sectors here are built on.",
+    "government": "Rare here: public bodies buy productivity centrally from Microsoft and Google; occasional accessibility or education licences for study tools.",
+    "marketplace": "Plugin and extension marketplaces around notes, launchers and browsers, plus template and asset stores where creators sell to other users."
+  }
+}

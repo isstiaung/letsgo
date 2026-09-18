@@ -1,0 +1,194 @@
+{
+  "id": "quantum-frontier-compute",
+  "label": "Quantum, photonics & frontier compute",
+  "description": "Quantum computers, sensors and networks, the cryogenics and control electronics that make them run, post-quantum cryptography, and post-CMOS compute such as photonic, neuromorphic, thermodynamic and biological chips, alongside HPC.",
+  "examples": [
+    "PsiQuantum — photonic fault-tolerant quantum computer, $1B raised at $7B in September 2025 and $1.5B at $10.5B in May 2026",
+    "Quantinuum — trapped-ion quantum computers spun out of Honeywell, $600M raised at a $10B pre-money valuation in September 2025",
+    "QpiAI — Bengaluru superconducting quantum computers and India's first quantum chip foundry, backed by the National Quantum Mission"
+  ],
+  "tailwinds": [
+    "Google's 105-qubit Willow (December 2024) crossed the error-correction threshold, and DARPA's Quantum Benchmarking Initiative advanced 11 companies to Stage B in November 2025 toward utility-scale machines by 2033.",
+    "NIST finalised the FIPS 203, 204 and 205 post-quantum standards in August 2024, starting a migration every bank, telco and device maker must complete against NSA CNSA 2.0 deadlines from 2030.",
+    "India's National Quantum Mission (Rs 6,003 crore, approved April 2023) funded QpiAI's $32M Series A, QNu Labs' 500 km QKD network (November 2025) and an 8-inch quantum chip foundry in Bengaluru (August 2026)."
+  ],
+  "tags": [
+    "capital-intensive",
+    "hardware",
+    "long-sales-cycle",
+    "global"
+  ],
+  "subsectors": [
+    {
+      "id": "quantum-hardware-qpus",
+      "label": "Quantum hardware & QPUs",
+      "description": "Superconducting, trapped-ion, neutral-atom, photonic and spin-qubit processors and full systems, built by a few dozen well-funded companies racing to fault tolerance.",
+      "examples": [
+        "PsiQuantum — photonic QPUs targeting million-qubit scale",
+        "QuEra — neutral-atom quantum computers",
+        "QpiAI — Indus 25-qubit superconducting system and a 128-qubit-capable fab in Bengaluru"
+      ],
+      "tailwinds": [
+        "IonQ paid about $1.1B for Oxford Ionics (closed September 2025) and PsiQuantum and Quantinuum raised $1.6B between them the same month."
+      ]
+    },
+    {
+      "id": "quantum-error-correction-control",
+      "label": "Error correction & control",
+      "description": "Real-time decoders, control electronics, calibration software and FPGA and ASIC stacks that turn noisy physical qubits into logical ones.",
+      "examples": [
+        "Riverlane — quantum error correction decoder chips and software",
+        "Quantum Machines — quantum control systems"
+      ],
+      "tailwinds": [
+        "Willow's below-threshold result (December 2024) turned error correction from theory into the roadmap gate every vendor must pass, and DARPA QBI Stage B (November 2025) scores it explicitly."
+      ]
+    },
+    {
+      "id": "quantum-software-algorithms-cloud",
+      "label": "Quantum software & algorithms",
+      "description": "Compilers, algorithm design tools, error-mitigation software and quantum-inspired solvers that let developers run on many hardware back ends or on classical machines today.",
+      "examples": [
+        "Classiq — quantum algorithm design and compilation platform",
+        "Q-CTRL — infrastructure software and error suppression",
+        "BQP (formerly BosonQ Psi) — quantum-inspired optimisation and physics simulation with MATLAB and Python SDKs"
+      ],
+      "tailwinds": [
+        "Cloud access through AWS Braket, Azure Quantum and IBM Quantum lets software companies sell without owning a machine, and NVIDIA's CUDA-Q (2024) made hybrid GPU-QPU workflows the default."
+      ]
+    },
+    {
+      "id": "quantum-sensing-metrology",
+      "label": "Quantum sensing & metrology",
+      "description": "Atomic clocks, magnetometers, gravimeters and quantum inertial navigation sold for GPS-denied navigation, medical imaging and materials analysis.",
+      "examples": [
+        "Infleqtion — quantum clocks, sensors and navigation systems",
+        "Qnami — quantum diamond microscopy for materials"
+      ],
+      "tailwinds": [
+        "GPS jamming over the Baltic and Middle East since 2022 made quantum inertial navigation a defence procurement line, and IonQ announced it would buy Vector Atomic for sensing in September 2025."
+      ]
+    },
+    {
+      "id": "quantum-networking-qkd",
+      "label": "Quantum networking & QKD",
+      "description": "Quantum key distribution, entanglement distribution hardware and quantum repeaters that build secure links between cities and, eventually, between quantum computers.",
+      "examples": [
+        "QNu Labs — Bengaluru QKD, QRNG and quantum-safe networks, 25 systems delivered to the Indian Navy in 2024",
+        "Qunnect — quantum networking hardware for entanglement distribution",
+        "ID Quantique — QKD systems, acquired by IonQ in 2025"
+      ],
+      "tailwinds": [
+        "QNu Labs demonstrated a 500 km QKD network under the National Quantum Mission in November 2025 and is delivering 1,000 km-plus networks for India's defence forces."
+      ]
+    },
+    {
+      "id": "post-quantum-cryptography-tooling",
+      "label": "Post-quantum cryptography",
+      "description": "Cryptographic inventory, crypto-agility, PQC libraries and hardware IP that migrate enterprises and devices off RSA and ECC before quantum computers break them. Cross-ref cybersecurity/data-security-privacy.",
+      "examples": [
+        "PQShield — post-quantum cryptography hardware and software IP",
+        "SandboxAQ — AQtive Guard cryptographic inventory and agility",
+        "QuSecure — PQC orchestration for networks"
+      ],
+      "tailwinds": [
+        "NIST FIPS 203/204/205 (August 2024), NSA CNSA 2.0 deadlines (2030-2033) and the EU's June 2025 coordinated PQC roadmap make migration a dated compliance project rather than research."
+      ]
+    },
+    {
+      "id": "quantum-cryogenics-enabling-components",
+      "label": "Cryogenics & enabling components",
+      "description": "Dilution refrigerators, cryogenic cabling and amplifiers, lasers, vacuum chambers and helium-3 supply: the picks and shovels every quantum lab buys.",
+      "examples": [
+        "Bluefors — dilution refrigerators, 1,500+ systems installed",
+        "Maybell Quantum — compact high-density cryostats"
+      ],
+      "tailwinds": [
+        "Superconducting and spin-qubit machines all need 10 millikelvin fridges, and Bluefors and Oxford Instruments both expanded capacity in 2025-26 as national programmes ordered systems."
+      ]
+    },
+    {
+      "id": "photonic-computing-optical-io",
+      "label": "Photonic compute & optical I/O",
+      "description": "Chips that compute or move data with light: optical interconnect, co-packaged optics and analogue photonic processors for AI. Fuller entry for semiconductors-electronics/photonics-optical-interconnect.",
+      "examples": [
+        "Lightmatter — Passage photonic interconnect, valued at $4.4B",
+        "Celestial AI — Photonic Fabric optical interconnect, acquired by Marvell",
+        "Ayar Labs — optical I/O chiplets for AI systems"
+      ],
+      "tailwinds": [
+        "NVIDIA announced co-packaged optics switches for 2026 and Marvell bought Celestial AI, confirming optical I/O as the bottleneck-breaker for AI clusters."
+      ]
+    },
+    {
+      "id": "neuromorphic-analog-in-memory-compute",
+      "label": "Neuromorphic & analog compute",
+      "description": "Spiking neural processors, analogue in-memory compute and event-based sensors that run inference at milliwatts for edge devices.",
+      "examples": [
+        "BrainChip — Akida neuromorphic processor IP",
+        "Innatera — spiking neural processors for always-on sensors"
+      ],
+      "tailwinds": [
+        "Battery-powered wearables and always-on sensors cannot afford GPU-class inference; Intel's Hala Point (2024) and Innatera's 2025 production silicon moved neuromorphic from lab to parts catalogue."
+      ]
+    },
+    {
+      "id": "thermodynamic-probabilistic-compute",
+      "label": "Thermodynamic & probabilistic compute",
+      "description": "Hardware that uses physical noise to sample probability distributions directly, aimed at generative AI and optimisation at a fraction of GPU energy.",
+      "examples": [
+        "Extropic — thermodynamic sampling units, Z1 chip with 250,000+ pbits under one watt",
+        "Normal Computing — probabilistic and thermodynamic computing"
+      ],
+      "tailwinds": [
+        "Extropic published its first thermodynamic sampling hardware and open-source THRML framework in 2025, giving the category its first programmable device."
+      ]
+    },
+    {
+      "id": "biological-dna-compute-storage",
+      "label": "Biological & DNA compute",
+      "description": "Living-neuron computers, DNA data storage and molecular computing that trade speed for density and energy efficiency.",
+      "examples": [
+        "Cortical Labs — CL1 neuron-on-silicon computer launched in March 2025",
+        "Biomemory — DNA data storage"
+      ],
+      "tailwinds": [
+        "Cortical Labs began selling CL1 units in March 2025 at about $35,000, the first commercially available biological computer."
+      ]
+    },
+    {
+      "id": "hpc-supercomputing-systems",
+      "label": "HPC & supercomputing",
+      "description": "Exascale and departmental supercomputers, HPC schedulers, storage and the integrators who build them for national labs, weather agencies and pharma.",
+      "examples": [
+        "HPE Cray — exascale systems such as Frontier and El Capitan",
+        "Eviden — BullSequana supercomputers for European centres"
+      ],
+      "tailwinds": [
+        "India's National Supercomputing Mission deployed 30+ systems including AIRAWAT by 2024, and the IndiaAI Mission (Rs 10,372 crore, March 2024) funds 10,000+ GPUs of shared compute."
+      ]
+    },
+    {
+      "id": "quantum-cloud-hybrid-orchestration",
+      "label": "Quantum cloud & orchestration",
+      "description": "Aggregators and orchestration layers that give enterprises one interface to many QPUs, simulators and GPUs, plus quantum consulting and workforce training.",
+      "examples": [
+        "Strangeworks — quantum and HPC orchestration platform",
+        "qBraid — cloud access to multiple quantum back ends"
+      ],
+      "tailwinds": [
+        "With 11 hardware approaches still in DARPA QBI Stage B (November 2025), enterprises hedge across vendors, which is exactly what aggregation layers sell."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Banks, pharma, chemicals, energy and defence primes running quantum pilots and PQC migrations; JPMorgan, Amgen and Mitsui are Quantinuum shareholders as well as customers.",
+    "b2b-mid-market": "Rare here: mid-size firms buy PQC-ready products from their existing security vendors rather than quantum or frontier compute directly.",
+    "b2b-smb": "Rare here: no SMB purchase beyond a PQC-enabled certificate or VPN.",
+    "b2c": "Rare here: no consumer product; the closest is a hobbyist running free-tier quantum cloud jobs.",
+    "b2b2c": "Cloud providers (AWS Braket, Azure Quantum, IBM) and telcos that expose quantum access or quantum-safe links to their business customers.",
+    "prosumer": "Researchers, PhD students and developers using Qiskit, CUDA-Q, qBraid and Classiq free tiers, and labs buying single cryostats or sensors.",
+    "government": "National labs, DARPA, DST's National Quantum Mission, the Indian Navy and EU programmes are the largest buyers of machines, QKD networks and sensors.",
+    "marketplace": "Cloud quantum marketplaces (Braket, Azure Quantum, Strangeworks) that list many back ends and take a margin on runtime."
+  }
+}

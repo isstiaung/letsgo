@@ -1,0 +1,215 @@
+{
+  "id": "facilities-workplace-services",
+  "label": "Facilities & workplace services",
+  "description": "Everything that keeps a building and a workplace running: outsourced facilities management, cleaning, elevators, uniforms, pest control, workplace software, corporate food, fit-out, records, relocation and flexible workspace operations.",
+  "examples": [
+    "ISS A/S — Copenhagen-listed integrated facilities services group with over 300,000 staff",
+    "Cintas — US uniform rental and facility services company with over USD 10B of fiscal 2025 revenue",
+    "Updater Services — NSE-listed Indian integrated facilities management and staffing company"
+  ],
+  "tailwinds": [
+    "Amazon moved to five days in the office from January 2025 and JPMorgan followed in March 2025, and India's flexible workspace operators Awfis (May 2024), Smartworks, IndiQube (both July 2025) and WeWork India (October 2025) all listed on the back of office demand.",
+    "Rentokil paid USD 6.7B for Terminix in 2022 and Compass Group, Sodexo and ISS keep buying regional players, because facilities services are a labour business where route density and multi-site contracts are the only durable edge.",
+    "India adds roughly 80,000 new elevators a year, the largest new-equipment market after China, and its four labour codes, in force from 21 November 2025, shift the informal facilities workforce onto formal payrolls with compliance costs that favour organised operators."
+  ],
+  "tags": [
+    "services-heavy",
+    "fragmented",
+    "long-sales-cycle",
+    "india-strong"
+  ],
+  "subsectors": [
+    {
+      "id": "integrated-facilities-management",
+      "label": "Integrated facilities management",
+      "description": "Single-contract outsourcing of cleaning, security, maintenance, catering and front-of-house for corporate campuses, hospitals and factories; won on multi-year tenders and run on thin labour margins. The fuller entry for the facilities half of smart-buildings-facilities under real-estate-proptech.",
+      "examples": [
+        "ISS A/S — global integrated facilities services",
+        "CBRE Global Workplace Solutions — outsourced facilities management for corporate portfolios",
+        "BVG India — Pune-based facilities and support services group with over 60,000 staff"
+      ],
+      "tailwinds": [
+        "Global capability centres in India passed 1,700 in 2024 and each outsources campus operations, while US corporate occupiers consolidated hundreds of local vendors into single IFM contracts after 2020 to cut cost."
+      ]
+    },
+    {
+      "id": "commercial-cleaning-janitorial",
+      "label": "Commercial cleaning & janitorial",
+      "description": "Contract cleaning of offices, hospitals, airports, malls and factories, plus the scheduling, inspection and robotic-scrubber tooling for a workforce of millions.",
+      "examples": [
+        "ABM Industries — NYSE-listed janitorial and facility services provider",
+        "SILA — Mumbai-based tech-enabled facility management and cleaning company",
+        "Brain Corp — autonomy software for commercial floor-cleaning robots"
+      ],
+      "tailwinds": [
+        "Cleaning wages rose with US state minimum-wage increases through 2025 and autonomous floor scrubbers are now leased by the month rather than bought, so the labour-to-robot swap pencils out for large floors."
+      ]
+    },
+    {
+      "id": "workplace-management-software-iwms",
+      "label": "Workplace management software",
+      "description": "Desk and room booking, visitor management, space planning and integrated workplace management systems that decide how much office a company keeps. The fuller entry for the office-management topic that YC lists.",
+      "examples": [
+        "Envoy — visitor, desk and delivery management for offices",
+        "Eptura — IWMS combining Condeco and iOffice",
+        "Robin — desk and room booking for hybrid offices"
+      ],
+      "tailwinds": [
+        "Return-to-office mandates from Amazon and JPMorgan in early 2025 collided with leases cut during 2020-2023, so occupancy data and booking tools now decide whether firms lease more space or stagger attendance."
+      ]
+    },
+    {
+      "id": "uniforms-workwear-linen-rental",
+      "label": "Uniforms, workwear & linen rental",
+      "description": "Rented and laundered uniforms, mats, towels and hospital or hotel linen delivered on weekly routes; a subscription business with high switching costs and industrial laundries as the asset.",
+      "examples": [
+        "Cintas — US uniform rental and facility services",
+        "Elis — Paris-listed workwear and linen rental across Europe and Latin America",
+        "UniFirst — US uniform rental and laundering"
+      ],
+      "tailwinds": [
+        "Cintas passed USD 10B of revenue in fiscal 2025 and keeps buying regional laundries, while Indian hospital chains are outsourcing linen for the first time as bed counts grow."
+      ]
+    },
+    {
+      "id": "office-supplies-managed-print",
+      "label": "Office supplies & managed print",
+      "description": "Consumables, breakroom supplies, managed print and copier fleets sold on contract to offices; a shrinking category that funds itself on delivery density and multi-year print contracts.",
+      "examples": [
+        "Lyreco — workplace supplies distributor across Europe and Asia",
+        "Xerox — managed print services and office equipment",
+        "Staples — US business supplies and services"
+      ],
+      "tailwinds": [
+        "Office paper demand keeps falling with hybrid work, so suppliers are bundling breakroom, cleaning and safety supplies into single contracts and print vendors are pivoting to document workflow software."
+      ]
+    },
+    {
+      "id": "office-furniture-fit-out",
+      "label": "Office furniture & fit-out",
+      "description": "Workstations, seating and design-and-build of office interiors, sold per square foot on each new lease or refresh; large in India where Grade A office absorption keeps hitting records.",
+      "examples": [
+        "Steelcase — US office furniture manufacturer",
+        "Space Matrix — workplace design and build firm across India and Asia",
+        "Featherlite — Bengaluru office furniture manufacturer"
+      ],
+      "tailwinds": [
+        "India's top eight cities absorbed a record 70-plus million sq ft of office space in 2024 per Knight Frank and each square foot is fitted out at Rs 3,000-5,000, making India the fastest-growing fit-out market anywhere."
+      ]
+    },
+    {
+      "id": "elevators-escalators-building-systems",
+      "label": "Elevators, escalators & building systems",
+      "description": "Manufacture, installation and, above all, maintenance contracts for elevators, escalators and building mechanical systems; service revenue exceeds new-equipment revenue for the majors.",
+      "examples": [
+        "Otis — world's largest elevator and escalator maker and servicer",
+        "KONE — Finnish elevator maker with a large maintenance base",
+        "Johnson Lifts — Chennai-based Indian elevator manufacturer"
+      ],
+      "tailwinds": [
+        "Otis added connected-elevator sensors to over a million units by 2024 to move service contracts to predictive pricing, and India's high-rise housing boom adds tens of thousands of new units a year that must be serviced for decades."
+      ]
+    },
+    {
+      "id": "multi-site-maintenance-vendor-networks",
+      "label": "Multi-site maintenance & vendor networks",
+      "description": "Work-order platforms and managed vendor networks that keep thousands of stores, branches and restaurants repaired through local HVAC, plumbing and electrical trades.",
+      "examples": [
+        "ServiceChannel — facilities work-order and contractor management platform owned by Fortive",
+        "EMCOR — mechanical, electrical and facilities services contractor",
+        "Facilio — property operations and maintenance platform founded in Chennai"
+      ],
+      "tailwinds": [
+        "Retail and QSR chains with 1,000-plus sites moved from phone-and-spreadsheet repair dispatch to platforms with rated vendor pools, and Fortive's 2021 purchase of ServiceChannel for USD 1.2B priced the category."
+      ]
+    },
+    {
+      "id": "workplace-food-pantry-vending",
+      "label": "Workplace food, pantry & vending",
+      "description": "Cafeteria ordering, pantry stocking, micro-markets and vending in offices and campuses, run by contract caterers and their software partners. The fuller entry for the corporate side of institutional-catering-corporate-food under food-beverage-restaurants.",
+      "examples": [
+        "ezCater — corporate catering marketplace in the US",
+        "SmartQ — digital cafeteria and food-court platform owned by Compass Group with a large India base",
+        "Canteen — Compass Group's US vending and micro-market business"
+      ],
+      "tailwinds": [
+        "Return-to-office mandates in 2025 brought lunch subsidies back as a retention perk, and cashless micro-markets replaced staffed canteens in offices under 500 people."
+      ]
+    },
+    {
+      "id": "commercial-pest-washroom-hygiene",
+      "label": "Commercial pest control & hygiene",
+      "description": "Recurring pest management, washroom hygiene, sanitary-waste and air-care services for offices, hotels, hospitals and food plants on route-based contracts. The fuller entry for the commercial side of pest-lawn-outdoor under home-local-services.",
+      "examples": [
+        "Rentokil Initial — world's largest pest control and hygiene services company",
+        "HiCare — Mumbai-based pest control services company",
+        "PCI Pest Control — Indian pest management company founded in 1954"
+      ],
+      "tailwinds": [
+        "Rentokil's USD 6.7B purchase of Terminix in 2022 set the consolidation price, and food-safety audits under FSSAI in India and FSMA in the US make documented pest programmes mandatory for every food handler."
+      ]
+    },
+    {
+      "id": "coworking-flex-workspace-operations",
+      "label": "Coworking & flex workspace operations",
+      "description": "Running managed offices and coworking floors: leasing, fit-out, community, billing and enterprise managed-office deals. The fuller entry for the flex-office half of coliving-flex-office-operators under real-estate-proptech.",
+      "examples": [
+        "IWG — Regus and Spaces flexible workspace operator",
+        "Awfis — NSE-listed Indian coworking and managed office operator",
+        "Smartworks — Indian managed campus operator for enterprises, listed in July 2025"
+      ],
+      "tailwinds": [
+        "Flexible space took roughly a fifth of Indian office leasing in 2024 and four Indian operators listed between May 2024 and October 2025, while WeWork's 2023 bankruptcy reset lease terms in favour of managed-office models."
+      ]
+    },
+    {
+      "id": "corporate-relocation-mobility",
+      "label": "Corporate relocation & mobility",
+      "description": "Moving employees and their households across cities and countries: household goods, temporary housing, visas and expense management, bought by HR on a per-move fee.",
+      "examples": [
+        "Cartus — corporate relocation services, part of Anywhere Real Estate",
+        "SIRVA BGRS — global relocation and moving services",
+        "Graebel — global workforce mobility services"
+      ],
+      "tailwinds": [
+        "Return-to-office mandates in 2025 triggered a wave of forced relocations, and global capability centre expansion in India means thousands of inbound expatriate and intra-India moves per year for each large employer."
+      ]
+    },
+    {
+      "id": "records-mailroom-document-services",
+      "label": "Records, mailroom & document services",
+      "description": "Physical records storage, shredding, digitisation, corporate mailrooms and parcel handling for offices and regulated industries with retention rules.",
+      "examples": [
+        "Iron Mountain — records storage, shredding and digitisation",
+        "Pitney Bowes — mailing and shipping technology for offices",
+        "Writer Information — Mumbai-based records management, digitisation and data services"
+      ],
+      "tailwinds": [
+        "Iron Mountain's digital and data-centre lines grew faster than storage in 2024 as clients digitise, but regulated retention rules in banking and healthcare keep the physical box business growing in India."
+      ]
+    },
+    {
+      "id": "commercial-landscaping-grounds",
+      "label": "Commercial landscaping & grounds",
+      "description": "Grounds maintenance, tree care, snow removal and irrigation for campuses, HOAs and municipalities on multi-year contracts; a large fragmented services trade consolidated by a few nationals.",
+      "examples": [
+        "BrightView — NYSE-listed US commercial landscaping company",
+        "Davey Tree — employee-owned tree care and grounds services",
+        "Ecolab — water, hygiene and grounds chemistry programmes for facilities"
+      ],
+      "tailwinds": [
+        "US water-use restrictions across the Southwest since 2022 push campuses to drought-tolerant redesigns, and battery equipment mandates such as California's 2024 ban on new gas leaf blowers force fleet replacement."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Corporate real-estate and procurement heads at banks, IT services firms, hospitals and manufacturers signing multi-year IFM, elevator-service and uniform contracts across dozens of sites.",
+    "b2b-mid-market": "Office managers and finance heads at 200-2,000 person companies, hotel and hospital groups, and retail chains buying cleaning, pest, pantry and workplace software per site.",
+    "b2b-smb": "Small offices, clinics, restaurants and shops buying pest control, cleaning and supplies on monthly contracts from local providers.",
+    "b2c": "Rare here: residents of high-rise societies paying elevator AMCs and housekeeping through their housing association; otherwise the sector is business-to-business.",
+    "b2b2c": "Coworking operators, landlords and housing societies bundling cleaning, security, pantry and elevator service into the rent their tenants pay.",
+    "prosumer": "Rare here: independent facility managers and consultants buying inspection and audit apps for their own practice.",
+    "government": "Public-sector undertakings, airports, metros, hospitals and municipalities tendering housekeeping, elevator maintenance, pest control and grounds contracts, often the largest single buyers in India.",
+    "marketplace": "Vendor networks like ServiceChannel, catering marketplaces like ezCater, and flex-space aggregators that match occupiers with operators."
+  }
+}

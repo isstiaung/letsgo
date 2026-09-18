@@ -1,0 +1,192 @@
+{
+  "id": "digital-identity-verification",
+  "label": "Digital identity & verification",
+  "description": "Vendors that prove who or what is on the other end of a transaction: identity and business verification, biometrics, age assurance, reusable and government-issued digital ID, passkeys, device intelligence and identity for machines and AI agents, sold across every buyer sector.",
+  "examples": [
+    "Persona — configurable identity verification and KYB platform used by OpenAI, LinkedIn and Etsy, valued at USD 2 billion in April 2025",
+    "iProov — biometric face verification with liveness and injection-attack defence for banks and governments",
+    "IDfy — Indian digital KYC, video KYC, background verification and fraud platform that raised a USD 53 million Series F in 2026"
+  ],
+  "tailwinds": [
+    "Age checks became mandatory: Ofcom enforced highly effective age assurance under the UK Online Safety Act from 25 July 2025 and Australia barred under-16s from social media accounts from 10 December 2025, with fines up to about AUD 50 million per platform.",
+    "eIDAS 2.0 (Regulation EU 2024/1183) requires every EU member state to offer a European Digital Identity Wallet by 24 December 2026 and regulated private-sector firms to accept it by December 2027, creating a verifiable-credential ecosystem for banks, telcos and platforms.",
+    "India's DPDP Rules, notified 13 November 2025, require verifiable parental consent via DigiLocker-linked identity for every user under 18 by 14 May 2027, and deepfake injection attacks pushed Persona to a USD 200 million Series D in April 2025 to verify both humans and AI agents."
+  ],
+  "tags": [
+    "regulated",
+    "fast-moving",
+    "global",
+    "india-strong"
+  ],
+  "subsectors": [
+    {
+      "id": "identity-verification-idv-kyc-platforms",
+      "label": "Identity verification & KYC platforms",
+      "description": "Document capture, face match and data checks that onboard a customer for banks, marketplaces, gig platforms and AI apps; the vendor side of the KYC that fintech-payments and legal-compliance describe from the buyer's seat. Operated by global IDV platforms and Indian video-KYC specialists.",
+      "examples": [
+        "Persona — configurable identity verification workflows across 200+ countries",
+        "Veriff — document and face verification with fraud signals for onboarding",
+        "HyperVerge — AI-first KYC and video-KYC for Indian banks, NBFCs and fintechs"
+      ],
+      "tailwinds": [
+        "Persona raised USD 200 million at a USD 2 billion valuation on 30 April 2025 explicitly to verify AI agents as well as humans, and RBI's video-KYC (V-CIP) rules let Indian lenders onboard fully remotely."
+      ]
+    },
+    {
+      "id": "business-verification-kyb-ubo",
+      "label": "Business verification & KYB",
+      "description": "Verifying that a company exists, who its beneficial owners are and whether it is sanctioned, for banks, payment processors, B2B marketplaces and lenders. Operated by registry-data aggregators and KYB APIs.",
+      "examples": [
+        "Middesk — business identity and KYB verification for banks and fintechs",
+        "Trulioo — global KYB and KYC covering 195 countries"
+      ],
+      "tailwinds": [
+        "The US Corporate Transparency Act's beneficial-ownership reporting (effective 1 January 2024, later narrowed to foreign entities in March 2025) and the EU's 6th AML directive keep UBO data checks mandatory for every onboarding bank and PSP."
+      ]
+    },
+    {
+      "id": "biometrics-liveness-deepfake-defence",
+      "label": "Biometrics & liveness",
+      "description": "Face, palm, voice and iris matching plus liveness and injection-attack detection that prove a real person is present rather than a replay or a deepfake. Operated by biometric SDK vendors selling to IDV platforms, banks and border agencies.",
+      "examples": [
+        "iProov — genuine-presence assurance used by the UK Home Office and banks",
+        "Paravision — face recognition and liveness SDKs for identity vendors"
+      ],
+      "tailwinds": [
+        "Generative face-swap and injection attacks on remote verification rose several-fold through 2024-2025 per iProov threat reports, making passive liveness a standard line item in every IDV contract."
+      ]
+    },
+    {
+      "id": "age-assurance-parental-consent",
+      "label": "Age assurance & parental consent",
+      "description": "Estimating or verifying a user's age and obtaining verifiable parental consent so platforms, games and adult content sites comply with child-safety law. Operated by age-estimation vendors and compliance engines for games and apps.",
+      "examples": [
+        "Yoti — facial age estimation and digital ID used by social platforms and retailers",
+        "k-ID — age-aware compliance engine for game developers that raised a USD 45 million Series A in June 2024"
+      ],
+      "tailwinds": [
+        "Ofcom age checks went live on 25 July 2025 with 90+ investigations opened by February 2026, Australia's under-16 ban started 10 December 2025, and India's DPDP Rules require verifiable parental consent for under-18s by May 2027."
+      ]
+    },
+    {
+      "id": "reusable-identity-wallets-credentials",
+      "label": "Reusable ID & verifiable credentials",
+      "description": "Wallets and credential infrastructure that let a person verify once and reuse the result, including mobile driving licences, EU Digital Identity Wallets and private reusable-ID networks; the vendor layer beneath the public programmes govtech-civic covers. Operated by credential-platform startups and government suppliers.",
+      "examples": [
+        "Trinsic — reusable identity network that accepts existing verified IDs and wallets",
+        "SpruceID — verifiable credential and mobile driving licence infrastructure for states and enterprises"
+      ],
+      "tailwinds": [
+        "Every EU member state must offer an EUDI Wallet by 24 December 2026 and regulated private firms must accept it by December 2027, while a dozen US states now issue mobile driving licences into Apple and Google wallets."
+      ]
+    },
+    {
+      "id": "passkeys-passwordless-password-managers",
+      "label": "Passkeys & password managers",
+      "description": "Consumer and B2B2C authentication without passwords: passkey SDKs, adoption tooling and the password managers people and small teams pay for. Operated by open-source auth vendors, passkey specialists and consumer security brands.",
+      "examples": [
+        "1Password — password and passkey manager for consumers and businesses",
+        "Hanko — open-source passkey-first authentication and user management",
+        "Corbado — passkey adoption layer that plugs into existing identity providers"
+      ],
+      "tailwinds": [
+        "The FIDO Alliance reported passkeys enabled on more than 15 billion accounts by 2025 as Apple, Google and Microsoft made them default, and phishing-resistant MFA is now required for US federal systems under OMB M-22-09."
+      ]
+    },
+    {
+      "id": "proof-of-personhood-human-verification",
+      "label": "Proof of personhood",
+      "description": "Credentials that prove an account belongs to a unique human rather than a bot or a duplicate, using iris, palm or social attestations. Operated by crypto-adjacent identity protocols and privacy-preserving credential startups.",
+      "examples": [
+        "World (Tools for Humanity) — iris-scanning Orb and World ID proof-of-human credential",
+        "Humanity Protocol — palm-based human verification credentials"
+      ],
+      "tailwinds": [
+        "World reached over 12 million verified humans and launched in the US in April 2025 as AI agents made bot traffic indistinguishable from people on social and dating platforms."
+      ]
+    },
+    {
+      "id": "device-intelligence-behavioural-biometrics",
+      "label": "Device & behavioural intelligence",
+      "description": "Fingerprinting devices, browsers and typing or swipe behaviour to spot account takeover, bots and mule accounts without adding friction. Operated by device-ID APIs and behavioural biometrics vendors selling to banks and marketplaces.",
+      "examples": [
+        "Fingerprint — device identification API with 99.5 percent accuracy claims",
+        "BioCatch — behavioural biometrics for banks detecting account takeover and scams",
+        "Bureau — Indian device intelligence and fraud decisioning for fintechs and gig platforms"
+      ],
+      "tailwinds": [
+        "Third-party cookies and mobile ad IDs lost reliability after Apple's ATT (2021) and Google's Privacy Sandbox reversal (July 2024), so risk teams moved to first-party device and behaviour signals."
+      ]
+    },
+    {
+      "id": "non-human-agent-identity",
+      "label": "Non-human & agent identity",
+      "description": "Discovering, credentialing and governing the API keys, service accounts, OAuth tokens and AI agents that now outnumber human users in enterprises. Operated by NHI security startups and workload-identity vendors.",
+      "examples": [
+        "Astrix Security — non-human identity security that Cisco agreed to acquire for a reported USD 400 million",
+        "Aembit — workload identity and access management for services and agents"
+      ],
+      "tailwinds": [
+        "Cisco announced its intent to acquire Astrix in 2025-2026 to secure the agentic workforce, and Gartner estimates machine identities outnumber human identities by more than 40 to 1 in large enterprises."
+      ]
+    },
+    {
+      "id": "identity-orchestration-decisioning",
+      "label": "Identity orchestration & decisioning",
+      "description": "The workflow layer that chains verification vendors, risk signals and policy rules into one onboarding decision, letting banks and platforms swap suppliers by geography. Operated by decisioning platforms and fraud-and-identity risk startups.",
+      "examples": [
+        "Alloy — identity and fraud decisioning platform for banks and fintechs",
+        "Sardine — device, behaviour and identity risk scoring for onboarding and payments"
+      ],
+      "tailwinds": [
+        "Sardine raised USD 70 million in February 2025 as US banks reported synthetic identity fraud losses above USD 3 billion a year and demanded multi-vendor orchestration rather than single checks."
+      ]
+    },
+    {
+      "id": "identity-data-verification-apis",
+      "label": "Identity data & phone verification",
+      "description": "APIs that verify phone numbers, emails, addresses and bank ownership against carrier, credit and registry data to fill in the gaps around document checks. Operated by identity-data aggregators and telco-data specialists.",
+      "examples": [
+        "Prove — phone-centric identity verification using carrier signals",
+        "Ekata (Mastercard) — identity data on emails, phones and addresses for risk decisions"
+      ],
+      "tailwinds": [
+        "The FCC's 2024 rules on SIM-swap and port-out fraud and the UK's authorised push payment reimbursement regime (October 2024) made phone and account ownership checks a compliance requirement for banks and telcos."
+      ]
+    },
+    {
+      "id": "consumer-identity-protection-monitoring",
+      "label": "Consumer identity protection",
+      "description": "Subscriptions that monitor the dark web, credit files and data brokers for a person's identity, then handle restoration after theft. Operated by consumer security brands and bundled by banks and employers.",
+      "examples": [
+        "Aura — consumer identity theft, scam and credit monitoring subscription",
+        "LifeLock (Gen Digital) — identity theft protection and restoration"
+      ],
+      "tailwinds": [
+        "The FTC logged more than 1.1 million identity theft reports in 2024 and breaches such as National Public Data (2.9 billion records, August 2024) pushed identity protection into employer benefits and bank bundles."
+      ]
+    },
+    {
+      "id": "physical-biometric-access-travel",
+      "label": "Physical identity, travel & access",
+      "description": "Biometric identity lanes, e-gates and venue entry that carry a digital identity into the physical world at airports, stadiums and offices. Operated by trusted-traveller programmes, border-biometrics suppliers and airport-technology firms.",
+      "examples": [
+        "CLEAR — biometric identity lanes at US airports and stadiums",
+        "IDEMIA — border, travel and national ID biometrics"
+      ],
+      "tailwinds": [
+        "India's Digi Yatra facial-recognition boarding passed 10 million users across 20+ airports by 2025, and the EU Entry/Exit System began biometric registration of non-EU travellers in October 2025."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Banks, telcos, national airlines and top social and gaming platforms buying IDV, biometrics or age assurance after long security reviews, often paying per verification at seven-figure annual volumes.",
+    "b2b-mid-market": "Neobanks, lenders, gig and rental marketplaces, crypto exchanges and mid-size gaming studios buying orchestration, KYB and device intelligence on annual contracts with usage tiers.",
+    "b2b-smb": "Small fintechs, staffing agencies, landlords and dispensaries buying self-serve document checks or KYB by the API call; cheap to win, small in volume.",
+    "b2c": "Individuals paying for password managers, identity theft monitoring or a trusted-traveller lane; rare for verification itself, which businesses buy on the person's behalf.",
+    "b2b2c": "Platforms, employers and insurers bundling identity protection, reusable ID or passkeys for their users and members, the dominant route for consumer-facing identity products.",
+    "prosumer": "Developers and indie app makers adopting open-source passkey or auth SDKs and paying once they scale; a real wedge for auth vendors.",
+    "government": "National ID authorities, border agencies, DMVs issuing mobile licences and regulators such as Ofcom or eSafety mandating age checks; tenders with multi-year timelines and strict data-residency terms.",
+    "marketplace": "Reusable-identity networks and proof-of-personhood protocols where verifiers, wallets and relying parties meet, plus identity-data exchanges between carriers, bureaus and verifiers."
+  }
+}

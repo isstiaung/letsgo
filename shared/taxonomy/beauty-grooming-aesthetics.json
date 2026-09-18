@@ -1,0 +1,205 @@
+{
+  "id": "beauty-grooming-aesthetics",
+  "label": "Beauty, grooming & aesthetics services",
+  "description": "The service and clinical side of beauty: salons and barbers, at-home services, spas, medspas and dermatology clinics, injectables and devices, hair restoration, cosmetic surgery, nail and lash studios, beauty schools and professional supply.",
+  "examples": [
+    "Zenoti — salon, spa and medspa software with $174M revenue in 2024, valued at $1B-plus",
+    "Urban Company — at-home salon and beauty services, listed in Sept 2025 with beauty its largest category",
+    "Galderma — Dysport, Restylane and Sculptra maker, CHF 2.3B IPO in March 2024"
+  ],
+  "tailwinds": [
+    "Galderma's March 2024 IPO on the SIX Swiss Exchange raised about CHF 2.3B, Europe's largest that year, pricing injectables and fillers as a $15B-plus market growing double digits.",
+    "Urban Company listed in Sept 2025 after turning profitable, with beauty its largest category, proving at-home services can be a scaled Indian business.",
+    "Zenoti reached a $1B-plus valuation in Dec 2020 and $174M revenue in 2024 across 12,000-plus salon and spa businesses, standardising a trade that was run on paper diaries."
+  ],
+  "tags": [
+    "services-heavy",
+    "fragmented",
+    "consumer-scale",
+    "india-strong"
+  ],
+  "subsectors": [
+    {
+      "id": "salons-barbershop-chains",
+      "label": "Salons & barbershop chains",
+      "description": "Hair salons and barbershops run as franchises and chains alongside hundreds of thousands of independents; the fuller entry sits here, fashion-beauty/salons-spas-beauty-services points across.",
+      "examples": [
+        "Great Clips — 4,400-plus franchised hair salons, US and Canada",
+        "Naturals — Chennai-based salon chain with 600-plus outlets",
+        "Regis Corporation — Supercuts and other franchised salon brands"
+      ],
+      "tailwinds": [
+        "Great Clips passed 4,400 salons yet still holds low single-digit share of US haircuts, the fragmentation that draws franchisors and private-equity roll-ups."
+      ]
+    },
+    {
+      "id": "at-home-beauty-services",
+      "label": "At-home beauty services",
+      "description": "Platforms sending beauticians, barbers and masseurs to the customer's home with gig supply and standardised kits; a category born in India and now in the Gulf and Southeast Asia.",
+      "examples": [
+        "Urban Company — at-home salon, spa and grooming services, India and Gulf",
+        "Yes Madam — Noida-based at-home salon services"
+      ],
+      "tailwinds": [
+        "Urban Company's Sept 2025 IPO followed its first profitable year, with beauty and wellness the largest of its categories."
+      ]
+    },
+    {
+      "id": "salon-medspa-software-booking",
+      "label": "Salon & medspa software",
+      "description": "Booking, POS, memberships, marketing and staff pay for salons, spas and medspas; the fuller entry lives here, smb-vertical-saas/salons-spas-beauty-wellness points across.",
+      "examples": [
+        "Zenoti — enterprise salon, spa and medspa software",
+        "Fresha — free booking software for salons monetised through payments",
+        "Boulevard — salon and medspa software, US"
+      ],
+      "tailwinds": [
+        "Zenoti reached $174M revenue in 2024 and bought SuperSalon, as chains standardised on one platform for booking, payments and staff pay."
+      ]
+    },
+    {
+      "id": "medspas-aesthetic-clinics",
+      "label": "Medspas & aesthetic clinics",
+      "description": "Clinics delivering botulinum toxin, fillers, laser, body contouring and skin treatments under medical supervision; run by franchised and PE-backed chains in the US and dermatologist-led chains in India.",
+      "examples": [
+        "Ideal Image — US aesthetic clinic chain",
+        "Oliva Skin & Hair Clinic — 32 dermatologist-led clinics across 10 Indian cities",
+        "Ever/Body — New York medspa chain"
+      ],
+      "tailwinds": [
+        "AmSpa counted about 10,000 US medspas in 2023, up from roughly 4,000 in 2016, with the average location doing over $1M in revenue."
+      ]
+    },
+    {
+      "id": "aesthetic-devices-injectables",
+      "label": "Aesthetic devices & injectables",
+      "description": "Botulinum toxins, dermal fillers, energy-based devices and biostimulators sold to clinics; a pharma-and-device oligopoly with new toxins entering.",
+      "examples": [
+        "Galderma — Dysport, Restylane and Sculptra",
+        "AbbVie (Allergan Aesthetics) — Botox Cosmetic and Juvederm",
+        "InMode — radiofrequency and laser aesthetic devices"
+      ],
+      "tailwinds": [
+        "FDA approvals of Daxxify (Sept 2022) and Letybo (Feb 2024) plus Galderma's March 2024 IPO broke the Botox toxin monopoly and reset clinic pricing."
+      ]
+    },
+    {
+      "id": "hair-restoration-hair-loss",
+      "label": "Hair restoration & hair loss",
+      "description": "Hair transplant clinics, prescription hair-loss programs, PRP and low-level laser; run by clinic chains and DTC diagnosis-plus-treatment brands.",
+      "examples": [
+        "Bosley — US hair transplant clinic chain",
+        "Traya — Indian hair-loss treatment brand, Rs 338 Cr revenue in FY25"
+      ],
+      "tailwinds": [
+        "Traya grew revenue to Rs 338 Cr in FY25 and took Rs 75 Cr from Xponentia in April 2025, showing a diagnosis-plus-kit model works for hair loss in India."
+      ]
+    },
+    {
+      "id": "dermatology-clinics-teledermatology",
+      "label": "Dermatology & teledermatology",
+      "description": "Medical and cosmetic dermatology clinic networks and photo-based teledermatology apps; PE roll-ups in the US and AI-first apps in India. Skincare products sit in fashion-beauty/beauty-cosmetics-brands.",
+      "examples": [
+        "Forefront Dermatology — 200-plus US dermatology clinics",
+        "CureSkin — Bengaluru AI teledermatology app with prescribed regimens"
+      ],
+      "tailwinds": [
+        "The Indian Association of Dermatologists counts roughly 12,000 members for 1.4B people, so photo-based triage is the first dermatology contact for most Indians."
+      ]
+    },
+    {
+      "id": "cosmetic-surgery-aesthetic-tourism",
+      "label": "Cosmetic surgery & aesthetic tourism",
+      "description": "Plastic and cosmetic surgery practices, body-contouring chains, procedure marketplaces and cross-border aesthetic travel to Turkey, Korea, Thailand and India.",
+      "examples": [
+        "RealSelf — cosmetic procedure reviews and clinic marketplace",
+        "Sono Bello — US body-contouring surgery chain"
+      ],
+      "tailwinds": [
+        "ISAPS counted 34.9M aesthetic procedures worldwide in 2023, up 3.4%, with Turkey and South Korea the largest inbound aesthetic-tourism markets."
+      ]
+    },
+    {
+      "id": "nail-lash-brow-wax-studios",
+      "label": "Nail, lash & wax studios",
+      "description": "Single-service studios franchised at scale: waxing, lash extensions, brows and nail bars; a US franchise phenomenon and a growing kiosk category in Indian malls.",
+      "examples": [
+        "European Wax Center — Nasdaq-listed waxing franchise with 1,000-plus centres",
+        "Amazing Lash Studio — lash-extension franchise, US"
+      ],
+      "tailwinds": [
+        "European Wax Center listed on Nasdaq in Aug 2021 and passed 1,000 centres by 2024, the first single-service beauty franchise to go public."
+      ]
+    },
+    {
+      "id": "beauty-devices-tools",
+      "label": "Beauty devices & tools",
+      "description": "Hair dryers, stylers, IPL hair removal, LED masks and microcurrent devices sold to consumers and pros; a premium-hardware category led by Dyson and Chinese OEM brands.",
+      "examples": [
+        "Dyson — Airwrap and Supersonic hair tools",
+        "Ulike — IPL at-home hair-removal devices"
+      ],
+      "tailwinds": [
+        "Dyson's Airwrap (2018) created a $500 styler category that Shark (FlexStyle, 2022) and L'Oreal (AirLight Pro, 2024) have followed."
+      ]
+    },
+    {
+      "id": "tattoo-piercing-removal",
+      "label": "Tattoo, piercing & removal",
+      "description": "Tattoo studios, ear-piercing chains and laser tattoo removal; a mostly independent trade with the first venture-backed chains.",
+      "examples": [
+        "Studs — ear-piercing studio chain, US",
+        "Removery — laser tattoo-removal chain with 150-plus locations"
+      ],
+      "tailwinds": [
+        "Pew found 32% of US adults have a tattoo (2023) and about a quarter of them regret at least one, the base for removal chains."
+      ]
+    },
+    {
+      "id": "beauty-education-training",
+      "label": "Beauty schools & training",
+      "description": "Cosmetology, barbering and aesthetics schools plus brand academies training the workforce; accredited private schools in the US and brand-run academies in India.",
+      "examples": [
+        "Empire Beauty Schools — US cosmetology school chain",
+        "Lakme Academy — beauty and salon training academies, India"
+      ],
+      "tailwinds": [
+        "The US Bureau of Labor Statistics projects about 7% growth in barber and cosmetologist jobs from 2023 to 2033 with roughly 90,000 openings a year."
+      ]
+    },
+    {
+      "id": "professional-beauty-supply",
+      "label": "Professional beauty supply",
+      "description": "Distribution of colour, tools and consumables to salons and pros through wholesalers, cash-and-carry stores and B2B e-commerce.",
+      "examples": [
+        "Sally Beauty — professional and retail beauty supply, US",
+        "SalonCentric — L'Oreal's US professional distribution arm"
+      ],
+      "tailwinds": [
+        "Sally Beauty's roughly $3.7B revenue is split between its retail stores and its Beauty Systems Group pro channel, the two distribution models every salon buys from."
+      ]
+    },
+    {
+      "id": "spas-massage-wellness-centres",
+      "label": "Spas & massage chains",
+      "description": "Day spas, massage franchises and hotel spas selling recurring memberships; the largest US franchise has 1,000-plus locations while Indian chains remain small.",
+      "examples": [
+        "Massage Envy — US massage franchise with 1,000-plus locations",
+        "Four Fountains De-Stress Spa — Indian spa chain"
+      ],
+      "tailwinds": [
+        "The Global Wellness Institute sized the wellness economy at $6.3T in 2023, with spas and thermal springs about $130B of it."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Aesthetic pharma and device makers selling to clinic chains, and hotel groups and PE-backed salon roll-ups buying software and supply at scale.",
+    "b2b-mid-market": "Regional salon and medspa chains with 10-100 sites, dermatology groups and beauty schools buying software, devices and training.",
+    "b2b-smb": "The core buyer: independent salons, barbers, nail studios and single-doctor medspas buying booking software, supply and equipment.",
+    "b2c": "Consumers paying for haircuts, facials, injectables, hair transplants, waxing, tattoos and at-home services.",
+    "b2b2c": "Employers and hotels bundling spa and grooming credits; insurers and clinics reselling dermatology apps.",
+    "prosumer": "Freelance stylists, lash techs and makeup artists buying their own kits, devices and booking tools.",
+    "government": "Rare here: skilling bodies fund beauty training and licensing boards regulate cosmetologists, but they buy little.",
+    "marketplace": "Booking marketplaces for salons and spas, at-home service platforms and procedure marketplaces matching patients to clinics."
+  }
+}

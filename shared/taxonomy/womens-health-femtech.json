@@ -1,0 +1,210 @@
+{
+  "id": "womens-health-femtech",
+  "label": "Women's health & femtech",
+  "description": "Clinical and consumer health for women across the life course: fertility and IVF, employer fertility benefits, cycle tracking, period products, menopause, maternity and postpartum care, contraception and sexual health, pelvic health, PCOS and hormonal conditions, breast screening and maternal-health programs at scale.",
+  "examples": [
+    "Maven Clinic — virtual women's and family health for employers and plans, $1.7B valuation",
+    "Flo Health — cycle and pregnancy tracking app with 70M-plus monthly users",
+    "Indira IVF — India's largest IVF chain with 150-plus centres"
+  ],
+  "tailwinds": [
+    "Progyny's employer fertility benefits reached $1.29B revenue in 2025 and 40%-plus of large US employers now cover IVF (Mercer 2024), moving fertility from cash-pay to reimbursed.",
+    "The WHO expects 1.2B women worldwide to be menopausal or post-menopausal by 2030, and the FDA's Nov 2025 removal of the black-box warning on hormone therapy reopened a treatment that prescribing had avoided since 2002.",
+    "India's ART (Regulation) Act and Surrogacy Act took effect in January 2022, requiring every IVF clinic and gamete bank to register, which is consolidating thousands of independent centres."
+  ],
+  "tags": [
+    "consumer-scale",
+    "regulated",
+    "services-heavy",
+    "global"
+  ],
+  "subsectors": [
+    {
+      "id": "fertility-clinics-ivf-networks",
+      "label": "Fertility clinics & IVF networks",
+      "description": "IVF, IUI and egg-donation clinics run as chains and private-equity-backed networks; clinics earn most of the sector's revenue. The fuller entry is here; family-parenting-childcare/fertility-pregnancy points across.",
+      "examples": [
+        "Indira IVF — 150-plus IVF centres across India",
+        "Kindbody — US fertility clinics sold through employer benefits",
+        "IVI RMA — global IVF clinic network across Europe and the Americas"
+      ],
+      "tailwinds": [
+        "India's ART (Regulation) Act came into force in Jan 2022, requiring national registration of every clinic and gamete bank in a market that had grown to thousands of unlicensed centres."
+      ]
+    },
+    {
+      "id": "fertility-benefits-employer-programs",
+      "label": "Fertility benefits & employer programs",
+      "description": "Benefit managers that sell IVF, egg freezing, adoption and surrogacy coverage to employers and route members to clinic networks; a US-born category now sold globally.",
+      "examples": [
+        "Progyny — Nasdaq-listed fertility benefits manager, $1.29B revenue in 2025",
+        "Carrot Fertility — global fertility and family-forming benefits",
+        "Maven Clinic — virtual clinic plus fertility and family benefits, 28M members covered"
+      ],
+      "tailwinds": [
+        "Mercer's 2024 survey found more than 40% of large US employers offer IVF coverage, up from about a quarter in 2020."
+      ]
+    },
+    {
+      "id": "egg-freezing-fertility-preservation",
+      "label": "Egg freezing & preservation",
+      "description": "Elective egg and embryo freezing, donor matching and the cryostorage labs behind them; run by DTC clinics, storage-automation companies and donor platforms.",
+      "examples": [
+        "Cofertility — split egg-freezing and donation model",
+        "TMRW Life Sciences — automated cryostorage for eggs and embryos"
+      ],
+      "tailwinds": [
+        "US egg-freezing cycles rose from about 7,600 in 2015 to roughly 29,000 in 2022 (SART), as employer benefits and DTC clinics cut the cash cost."
+      ]
+    },
+    {
+      "id": "cycle-tracking-femtech-apps",
+      "label": "Cycle tracking & femtech apps",
+      "description": "Period, ovulation, pregnancy and symptom tracking apps with tens of millions of users, monetised by subscription and increasingly cleared as contraception or diagnostics.",
+      "examples": [
+        "Flo Health — cycle tracker with 70M-plus monthly users, unicorn in 2024",
+        "Natural Cycles — FDA-cleared app-based contraception",
+        "Clue — Berlin-based cycle tracking app"
+      ],
+      "tailwinds": [
+        "Flo raised $200M from General Atlantic at a $1B-plus valuation in July 2024, the first femtech app unicorn."
+      ]
+    },
+    {
+      "id": "menstrual-intimate-care-products",
+      "label": "Menstrual & intimate care products",
+      "description": "Pads, tampons, cups, period underwear and intimate hygiene sold DTC and through retail; incumbents P&G and Kimberly-Clark plus a wave of DTC brands in India and the US.",
+      "examples": [
+        "Nua — Indian DTC period-care subscription brand",
+        "Saalt — menstrual cups and period underwear",
+        "Sirona — Indian feminine-hygiene brand from cups to period pain patches"
+      ],
+      "tailwinds": [
+        "India removed the 12% GST on sanitary pads in July 2018, and NFHS-5 (2019-21) found 78% of women aged 15-24 using hygienic methods, up from 58% in NFHS-4."
+      ]
+    },
+    {
+      "id": "menopause-midlife-care",
+      "label": "Menopause & midlife care",
+      "description": "Virtual clinics, hormone-therapy prescribing, symptom programs and products for perimenopause and menopause; run by telehealth clinics in the US and UK and early programs in India.",
+      "examples": [
+        "Midi Health — virtual menopause and midlife clinic, US",
+        "Elda Health — Bengaluru menopause care programs and products",
+        "Evernow — menopause telehealth and hormone therapy"
+      ],
+      "tailwinds": [
+        "The FDA said in Nov 2025 it would remove the black-box warning on menopausal hormone therapy, and the UK's HRT prepayment certificate (from April 2023) capped a year of prescriptions at about GBP 20."
+      ]
+    },
+    {
+      "id": "maternity-virtual-care-midwifery",
+      "label": "Maternity virtual care & midwifery",
+      "description": "Virtual and midwife-led prenatal and postpartum care, doula networks and remote monitoring sold to payers and employers; hospital maternity wards and pediatrics sit in family-parenting-childcare/maternity-newborn-pediatric-care.",
+      "examples": [
+        "Pomelo Care — virtual maternity care paid by Medicaid plans and employers",
+        "Oula — midwifery-led maternity clinics in New York",
+        "Babyscripts — remote prenatal monitoring for health systems"
+      ],
+      "tailwinds": [
+        "Most US states had extended Medicaid postpartum coverage from 60 days to 12 months by 2024, funding a year of care that previously ended at the six-week visit."
+      ]
+    },
+    {
+      "id": "contraception-sexual-health-telehealth",
+      "label": "Contraception & sexual health",
+      "description": "Birth control, STI testing, abortion pills and sexual-health telehealth for women delivered by mail; run by DTC telehealth brands. The couples and pleasure end sits in dating-relationships/sexual-wellness-intimacy.",
+      "examples": [
+        "Nurx — birth control and STI telehealth, part of Thirty Madison",
+        "Hey Jane — abortion and reproductive telehealth",
+        "Wisp — sexual and reproductive health telehealth"
+      ],
+      "tailwinds": [
+        "The FDA approved Opill, the first over-the-counter daily birth-control pill, in July 2023, and the 2021 rule allowing mifepristone by mail made telehealth the default channel in permitting states."
+      ]
+    },
+    {
+      "id": "pelvic-floor-womens-physio",
+      "label": "Pelvic floor & women's physio",
+      "description": "Pelvic-floor physical therapy, incontinence devices and trainers for postpartum and midlife women; run by clinic networks, virtual physio and device brands.",
+      "examples": [
+        "Origin — pelvic-floor physical therapy clinics and virtual care, US",
+        "Elvie — pelvic trainer and wearable breast pump"
+      ],
+      "tailwinds": [
+        "Roughly one in three women experience urinary incontinence after childbirth, and 12-month Medicaid postpartum coverage (most US states by 2024) now pays for the physio that used to end at six weeks."
+      ]
+    },
+    {
+      "id": "breastfeeding-postpartum-products",
+      "label": "Breastfeeding & postpartum products",
+      "description": "Breast pumps, wearable pumps, lactation consulting and postpartum recovery products; a mix of medical-device incumbents and DTC brands, largely insurance-reimbursed in the US.",
+      "examples": [
+        "Willow — wearable in-bra breast pump",
+        "Medela — breast pumps and lactation products",
+        "Frida Mom — postpartum recovery and nursing products"
+      ],
+      "tailwinds": [
+        "The US PUMP Act (Dec 2022) extended workplace pumping rights to about 9M more workers, and ACA rules require insurers to cover a breast pump for every pregnancy."
+      ]
+    },
+    {
+      "id": "womens-clinics-gynaecology-networks",
+      "label": "Women's clinics & gynaecology",
+      "description": "Women-focused primary and gynaecology clinic chains, virtual-first and in-person, bundling screening, sexual health and mental health; run by venture-backed clinic brands in the US and India.",
+      "examples": [
+        "Tia — women's health clinics and virtual care, US",
+        "Proactive For Her — Bengaluru women's clinics and telehealth, 50,000-plus patients"
+      ],
+      "tailwinds": [
+        "NFHS-5 (2019-21) found under 2% of Indian women aged 30-49 had ever been screened for cervical cancer, leaving routine gynaecology and screening to private clinics."
+      ]
+    },
+    {
+      "id": "pcos-endometriosis-hormonal-conditions",
+      "label": "PCOS, endometriosis & hormonal",
+      "description": "Virtual clinics, at-home hormone testing and programs for PCOS, endometriosis and thyroid conditions that affect about one in ten women and take years to diagnose.",
+      "examples": [
+        "Allara Health — virtual PCOS and hormonal-condition care, US",
+        "Hertility — at-home hormone and fertility testing, UK",
+        "Veera Health — Indian PCOS care program"
+      ],
+      "tailwinds": [
+        "Endometriosis still takes 7-10 years to diagnose on average, and AIIMS studies put PCOS prevalence among Indian women at roughly one in five."
+      ]
+    },
+    {
+      "id": "breast-health-screening",
+      "label": "Breast health & screening",
+      "description": "Mammography systems, AI reading, thermal and ultrasound screening devices and screening programs; run by imaging OEMs, AI companies and Indian device startups targeting low-resource settings.",
+      "examples": [
+        "Hologic — 3D mammography systems",
+        "Niramai — Indian AI thermal breast-screening device"
+      ],
+      "tailwinds": [
+        "The FDA's breast-density notification rule took effect in Sept 2024, requiring every US mammogram report to tell women if dense tissue may hide cancer."
+      ]
+    },
+    {
+      "id": "maternal-health-programs-low-resource",
+      "label": "Maternal health at scale",
+      "description": "Mobile messaging, frontline-worker training and hospital quality programs that reach millions of pregnant women in India and Africa; run by non-profits, social enterprises and government partnerships rather than venture-backed clinics.",
+      "examples": [
+        "ARMMAN — Kilkari and mMitra maternal messaging across 27 Indian states",
+        "Jacaranda Health — PROMPTS maternal SMS service in Kenya, Ghana, Tanzania and Nigeria"
+      ],
+      "tailwinds": [
+        "India's maternal mortality ratio fell from 130 (2014-16) to 97 per 100,000 live births (2018-20, SRS), with the government's Kilkari program now run nationally through ARMMAN."
+      ]
+    }
+  ],
+  "customer_types": {
+    "b2b-enterprise": "Large employers and health insurers buying fertility, maternity and menopause benefits for tens of thousands of members, and hospital chains buying mammography fleets.",
+    "b2b-mid-market": "Regional IVF chains, women's hospitals and mid-size employers buying benefits, clinic software and screening devices.",
+    "b2b-smb": "Single-site IVF clinics, gynaecology practices and pelvic-floor physios buying lab automation, telehealth and booking tools.",
+    "b2c": "Women paying for tracking subscriptions, period products, egg freezing, menopause programs and telehealth prescriptions.",
+    "b2b2c": "Employers, insurers and Medicaid plans bundling Maven, Progyny or a maternity program; pharmacy chains white-labelling telehealth.",
+    "prosumer": "Rare here: some midwives, doulas and lactation consultants buy their own scheduling and telehealth tools.",
+    "government": "Ministries of health, state Medicaid and NHS trusts buying maternal messaging, screening programs and contraception supply at population scale.",
+    "marketplace": "Platforms matching patients to fertility clinics, egg donors, doulas and gynaecologists across cities."
+  }
+}
