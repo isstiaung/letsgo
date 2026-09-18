@@ -191,34 +191,40 @@
     {
       "id": "private-school-chains-microschools",
       "label": "Private schools & microschools",
-      "description": "NAICS 6111, Crunchbase Charter Schools/Primary Education.",
+      "description": "Private school networks and small microschools offering specialized pedagogies like Montessori, STEM, and project-based learning as alternatives to public schools.",
       "examples": [
         "Guidepost Montessori — Montessori school network",
         "Prenda — microschool network"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Pandemic school closures and rising urban housing costs accelerated demand for private and alternative education models, creating new school-chain and microschool growth."
+      ]
     },
     {
       "id": "adult-hobby-creative-learning-personal-development",
       "label": "Personal development & hobby learning",
-      "description": "C (`personal-development-self-improvement`: Crunchbase Personal Development, NAICS 611699) and L (`creator-classes-adult-hobby-learning`, proposed under consumer-social-communities).",
+      "description": "Online platforms offering structured courses in hobbies, creative skills, and personal development, from painting to executive coaching.",
       "examples": [
         "Mindvalley — personal-growth courses",
         "MasterClass — celebrity-taught classes",
         "Domestika — creative courses"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Creator economy legitimacy and celebrity instructor endorsements made premium hobby learning culturally mainstream and willing-to-pay for internet audiences."
+      ]
     },
     {
       "id": "academic-publishing-research-tools",
       "label": "Academic publishing & research tools",
-      "description": "H (`research-tools-scientific-literature`) and L (`academic-research-scientific-publishing`).",
+      "description": "Scientific publishers, research editing services, and AI tools for researchers to search, synthesize, and analyze academic literature.",
       "examples": [
         "Springer Nature — scientific publishing",
         "Cactus Communications — research editing and AI tools, India",
         "Elicit — AI research assistant over papers"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "AI-assisted literature review and synthesis tools now meaningfully accelerate research discovery, creating demand to compete with legacy academic publishing."
+      ]
     },
     {
       "id": "libraries-archives-collection-software",

@@ -201,13 +201,15 @@
     {
       "id": "industrial-auctions-asset-disposition",
       "label": "Auctions & liquidation",
-      "description": "L (this id) and C (`auctions-liquidation`, proposed under retail-ecommerce: Crunchbase Auctions, NAICS 561990).",
+      "description": "Online marketplaces for auctioning industrial equipment, liquidated assets, and used vehicles. These serve liquidators, resellers, and buyers.",
       "examples": [
         "RB Global — industrial equipment auctions (Ritchie Bros)",
         "B-Stock — B2B liquidation marketplace",
         "Copart — online vehicle auctions"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Mobile inspection tools and automated valuation algorithms made online auction of industrial equipment practical, shifting B2B sales from local auctions to digital marketplaces."
+      ]
     }
   ],
   "customer_types": {

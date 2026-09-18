@@ -191,12 +191,14 @@
     {
       "id": "real-estate-investment-management-reits",
       "label": "RE investment management & REITs",
-      "description": "GICS Equity REITs and RE Operating Companies, Crunchbase Real Estate Investment.",
+      "description": "Software platforms for real-estate fund managers and REITs to manage portfolios, track performance, and handle accounting and reporting.",
       "examples": [
         "Juniper Square — investment management for RE funds",
         "Agora — real-estate investment management platform"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Institutional capital allocating to alternative assets created demand for institutional-grade fund operations and compliance software."
+      ]
     },
     {
       "id": "home-inspection-appraisal-valuation",

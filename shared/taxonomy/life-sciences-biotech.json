@@ -204,13 +204,15 @@
     {
       "id": "synthetic-biology-biomanufacturing",
       "label": "Synthetic biology & biomanufacturing",
-      "description": "C (YC Industrial Bio, CB Insights Synthetic Biology, Crunchbase) and H (same id).",
+      "description": "Cell-programming platforms and bio-based manufacturing that genetically engineer organisms to produce chemicals, materials, and pharmaceuticals.",
       "examples": [
         "Ginkgo Bioworks — cell-programming platform",
         "Solugen — bio-based chemicals",
         "Cradle — generative AI protein engineering"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "DNA synthesis costs dropped 10,000x over two decades, making organism engineering economically competitive with petrochemical production for many chemicals."
+      ]
     },
     {
       "id": "ai-for-science-autonomous-labs",

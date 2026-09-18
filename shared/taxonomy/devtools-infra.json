@@ -204,22 +204,26 @@
     {
       "id": "website-builders-web-hosting",
       "label": "Website builders & hosting",
-      "description": "NAICS 518, Crunchbase Web Hosting/Web Design/Domain Registrar, GICS Internet Services.",
+      "description": "Visual website builders and hosting providers enabling non-technical users to design and deploy professional websites without coding.",
       "examples": [
         "Webflow — visual website builder",
         "Hostinger — web hosting"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "AI-assisted design and drag-and-drop interfaces improved enough that solo creators can build sophisticated sites, shifting volume from web agencies to no-code platforms."
+      ]
     },
     {
       "id": "cdn-edge-dns-infrastructure",
       "label": "CDN, edge & DNS",
-      "description": "Crunchbase CDN/DNS, GICS Internet Services.",
+      "description": "Content delivery networks and edge compute platforms that serve web content globally and add security filtering and DDoS protection at the network edge.",
       "examples": [
         "Cloudflare — CDN, DNS and edge",
         "Bunny.net — CDN and edge storage"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Distributed edge compute became cost-competitive with centralized data centers, enabling real-time global execution of application logic rather than round-trip to origin."
+      ]
     },
     {
       "id": "cms-digital-experience-platforms",
@@ -254,12 +258,14 @@
     {
       "id": "in-app-guidance-adaptive-ui-sdks",
       "label": "In-app guidance & adaptive UI",
-      "description": "F (`in-app-personalisation-adaptive-ui-sdks`).",
+      "description": "SDKs that inject contextual help, tooltips, and personalized onboarding into web and mobile applications, with built-in A/B testing.",
       "examples": [
         "Pendo — in-app guides and product analytics",
         "Apptimize (Airship) — mobile A/B testing and feature control"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Mobile-first SaaS teams need rapid UX iteration, and in-app guidance platforms now enable product-driven testing and deployment without app-store reviews."
+      ]
     }
   ],
   "customer_types": {

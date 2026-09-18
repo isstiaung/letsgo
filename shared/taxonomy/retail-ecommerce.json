@@ -204,12 +204,14 @@
     {
       "id": "convenience-general-merchandise-chains",
       "label": "Convenience & value retail chains",
-      "description": "GICS Broadline Retail and Consumer Staples Merchandise Retail, NAICS 455/445131.",
+      "description": "Convenience stores and value retail chains selling groceries, snacks, and general merchandise for daily shopping trips.",
       "examples": [
         "7-Eleven — convenience chain",
         "Apna Mart — franchise-led omnichannel grocery chain in tier-2/3 India ($25M Series B, 2025)"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Rising labor costs in developed markets and e-commerce competition pushed convenience retail toward automation and franchise models in emerging markets."
+      ]
     },
     {
       "id": "vending-unattended-retail",
@@ -224,13 +226,15 @@
     {
       "id": "cashback-coupons-deals",
       "label": "Cashback, coupons & deals",
-      "description": "C (`coupons-cashback-price-comparison`: Crunchbase Coupons/Price Comparison) and L (`cashback-coupons-deals`).",
+      "description": "Platforms and browser extensions that show cashback, coupons, and price comparisons for online and in-store shopping.",
       "examples": [
         "Ibotta — cashback on grocery receipts",
         "CashKaro — cashback and coupons, India",
         "Honey (PayPal) — coupon browser extension"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Digital receipt capture via smartphone camera made transaction-level cashback practical, enabling frictionless coupon redemption without checkout integration."
+      ]
     }
   ],
   "customer_types": {

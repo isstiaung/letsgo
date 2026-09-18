@@ -204,13 +204,15 @@
     {
       "id": "litigation-finance",
       "label": "Litigation finance",
-      "description": "C (`litigation-finance`: GICS Specialized Finance, CB Insights Legal Tech) and L (`litigation-finance-legal-claims`).",
+      "description": "Litigation funding providers that finance lawsuits for plaintiffs and law firms, betting on case outcomes. Includes settlement and interim financing.",
       "examples": [
         "Burford Capital — litigation funder",
         "Legalist — litigation finance",
         "LegalPay — litigation and interim finance, India"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Venture capital entry into litigation finance established it as a recognized asset class, increasing capital availability and legitimacy."
+      ]
     },
     {
       "id": "ai-governance-audit",

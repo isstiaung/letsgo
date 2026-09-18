@@ -204,12 +204,14 @@
     {
       "id": "ebikes-personal-micromobility",
       "label": "E-bikes & personal micromobility",
-      "description": "YC tag Micro-Mobility, Crunchbase Electric Vehicle, CB Insights Personal Transportation.",
+      "description": "Electric bicycles and scooters sold direct-to-consumer or through retailers, serving urban commuters and last-mile delivery.",
       "examples": [
         "Rad Power Bikes — DTC e-bikes",
         "Cowboy — connected e-bikes (acquired by ReBirth, 2025)"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Battery costs dropped 90% per kilowatt-hour and cities built protected bike infrastructure, making e-bikes cost-competitive with car ownership in dense urban areas."
+      ]
     },
     {
       "id": "roadside-assistance-towing",

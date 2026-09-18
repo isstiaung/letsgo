@@ -204,34 +204,40 @@
     {
       "id": "testing-inspection-certification",
       "label": "Testing, inspection & certification",
-      "description": "C (same id, proposed under manufacturing-industrial: NAICS 541380, Crunchbase Quality Assurance, GICS Research & Consulting) and L (same id, here).",
+      "description": "Third-party testing, inspection, and certification services for product safety, quality, and regulatory compliance. These serve manufacturers and regulators.",
       "examples": [
         "SGS — testing, inspection and certification",
         "UL Solutions — safety certification and testing",
         "QIMA — supply-chain quality control and audits"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Supply-chain transparency demands and ESG audits created need for distributed testing networks beyond centralized certification labs."
+      ]
     },
     {
       "id": "managed-service-providers-msp-tooling",
       "label": "MSPs & MSP tooling",
-      "description": "L plus GICS Technology Distributors.",
+      "description": "Managed service providers handling IT operations and support for SMBs, plus vertical-specific software platforms enabling MSPs to scale.",
       "examples": [
         "NinjaOne — endpoint management for MSPs",
         "Pax8 — cloud marketplace for MSPs"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Cloud migration and security compliance mandates drove demand for managed IT services, and vertical MSP platforms help niche providers compete with generalist competitors."
+      ]
     },
     {
       "id": "small-business-brokerage-acquisitions",
       "label": "SMB brokerage & acquisitions",
-      "description": "L (this id) and C (`business-brokerage-ma-marketplaces`, proposed under wealth-capital-markets).",
+      "description": "Marketplaces and brokers connecting small business buyers and sellers, automating valuation and deal logistics.",
       "examples": [
         "BizBuySell — business-for-sale marketplace",
         "Baton — SMB valuation and sale platform",
         "Acquire.com — startup acquisition marketplace"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "SMB acquisition appetite increased as PE firms sought add-on deals, and SaaS metrics made smaller company valuations predictable and bankable."
+      ]
     },
     {
       "id": "restructuring-insolvency-wind-down",

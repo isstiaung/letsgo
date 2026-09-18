@@ -204,45 +204,53 @@
     {
       "id": "design-creative-software",
       "label": "Design & creative software",
-      "description": "Crunchbase Design group (Graphic, UX, Product Design), YC tag Design Tools and \"Engineering, Product and Design\" industry.",
+      "description": "Cloud-based design and creative platforms for graphic design, UI/UX mockups, and visual collaboration used by designers, marketers, and product teams.",
       "examples": [
         "Figma — collaborative design",
         "Canva — visual design platform"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Multiplayer real-time editing (pioneered by Figma) transformed design from isolated desktop work into collaborative online spaces, enabling non-designers to participate in design."
+      ]
     },
     {
       "id": "translation-localization",
       "label": "Translation & localisation",
-      "description": "C (`translation-localization`, Crunchbase Translation Service, NAICS 541930), L (`translation-localization-language-services`, same parent) and H (`localisation-translation-services`, proposed under professional-services).",
+      "description": "Machine translation services and localization platforms helping software and content companies reach global audiences in native languages.",
       "examples": [
         "DeepL — machine translation",
         "Smartling — localization platform",
         "RWS Group — language services and localisation software"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Neural machine translation quality reached human parity for most language pairs, making instant high-quality localization viable without expensive translator hiring."
+      ]
     },
     {
       "id": "fpa-financial-planning-analysis",
       "label": "FP&A & planning",
-      "description": "C (Probable, CB Insights office-of-the-CFO) and L (same id).",
+      "description": "Financial planning software for CFOs and finance teams to model budgets, forecast cash flow, and run scenario analysis.",
       "examples": [
         "Pigment — business planning",
         "Cube — FP&A on spreadsheets",
         "Anaplan — enterprise planning"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Real-time data integration and AI anomaly detection shifted FP&A from annual spreadsheet-based planning to continuous monthly reforecasting."
+      ]
     },
     {
       "id": "ucaas-business-phone-systems",
       "label": "UCaaS & business phone",
-      "description": "C (same id, proposed under telecom-connectivity.",
+      "description": "Cloud phone systems and unified communications platforms integrating voice, video, messaging, and conferencing for businesses.",
       "examples": [
         "Dialpad — AI business communications",
         "RingCentral — cloud phone and UCaaS",
         "Aircall — cloud phone system"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Remote work standardization and SIP trunking cost reduction made on-premises PBX systems obsolete, accelerating enterprise migration to cloud platforms."
+      ]
     },
     {
       "id": "document-ai-intelligent-processing",

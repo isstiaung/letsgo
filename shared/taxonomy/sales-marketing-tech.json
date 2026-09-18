@@ -204,13 +204,15 @@
     {
       "id": "market-research-consumer-insights",
       "label": "Market research & insights",
-      "description": "C (same id, proposed under enterprise-saas-productivity: Crunchbase Market Research/Consumer Research, NAICS 541910, GICS Research & Consulting) and L (same id, here).",
+      "description": "Automated consumer research platforms and participant recruitment services helping brands understand preferences and behavior at scale.",
       "examples": [
         "Zappi — automated consumer research",
         "NielsenIQ — consumer measurement",
         "Prolific — research participant platform"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "AI-assisted survey design and real-time response analysis shifted market research from quarterly agency studies to continuous in-house feedback loops."
+      ]
     },
     {
       "id": "pr-communications-media-relations",

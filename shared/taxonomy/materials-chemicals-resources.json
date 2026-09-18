@@ -224,13 +224,15 @@
     {
       "id": "atmospheric-water-point-of-use",
       "label": "Atmospheric water & point-of-use",
-      "description": "H (this id, here) and F (`point-of-use-off-grid-desalination`, proposed under climate-sustainability).",
+      "description": "Technologies extracting potable water directly from air using solar energy or ambient heat, serving off-grid and water-scarce regions.",
       "examples": [
         "SOURCE Global — solar hydropanels making drinking water",
         "Uravu Labs — renewable-energy atmospheric water",
         "QuenchSea — hand-powered portable desalinator"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Solar-powered adsorption and condensation technology achieved sufficient efficiency to produce meaningful volumes of drinking water cost-effectively."
+      ]
     }
   ],
   "customer_types": {

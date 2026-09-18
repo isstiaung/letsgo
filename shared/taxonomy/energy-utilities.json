@@ -191,64 +191,76 @@
     {
       "id": "energy-retail-supply",
       "label": "Energy retail & supply",
-      "description": "NAICS 221122, GICS Electric Utilities, CB Insights.",
+      "description": "Retail electricity suppliers and community solar platforms letting consumers choose energy sources and aggregate rooftop solar into shared grids.",
       "examples": [
         "Octopus Energy — retail supplier and Kraken platform",
         "Arcadia — community solar and utility data"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Deregulated electricity markets expanded globally, and distributed solar plus battery storage made local energy supply viable where centralized utilities held monopolies."
+      ]
     },
     {
       "id": "gas-utilities-lpg-cooking-fuel",
       "label": "Gas utilities & cooking fuel",
-      "description": "GICS Gas Utilities, NAICS 2212.",
+      "description": "Gas and LPG utilities with smart-meter and pay-as-you-go billing, serving cooking and heating in emerging markets.",
       "examples": [
         "PayGo Energy — smart-meter pay-as-you-go LPG",
         "KOKO Networks — bioethanol cooking-fuel network"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Mobile money penetration in emerging markets enabled pay-as-you-go utility models that were impossible when cash-only payment was the default."
+      ]
     },
     {
       "id": "fuel-retail-stations-delivery",
       "label": "Fuel retail & delivery",
-      "description": "C (`fuel-retail-distribution`: GICS Oil & Gas Refining & Marketing, NAICS 457) and L (this id).",
+      "description": "Fuel retailers and mobile fuel delivery services bringing gasoline and diesel to fleet operators, convenience stores, and consumer customers.",
       "examples": [
         "Alimentation Couche-Tard — Circle K fuel and convenience",
         "Repos Energy — doorstep diesel delivery, India",
         "Booster — mobile fuel delivery to fleets"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Rising fuel prices and fleet electrification timelines made fuel-delivery efficiency valuable, and mobile apps enabled on-demand delivery logistics."
+      ]
     },
     {
       "id": "coal-uranium-nuclear-fuel",
       "label": "Coal, uranium & nuclear fuel",
-      "description": "GICS Coal & Consumable Fuels, NAICS 2121, Crunchbase Fossil Fuels.",
+      "description": "Mining and enrichment of coal, uranium, and other nuclear fuel feedstock for electricity generation and industrial heat.",
       "examples": [
         "Coal India — largest coal miner",
         "General Matter — HALEU uranium enrichment ($900M DOE award)"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Advanced reactor designs (SMRs, fast reactors) and geopolitical supply concerns around uranium are spurring renewed investment in fuel production infrastructure."
+      ]
     },
     {
       "id": "hydropower-marine-energy",
       "label": "Hydropower & ocean energy",
-      "description": "C (`hydropower-marine-energy`: Crunchbase Hydroelectric, GICS Renewable Electricity) and H (`ocean-wave-tidal-energy`).",
+      "description": "Hydroelectric power plants and ocean energy systems (tidal turbines, wave converters) generating renewable electricity at scale.",
       "examples": [
         "Natel Energy — fish-safe hydro turbines",
         "Orbital Marine Power — tidal turbines",
         "CorPower Ocean — wave energy converters"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Tidal and wave energy conversion efficiency improved significantly and government subsidies made ocean energy economically viable at deployment scale."
+      ]
     },
     {
       "id": "off-grid-solar-energy-access",
       "label": "Off-grid solar & energy access",
-      "description": "Crunchbase Solar, CB Insights India Tech.",
+      "description": "Pay-as-you-go solar home systems and solar lanterns providing electricity to unelectrified households in emerging markets.",
       "examples": [
         "Sun King — PAYG solar home systems",
         "d.light — off-grid solar products"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Solar panel cost-per-watt dropped 90% in two decades and mobile money enabled pay-as-you-go models, making distributed solar cost-competitive with diesel."
+      ]
     },
     {
       "id": "airborne-wind-space-solar",

@@ -204,12 +204,14 @@
     {
       "id": "medical-imaging-ai-clinical-decision-support",
       "label": "Medical imaging AI & CDS",
-      "description": "CB Insights Healthcare AI, Crunchbase Health Diagnostics.",
+      "description": "AI tools that analyze medical imaging (X-rays, CT, MRI) and suggest diagnoses or flagged regions to radiologists. These serve diagnostic centers and hospitals.",
       "examples": [
         "Qure.ai — chest X-ray and CT AI",
         "Aidoc — radiology triage AI"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Deep learning surpassed radiologist performance on many imaging tasks, creating regulatory clearance and reimbursement pathways for diagnostic AI."
+      ]
     },
     {
       "id": "ambient-scribes-clinical-documentation",
@@ -224,23 +226,27 @@
     {
       "id": "health-data-interoperability-apis",
       "label": "Health data interoperability",
-      "description": "YC Healthcare IT, GICS Health Care Technology, CB Insights.",
+      "description": "Platforms and APIs aggregating and integrating health records from multiple providers, giving patients and organizations unified data views.",
       "examples": [
         "Redox — healthcare data integration",
         "Zus Health — shared patient-data platform"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "HIPAA-compliant APIs and regulatory focus on data portability (21st Century Cures Act) created demand for third-party health data integration."
+      ]
     },
     {
       "id": "ambulance-ems-medical-transport",
       "label": "Ambulance, EMS & medical transport",
-      "description": "C (NAICS 621910, Crunchbase Emergency Medicine) and L (same id).",
+      "description": "Ambulance networks and emergency medical transportation services, including non-emergency patient transport for routine appointments.",
       "examples": [
         "StanPlus (RED.Health) — ambulance network, India",
         "Ziqitza Healthcare — 108/102 ambulance operator",
         "Modivcare — non-emergency medical transport, US"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Rideshare platform success validated on-demand medical transport demand, and app-based dispatch made ambulance networks more efficient and scalable."
+      ]
     },
     {
       "id": "pbm-drug-pricing-benefits",
@@ -255,12 +261,14 @@
     {
       "id": "care-navigation-employer-health",
       "label": "Care navigation & employer health",
-      "description": "C (proposed under its `consumer-digital-health` sector, which DECISION did not adopt.",
+      "description": "Employee health navigation services helping workers find affordable care and coordinate insurance benefits, often bundled with telemedicine.",
       "examples": [
         "Transcarent — employer health navigation (acquired Accolade, 2025)",
         "Included Health — navigation plus virtual care"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Rising healthcare costs and employer focus on retention and outcomes created willingness to pay for personalized health guidance."
+      ]
     }
   ],
   "customer_types": {

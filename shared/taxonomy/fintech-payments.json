@@ -204,42 +204,50 @@
     {
       "id": "crowdfunding-rewards-equity",
       "label": "Rewards & equity crowdfunding",
-      "description": "Crunchbase Crowdfunding/Funding Platform, NAICS 523.",
+      "description": "Crowdfunding platforms for rewards (pre-orders) and equity investment, connecting founders and early adopters outside traditional venture and retail channels.",
       "examples": [
         "Kickstarter — rewards crowdfunding",
         "Wefunder — equity crowdfunding"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Equity crowdfunding regulations relaxed globally, allowing retail investors to participate in startup funding that was previously reserved for accredited investors."
+      ]
     },
     {
       "id": "gift-cards-stored-value-rewards",
       "label": "Gift cards & stored value",
-      "description": "Crunchbase Gift Card, NAICS 522320.",
+      "description": "Digital gift-card and loyalty-rewards infrastructure enabling merchants to issue and track incentives, plus instant payout networks.",
       "examples": [
         "Runa — digital gift-card infrastructure",
         "Tremendous — payouts and rewards"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Mobile wallet adoption and API-first architecture made digital gift cards and earned rewards practical for small merchants, shifting volume from plastic to digital."
+      ]
     },
     {
       "id": "equipment-finance-leasing",
       "label": "Equipment finance & leasing",
-      "description": "GICS Specialized Finance, NAICS 532, Crunchbase Leasing.",
+      "description": "B2B lending for equipment purchases and leasing, letting small businesses avoid large capital outlays through installment plans.",
       "examples": [
         "Clicklease — small-ticket equipment leasing",
         "Vartana — B2B point-of-sale financing"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Embedded financing at point-of-sale and API-based underwriting reduced friction, allowing equipment vendors to offer financing directly without routing through traditional equipment financiers."
+      ]
     },
     {
       "id": "trade-export-finance",
       "label": "Trade & export finance",
-      "description": "GICS Specialized Finance, CB Insights fintech maps.",
+      "description": "Supply-chain financing platforms providing early payment for export invoices and trade credit, serving small and mid-market exporters.",
       "examples": [
         "Drip Capital — export invoice financing",
         "Vayana — supply-chain finance network (India)"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Blockchain-based trade documents and API connections to customs systems reduced settlement friction and paperwork, opening international trade finance to smaller exporters."
+      ]
     },
     {
       "id": "billing-subscription-revenue-infra",

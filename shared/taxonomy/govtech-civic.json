@@ -191,12 +191,14 @@
     {
       "id": "urban-planning-zoning-land-use",
       "label": "Urban planning & zoning",
-      "description": "NAICS 925, Crunchbase Smart Cities, CB Insights Smart Cities.",
+      "description": "Software and analytics platforms helping municipalities model zoning, permitting, and land-use outcomes. These serve planners and developers.",
       "examples": [
         "UrbanFootprint — urban planning analytics",
         "Symbium — zoning and permitting rules engine"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Climate-driven urban densification and complex mixed-use zoning rules created demand for software to simulate land-use outcomes and automate permitting workflows."
+      ]
     },
     {
       "id": "corrections-inmate-services-reentry",

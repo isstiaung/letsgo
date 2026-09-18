@@ -191,23 +191,27 @@
     {
       "id": "cap-tables-equity-management",
       "label": "Cap tables & equity management",
-      "description": "L (this id) and C (Carta inside `venture-capital-accelerators-startup-tooling`).",
+      "description": "Software platforms for managing cap tables, issuing equity, and administering securities for private companies, funds, and their shareholders.",
       "examples": [
         "Carta — cap table and fund administration",
         "Qapita — equity management, Singapore and India"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Regulatory relaxation around equity issuance and secondary trading (401k equity plans, employee stock purchases) created infrastructure demand."
+      ]
     },
     {
       "id": "venture-capital-accelerators-angel-networks",
       "label": "VC, accelerators & angel networks",
-      "description": "C (`venture-capital-accelerators-startup-tooling`: Crunchbase Venture Capital/Angel Investment/Incubators, NAICS 523910) and L (`accelerators-studios-angel-networks`).",
+      "description": "Venture capital firms, startup accelerators, and angel investment networks providing capital and mentorship to early-stage companies.",
       "examples": [
         "AngelList — venture infrastructure",
         "Y Combinator — startup accelerator",
         "LetsVenture — angel and syndicate platform, India"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Equity crowdfunding platforms and syndication networks lowered minimum investment sizes, enabling mainstream retail participation in startup investing."
+      ]
     },
     {
       "id": "transfer-agents-investor-relations",

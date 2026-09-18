@@ -204,22 +204,26 @@
     {
       "id": "computer-vision-platforms",
       "label": "Computer vision platforms",
-      "description": "H plus Crunchbase Computer Vision.",
+      "description": "Dataset and model management platforms that let developers build and deploy computer vision applications for manufacturing quality control, agriculture, and enterprise inspection.",
       "examples": [
         "Roboflow — dataset-to-deployment vision platform",
         "Landing AI — visual inspection and vision agents"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Transfer learning and synthetic data generation compressed vision model training time from weeks to hours, making it viable for small teams to build competitive applications."
+      ]
     },
     {
       "id": "search-retrieval-recommendation-apis",
       "label": "Search & recommendation APIs",
-      "description": "H plus YC tag Search (C flags it partial).",
+      "description": "Hosted APIs providing semantic search, retrieval-augmented generation, and recommendation engines for applications. These use neural embeddings and vector databases instead of traditional keyword search.",
       "examples": [
         "Exa — neural web search API for AI agents",
         "Algolia — hosted search and recommendations"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Widespread LLM adoption created urgent demand for embedding-based retrieval that traditional full-text search cannot satisfy."
+      ]
     },
     {
       "id": "world-models-spatial-intelligence",
@@ -234,23 +238,27 @@
     {
       "id": "data-centres-colocation-cooling",
       "label": "Data centres, colocation & cooling",
-      "description": "Proposed by all of C (`data-centres-colocation-cooling` under devtools-infra), H (`data-center-infrastructure-cooling-power` under ai-infra-tooling) and L (`data-centers-colocation-dc-infrastructure` under telecom-connectivity).",
+      "description": "Data center operators and colocation providers specializing in AI workloads, with custom cooling and power infrastructure. These serve AI training runs and inference clusters.",
       "examples": [
         "Crusoe — AI data-centre developer",
         "LiquidStack — immersion and direct-to-chip liquid cooling",
         "Equinix — colocation and interconnection"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "AI model training power density doubled in 3–4 years, creating acute demand for cooling solutions (liquid immersion, direct-to-chip) beyond standard data center capacity."
+      ]
     },
     {
       "id": "speech-enhancement-accent-conversion",
       "label": "Speech enhancement & accent conversion",
-      "description": "F (this id, ai-infra-tooling) and H (`accent-speech-enhancement`, customer-support-cx).",
+      "description": "Real-time speech processing SDKs that reduce background noise, translate accents, and improve clarity in call centers and video calls.",
       "examples": [
         "Sanas — real-time accent translation for call centres",
         "Krisp — noise cancellation and accent conversion SDK"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Edge AI inference became computationally viable on device, eliminating cloud latency and enabling live accent and noise translation in contact centers."
+      ]
     },
     {
       "id": "real-time-interpretation-translation",

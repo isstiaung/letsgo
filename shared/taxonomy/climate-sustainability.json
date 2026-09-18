@@ -204,22 +204,26 @@
     {
       "id": "environmental-monitoring-air-quality",
       "label": "Environmental monitoring & air quality",
-      "description": "NAICS 924/541380, Crunchbase Environmental Engineering and Pollution Control, CB Insights climate maps.",
+      "description": "Sensor networks and software that measure air pollution at block-level resolution, tracking particulates and nitrogen oxides for cities and researchers.",
       "examples": [
         "Aclima — hyperlocal air-quality mapping",
         "Clarity Movement — air-quality sensor networks"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "IoT air-quality sensors achieved sub-$100 deployed cost and single-digit watt power consumption, enabling dense citywide networks for the first time."
+      ]
     },
     {
       "id": "weather-intelligence-forecasting",
       "label": "Weather intelligence & forecasting",
-      "description": "CB Insights climate and insurtech maps, Crunchbase Weather.",
+      "description": "Weather forecasting services combining satellite constellations, balloon-based sensors, and machine learning to provide hyperlocal and long-range forecasts for agriculture, energy, and insurance.",
       "examples": [
         "Tomorrow.io — weather satellites and forecasting",
         "WindBorne Systems — balloon-based weather data"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Neural weather models surpassed physics-based forecasts at medium-range horizons, and private satellite networks provide real-time atmospheric data that improves accuracy."
+      ]
     },
     {
       "id": "wildfire-climate-adaptation",

@@ -204,22 +204,26 @@
     {
       "id": "engineering-simulation-cae",
       "label": "Engineering simulation & CAE",
-      "description": "C (`engineering-simulation-digital-twins`: Crunchbase Simulation, CB Insights Digital Twins) and H (`ai-physics-simulation-cae`), same examples in both.",
+      "description": "Cloud-based simulation platforms for computational fluid dynamics, finite-element analysis, and physics modeling used by mechanical engineers.",
       "examples": [
         "Luminary Cloud — GPU-native CFD/FEA SaaS",
         "PhysicsX — AI-native engineering simulation"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "GPU acceleration and cloud compute made real-time physics simulation feasible, letting engineers iterate at interactive speeds instead of overnight batch runs."
+      ]
     },
     {
       "id": "digital-twins-operations",
       "label": "Digital twins",
-      "description": "H plus CB Insights Digital Twins map (cited by C).",
+      "description": "Digital twin platforms that create and maintain virtual replicas of physical infrastructure (buildings, factories, supply chains) for monitoring and optimization.",
       "examples": [
         "Willow — digital twin platform for buildings and infrastructure",
         "Bentley Systems — iTwin infrastructure twins"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "IoT sensor deployments reached scale and machine learning synchronization methods matured, making digital twins practical for operations optimization."
+      ]
     }
   ],
   "customer_types": {

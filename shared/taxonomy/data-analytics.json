@@ -204,12 +204,14 @@
     {
       "id": "ux-research-platforms",
       "label": "UX research platforms",
-      "description": "F plus Crunchbase Usability Testing (cited in C's Design group row).",
+      "description": "Platforms for conducting remote usability testing and prototype validation with video recording and automated analysis. These serve product teams iterating rapidly.",
       "examples": [
         "UserTesting — remote video usability testing",
         "Maze — rapid product research and prototype tests"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Remote work normalized asynchronous user research, and video capture and AI transcription made unmoderated testing scalable and cost-effective."
+      ]
     }
   ],
   "customer_types": {

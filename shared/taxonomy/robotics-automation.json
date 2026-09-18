@@ -191,12 +191,14 @@
     {
       "id": "consumer-home-robotics",
       "label": "Consumer & home robots",
-      "description": "C (`consumer-home-robots`: CB Insights Consumer Robots) and H (`consumer-home-robotics`).",
+      "description": "Autonomous home appliances like robot vacuums and floor-cleaning robots that navigate and clean homes without human direction.",
       "examples": [
         "Roborock — robot vacuums and mops",
         "Matic — indoor mapping home robot"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "SLAM algorithms matured for indoor navigation and lithium battery density made untethered robots practical and affordable for mass-market consumers."
+      ]
     },
     {
       "id": "exoskeletons-wearable-robotics",
@@ -221,12 +223,14 @@
     {
       "id": "simulation-synthetic-environments",
       "label": "Simulation for autonomy",
-      "description": "H plus Crunchbase Simulation.",
+      "description": "Simulation platforms for training autonomous vehicles and robots in virtual environments before real-world deployment and validation.",
       "examples": [
         "Applied Intuition — vehicle-intelligence simulation and tooling",
         "Duality AI — Falcon digital-twin simulation"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Simulation fidelity improved enough to train neural networks that transfer to physical robots, making large-scale simulation economically justified."
+      ]
     }
   ],
   "customer_types": {

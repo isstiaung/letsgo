@@ -204,12 +204,14 @@
     {
       "id": "laundry-dry-cleaning-services",
       "label": "Laundry & dry cleaning",
-      "description": "C (`laundry-dry-cleaning`: NAICS 8123, Crunchbase Laundry) and L (this id).",
+      "description": "On-demand laundry and dry-cleaning services that pick up clothing, clean it, and deliver it back to homes and offices.",
       "examples": [
         "Rinse — laundry and dry-cleaning pickup",
         "UClean — laundromat franchise (India)"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Mobile app logistics and gig-delivery infrastructure reduced the fixed costs of laundry operations, enabling small startups to compete with established chains."
+      ]
     }
   ],
   "customer_types": {

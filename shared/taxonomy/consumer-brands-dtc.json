@@ -191,23 +191,27 @@
     {
       "id": "household-cleaning-home-care-brands",
       "label": "Household & cleaning brands",
-      "description": "C (`household-cleaning-products`: GICS Household Products, NAICS 3256, CB Insights Drug Store/CPG) and F (`home-care-cleaning-laundry`).",
+      "description": "Direct-to-consumer consumer goods brands selling refillable cleaning concentrates, laundry sheets, and sustainable home-care products.",
       "examples": [
         "Blueland — refillable cleaning tablets",
         "Grove Collaborative — sustainable household goods",
         "Earth Breeze — laundry detergent sheets"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Plastic-waste regulations and consumer preference for concentrated and refillable products shifted household cleaning purchasing away from single-use plastic, moving volume from retail shelves to subscription delivery."
+      ]
     },
     {
       "id": "boats-rvs-powersports",
       "label": "Boats, RVs & powersports",
-      "description": "GICS Leisure Products, NAICS 3366/336214, Crunchbase Recreational Vehicles/Boating.",
+      "description": "Manufacturers and retailers of recreational boats, RVs, and powersports vehicles, increasingly offering electric and hybrid models.",
       "examples": [
         "Arc Boats — electric boats",
         "Lightship — electric travel trailers"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Battery technology made quiet electric boats and RVs viable and desirable, attracting environmentally conscious and urban consumers who previously avoided powersports noise and emissions."
+      ]
     },
     {
       "id": "retail-execution-field-marketing",

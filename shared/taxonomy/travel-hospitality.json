@@ -204,13 +204,15 @@
     {
       "id": "medical-wellness-tourism",
       "label": "Medical & wellness tourism",
-      "description": "F (`wellness-medical-tourism`, here) and L (`medical-tourism-international-patients`, proposed under healthcare-delivery).",
+      "description": "Platforms and resorts offering medical treatments and wellness services (cosmetic procedures, detox, preventive medicine) to international patients.",
       "examples": [
         "Bookimed — medical tourism booking platform",
         "HealthTrip — medical travel platform, India",
         "SHA Wellness Clinic — medical wellness resort"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Telemedicine follow-up and medical tourism platforms connecting patients across borders legitimized international treatment and expanded beyond traditional hubs."
+      ]
     }
   ],
   "customer_types": {

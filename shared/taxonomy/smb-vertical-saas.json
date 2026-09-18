@@ -191,13 +191,15 @@
     {
       "id": "franchising-franchise-systems",
       "label": "Franchising & franchise systems",
-      "description": "L (this id) and C (`franchising-franchise-management`, proposed under professional-services: NAICS 533110, Crunchbase Franchise).",
+      "description": "Software platforms and consulting services for franchisors and franchisees to manage operations, training, compliance, and quality control.",
       "examples": [
         "FranConnect — franchise management software",
         "Delightree — franchise operations app",
         "Franchise India — franchise consulting and expos"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Remote dashboards and digital training portals enabled franchisors to control quality and compliance across units without on-site oversight, reducing franchise scaling friction."
+      ]
     }
   ],
   "customer_types": {

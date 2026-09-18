@@ -204,64 +204,76 @@
     {
       "id": "generative-video-image-models",
       "label": "Generative video, image & 3D",
-      "description": "C (`generative-media-tools`: YC tag Generative AI, CB Insights) and H (`generative-video-image-models`).",
+      "description": "AI models and editor applications that generate or edit videos and images from text prompts or images. These serve creators, studios, and marketing teams.",
       "examples": [
         "Runway — Gen-4 video models and editor",
         "Luma AI — Dream Machine and Ray3 video models",
         "Midjourney — image generation"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Diffusion models and transformer-based video synthesis leapfrogged prior approaches, making high-quality generative media accessible to non-technical users."
+      ]
     },
     {
       "id": "animation-vfx-post-production",
       "label": "Animation, VFX & post-production",
-      "description": "NAICS 512191, Crunchbase Animation/Motion Capture and Video group.",
+      "description": "VFX studios and post-production facilities providing animation, compositing, and effects for film, television, and digital content.",
       "examples": [
         "DNEG — VFX and animation studio",
         "Wonder Dynamics — AI VFX tools (Autodesk)"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "AI-assisted tools for rotoscoping, compositing, and animation reduced manual labor, enabling smaller studios to compete with major visual-effects houses."
+      ]
     },
     {
       "id": "virtual-production-motion-capture",
       "label": "Virtual production & mocap",
-      "description": "H plus Crunchbase Motion Capture (C's Video group row).",
+      "description": "Real-time rendering engines and motion-capture systems for live virtual production on film and TV sets, replacing traditional green-screen.",
       "examples": [
         "Disguise — real-time virtual production servers",
         "Move AI — markerless AI motion capture"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "LED volume walls and game-engine real-time rendering eliminated post-production timelines, cutting production cost and schedule."
+      ]
     },
     {
       "id": "book-publishing-ebooks-web-fiction",
       "label": "Book publishing & web fiction",
-      "description": "C (this id: NAICS 513130, Crunchbase EBooks/Publishing, GICS Publishing) and F (`book-publishing-trade`).",
+      "description": "Publishers and platforms for physical books, e-books, and serialized web fiction. These serve authors, readers, and distributors.",
       "examples": [
         "Inkitt — data-driven fiction publisher",
         "Pratilipi — Indian-language storytelling platform",
         "Penguin Random House — largest trade publisher"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Direct-to-reader publishing platforms and audiobook subscription adoption created new revenue models for independent and midlist authors."
+      ]
     },
     {
       "id": "comics-animation-webtoons",
       "label": "Comics, webtoons & animation IP",
-      "description": "Crunchbase Comics/Animation, NAICS 513/512.",
+      "description": "Webtoon platforms and comic publishers distributing serialized visual storytelling. These serve readers, creators, and publishers.",
       "examples": [
         "Webtoon Entertainment — webtoon platform",
         "Dashtoon — AI-assisted comics (India)"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Mobile reading became the default format for comics, and AI drawing assistance made comic creation accessible to solo creators without traditional art skills."
+      ]
     },
     {
       "id": "photography-stock-media",
       "label": "Photography & stock media",
-      "description": "Crunchbase Photography/Photo Sharing, NAICS 541920.",
+      "description": "On-demand photography marketplaces connecting professional photographers with customers, plus tools for photographers to manage galleries and delivery.",
       "examples": [
         "Snappr — on-demand photographers",
         "Pixieset — photographer client galleries"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Professional-quality smartphone cameras and AI editing made photography viable for hobbyists to sell, and marketplaces aggregated supply beyond traditional studios."
+      ]
     }
   ],
   "customer_types": {

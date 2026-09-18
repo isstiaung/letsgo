@@ -191,12 +191,14 @@
     {
       "id": "space-stations-lunar-human-spaceflight",
       "label": "Space stations & human spaceflight",
-      "description": "Crunchbase Space Travel, CB Insights Space Tech.",
+      "description": "Commercial human spaceflight and orbital stations for research, tourism, and long-term habitation. Companies operate lunar landers, cargo vehicles, and commercial space platforms.",
       "examples": [
         "Vast — commercial space station",
         "Intuitive Machines — lunar landers"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Reusable rocket economics and SpaceX Starship development cut the cost-per-kilogram to orbit by an order of magnitude, making commercial orbital infrastructure economically viable for non-government operators."
+      ]
     }
   ],
   "customer_types": {
