@@ -228,32 +228,38 @@
     {
       "id": "cms-digital-experience-platforms",
       "label": "CMS & digital experience",
-      "description": "C.",
+      "description": "Headless and decoupled content management systems that separate content authoring from presentation, letting teams manage and publish across websites, apps, and channels from a single platform.",
       "examples": [
         "Contentful — headless CMS",
         "Sanity — content platform"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "API-first architectures and AI-assisted content generation have become standard practice, increasing the volume of content teams can manage and the channels they can publish to."
+      ]
     },
     {
       "id": "email-infrastructure-clients",
       "label": "Email infrastructure & clients",
-      "description": "C.",
+      "description": "Provides email APIs and backends for developers, and high-end email clients for consumers. Includes both transactional email services and consumer inbox tools.",
       "examples": [
         "Resend — email API for developers",
         "Superhuman — email client"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "AI-powered email features (summarization, prioritization, smart compose) and modern API-first infrastructure have differentiated both developer platforms and premium consumer email clients."
+      ]
     },
     {
       "id": "code-quality-static-analysis-codemods",
       "label": "Code quality & codemods",
-      "description": "F.",
+      "description": "Automated tools that scan code for bugs, security vulnerabilities, and quality issues, and automatically apply fixes and refactorings across large codebases.",
       "examples": [
         "SonarSource — code quality and security analysis",
         "Semgrep — pattern-based static analysis and autofix"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "LLM-assisted code analysis and automated refactoring have made large-scale codemod campaigns practical, and security scanning is now table stakes for enterprise CI/CD pipelines."
+      ]
     },
     {
       "id": "in-app-guidance-adaptive-ui-sdks",

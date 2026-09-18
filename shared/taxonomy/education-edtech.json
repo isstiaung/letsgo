@@ -229,12 +229,14 @@
     {
       "id": "libraries-archives-collection-software",
       "label": "Libraries & archives",
-      "description": "L.",
+      "description": "Software and platforms that manage digital and physical library collections, including e-lending, RFID systems, self-service checkout, and discovery tools for libraries and archives.",
       "examples": [
         "OverDrive — library e-lending (Libby)",
         "Bibliotheca — library self-service and RFID"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Library budgets have shifted substantially toward digital content and e-lending, and library systems are modernizing to support omnichannel discovery and hybrid lending models."
+      ]
     }
   ],
   "customer_types": {

@@ -217,32 +217,38 @@
     {
       "id": "ai-governance-audit",
       "label": "AI governance & audit",
-      "description": "H.",
+      "description": "Compliance and governance platforms that help organizations manage AI risk, audit models for bias and safety issues, and meet emerging AI regulations.",
       "examples": [
         "Credo AI — AI governance and compliance platform",
         "Holistic AI — AI risk management and audits"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "AI regulation is rapidly expanding globally (EU AI Act, US state laws, SEC scrutiny) and boards are demanding AI governance frameworks, creating urgent compliance demand."
+      ]
     },
     {
       "id": "third-party-supplier-risk-management",
       "label": "Third-party & supplier risk",
-      "description": "L.",
+      "description": "Software platforms that assess and manage risk from third-party vendors, contractors, and suppliers, including compliance ratings, sustainability scores, and security assessments.",
       "examples": [
         "EcoVadis — supplier sustainability ratings",
         "Avetta — contractor prequalification and risk"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Supply chain disruptions and ESG requirements have pushed procurement teams to digitize and automate supplier risk assessment and continuous monitoring."
+      ]
     },
     {
       "id": "ethics-whistleblowing-internal-audit",
       "label": "Ethics, whistleblowing & internal audit",
-      "description": "L.",
+      "description": "Platforms for ethics hotlines, anonymous reporting, internal investigations, audit management, and compliance workflows that help organizations detect and respond to misconduct.",
       "examples": [
         "NAVEX — ethics hotlines and compliance",
         "AuditBoard — audit, risk and compliance platform"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "High-profile corporate failures and regulatory pressure (Sarbanes-Oxley, SEC rules, data breaches) have made audit and ethics platforms table stakes for public companies."
+      ]
     }
   ],
   "customer_types": {

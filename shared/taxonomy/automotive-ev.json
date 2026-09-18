@@ -216,32 +216,38 @@
     {
       "id": "roadside-assistance-towing",
       "label": "Roadside assistance & towing",
-      "description": "C.",
+      "description": "Digital dispatch networks and mobile services that connect drivers in distress with towing, roadside repairs, and recovery assistance. Companies operate two-sided marketplaces linking stranded motorists to service providers.",
       "examples": [
         "Urgently — digital roadside assistance",
         "HONK — towing dispatch network"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Electric vehicles are creating new service categories (charging assistance, battery diagnostics) and demand for faster, GPS-enabled dispatch beyond traditional call centers."
+      ]
     },
     {
       "id": "ev-retrofit-conversion",
       "label": "EV retrofit & conversion",
-      "description": "F.",
+      "description": "Converts existing internal-combustion vehicles to electric powertrains, or manufactures retrofit kits for retrofitting older vehicles. Services span consumer classics and commercial fleet conversions.",
       "examples": [
         "e-Trio — retrofit EV kits in India",
         "Lunaz — electrified classic and commercial vehicles"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Battery pack costs have declined enough that mid-market EV conversions—especially for commercial vehicles and enthusiast restorations—now have viable unit economics."
+      ]
     },
     {
       "id": "microcars-new-vehicle-formats",
       "label": "Microcars & new vehicle formats",
-      "description": "F.",
+      "description": "Manufactures small, urban-optimized vehicles with novel form factors (folding frames, bubble cars, ultra-compact designs), most electric. These fill a niche between motorcycles and standard cars.",
       "examples": [
         "City Transformer — folding electric microcar",
         "Micro — Microlino bubble car"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Urban parking scarcity and congestion pricing have made space-efficient vehicles attractive to city residents, while electric drivetrains enable practical city-only ranges."
+      ]
     }
   ],
   "customer_types": {

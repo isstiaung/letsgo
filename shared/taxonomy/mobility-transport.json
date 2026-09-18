@@ -191,12 +191,14 @@
     {
       "id": "driving-schools-drivers-on-demand",
       "label": "Driving schools & on-demand drivers",
-      "description": "L.",
+      "description": "Online driver education platforms and on-demand professional driver services that provide commute rides or delivery driving for consumers and businesses.",
       "examples": [
         "Aceable — online driver education",
         "DriveU — on-demand professional drivers, India"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Licensing digitization and insurance innovation around rideshare-verified professional drivers are enabling on-demand chauffeur services beyond traditional car services."
+      ]
     }
   ],
   "customer_types": {

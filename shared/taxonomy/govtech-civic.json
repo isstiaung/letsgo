@@ -203,12 +203,14 @@
     {
       "id": "corrections-inmate-services-reentry",
       "label": "Corrections & reentry",
-      "description": "L.",
+      "description": "Software and services for correctional facilities including inmate communications, reentry programs, risk assessment tools, and agency data platforms for outcome tracking.",
       "examples": [
         "Securus Technologies — inmate communications",
         "Recidiviz — data tools for corrections agencies"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Criminal justice reform advocacy and transparency initiatives are pushing corrections agencies to modernize legacy systems and measure outcomes, creating budget for technology adoption."
+      ]
     }
   ],
   "customer_types": {

@@ -228,12 +228,14 @@
     {
       "id": "world-models-spatial-intelligence",
       "label": "World models & spatial AI",
-      "description": "H.",
+      "description": "Creates generative 3D models and simulations of physical spaces and environments that can be manipulated and explored interactively. Companies build world-modeling software for game engines, architectural visualization, and robotic simulation.",
       "examples": [
         "World Labs — Marble generative 3D world model",
         "Decart — real-time interactive video/world models"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Real-time diffusion model inference costs have plummeted, making interactive world generation practical outside research labs and game studios."
+      ]
     },
     {
       "id": "data-centres-colocation-cooling",
@@ -263,12 +265,14 @@
     {
       "id": "real-time-interpretation-translation",
       "label": "Real-time interpretation",
-      "description": "F.",
+      "description": "Provides live translation and interpretation services through AI, typically delivered via hardware (earbuds, devices) or enterprise software for meetings and events. Companies operate both consumer translation devices and B2B meeting interpretation platforms.",
       "examples": [
         "Timekettle — translator earbuds",
         "Wordly — AI interpretation for meetings and events"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Neural machine translation has reached conversational parity with human interpreters for major language pairs, making live AI interpretation viable for real meetings and events."
+      ]
     }
   ],
   "customer_types": {

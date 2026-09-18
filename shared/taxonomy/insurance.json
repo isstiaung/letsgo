@@ -191,12 +191,14 @@
     {
       "id": "behavioural-wellness-linked-insurance",
       "label": "Behaviour-linked insurance",
-      "description": "F.",
+      "description": "Insurance products that reward healthy behaviors and wellness activities with lower premiums, discounts, or cashback, linking insurance to wearable and health app data.",
       "examples": [
         "Vitality — rewards-based health and life insurance",
         "YuLife — wellbeing-linked group life insurance"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Wearable adoption and health app ubiquity have made behavioral data collection and verification practical, enabling personalized premium models at scale."
+      ]
     }
   ],
   "customer_types": {

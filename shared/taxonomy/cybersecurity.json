@@ -217,12 +217,14 @@
     {
       "id": "privacy-enhancing-technologies",
       "label": "Privacy-enhancing technologies",
-      "description": "H.",
+      "description": "Builds cryptographic tools (homomorphic encryption, confidential computing, secure enclaves) that allow data processing and analysis without exposing the raw data itself.",
       "examples": [
         "Zama — fully homomorphic encryption tooling",
         "Fortanix — confidential computing and key management"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "GDPR enforcement and public privacy backlash have created demand for workloads that never expose sensitive personal data, and hardware support (Intel SGX, AMD SEV) has matured into production use."
+      ]
     }
   ],
   "customer_types": {

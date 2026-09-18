@@ -217,22 +217,26 @@
     {
       "id": "ai-for-science-autonomous-labs",
       "label": "AI science & autonomous labs",
-      "description": "H.",
+      "description": "AI systems that autonomously design and conduct scientific experiments, including hypothesis generation, experiment design, and robotics-driven lab automation for drug and materials discovery.",
       "examples": [
         "Lila Sciences — autonomous AI science factories",
         "Periodic Labs — AI scientists for materials discovery"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Machine learning model quality and lab automation hardware costs have declined dramatically, making autonomous discovery practical for materials candidates and lead compounds."
+      ]
     },
     {
       "id": "blood-plasma-organ-tissue-supply",
       "label": "Blood, plasma, organs & tissue",
-      "description": "L.",
+      "description": "Collection, processing, storage, and logistics infrastructure for blood, plasma, organs, and tissue used in transfusions, transplants, and regenerative medicine.",
       "examples": [
         "TransMedics — organ care and transport system",
         "CSL Plasma — plasma collection centres"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Aging populations and persistent organ shortages are creating demand for improved cold-chain logistics, tissue preservation technology, and decentralized collection models."
+      ]
     }
   ],
   "customer_types": {

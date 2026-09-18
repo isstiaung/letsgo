@@ -216,12 +216,14 @@
     {
       "id": "ambient-scribes-clinical-documentation",
       "label": "Ambient scribes & documentation",
-      "description": "C.",
+      "description": "AI systems that listen to clinical encounters and automatically generate medical notes and documentation, reducing clinician administrative burden and EHR data entry time.",
       "examples": [
         "Abridge — ambient clinical notes",
         "Ambience Healthcare — AI documentation and coding"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Healthcare systems face intense clinician burnout, and ambient voice AI has reached reliability thresholds for generating clinically accurate notes in real time."
+      ]
     },
     {
       "id": "health-data-interoperability-apis",
@@ -251,12 +253,14 @@
     {
       "id": "pbm-drug-pricing-benefits",
       "label": "PBM & drug pricing",
-      "description": "C.",
+      "description": "Pharmacy benefit management platforms and direct-to-consumer drug pricing services that manage drug benefits, negotiate pricing, and increase transparency into medication costs.",
       "examples": [
         "Judi Health (formerly Capital Rx) — PBM platform",
         "Mark Cuban Cost Plus Drugs — transparent drug pricing"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Political and public scrutiny of drug pricing has created openings for transparent alternatives to traditional PBM models and direct generic dispensing."
+      ]
     },
     {
       "id": "care-navigation-employer-health",

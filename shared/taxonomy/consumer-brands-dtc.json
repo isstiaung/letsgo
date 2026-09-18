@@ -216,12 +216,14 @@
     {
       "id": "retail-execution-field-marketing",
       "label": "Retail execution & field marketing",
-      "description": "L.",
+      "description": "Provides on-ground retail merchandising, shelf audits, and sampling campaigns using field teams or computer vision; helps CPG brands optimize shelf space and track execution.",
       "examples": [
         "Advantage Solutions — retail merchandising and sampling",
         "Trax — computer-vision shelf analytics"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Computer vision and mobile logistics have reduced the cost of real-time shelf analytics, enabling mid-market brands to compete on retail execution visibility once reserved for national players."
+      ]
     }
   ],
   "customer_types": {

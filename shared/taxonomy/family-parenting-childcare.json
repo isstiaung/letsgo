@@ -204,12 +204,14 @@
     {
       "id": "genealogy-family-history-consumer-dna",
       "label": "Genealogy & family history",
-      "description": "L.",
+      "description": "Platforms that help consumers research family history, build family trees, access historical records, and optionally take DNA tests for ancestry and trait discovery.",
       "examples": [
         "Ancestry — family-history records and DNA",
         "Storyworth — life-story books from weekly prompts"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "At-home DNA testing costs have plummeted to commodity levels, creating massive genealogy databases that fuel both consumer discovery and genealogy tourism."
+      ]
     }
   ],
   "customer_types": {

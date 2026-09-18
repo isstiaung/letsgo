@@ -228,22 +228,26 @@
     {
       "id": "wildfire-climate-adaptation",
       "label": "Wildfire & climate adaptation",
-      "description": "C.",
+      "description": "Provides detection, prevention, and response tools for wildfires and climate-driven disasters, including AI monitoring cameras, robotic prescribed burns, and predictive analytics.",
       "examples": [
         "Pano AI — wildfire detection cameras",
         "BurnBot — robotic prescribed burns"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Wildfire seasons are intensifying and departing from historical patterns, forcing municipalities and property owners to invest in technology for early detection and prevention."
+      ]
     },
     {
       "id": "weather-modification-geoengineering",
       "label": "Weather modification & geoengineering",
-      "description": "H.",
+      "description": "Develops technologies to intentionally modify weather patterns, including drone-based cloud seeding and stratospheric aerosol injection research for drought and temperature mitigation.",
       "examples": [
         "Rainmaker — drone-based cloud seeding",
         "Stardust Solutions — stratospheric aerosol injection R&D"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Extreme droughts and heat waves are driving governments and agricultural regions to fund weather modification research and pilot deployments seriously."
+      ]
     }
   ],
   "customer_types": {

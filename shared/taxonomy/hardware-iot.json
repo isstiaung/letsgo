@@ -254,22 +254,26 @@
     {
       "id": "novel-sensing-imaging-components",
       "label": "Novel sensing & imaging",
-      "description": "H.",
+      "description": "Develops advanced sensor and imaging components including 4D radar, meta-optics, infrared sensing, and other novel modalities for consumer and industrial applications.",
       "examples": [
         "Vayyar — 4D imaging radar-on-chip",
         "Metalenz — meta-optics for cameras and polarisation sensing"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Edge AI and on-device processing have made advanced sensors practical and cost-effective, enabling new use cases in AR devices, autonomous systems, and robotics."
+      ]
     },
     {
       "id": "desktop-prosumer-3d-printing",
       "label": "Desktop 3D printing",
-      "description": "H.",
+      "description": "Manufactures consumer and professional-grade desktop 3D printers using FDM, resin, or SLS technologies for prototyping, hobbyist projects, and small-batch production.",
       "examples": [
         "Bambu Lab — high-speed consumer 3D printers",
         "Formlabs — prosumer resin and SLS printers"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Print speed and material costs have dropped dramatically, making 3D printers table stakes for design studios, engineering teams, and maker communities."
+      ]
     }
   ],
   "customer_types": {

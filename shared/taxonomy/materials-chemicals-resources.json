@@ -204,22 +204,26 @@
     {
       "id": "next-gen-materials-biofabrication",
       "label": "Biofabricated materials",
-      "description": "H.",
+      "description": "Creates textiles, fibers, and materials by engineering biological organisms (bacteria, yeast, algae) to produce material components at scale through fermentation.",
       "examples": [
         "Modern Synthesis — bacterial-cellulose textile",
         "Spiber — brewed protein fibre"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Fashion sustainability pressure and fermentation cost curves approaching commodity levels are making biofabricated textiles cost-competitive with synthetic and conventional fibers."
+      ]
     },
     {
       "id": "textile-recycling-fiber-to-fiber",
       "label": "Textile-to-textile recycling",
-      "description": "H.",
+      "description": "Processes and technologies that separate mixed-fiber textiles and recycle fibers back into virgin yarn and fabric, enabling circular production for the fashion industry.",
       "examples": [
         "Syre — recycled polyester at hyperscale",
         "Circ — polycotton separation and recycling"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Fashion brands' ESG commitments and consumer demand for sustainable materials are pushing textile sorting and fiber-to-fiber recycling from pilot projects to production deployment."
+      ]
     },
     {
       "id": "atmospheric-water-point-of-use",

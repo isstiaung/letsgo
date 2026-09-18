@@ -203,12 +203,14 @@
     {
       "id": "home-inspection-appraisal-valuation",
       "label": "Home inspection & valuation",
-      "description": "L.",
+      "description": "Marketplaces and software platforms for home inspections, appraisals, and automated valuation models (AVMs) that assess property condition and fair market value.",
       "examples": [
         "Inspectify — home inspection marketplace",
         "Reggora — appraisal management software"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Appraisal delays and housing market volatility have created demand for faster, transparent valuation and inspection workflows backed by data and AI analysis."
+      ]
     }
   ],
   "customer_types": {

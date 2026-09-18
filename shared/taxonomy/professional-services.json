@@ -242,22 +242,26 @@
     {
       "id": "restructuring-insolvency-wind-down",
       "label": "Restructuring & wind-down",
-      "description": "L.",
+      "description": "Platforms and advisory services that help startups and companies manage bankruptcy, dissolution, asset liquidation, and wind-down processes efficiently.",
       "examples": [
         "SimpleClosure — startup wind-down platform",
         "Alvarez & Marsal — restructuring advisory"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "High startup failure rates and standardizing bankruptcy/dissolution frameworks have created demand for streamlined wind-down software replacing manual legal processes."
+      ]
     },
     {
       "id": "procurement-outsourcing-gpos",
       "label": "Procurement services & GPOs",
-      "description": "L.",
+      "description": "Procurement software platforms and group purchasing organizations that negotiate volume discounts with vendors and manage complex supplier relationships on behalf of member companies.",
       "examples": [
         "GEP — procurement software and outsourcing",
         "Omnia Partners — group purchasing organisation"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Supply chain complexity and cost pressures are pushing mid-market companies to adopt sophisticated procurement software and join group purchasing programs."
+      ]
     }
   ],
   "customer_types": {

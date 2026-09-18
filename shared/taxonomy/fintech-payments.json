@@ -252,22 +252,26 @@
     {
       "id": "billing-subscription-revenue-infra",
       "label": "Billing & subscription infra",
-      "description": "C.",
+      "description": "Subscription management and billing platforms that handle metering, usage-based pricing, invoicing, dunning, and revenue recognition for B2B SaaS and other subscription businesses.",
       "examples": [
         "Chargebee — subscription billing",
         "Metronome — usage-based billing"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Usage-based and consumption pricing models are becoming standard practice across cloud and SaaS, requiring flexible metering and billing infrastructure most companies can't build in-house."
+      ]
     },
     {
       "id": "chit-funds-rosca-savings-circles",
       "label": "Chit funds & savings circles",
-      "description": "L.",
+      "description": "Digital platforms that enable rotating savings and credit circles (chit funds, ROSCAs, tandas, susu), traditional in many cultures and now mobilized for wider accessibility and scale.",
       "examples": [
         "Shriram Chits — India's largest chit fund",
         "MoneyFellows — digital savings circles, Egypt"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Unbanked and underbanked populations in emerging markets lack access to consumer credit, making digital savings circles a faster path to financial inclusion than branch banking."
+      ]
     }
   ],
   "customer_types": {

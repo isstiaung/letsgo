@@ -255,22 +255,26 @@
     {
       "id": "document-ai-intelligent-processing",
       "label": "Document AI & IDP",
-      "description": "C.",
+      "description": "AI systems that automatically extract, classify, and structure data from unstructured documents (invoices, contracts, forms, receipts), feeding clean data to downstream business systems.",
       "examples": [
         "Rossum — document processing AI",
         "Reducto — document parsing for LLM pipelines"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Large multimodal language models and document-specific fine-tuning have made enterprise document AI faster and cheaper than legacy OCR-plus-rules approaches."
+      ]
     },
     {
       "id": "product-management-roadmapping",
       "label": "Product management & roadmapping",
-      "description": "F.",
+      "description": "Platforms that help product teams prioritize features, aggregate customer feedback, and communicate product strategy and roadmaps across organizations asynchronously.",
       "examples": [
         "Productboard — customer-driven product management",
         "Aha! — roadmapping and idea management"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Remote and distributed teams have created demand for asynchronous roadmapping and customer feedback tools that replace synchronous in-room prioritization meetings."
+      ]
     }
   ],
   "customer_types": {

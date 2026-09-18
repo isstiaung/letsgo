@@ -265,12 +265,14 @@
     {
       "id": "airborne-wind-space-solar",
       "label": "Airborne wind & space solar",
-      "description": "H.",
+      "description": "Novel renewable energy systems including tethered airborne wind generators and space-based solar power transmitted via laser or microwave beams to ground receivers.",
       "examples": [
         "Aetherflux — space solar via infrared lasers",
         "Kitepower — airborne wind energy systems"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Battery and storage cost curves make intermittent renewables more economically attractive, and regulatory frameworks for space solar transmission are beginning to crystallize."
+      ]
     }
   ],
   "customer_types": {

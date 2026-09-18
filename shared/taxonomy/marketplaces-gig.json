@@ -191,12 +191,14 @@
     {
       "id": "furniture-appliance-rental-subscriptions",
       "label": "Furniture & appliance rental",
-      "description": "L.",
+      "description": "Subscription and rental platforms that allow consumers to rent or subscribe to furniture, appliances, and electronics rather than buying them outright.",
       "examples": [
         "Rentomojo — furniture and appliance rental, India",
         "Grover — consumer electronics subscriptions, Europe"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Remote work and flexible living arrangements have increased demand for furniture subscriptions, and rental unit economics have improved with scale."
+      ]
     },
     {
       "id": "industrial-auctions-asset-disposition",

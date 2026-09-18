@@ -203,22 +203,26 @@
     {
       "id": "exoskeletons-wearable-robotics",
       "label": "Exoskeletons",
-      "description": "H.",
+      "description": "Wearable robotic exoskeletons that augment human strength and endurance, sold for industrial lifting, military applications, or consumer activities like hiking.",
       "examples": [
         "Hypershell — consumer hiking exoskeleton",
         "German Bionic — industrial lifting exoskeleton"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Exoskeleton battery and motor costs have declined dramatically, making practical consumer and industrial applications viable beyond military prototypes and research."
+      ]
     },
     {
       "id": "sidewalk-delivery-robots",
       "label": "Delivery robots",
-      "description": "H.",
+      "description": "Autonomous robots that operate on sidewalks and pedestrian environments to deliver packages, food, and goods over short distances in urban neighborhoods.",
       "examples": [
         "Starship Technologies — sidewalk delivery network",
         "Serve Robotics — sidewalk robots for food delivery"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Municipal permits for sidewalk robots are expanding and last-mile delivery labor costs are pushing serious deployment of autonomous delivery fleets beyond pilots."
+      ]
     },
     {
       "id": "simulation-synthetic-environments",

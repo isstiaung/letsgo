@@ -216,12 +216,14 @@
     {
       "id": "vending-unattended-retail",
       "label": "Vending & unattended retail",
-      "description": "C.",
+      "description": "Autonomous vending machines and unattended retail locations with digital payments and remote restocking logistics, serving convenience goods and specialized product categories.",
       "examples": [
         "Nayax — unattended payments",
         "Daalchini — smart vending (India)"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Contactless and cashless payments have become standard, making vending hardware economically practical for new verticals beyond traditional snacks and beverages."
+      ]
     },
     {
       "id": "cashback-coupons-deals",

@@ -241,12 +241,14 @@
     {
       "id": "food-ingredients-flavours",
       "label": "Food ingredients & flavours",
-      "description": "C.",
+      "description": "Suppliers and R&D companies that develop and sell food ingredients, additives, flavourings, and functional compounds to food manufacturers and restaurants.",
       "examples": [
         "Givaudan — flavours and fragrances",
         "Shiru — AI-discovered food ingredients"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "AI-assisted flavor discovery and novel protein adoption have accelerated, dramatically reducing the R&D time and cost for developing new food formulations."
+      ]
     }
   ],
   "customer_types": {

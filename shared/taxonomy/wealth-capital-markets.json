@@ -216,12 +216,14 @@
     {
       "id": "transfer-agents-investor-relations",
       "label": "Transfer agents & investor relations",
-      "description": "L.",
+      "description": "Share registry and transfer agent services that manage shareholder records, dividend payments, proxy voting, and investor relations software for public companies.",
       "examples": [
         "Computershare — share registry and transfer agent",
         "KFin Technologies — registrar and transfer agent, India"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Secondary market complexity and investor communication expectations are creating demand for modernized cap table and investor relations platforms."
+      ]
     }
   ],
   "customer_types": {

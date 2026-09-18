@@ -217,32 +217,38 @@
     {
       "id": "pr-communications-media-relations",
       "label": "PR & communications",
-      "description": "L.",
+      "description": "Software and services for public relations, media outreach, press release distribution, media monitoring, and journalist relationship management.",
       "examples": [
         "Cision — PR software and PR Newswire",
         "Muck Rack — media relations platform"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Earned media fragmentation and the speed required for real-time narrative response have increased demand for media relations software and competitive monitoring."
+      ]
     },
     {
       "id": "partnerships-channel-prm",
       "label": "Partnerships & channel",
-      "description": "L.",
+      "description": "Platforms that manage partner relationships, ecosystem coordination, and affiliate or channel partner programs for companies expanding through partner go-to-market.",
       "examples": [
         "Crossbeam — partner ecosystem platform",
         "PartnerStack — partner and affiliate programme management"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "Distributed partner ecosystems and complex integration stacks have created demand for visibility and coordination software that scales beyond email and spreadsheets."
+      ]
     },
     {
       "id": "competitive-market-intelligence-monitoring",
       "label": "Competitive & web monitoring",
-      "description": "F.",
+      "description": "Tools that track competitor website changes, pricing shifts, product launches, and public business intelligence to inform competitive strategy and product decisions.",
       "examples": [
         "Visualping — website change detection and alerts",
         "Klue — competitive intelligence platform"
       ],
-      "tailwinds": []
+      "tailwinds": [
+        "AI-powered web monitoring and scraping have made continuous competitive intelligence accessible and affordable for mid-market companies."
+      ]
     }
   ],
   "customer_types": {
