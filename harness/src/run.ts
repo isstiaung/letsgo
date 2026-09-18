@@ -1,10 +1,10 @@
 import { readFileSync, mkdirSync, writeFileSync, readdirSync, unlinkSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { DeckOutput, ReportSubmit } from "@letsgo/shared";
+import { DeckOutput, ReportSubmit, SeedCardOutput } from "@letsgo/shared";
 import { cfg } from "./config";
 import { call, putArtifact } from "./client";
 import { ClaudeError, runClaude } from "./claude";
-import { deckSchemaFor, reportSchema } from "./schemas";
+import { deckSchemaFor, reportSchema, seedCardSchema } from "./schemas";
 import { formatSignals, signalsFor } from "./sources";
 
 const log = (...a: unknown[]) => console.log(new Date().toISOString().slice(11, 19), ...a);
@@ -127,6 +127,41 @@ async function deckJobs(runId: string) {
   return { done, failed };
 }
 
+/** Founder-seeded ideas: map each into a card. Cheap: one short call, no web tools. */
+async function seedJobs(runId: string) {
+  let done = 0, failed = 0, seen = 0;
+  while (seen < 10) {
+    const jobs = await call<any[]>("/seeds/claim", { peek: cfg.dry });
+    if (!jobs.length) break;
+    seen++;
+    const job = jobs[0];
+    log(`seed ${job.id} · ${job.title}`);
+    const user = [
+      `# Idea from ${job.by}: ${job.title}`, job.text, "",
+      "# Founders", ...job.founders.map(profileText), "",
+      "# Customer types (id | label)", job.customer_types, "",
+      `# Axis tags: ${job.axis_tags.join(", ")}`, "",
+      "# Taxonomy index (industry id | label, then its sub-sector ids)", job.taxonomy_index,
+    ].join("\n");
+    if (cfg.dry) { log(user.slice(0, 800)); break; }
+    try {
+      const r = await runClaude({ prompt: user, system: prompt("seed"), schema: seedCardSchema, label: `seed-${job.id.slice(0, 8)}`, tools: false });
+      const parsed = SeedCardOutput.safeParse(r.structured);
+      if (!parsed.success) throw new Error(`invalid seed card: ${JSON.stringify(parsed.error.flatten().fieldErrors).slice(0, 400)}`);
+      const posted = await postResult("deck", job.id, `/seeds/${job.id}/complete`, { card: parsed.data, model: cfg.model });
+      if (!posted.ok) throw new Error(`worker rejected seed: ${posted.rejected}`);
+      log(`  ✓ ${parsed.data.fit} → ${parsed.data.industry_id ?? "none"} · ${((r.duration_ms ?? 0) / 1000).toFixed(0)}s`);
+      done++;
+    } catch (e) {
+      if (e instanceof ClaudeError && e.rateLimited) throw new RateLimited(e.message);
+      failed++;
+      log(`  ✗ ${(e as Error).message.slice(0, 300)}`);
+      await call(`/seeds/${job.id}/fail`, { error: (e as Error).message }).catch(() => {});
+    }
+  }
+  return { done, failed };
+}
+
 async function ideaJobs(runId: string) {
   let done = 0, failed = 0, seen = 0;
   while (seen < cfg.maxIdeas) {
@@ -218,6 +253,7 @@ async function main() {
   try {
     if (!cfg.dry) { await replayPending(); runId = (await call<{ id: string }>("/runs")).id; }
     summary.decks = await deckJobs(runId);
+    summary.seeds = await seedJobs(runId);
     summary.ideas = await ideaJobs(runId);
   } catch (e) {
     summary.error = (e as Error).message;

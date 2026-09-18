@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { DotsLegend } from "@/components/Legend";
 import { AddCardDialog } from "@/components/AddCardDialog";
+import { SeedIdeaDialog } from "@/components/SeedIdeaDialog";
 
 export function Overview() {
   const me = useMe();
@@ -45,7 +46,7 @@ export function Overview() {
       <Section title="Inside the industries you both liked" empty={l2.length === 0 ? "Nothing yet. Every industry you both say yes to opens a deck here." : undefined}>
         {l2.map((d) => <DeckCard key={d.id} d={d} onGenerate={(id) => gen.mutate(id)} generating={gen.isPending} />)}
       </Section>
-      <Section title="Opportunity decks" empty={l3.length === 0 ? "Generated once you both finish an industry's deck and one of you presses the button." : undefined}>
+      <Section title="Opportunity decks" action={<SeedIdeaDialog />} empty={l3.length === 0 ? "Generated once you both finish an industry's deck and one of you presses the button. Or seed an idea of your own." : undefined}>
         {l3.map((d) => <DeckCard key={d.id} d={d} />)}
       </Section>
       <Section title="Ideas">

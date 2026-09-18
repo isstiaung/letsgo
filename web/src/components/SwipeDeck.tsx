@@ -35,6 +35,11 @@ export function CardBody({ card, compact }: { card: CardView; compact?: boolean 
           <Row k="Today" v={meta.today} />
           <Row k="What changed" v={meta.changed} />
           {meta.adjacent?.length > 0 && <Row k="Adjacent" v={meta.adjacent.join(" · ")} />}
+          {meta.seeded && (
+            <div className="rounded-lg bg-paper/70 border border-line p-2 text-xs text-ink-2">
+              Seeded by {meta.seeded_by}. Mapped to {meta.mapped?.industry_id ? `${String(meta.mapped.industry_id).replace("ind:", "")}${meta.mapped.subsector_id ? " › " + String(meta.mapped.subsector_id).split("/").pop() : ""}` : "no industry"} ({meta.mapped?.fit}){meta.axis_tags?.length ? ` · ${meta.axis_tags.join(", ")}` : ""}.{meta.mapped?.fit_note ? ` ${meta.mapped.fit_note}` : ""}
+            </div>
+          )}
         </div>
       ) : (
         <div className="card-scroll mt-3 space-y-3 text-sm leading-relaxed">

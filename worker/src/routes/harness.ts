@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { and, desc, eq, inArray, lt, sql } from "drizzle-orm";
-import { DeckComplete, FailInput, ReportSubmit, MAX_IDEAS_PER_RUN, LOCK_STALE_MINUTES, CUSTOMER_TYPE_LABEL } from "@letsgo/shared";
+import { DeckComplete, FailInput, ReportSubmit, SeedComplete, MAX_IDEAS_PER_RUN, LOCK_STALE_MINUTES, CUSTOMER_TYPE_LABEL, SEEDED_PATH_ID, AXIS_TAGS } from "@letsgo/shared";
 import type { Env } from "../env";
 import { makeDb, schema, j, uid, nowIso } from "../db";
 import { custNodeId, industrySlug, loadSwipes } from "../lib/funnel";
@@ -165,6 +165,54 @@ harness.post("/jobs/:id/fail", async (c) => {
   await db.delete(schema.nodes).where(and(eq(schema.nodes.job_id, c.req.param("id")), eq(schema.nodes.kind, "path")));
   await db.update(schema.jobs).set({ status: "failed", error: body.data.error.slice(0, 4000), finished_at: nowIso() }).where(and(eq(schema.jobs.id, c.req.param("id")), eq(schema.jobs.status, "running")));
   await notify(db, await allUserIds(db), { kind: "deck_failed", title: "A deck generation failed", body: "The Generate decks button is back; press it again. Details on the Harness page.", link: "/health" });
+  return c.json({ ok: true });
+});
+
+/* ---------- seed cards ---------- */
+harness.post("/seeds/claim", async (c) => {
+  const db = makeDb(c.env.DB);
+  const body = await c.req.json().catch(() => ({}));
+  const peek = !!body.peek;
+  const job = await db
+    .select()
+    .from(schema.jobs)
+    .where(and(eq(schema.jobs.kind, "seed_card"), sql`(${schema.jobs.status} = 'queued' OR (${schema.jobs.status} = 'running' AND ${schema.jobs.locked_at} < ${staleCutoff()}))`))
+    .orderBy(schema.jobs.created_at)
+    .limit(1)
+    .get();
+  if (!job) return c.json([]);
+  if (!peek) await db.update(schema.jobs).set({ status: "running", locked_at: nowIso() }).where(eq(schema.jobs.id, job.id));
+  // Compact taxonomy index so the model can map the idea: every industry with its sub-sector ids and labels.
+  const rows = await db.select({ id: schema.nodes.id, kind: schema.nodes.kind, label: schema.nodes.label, industry_id: schema.nodes.industry_id }).from(schema.nodes).where(and(inArray(schema.nodes.kind, ["industry", "subsector"]), eq(schema.nodes.hidden, 0)));
+  const index = rows.filter((r) => r.kind === "industry").map((i) => `${i.id} | ${i.label}\n` + rows.filter((r) => r.kind === "subsector" && r.industry_id === i.id).map((s) => `  ${s.id} | ${s.label}`).join("\n")).join("\n");
+  const fs = await founders(db);
+  return c.json([{ id: job.id, ...j<any>(job.payload, {}), taxonomy_index: index, customer_types: Object.entries(CUSTOMER_TYPE_LABEL).map(([k, v]) => `${k} | ${v}`).join("\n"), axis_tags: AXIS_TAGS, founders: fs.map((f) => ({ name: f.name, profile: f.profile })) }]);
+});
+harness.post("/seeds/:id/complete", async (c) => {
+  const body = SeedComplete.safeParse(await c.req.json());
+  if (!body.success) return c.json({ error: body.error.flatten() }, 400);
+  const db = makeDb(c.env.DB);
+  const job = await db.select().from(schema.jobs).where(eq(schema.jobs.id, c.req.param("id"))).get();
+  if (!job) return c.json({ error: "not found" }, 404);
+  if (job.status !== "running") return c.json({ error: `job is ${job.status}, not running` }, 409);
+  const payload = j<any>(job.payload, {});
+  const card = body.data.card;
+  await db.insert(schema.nodes).values({ id: SEEDED_PATH_ID, level: 2, kind: "path", parent_id: null, industry_id: null, label: "Seeded ideas", description: "Ideas either founder brought in directly.", meta: JSON.stringify({ seeded: true }), sort: 0 }).onConflictDoNothing();
+  const nodeId = `opp:${uid()}`;
+  await db.insert(schema.nodes).values({
+    id: nodeId, level: 3, kind: "opportunity", parent_id: SEEDED_PATH_ID, industry_id: card.industry_id, label: card.title, description: card.who,
+    meta: JSON.stringify({ who: card.who, today: card.today, changed: card.changed, adjacent: card.adjacent, tags: [...card.tags, "seeded"], seeded: true, seeded_by: payload.by, seeded_by_id: payload.by_id, source_title: payload.title, source_text: payload.text, mapped: { industry_id: card.industry_id, subsector_id: card.subsector_id, customer_type: card.customer_type, fit: card.fit, fit_note: card.fit_note }, axis_tags: card.axis_tags }),
+    generated: 1, job_id: job.id, created_by: payload.by_id ?? null,
+  });
+  await db.update(schema.jobs).set({ status: "done", finished_at: nowIso(), result: JSON.stringify({ node_id: nodeId, model: body.data.model, artifact_key: body.data.artifact_key ?? null }) }).where(eq(schema.jobs.id, job.id));
+  await notify(db, await allUserIds(db), { kind: "deck_ready", title: `Seeded idea is ready to swipe: ${card.title}`, body: card.fit === "none" ? "Not industry-shaped; tagged instead." : `Mapped to ${card.industry_id ?? "no industry"} (${card.fit}).`, link: "/opportunities" });
+  return c.json({ ok: true, node_id: nodeId });
+});
+harness.post("/seeds/:id/fail", async (c) => {
+  const body = FailInput.safeParse(await c.req.json());
+  if (!body.success) return c.json({ error: body.error.flatten() }, 400);
+  const db = makeDb(c.env.DB);
+  await db.update(schema.jobs).set({ status: "failed", error: body.data.error.slice(0, 4000), finished_at: nowIso() }).where(and(eq(schema.jobs.id, c.req.param("id")), eq(schema.jobs.status, "running")));
   return c.json({ ok: true });
 });
 

@@ -362,7 +362,17 @@ Still by hand: Cloudflare Access app + secrets, harness `.env`, launchd install 
 - Regenerating an existing opportunity deck from the UI.
 - Moving the harness to a small always-on box when the laptop schedule gets in the way.
 
-## 10. Sharing and backups
+## 10. Seed inbox
+
+"Seed an idea" lets either founder bring in an idea from the side. It queues a `seed_card` job; the
+harness makes one short `claude -p` call with no web tools that rewrites the idea as a card, maps it
+to the closest industry / sub-sector / customer type with a fit rating (exact, stretch, none), and
+tags its shape on the second axis (`AXIS_TAGS` in shared constants). The card lands under the
+synthetic `path:seeded` node, whose deck is always unlocked. The both-say-yes rule still gates
+analysis. This is the answer to "would my ideas have been missed": they enter regardless of how
+the industries were swiped, and the fit rating says honestly whether the funnel would have found them.
+
+## 11. Sharing and backups
 
 - **Link previews.** The app is behind Access, so a shared `letsgo.example.com` previews as the
   Cloudflare login page. `letsgo.example.com/share` is a public static page (Access Bypass on that

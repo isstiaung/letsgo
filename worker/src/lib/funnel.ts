@@ -1,5 +1,5 @@
 import { and, eq, inArray, sql } from "drizzle-orm";
-import { POSITIVE_SWIPES, CUSTOMER_TYPE_LABEL, type SwipeDirection, type DeckSummary, type CardView, type MatchNode, type NodeRow } from "@letsgo/shared";
+import { POSITIVE_SWIPES, CUSTOMER_TYPE_LABEL, SEEDED_PATH_ID, type SwipeDirection, type DeckSummary, type CardView, type MatchNode, type NodeRow } from "@letsgo/shared";
 import { schema, j, type Db } from "../db";
 
 type U = { id: string; email: string; name: string };
@@ -131,6 +131,11 @@ export async function listDecks(db: Db, me: U, other: U | null): Promise<DeckSum
     oppByPath.get(r.parent_id!)!.push(r.id);
   }
   for (const p of structure.filter((n) => n.kind === "path")) {
+    if (p.id === SEEDED_PATH_ID) {
+      const ids = oppByPath.get(p.id) ?? [];
+      if (ids.length) decks.push({ id: `l3:${p.id}`, level: 3, title: "Seeded ideas", subtitle: "Brought in by either of you, mapped by the harness", industry_id: null, ...progress(ids) });
+      continue;
+    }
     const sub = byId.get(p.parent_id!);
     const custId = custNodeId(p.industry_id, p.meta.customer_type);
     if (!sub || !matched(sw, sub.id, me.id, other?.id) || !matched(sw, custId, me.id, other?.id)) continue;
@@ -180,7 +185,8 @@ export async function deckCards(db: Db, deckId: string, me: U, other: U | null):
     const pathId = deckId.slice(3);
     const pathNode = byId.get(pathId);
     const subNode = pathNode ? byId.get(pathNode.parent_id ?? "") : undefined;
-    if (!pathNode || !subNode || !matched(both, subNode.id, me.id, other?.id) || !matched(both, custNodeId(pathNode.industry_id, pathNode.meta.customer_type), me.id, other?.id)) {
+    const seeded = pathId === SEEDED_PATH_ID;
+    if (!seeded && (!pathNode || !subNode || !matched(both, subNode.id, me.id, other?.id) || !matched(both, custNodeId(pathNode.industry_id, pathNode.meta.customer_type), me.id, other?.id))) {
       throw new DeckLocked("this deck is not unlocked yet");
     }
     const rows = await db
@@ -191,7 +197,7 @@ export async function deckCards(db: Db, deckId: string, me: U, other: U | null):
     pool = rows.map(rowToNode);
     for (const p of pool) byId.set(p.id, p);
     const path = byId.get(pathId);
-    title = path ? `${byId.get(path.parent_id!)?.label ?? ""} × ${CUSTOMER_TYPE_LABEL[String(path.meta.customer_type)] ?? ""}` : "Opportunities";
+    title = pathId === SEEDED_PATH_ID ? "Seeded ideas" : path ? `${byId.get(path.parent_id!)?.label ?? ""} × ${CUSTOMER_TYPE_LABEL[String(path.meta.customer_type)] ?? ""}` : "Opportunities";
   }
   const cards = pool.filter((n) => !both.get(n.id)?.has(me.id)).map((n) => ({ ...n, path: breadcrumbs(n, byId) }));
   return { cards, total: pool.length, title };
@@ -274,6 +280,14 @@ export async function opportunityIndex(db: Db, me: U, other: U | null) {
     if (!cardsByPath.has(n.parent_id!)) cardsByPath.set(n.parent_id!, []);
     cardsByPath.get(n.parent_id!)!.push(n);
   }
+  const seededCards = (cardsByPath.get(SEEDED_PATH_ID) ?? []).map((c) => {
+    const mine = swipeOf(c.id, me.id);
+    const theirs = mine ? swipeOf(c.id, other?.id) : undefined;
+    return { ...c, mine: mine?.direction ?? null, theirs: theirs?.direction ?? null, mine_note: mine?.note ?? null, theirs_note: theirs?.note ?? null, matched: matched(sw, c.id, me.id, other?.id), idea_count: ideaCounts.get(c.id) ?? 0 };
+  });
+  const seededGroup = seededCards.length
+    ? [{ id: "seeded", label: "Seeded ideas", pending_job: false, seeded: true, paths: [{ id: SEEDED_PATH_ID, deck_id: `l3:${SEEDED_PATH_ID}`, subsector_id: null, subsector_label: "Brought in by either of you", customer_type: "", customer_label: "mapped by the harness", unlocked: true, total: seededCards.length, mine_done: seededCards.filter((c) => c.mine).length, theirs_done: other ? seededCards.filter((c) => sw.get(c.id)?.has(other.id)).length : 0, matched: seededCards.filter((c) => c.matched).length, cards: seededCards }] }]
+    : [];
   const industries = structure
     .filter((n) => n.kind === "industry")
     .map((ind) => {
@@ -315,7 +329,7 @@ export async function opportunityIndex(db: Db, me: U, other: U | null) {
       return { id: ind.id, label: ind.label, pending_job: pending.has(ind.id), paths };
     })
     .filter((i) => i.paths.length > 0 || i.pending_job);
-  return { industries };
+  return { industries: [...seededGroup, ...industries] };
 }
 
 /** One card with its ancestry, both founders' swipes, and the ideas on it. */

@@ -21,7 +21,7 @@ export interface ClaudeResult {
  * Run `claude -p` non-interactively with web tools only, in a scratch cwd so no project
  * context leaks in. Returns the structured output when a schema was given.
  */
-export async function runClaude(opts: { prompt: string; system: string; schema?: object; label: string }): Promise<ClaudeResult> {
+export async function runClaude(opts: { prompt: string; system: string; schema?: object; label: string; tools?: boolean }): Promise<ClaudeResult> {
   const cwd = resolve(cfg.outDir, "sandbox");
   mkdirSync(cwd, { recursive: true });
   const args = [
@@ -29,8 +29,8 @@ export async function runClaude(opts: { prompt: string; system: string; schema?:
     "--model", cfg.model,
     "--output-format", "json",
     "--system-prompt", opts.system,
-    "--tools", "WebSearch,WebFetch",
-    "--allowedTools", "WebSearch,WebFetch",
+    "--tools", opts.tools === false ? "" : "WebSearch,WebFetch",
+    "--allowedTools", opts.tools === false ? "" : "WebSearch,WebFetch",
     "--permission-mode", "dontAsk",
     "--no-session-persistence",
     "--disable-slash-commands",

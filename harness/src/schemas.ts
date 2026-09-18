@@ -60,3 +60,16 @@ export const reportSchema = {
     },
   },
 };
+
+export const seedCardSchema = {
+  type: "object",
+  additionalProperties: false,
+  required: ["title", "who", "today", "changed", "adjacent", "tags", "industry_id", "subsector_id", "customer_type", "fit", "fit_note", "axis_tags"],
+  properties: {
+    title: { type: "string" }, who: { type: "string" }, today: { type: "string" }, changed: { type: "string" },
+    adjacent: { type: "array", items: { type: "string" } }, tags: { type: "array", items: { type: "string" } },
+    industry_id: { type: ["string", "null"] }, subsector_id: { type: ["string", "null"] }, customer_type: { type: ["string", "null"] },
+    fit: { type: "string", enum: ["exact", "stretch", "none"] }, fit_note: { type: "string" },
+    axis_tags: { type: "array", items: { type: "string" } },
+  },
+};

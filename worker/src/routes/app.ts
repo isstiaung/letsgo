@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
-import { IdeaInput, IdeaScoreInput, IdeaUpdate, ProfileInput, SwipeInput, CustomCardInput, CLAUDE_SCORE_DIMENSIONS, CUSTOMER_TYPES } from "@letsgo/shared";
+import { IdeaInput, IdeaScoreInput, IdeaUpdate, ProfileInput, SwipeInput, CustomCardInput, SeedInput, CLAUDE_SCORE_DIMENSIONS, CUSTOMER_TYPES } from "@letsgo/shared";
 import { markRead, notify, othersThan } from "../lib/notify";
 import type { Env } from "../env";
 import { makeDb, schema, j, uid, nowIso } from "../db";
@@ -310,6 +310,24 @@ app.post("/nodes", async (c) => {
   await db.insert(schema.nodes).values({ id, level: 2, kind: "subsector", parent_id: ind.id, industry_id: ind.id, label: d.label, description: d.description, meta, sort: 99, created_by: me.id });
   await notify(db, await othersThan(db, me.id), { kind: "card_added", title: `${me.name} added a sub-sector to ${ind.label}: ${d.label}`, body: "It's in that industry's deck now.", link: `/swipe/${encodeURIComponent(`l2:${ind.id}`)}` });
   return c.json({ ok: true, id });
+});
+
+/* ---------- seed inbox: bring your own idea ---------- */
+/** Either founder pastes an idea. The harness maps it to the taxonomy and writes it as a card in the always-open Seeded deck. */
+app.post("/seeds", async (c) => {
+  const body = SeedInput.safeParse(await c.req.json());
+  if (!body.success) return c.json({ error: body.error.flatten() }, 400);
+  const db = makeDb(c.env.DB);
+  const me = c.get("user");
+  const id = uid();
+  await db.insert(schema.jobs).values({ id, kind: "seed_card", payload: JSON.stringify({ title: body.data.title, text: body.data.text, by: me.name, by_id: me.id }), status: "queued", created_by: me.id });
+  await notify(db, await othersThan(db, me.id), { kind: "idea_new", title: `${me.name} seeded an idea: ${body.data.title}`, body: "The next harness run maps it into a card you can both swipe.", link: "/opportunities" });
+  return c.json({ ok: true, job_id: id });
+});
+app.get("/seeds", async (c) => {
+  const db = makeDb(c.env.DB);
+  const rows = await db.select().from(schema.jobs).where(and(eq(schema.jobs.kind, "seed_card"), inArray(schema.jobs.status, ["queued", "running", "failed"]))).orderBy(desc(schema.jobs.created_at));
+  return c.json(rows.map((r) => ({ id: r.id, status: r.status, error: r.error, created_at: r.created_at, ...j<any>(r.payload, {}) })));
 });
 
 /* ---------- activity ---------- */

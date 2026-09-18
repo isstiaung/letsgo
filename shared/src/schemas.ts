@@ -56,6 +56,23 @@ export const CustomCardInput = z.object({
   tailwinds: z.array(z.string().max(240)).max(3).optional(),
 });
 
+export const SeedInput = z.object({ title: z.string().min(2).max(160), text: z.string().min(20).max(8000) });
+export const SeedCardOutput = z.object({
+  title: z.string().min(1).max(120),
+  who: z.string().min(1),
+  today: z.string().min(1),
+  changed: z.string().min(1),
+  adjacent: z.array(z.string()).default([]),
+  tags: z.array(z.string()).default([]),
+  industry_id: z.string().nullable(),
+  subsector_id: z.string().nullable(),
+  customer_type: z.string().nullable(),
+  axis_tags: z.array(z.string()).default([]),
+  fit: z.enum(["exact", "stretch", "none"]),
+  fit_note: z.string().default(""),
+});
+export const SeedComplete = z.object({ card: SeedCardOutput, model: z.string(), artifact_key: z.string().optional().nullable() });
+
 /* ---------- harness: deck generation output ---------- */
 export const GeneratedCard = z.object({
   title: z.string().min(1).max(120),

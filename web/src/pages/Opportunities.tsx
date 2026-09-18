@@ -6,7 +6,9 @@ import { Page } from "@/components/Layout";
 import { DotsLegend } from "@/components/Legend";
 import { FounderDots } from "@/components/FounderDots";
 import { useCardDetail } from "@/components/CardDetail";
-import { useOpportunities } from "@/lib/hooks";
+import { useOpportunities, useSeeds } from "@/lib/hooks";
+import { SeedIdeaDialog } from "@/components/SeedIdeaDialog";
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 /**
@@ -15,6 +17,7 @@ import { cn } from "@/lib/utils";
  */
 export function Opportunities() {
   const q = useOpportunities();
+  const seeds = useSeeds();
   const detail = useCardDetail();
   const [industry, setIndustry] = useState<string>("all");
   const [customer, setCustomer] = useState<string>("all");
@@ -28,10 +31,16 @@ export function Opportunities() {
   const totals = industries.reduce((a, i) => { for (const p of i.paths) { a.cards += p.total; a.matched += p.matched; } return a; }, { cards: 0, matched: 0 });
 
   return (
-    <Page title="Opportunities" subtitle="Concrete problems, generated for every path you both liked. Swipe them from the Swipe tab; browse them here." wide>
+    <Page title="Opportunities" subtitle="Concrete problems, generated for every path you both liked, plus ideas either of you seeded directly. Swipe them from the Swipe tab; browse them here." wide actions={<SeedIdeaDialog />}>
       <DotsLegend />
+      {(seeds.data?.length ?? 0) > 0 && (
+        <div className="surface p-3 mb-4 text-sm">
+          <div className="font-medium mb-1">Seeded, waiting for the harness</div>
+          <ul className="space-y-1">{seeds.data!.map((s: any) => <li key={s.id} className="flex items-center gap-2"><Badge tone={s.status === "failed" ? "no" : "warn"}>{s.status}</Badge><span className="truncate">{s.title}</span><span className="text-xs text-ink-3 ml-auto">by {s.by}</span>{s.error && <span className="text-xs text-no">{s.error}</span>}</li>)}</ul>
+        </div>
+      )}
       {q.isLoading && <p className="text-sm text-ink-3">Loading…</p>}
-      {!q.isLoading && industries.length === 0 && (
+      {!q.isLoading && industries.length === 0 && (seeds.data?.length ?? 0) === 0 && (
         <div className="surface p-5 text-sm">
           <p className="font-medium">No opportunity decks yet.</p>
           <p className="text-ink-2 mt-1">They're generated per industry once you've both finished that industry's sub-sector deck and one of you presses "Generate decks" on the <Link to="/" className="text-me underline">Swipe</Link> tab. The next hourly harness run writes them.</p>

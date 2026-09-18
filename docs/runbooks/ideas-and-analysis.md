@@ -10,6 +10,10 @@ order: 6
 
 An opportunity card with both dots filled. Ideas cannot be written anywhere else; the **+ Idea** button only appears on matched cards, and the server refuses ideas on anything else ("both founders must say yes to this card first").
 
+## Ideas you already have: seeding
+
+The funnel is top-down, and some ideas are not industry-shaped or would only surface if you both happened to say yes to the right industry. For those, press **Seed an idea** on the Swipe tab (next to "Opportunity decks") or on Opportunities. Give it a title and the idea in your words. The next harness run rewrites it as an opportunity card in the same shape as the generated ones, maps it to the closest industry, sub-sector and customer type with an honest fit rating (exact, stretch, or none), tags its shape (roll-up, outcome-based pricing, moonshot, and so on), and puts it in the **Seeded ideas** deck, which is always unlocked. Both of you swipe it blind like any card; only a mutual yes makes it analysable. Until the harness runs, it's listed on Opportunities as "Seeded, waiting for the harness".
+
 ## Writing an idea
 
 1. Find the card on **Matches** or **Opportunities** and press **+ Idea**, or open the card's detail view and press **+ Idea** there.
