@@ -34,9 +34,10 @@ export function Overview() {
       )}
       {next && (
         <Link to={`/swipe/${encodeURIComponent(next.id)}`} className="block rounded-2xl bg-ink text-paper p-5 mb-6 btn-gloss">
-          <div className="text-xs opacity-70">Keep swiping</div>
+          <div className="text-xs opacity-70">Keep swiping{next.level === 3 ? " · opportunity deck" : next.level === 2 ? " · sub-sectors and customer types" : ""}</div>
           <div className="display text-2xl font-semibold mt-1">{next.title}</div>
-          <div className="text-sm opacity-80 mt-1">{next.total - next.mine_done} cards left for you</div>
+          {next.subtitle && next.level === 3 && <div className="text-sm opacity-80">{next.subtitle}</div>}
+          <div className="text-sm opacity-80 mt-1">{next.total - next.mine_done} cards left for you. Tap to swipe.</div>
         </Link>
       )}
       {gen.isError && <p className="text-sm text-no mb-3" role="alert">{(gen.error as Error).message}</p>}
