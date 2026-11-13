@@ -20,7 +20,7 @@ The app mirrors the funnel, top to bottom. The five tabs at the bottom (left sid
 
 | Tab | What it is |
 |---|---|
-| **Swipe** | Home. Every deck you can swipe, with both founders' progress, and the button that generates opportunity decks. |
+| **Swipe** | Home. A switch between Industries, Sub-sectors and Opportunities, each with cards left; the decks at that level with both founders' progress; and the button that generates opportunity decks. |
 | **Matches** | Everything you both said yes to, as a tree from industry down to opportunity card. Also the Disagreements list. |
 | **Opportunities** | Every generated problem card, grouped by industry and path, with filters. The home of level 3. |
 | **Ideas** | Every idea either of you wrote, with its report's scores and verdict inline. |

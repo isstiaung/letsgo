@@ -15,11 +15,11 @@ Opportunity cards are concrete problems inside a path you both liked, for exampl
 | 1. Both finish the industry's sub-sector and customer-type deck | both founders |
 | 2. Press **Generate decks** on that industry's card in the **Swipe** tab | either founder |
 | 3. The hourly harness picks up the job and writes the cards | laptop-owner's machine, automatically |
-| 4. New decks appear under "Opportunity decks" on the Swipe tab, and on the **Opportunities** tab | everyone |
+| 4. New decks appear on the Swipe tab under **Opportunities**, and on the **Opportunities** tab | everyone |
 
 ### Step 1: finishing the deck
 
-The Swipe tab shows, under each industry's card, one of these lines:
+On the Swipe tab, switch to **Sub-sectors**. Industries ready to generate are listed first, and each industry's card shows one of these lines:
 
 - "Opportunity decks unlock when you both finish this deck." Someone still has cards left. The two bars show who.
 - "N new matched paths ready for opportunity cards." Both finished, and there are sub-sector × customer-type pairs you both liked. The **Generate decks** button is showing.
