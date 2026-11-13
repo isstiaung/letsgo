@@ -1,11 +1,14 @@
 import { and, eq, inArray, sql } from "drizzle-orm";
-import { POSITIVE_SWIPES, CUSTOMER_TYPE_LABEL, SEEDED_PATH_ID, type SwipeDirection, type DeckSummary, type CardView, type MatchNode, type NodeRow } from "@letsgo/shared";
+import { POSITIVE_SWIPES, CUSTOMER_TYPE_LABEL, SEEDED_PATH_ID, ANY_BUYER, type SwipeDirection, type DeckSummary, type CardView, type MatchNode, type NodeRow } from "@letsgo/shared";
 import { schema, j, type Db } from "../db";
 
 type U = { id: string; email: string; name: string };
 
 /** Industry node ids are "ind:<slug>"; customer-type node ids are "cust:<slug>/<type>". */
 export const industrySlug = (industryId: string | null) => (industryId ?? "").replace(/^ind:/, "");
+/** A path's customer side is matched if both said yes to that customer type, or if it is the "any buyer" fallback. */
+export const custMatched = (sw: SwipeMap, industryId: string | null, ct: unknown, a: string, b?: string) =>
+  String(ct) === ANY_BUYER || matched(sw, custNodeId(industryId, ct), a, b);
 export const custNodeId = (industryId: string | null, customerType: unknown) => `cust:${industrySlug(industryId)}/${String(customerType)}`;
 type SwipeMap = Map<string, Map<string, { direction: SwipeDirection; note: string | null }>>; // node -> user -> swipe
 
@@ -71,7 +74,9 @@ export function gateFor(industryId: string, structure: NodeRow[], sw: SwipeMap, 
       .filter((n) => n.kind === "path" && n.industry_id === industryId && (!oppCounts || (oppCounts.get(n.id) ?? 0) > 0))
       .map((n) => `${n.parent_id}|${n.meta.customer_type}`),
   );
-  const pairs = subs.flatMap((s) => custs.map((c) => ({ subsector: s, customer: c, key: `${s.id}|${c.meta.customer_type}` })));
+  // Relaxed rule: if no customer type is shared in this industry, each shared sub-sector still gets one "any buyer" deck.
+  const custTypes: { meta: Record<string, unknown> }[] = custs.length ? custs : subs.length ? [{ meta: { customer_type: ANY_BUYER } }] : [];
+  const pairs = subs.flatMap((s) => custTypes.map((c) => ({ subsector: s, customer: c, key: `${s.id}|${c.meta.customer_type}` })));
   const newPairs = pairs.filter((p) => !existing.has(p.key));
   return {
     both_finished,
@@ -137,8 +142,7 @@ export async function listDecks(db: Db, me: U, other: U | null): Promise<DeckSum
       continue;
     }
     const sub = byId.get(p.parent_id!);
-    const custId = custNodeId(p.industry_id, p.meta.customer_type);
-    if (!sub || !matched(sw, sub.id, me.id, other?.id) || !matched(sw, custId, me.id, other?.id)) continue;
+    if (!sub || !matched(sw, sub.id, me.id, other?.id) || !custMatched(sw, p.industry_id, p.meta.customer_type, me.id, other?.id)) continue;
     const ids = oppByPath.get(p.id) ?? [];
     if (!ids.length && !oppCounts.get(p.id)) continue;
     const ind = byId.get(p.industry_id!);
@@ -186,7 +190,7 @@ export async function deckCards(db: Db, deckId: string, me: U, other: U | null):
     const pathNode = byId.get(pathId);
     const subNode = pathNode ? byId.get(pathNode.parent_id ?? "") : undefined;
     const seeded = pathId === SEEDED_PATH_ID;
-    if (!seeded && (!pathNode || !subNode || !matched(both, subNode.id, me.id, other?.id) || !matched(both, custNodeId(pathNode.industry_id, pathNode.meta.customer_type), me.id, other?.id))) {
+    if (!seeded && (!pathNode || !subNode || !matched(both, subNode.id, me.id, other?.id) || !custMatched(both, pathNode.industry_id, pathNode.meta.customer_type, me.id, other?.id))) {
       throw new DeckLocked("this deck is not unlocked yet");
     }
     const rows = await db
@@ -240,7 +244,7 @@ export async function matchTree(db: Db, me: U, other: U | null): Promise<{ tree:
       .filter((k) => {
         if (k.kind === "path") {
           const sub = byIdMap.get(k.parent_id ?? "");
-          return !!sub && isMatched(sub) && matched(sw, custNodeId(k.industry_id, k.meta.customer_type), me.id, other?.id);
+          return !!sub && isMatched(sub) && custMatched(sw, k.industry_id, k.meta.customer_type, me.id, other?.id);
         }
         return isMatched(k);
       })
@@ -295,8 +299,7 @@ export async function opportunityIndex(db: Db, me: U, other: U | null) {
         .filter((p) => p.kind === "path" && p.industry_id === ind.id && cardsByPath.has(p.id))
         .map((p) => {
           const sub = byId.get(p.parent_id!);
-          const custId = custNodeId(p.industry_id, p.meta.customer_type);
-          const unlocked = !!sub && matched(sw, sub.id, me.id, other?.id) && matched(sw, custId, me.id, other?.id);
+          const unlocked = !!sub && matched(sw, sub.id, me.id, other?.id) && custMatched(sw, p.industry_id, p.meta.customer_type, me.id, other?.id);
           // Blind: the other founder's answer on a card is only exposed once I have swiped it myself.
           const cards = (cardsByPath.get(p.id) ?? []).map((c) => {
             const mine = swipeOf(c.id, me.id);

@@ -82,6 +82,7 @@ generated on demand, but gated and batched:
   The UI shows the industry as "decks pending" until then. Detecting "done" automatically is
   fuzzy because of down-swipes and late-added cards; a button removes the ambiguity and also
   lets you deliberately skip L3 for an industry you'd rather write ideas against directly.
+- **Customer-type fallback (Nov 2026).** If the founders share at least one sub-sector in an industry but no customer type, each shared sub-sector gets a single `any` path ("Any buyer") whose cards span buyer types. Sub-sectors still need both yeses; only the customer side is relaxed, and only when nothing was shared there.
 - **One job per industry, cards per path.** The button queues one `generate_deck` job
   carrying every matched (sub-sector, customer type) pair in that industry. The harness makes
   one `claude -p` call for the whole industry so the model sees all matched paths together,

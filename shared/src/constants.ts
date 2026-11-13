@@ -10,9 +10,12 @@ export const CUSTOMER_TYPES = [
   { id: "marketplace", label: "Marketplace / two-sided", definition: "You match supply and demand and take a cut.", sell: "Liquidity first: seed one side by hand in one city or niche, then the other. Take rate, not subscription." },
 ] as const;
 export type CustomerTypeId = (typeof CUSTOMER_TYPES)[number]["id"];
-export const CUSTOMER_TYPE_LABEL: Record<string, string> = Object.fromEntries(
-  CUSTOMER_TYPES.map((c) => [c.id, c.label]),
-);
+/** Used only on paths: when both founders liked a sub-sector but agreed on no customer type in that industry. */
+export const ANY_BUYER = "any";
+export const CUSTOMER_TYPE_LABEL: Record<string, string> = {
+  ...Object.fromEntries(CUSTOMER_TYPES.map((c) => [c.id, c.label])),
+  [ANY_BUYER]: "Any buyer",
+};
 
 export const SWIPE_DIRECTIONS = ["yes", "no", "super"] as const;
 export type SwipeDirection = (typeof SWIPE_DIRECTIONS)[number];

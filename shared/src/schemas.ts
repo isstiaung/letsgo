@@ -84,7 +84,7 @@ export const GeneratedCard = z.object({
 });
 export const GeneratedPath = z.object({
   subsector_id: z.string(),
-  customer_type: z.enum(CUSTOMER_TYPES.map((c) => c.id) as [string, ...string[]]),
+  customer_type: z.enum(["any", ...CUSTOMER_TYPES.map((c) => c.id as string)] as [string, ...string[]]),
   cards: z.array(GeneratedCard).min(1),
 });
 export const DeckOutput = z.object({ paths: z.array(GeneratedPath).min(1) });

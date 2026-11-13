@@ -69,7 +69,7 @@ harness.post("/jobs/claim", async (c) => {
           customer_type: p.customer_type,
           customer_label: CUSTOMER_TYPE_LABEL[p.customer_type] ?? p.customer_type,
           subsector: { ...nodeLite(s), notes: notes(p.subsector_id) },
-          customer: { ...nodeLite(cu), notes: cu ? notes(cu.id) : [] },
+          customer: cu ? { ...nodeLite(cu), notes: notes(cu.id) } : { id: null, kind: "customer", label: "Any buyer", description: "The founders agreed on this sub-sector but on no customer type in this industry. Spread the cards across buyer types and name the buyer in each card's tags.", meta: {}, notes: [] },
         };
       }),
       founders: fs.map((f) => ({ name: f.name, profile: f.profile })),

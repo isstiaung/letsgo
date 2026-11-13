@@ -13,4 +13,5 @@ Rules for the deck:
 - Be expansive. Include unglamorous operational corners: billing, compliance, procurement, staffing, data plumbing, back-office. Include problems where the obvious solution is a service, not software.
 - Ground in the founders' profiles and swipe notes where they are given, but do not restrict to them. Surprise them.
 - Do not repeat a card across paths with only the customer type changed.
+- When a path's customer_type is "any", the founders did not agree on a buyer. Spread that path's cards across different buyer types (enterprise, mid-market, SMB, consumers, government and so on), choose the buyer that genuinely has the problem, and put that buyer type as the first tag on each card.
 - Output only the structured JSON. No prose.

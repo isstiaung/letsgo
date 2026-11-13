@@ -23,11 +23,13 @@ The Swipe tab shows, under each industry's card, one of these lines:
 
 - "Opportunity decks unlock when you both finish this deck." Someone still has cards left. The two bars show who.
 - "N new matched paths ready for opportunity cards." Both finished, and there are sub-sector × customer-type pairs you both liked. The **Generate decks** button is showing.
-- "No matched paths yet." Both finished, but you didn't both like at least one sub-sector and at least one customer type. Nothing to generate.
+- "No matched paths yet." Both finished, but you didn't both like any sub-sector. Nothing to generate.
 - "Opportunity decks are being generated. Next harness run." A job is queued or running.
 - "N paths generated." Done, nothing new.
 
 ### Step 2: the button
+
+If you both liked a sub-sector but agreed on no customer type in that industry, the sub-sector still gets one deck, titled "Sub-sector × Any buyer", whose cards are spread across buyer types with the buyer named in each card's first tag. Where you did agree on a customer type, decks are per customer type as before.
 
 One press is enough; it doesn't matter who. It queues one job carrying every new matched pair. Pressing it twice is refused with "a job is already pending for this industry". Out of sequence it is refused with "both founders must finish this industry's deck first" or "nothing new to generate"; the button is hidden in those states anyway.
 
