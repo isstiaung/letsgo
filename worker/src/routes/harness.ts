@@ -87,6 +87,10 @@ harness.post("/jobs/:id/complete", async (c) => {
   if (job.status !== "running") return c.json({ error: `job is ${job.status}, not running` }, 409);
   const payload = j<{ industry_id: string; pairs: { subsector_id: string; customer_type: string }[] }>(job.payload, { industry_id: "", pairs: [] });
   const allowed = new Set(payload.pairs.map((p) => `${p.subsector_id}|${p.customer_type}`));
+  // The job is still running, so anything it already wrote is from an earlier attempt that failed partway
+  // (writes go in chunks). Clear it so this attempt lands whole instead of being skipped as "already generated".
+  await db.delete(schema.nodes).where(and(eq(schema.nodes.job_id, job.id), eq(schema.nodes.kind, "opportunity")));
+  await db.delete(schema.nodes).where(and(eq(schema.nodes.job_id, job.id), eq(schema.nodes.kind, "path")));
   const existingCounts = await db
     .select({ parent_id: schema.nodes.parent_id, n: sql<number>`count(*)` })
     .from(schema.nodes)

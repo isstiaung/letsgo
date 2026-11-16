@@ -170,6 +170,24 @@ function breadcrumbs(n: NodeRow, byId: Map<string, NodeRow>) {
 
 export class DeckLocked extends Error {}
 
+/**
+ * Whether a founder may see or answer this card yet: industries always; sub-sectors and customer types once
+ * the industry is a match; opportunity cards once their deck is unlocked (seeded cards always). Mirrors deckCards.
+ */
+export async function isUnlocked(db: Db, nodeId: string, me: U, other: U | null): Promise<boolean> {
+  const n = await db.select().from(schema.nodes).where(eq(schema.nodes.id, nodeId)).get();
+  if (!n || n.hidden) return false;
+  if (n.kind === "industry") return true;
+  const sw = await loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[]);
+  const indOk = !!n.industry_id && matched(sw, n.industry_id, me.id, other?.id);
+  if (n.kind === "subsector" || n.kind === "customer") return indOk;
+  if (n.kind !== "opportunity") return false;
+  if (n.parent_id === SEEDED_PATH_ID) return true;
+  const path = n.parent_id ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, n.parent_id)).get() : undefined;
+  if (!path?.parent_id || !indOk) return false;
+  return matched(sw, path.parent_id, me.id, other?.id) && custMatched(sw, path.industry_id, j<any>(path.meta, {}).customer_type, me.id, other?.id);
+}
+
 /** Cards for one deck. Throws DeckLocked if the deck has not been unlocked by a mutual match, so nobody can swipe ahead. */
 export async function deckCards(db: Db, deckId: string, me: U, other: U | null): Promise<{ cards: CardView[]; total: number; title: string }> {
   const structure = await loadStructure(db);
@@ -207,7 +225,7 @@ export async function deckCards(db: Db, deckId: string, me: U, other: U | null):
   return { cards, total: pool.length, title };
 }
 
-export async function matchTree(db: Db, me: U, other: U | null): Promise<{ tree: MatchNode[]; disagreements: MatchNode[] }> {
+export async function matchTree(db: Db, me: U, other: U | null): Promise<{ tree: MatchNode[]; seeded: MatchNode[]; disagreements: MatchNode[] }> {
   const [structure, sw] = await Promise.all([loadStructure(db), loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[])]);
   const ideaCounts = new Map<string, number>();
   const ic = await db.select({ node_id: schema.ideas.node_id, n: sql<number>`count(*)` }).from(schema.ideas).groupBy(schema.ideas.node_id);
@@ -262,7 +280,10 @@ export async function matchTree(db: Db, me: U, other: U | null): Promise<{ tree:
       return a && b && pos(a) !== pos(b);
     })
     .map(toMatch);
-  return { tree, disagreements };
+  // Seeded cards have no industry above them, so they get their own list.
+  const seededPath = all.find((n) => n.id === SEEDED_PATH_ID);
+  const seeded = seededPath ? build(seededPath).children : [];
+  return { tree, seeded, disagreements };
 }
 
 

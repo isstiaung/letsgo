@@ -19,6 +19,7 @@ export function Matches() {
   const me = useMe();
   const [tab, setTab] = useState<"matches" | "disagreements">("matches");
   const tree = q.data?.tree ?? [];
+  const seeded = q.data?.seeded ?? [];
   const dis = q.data?.disagreements ?? [];
   const detail = useCardDetail();
   return (
@@ -30,7 +31,18 @@ export function Matches() {
         <button className="chip" data-on={tab === "disagreements"} aria-pressed={tab === "disagreements"} onClick={() => setTab("disagreements")}>Disagreements {dis.length > 0 && `· ${dis.length}`}</button>
       </div>
       {q.isLoading && <p className="text-sm text-ink-3">Loading…</p>}
-      {tab === "matches" && (tree.length === 0 ? <p className="text-sm text-ink-3">No mutual matches yet. Both of you need to say yes to the same industry.</p> : <div className="space-y-3">{tree.map((n) => <IndustryBlock key={n.id} n={n} />)}</div>)}
+      {tab === "matches" && (tree.length === 0 && seeded.length === 0 ? <p className="text-sm text-ink-3">No mutual matches yet. Both of you need to say yes to the same industry.</p> : (
+        <div className="space-y-3">
+          {tree.map((n) => <IndustryBlock key={n.id} n={n} />)}
+          {seeded.length > 0 && (
+            <section className="surface p-4" aria-labelledby="seeded-matches">
+              <h2 id="seeded-matches" className="display font-semibold mb-1">Seeded ideas</h2>
+              <p className="text-xs text-ink-3 mb-2">Brought in by either of you, outside the industry decks. {seeded.length} matched card{seeded.length === 1 ? "" : "s"}.</p>
+              <div className="space-y-1">{seeded.map((o) => <OpportunityRow key={o.id} o={o} />)}</div>
+            </section>
+          )}
+        </div>
+      ))}
       {tab === "disagreements" && (
         dis.length === 0 ? <p className="text-sm text-ink-3">No one-sided swipes yet.</p> : (
           <div className="space-y-2">

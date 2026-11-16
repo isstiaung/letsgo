@@ -5,7 +5,7 @@ import type { DeckSummary, CardView, MatchNode, SwipeDirection } from "@letsgo/s
 export const useMe = () => useQuery({ queryKey: ["me"], queryFn: () => api<{ me: { id: string; name: string; email: string }; other: { id: string; name: string; email: string } | null; profile_complete: { mine: boolean; theirs: boolean } }>("/me") });
 export const useDecks = () => useQuery({ queryKey: ["decks"], queryFn: () => api<DeckSummary[]>("/decks") });
 export const useDeckCards = (id: string) => useQuery({ queryKey: ["deck", id], queryFn: () => api<{ cards: CardView[]; total: number; title: string }>(`/deck-cards?id=${encodeURIComponent(id)}`), refetchOnWindowFocus: false, refetchOnMount: "always", gcTime: 0 });
-export const useMatches = () => useQuery({ queryKey: ["matches"], queryFn: () => api<{ tree: MatchNode[]; disagreements: MatchNode[] }>("/matches") });
+export const useMatches = () => useQuery({ queryKey: ["matches"], queryFn: () => api<{ tree: MatchNode[]; seeded: MatchNode[]; disagreements: MatchNode[] }>("/matches") });
 export const useIdeas = (nodeId?: string) => useQuery({ queryKey: ["ideas", nodeId ?? "all"], queryFn: () => api<any[]>(`/ideas${nodeId ? `?node_id=${encodeURIComponent(nodeId)}` : ""}`) });
 export const useIdea = (id: string) => useQuery({ queryKey: ["idea", id], queryFn: () => api<any>(`/ideas/${id}`) });
 export const useShortlist = () => useQuery({ queryKey: ["shortlist"], queryFn: () => api<any[]>("/shortlist") });
