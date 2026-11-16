@@ -56,7 +56,7 @@ export function Swipe() {
   return (
     <div className="px-4 py-4 md:px-8 md:py-6 mx-auto max-w-md">
       <div className="flex items-center gap-2 mb-3">
-        <Link to="/" className="text-ink-3 hover:text-ink h-10 w-10 -ml-2 flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me" aria-label="Back to decks"><ArrowLeft size={20} aria-hidden="true" /></Link>
+        <Link to={`/?level=${deckId.startsWith("l3:") ? 3 : deckId.startsWith("l2:") ? 2 : 1}`} className="text-ink-3 hover:text-ink h-10 w-10 -ml-2 flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me" aria-label="Back to decks"><ArrowLeft size={20} aria-hidden="true" /></Link>
         <h1 className="display text-lg font-semibold truncate">{q.data?.title ?? "…"}</h1>
       </div>
       {q.isLoading && <div className="swipe-card h-[62dvh] min-h-[420px] animate-pulse" />}

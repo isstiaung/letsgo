@@ -14,11 +14,11 @@ const icon: Record<string, any> = { match: Heart, deck_ready: Sparkles, deck_fai
 export function Activity() {
   const q = useNotifications();
   const qc = useQueryClient();
-  const read = useMutation({ mutationFn: (body: any) => api("/notifications/read", { method: "POST", json: body }), onSuccess: () => { qc.invalidateQueries({ queryKey: ["unread"] }); } });
+  const read = useMutation({ mutationFn: (body: any) => api("/notifications/read", { method: "POST", json: body }), onSuccess: (_d, body: any) => { qc.invalidateQueries({ queryKey: ["unread"] }); if (body?.refresh) qc.invalidateQueries({ queryKey: ["notifications"] }); } });
   const items: any[] = q.data?.items ?? [];
   const unread = items.filter((i) => !i.read_at);
   // Mark read when the page has been seen; keep the unread styling for this visit so you can tell what was new.
-  useEffect(() => { if (unread.length) read.mutate({ all: true }); }, [q.data]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (unread.length) read.mutate({ ids: unread.slice(0, 90).map((i) => i.id) }); }, [q.data]); // eslint-disable-line react-hooks/exhaustive-deps
   const groups = new Map<string, any[]>();
   for (const i of items) { const day = fmtDay(i.created_at); if (!groups.has(day)) groups.set(day, []); groups.get(day)!.push(i); }
   return (
@@ -30,9 +30,9 @@ export function Activity() {
           <p className="text-ink-2 mt-1">Matches, new decks, finished reports, new ideas, scores, and cards your cofounder adds all land here.</p>
         </div>
       )}
-      {[...groups.entries()].map(([day, list]) => (
-        <section key={day} className="mb-5" aria-labelledby={`day-${day}`}>
-          <h2 id={`day-${day}`} className="text-xs text-ink-3 mb-2">{day}</h2>
+      {[...groups.entries()].map(([day, list], gi) => (
+        <section key={day} className="mb-5" aria-labelledby={`day-${gi}`}>
+          <h2 id={`day-${gi}`} className="text-xs text-ink-3 mb-2">{day}</h2>
           <ul className="space-y-2">
             {list.map((n) => {
               const Icon = icon[n.kind] ?? Sparkles;
@@ -57,7 +57,7 @@ export function Activity() {
           </ul>
         </section>
       ))}
-      {items.length > 0 && <div className="flex justify-end"><Button variant="ghost" size="sm" onClick={() => read.mutate({ all: true })}>Mark everything read</Button></div>}
+      {items.length > 0 && <div className="flex justify-end"><Button variant="ghost" size="sm" onClick={() => read.mutate({ all: true, refresh: true })}>Mark everything read</Button></div>}
     </Page>
   );
 }

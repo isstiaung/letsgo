@@ -66,7 +66,7 @@ function UnreadBadge({ className }: { className?: string }) {
   const u = useUnread();
   const n = u.data?.unread ?? 0;
   if (!n) return null;
-  return <span className={cn("min-w-[18px] h-[18px] px-1 rounded-full bg-me text-white text-[11px] font-medium flex items-center justify-center", className)} aria-label={`${n} unread`}>{n > 99 ? "99+" : n}</span>;
+  return <span className={cn("min-w-[18px] h-[18px] px-1 rounded-full bg-me text-white text-[11px] font-medium flex items-center justify-center", className)}><span aria-hidden="true">{n > 99 ? "99+" : n}</span><span className="sr-only">, {n} unread</span></span>;
 }
 
 function SideLink({ to, label, icon: Icon }: { to: string; label: string; icon: any }) {
@@ -80,8 +80,9 @@ function SideLink({ to, label, icon: Icon }: { to: string; label: string; icon: 
 
 /** Mobile-only bell in the page header with the unread count. */
 function BellLink() {
+  const n = useUnread().data?.unread ?? 0;
   return (
-    <Link to="/activity" className="relative md:hidden h-9 w-9 rounded-full bg-card border border-line flex items-center justify-center text-ink-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me" aria-label="Activity">
+    <Link to="/activity" className="relative md:hidden h-9 w-9 rounded-full bg-card border border-line flex items-center justify-center text-ink-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me" aria-label={n ? `Activity, ${n} unread` : "Activity"}>
       <Bell size={18} aria-hidden="true" />
       <UnreadBadge className="absolute -top-1 -right-1" />
     </Link>
@@ -126,7 +127,7 @@ export function Page({ title, subtitle, actions, children, wide }: { title: stri
     <div className={cn("px-4 py-5 md:px-8 md:py-8 mx-auto", wide ? "max-w-6xl" : "max-w-2xl")}>
       <header className="flex items-start justify-between gap-4 mb-5">
         <div className="min-w-0">
-          <h1 className="display text-2xl md:text-3xl font-semibold leading-tight">{title}</h1>
+          <h1 className="display text-xl sm:text-2xl md:text-3xl font-semibold leading-tight break-words">{title}</h1>
           {subtitle && <p className="text-sm text-ink-2 mt-1">{subtitle}</p>}
         </div>
         <div className="flex items-center gap-2 shrink-0">{actions}<BellLink /><AccountMenu /></div>

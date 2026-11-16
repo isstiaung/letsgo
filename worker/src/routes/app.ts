@@ -53,6 +53,8 @@ app.post("/swipes", async (c) => {
   const me = c.get("user");
   const node = await db.select({ id: schema.nodes.id, kind: schema.nodes.kind, hidden: schema.nodes.hidden }).from(schema.nodes).where(eq(schema.nodes.id, body.data.node_id)).get();
   if (!node || node.hidden || node.kind === "path") return c.json({ error: "not a swipeable card" }, 404);
+  const other0 = c.get("other");
+  const wasMatch = matched(await loadSwipes(db, [me.id, other0?.id].filter(Boolean) as string[]), body.data.node_id, me.id, other0?.id);
   await db
     .insert(schema.swipes)
     .values({ user_id: me.id, node_id: body.data.node_id, direction: body.data.direction, note: body.data.note ?? null, updated_at: nowIso() })
@@ -61,7 +63,7 @@ app.post("/swipes", async (c) => {
   const other = c.get("other");
   const sw = await loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[]);
   const isMatch = matched(sw, body.data.node_id, me.id, other?.id);
-  if (isMatch && other) {
+  if (isMatch && !wasMatch && other) {
     const n = await db.select({ label: schema.nodes.label, kind: schema.nodes.kind }).from(schema.nodes).where(eq(schema.nodes.id, body.data.node_id)).get();
     const link = n?.kind === "opportunity" ? "/opportunities" : "/matches";
     await notify(db, [other.id], { kind: "match", title: `You both said yes to ${n?.label ?? "a card"}`, body: n?.kind === "industry" ? "Its sub-sector deck is open." : n?.kind === "opportunity" ? "Either of you can write an idea on it." : "", link });

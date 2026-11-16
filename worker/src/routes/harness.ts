@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { and, desc, eq, inArray, lt, sql } from "drizzle-orm";
-import { DeckComplete, FailInput, ReportSubmit, SeedComplete, MAX_IDEAS_PER_RUN, LOCK_STALE_MINUTES, CUSTOMER_TYPE_LABEL, SEEDED_PATH_ID, AXIS_TAGS } from "@letsgo/shared";
+import { DeckComplete, FailInput, ReportSubmit, SeedComplete, MAX_IDEAS_PER_RUN, LOCK_STALE_MINUTES, CUSTOMER_TYPE_LABEL, SEEDED_PATH_ID, AXIS_TAGS, ANY_BUYER } from "@letsgo/shared";
 import type { Env } from "../env";
 import { makeDb, schema, j, uid, nowIso } from "../db";
 import { custNodeId, industrySlug, loadSwipes } from "../lib/funnel";
@@ -196,7 +196,11 @@ harness.post("/seeds/:id/complete", async (c) => {
   if (!job) return c.json({ error: "not found" }, 404);
   if (job.status !== "running") return c.json({ error: `job is ${job.status}, not running` }, 409);
   const payload = j<any>(job.payload, {});
-  const card = body.data.card;
+  const card = { ...body.data.card };
+  // The model picks ids from the taxonomy; drop any that don't exist rather than store a dangling reference.
+  const exists = async (id: string | null | undefined) => !!id && !!(await db.select({ id: schema.nodes.id }).from(schema.nodes).where(eq(schema.nodes.id, id)).get());
+  if (!(await exists(card.industry_id))) card.industry_id = null as any;
+  if (!(await exists(card.subsector_id)) || !String(card.subsector_id).startsWith(`sub:${String(card.industry_id ?? "").slice(4)}/`)) card.subsector_id = null as any;
   await db.insert(schema.nodes).values({ id: SEEDED_PATH_ID, level: 2, kind: "path", parent_id: null, industry_id: null, label: "Seeded ideas", description: "Ideas either founder brought in directly.", meta: JSON.stringify({ seeded: true }), sort: 0 }).onConflictDoNothing();
   const nodeId = `opp:${uid()}`;
   await db.insert(schema.nodes).values({
@@ -236,10 +240,14 @@ harness.post("/ideas/claim", async (c) => {
     if (!peek) await db.update(schema.ideas).set({ status: "analysing", locked_at: nowIso() }).where(eq(schema.ideas.id, idea.id));
     const opp = await db.select().from(schema.nodes).where(eq(schema.nodes.id, idea.node_id)).get();
     const path = opp?.parent_id ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, opp.parent_id)).get() : undefined;
-    const sub = path?.parent_id ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, path.parent_id)).get() : undefined;
-    const ind = sub?.industry_id ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, sub.industry_id)).get() : undefined;
-    const ct = String(j<any>(path?.meta, {}).customer_type ?? "");
-    const cust = ind ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, custNodeId(ind.id, ct))).get() : undefined;
+    // Seeded cards hang off one shared path; their industry, sub-sector and customer type come from the harness's mapping.
+    const seeded = path?.id === SEEDED_PATH_ID;
+    const mapped = seeded ? (j<any>(opp?.meta, {}).mapped ?? {}) : {};
+    const nodeById = async (id: unknown) => (typeof id === "string" && id ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, id)).get() : undefined);
+    const sub = seeded ? await nodeById(mapped.subsector_id) : await nodeById(path?.parent_id);
+    const ind = await nodeById(seeded ? mapped.industry_id : sub?.industry_id);
+    const ct = String((seeded ? mapped.customer_type : j<any>(path?.meta, {}).customer_type) ?? "");
+    const cust = ind && ct && ct !== ANY_BUYER ? await nodeById(custNodeId(ind.id, ct)) : undefined;
 
     const siblingsRows = await db.select().from(schema.ideas).where(and(eq(schema.ideas.node_id, idea.node_id), sql`${schema.ideas.id} != ${idea.id}`));
     const siblings = [];
@@ -247,7 +255,7 @@ harness.post("/ideas/claim", async (c) => {
       const rep = await db.select().from(schema.reports).where(eq(schema.reports.idea_id, s.id)).orderBy(desc(schema.reports.version)).get();
       siblings.push({ title: s.title, body: s.body, latest_report: rep?.markdown ?? null });
     }
-    const cousinCards = path ? await db.select({ id: schema.nodes.id }).from(schema.nodes).where(and(eq(schema.nodes.parent_id, path.id), sql`${schema.nodes.id} != ${idea.node_id}`)) : [];
+    const cousinCards = path && !seeded ? await db.select({ id: schema.nodes.id }).from(schema.nodes).where(and(eq(schema.nodes.parent_id, path.id), sql`${schema.nodes.id} != ${idea.node_id}`)) : [];
     const cousins = cousinCards.length
       ? await db.select({ title: schema.ideas.title, node_id: schema.ideas.node_id }).from(schema.ideas).where(inArray(schema.ideas.node_id, cousinCards.map((x) => x.id)))
       : [];
@@ -263,7 +271,12 @@ harness.post("/ideas/claim", async (c) => {
       path: {
         industry: ind ? { ...nodeLite(ind), notes: notes(ind.id) } : null,
         subsector: sub ? { ...nodeLite(sub), notes: notes(sub.id) } : null,
-        customer: cust ? { ...nodeLite(cust), notes: notes(cust.id), type: ct, label: CUSTOMER_TYPE_LABEL[ct] ?? ct } : null,
+        customer: cust
+          ? { ...nodeLite(cust), notes: notes(cust.id), type: ct, label: CUSTOMER_TYPE_LABEL[ct] ?? ct }
+          : ct
+            ? { id: null, label: CUSTOMER_TYPE_LABEL[ct] ?? ct, description: ct === ANY_BUYER ? "The founders agreed on the sub-sector but on no single customer type." : "", meta: {}, notes: [], type: ct }
+            : null,
+        seeded_from: seeded ? { title: j<any>(opp?.meta, {}).source_title ?? null, text: j<any>(opp?.meta, {}).source_text ?? null, fit: mapped.fit ?? null, fit_note: mapped.fit_note ?? null } : null,
       },
       founders: fs.map((f) => ({ name: f.name, profile: f.profile })),
       siblings,

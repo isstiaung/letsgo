@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Lightbulb, Loader2 } from "lucide-react";
-import { CUSTOMER_TYPES } from "@letsgo/shared";
+import { ANY_BUYER, CUSTOMER_TYPE_LABEL, CUSTOMER_TYPES } from "@letsgo/shared";
 import { Page } from "@/components/Layout";
 import { DotsLegend } from "@/components/Legend";
 import { FounderDots } from "@/components/FounderDots";
@@ -54,7 +54,7 @@ export function Opportunities() {
           </div>
           <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label="Filter by customer type and match">
             <button className="chip" data-on={customer === "all"} aria-pressed={customer === "all"} onClick={() => setCustomer("all")}>All customer types</button>
-            {CUSTOMER_TYPES.filter((ct) => industries.some((i) => i.paths.some((p: any) => p.customer_type === ct.id))).map((ct) => (
+            {[...CUSTOMER_TYPES, { id: ANY_BUYER, label: CUSTOMER_TYPE_LABEL[ANY_BUYER] }].filter((ct) => industries.some((i) => i.paths.some((p: any) => p.customer_type === ct.id))).map((ct) => (
               <button key={ct.id} className="chip" data-on={customer === ct.id} aria-pressed={customer === ct.id} onClick={() => setCustomer(ct.id)}>{ct.label}</button>
             ))}
             <span className="w-px h-6 bg-line mx-1 hidden sm:block" />

@@ -24,7 +24,7 @@ export function Overview() {
   const decks = useDecks();
   const ideas = useIdeas();
   const inv = useInvalidate();
-  const gen = useMutation({ mutationFn: (id: string) => api(`/industries/${encodeURIComponent(id)}/generate`, { method: "POST" }), onSuccess: () => inv("decks", "health") });
+  const gen = useMutation({ mutationFn: (id: string) => api(`/industries/${encodeURIComponent(id)}/generate`, { method: "POST" }), onSuccess: () => inv("decks", "health", "opportunities") });
 
   const all = decks.data ?? [];
   const [params, setParams] = useSearchParams();
@@ -67,8 +67,8 @@ export function Overview() {
           const on = lv === level;
           return (
             <button key={lv} role="tab" aria-selected={on} onClick={() => pick(lv)}
-              className={cn("rounded-xl px-2 py-2 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me", on ? "bg-ink text-paper" : "text-ink-2 hover:bg-paper")}>
-              <span className="block text-sm font-medium">{label}</span>
+              className={cn("rounded-xl px-1 sm:px-2 py-2 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me", on ? "bg-ink text-paper" : "text-ink-2 hover:bg-paper")}>
+              <span className="block text-xs sm:text-sm font-medium">{label}</span>
               <span className={cn("block text-[11px] tabular-nums", on ? "opacity-80" : "text-ink-3")}>
                 {!has(lv) ? "locked" : n > 0 ? `${n} left` : "done"}
                 {lv === 2 && readyToGenerate > 0 && <span className={cn("ml-1 font-medium", on ? "" : "text-me")}>· {readyToGenerate} ready</span>}
@@ -95,7 +95,7 @@ export function Overview() {
       {level === 2 && (
         <Section title="Inside the industries you both liked" empty={l2Sorted.length === 0 ? "Nothing yet. Every industry you both say yes to opens a deck here." : undefined}>
           {readyToGenerate > 0 && <p className="text-sm text-ink-2 px-1">{readyToGenerate} {readyToGenerate === 1 ? "industry is" : "industries are"} ready for opportunity decks. They're listed first.</p>}
-          {l2Sorted.map((d) => <DeckCard key={d.id} d={d} onGenerate={(id) => gen.mutate(id)} generating={gen.isPending} />)}
+          {l2Sorted.map((d) => <DeckCard key={d.id} d={d} onGenerate={(id) => gen.mutate(id)} generating={gen.isPending && gen.variables === d.industry_id} />)}
         </Section>
       )}
       {level === 3 && (

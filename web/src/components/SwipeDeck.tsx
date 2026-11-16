@@ -18,7 +18,7 @@ export function CardBody({ card, compact }: { card: CardView; compact?: boolean 
       <div className="flex items-center gap-2 mb-3">
         <span className={cn("h-2 w-2 rounded-full", levelTone)} />
         <span className="text-xs text-ink-2">{kindLabel}</span>
-        {card.path.length > 0 && <span className="text-xs text-ink-3 truncate">· {card.path.map((p) => p.kind === "path" ? CUSTOMER_TYPE_LABEL[String((card.meta as any).customer_type)] ?? "" : p.label).filter(Boolean).join(" › ")}</span>}
+        {card.path.length > 0 && <span className="text-xs text-ink-3 truncate">· {card.path.map((p) => p.kind === "path" ? CUSTOMER_TYPE_LABEL[String((card.meta as any).customer_type)] ?? p.label : p.label).filter(Boolean).join(" › ")}</span>}
       </div>
       {card.kind === "customer" && <p className="text-sm text-ink-2 mb-1">Would you sell to…</p>}
       <h2 className={cn("display font-semibold leading-tight", compact ? "text-xl" : "text-2xl md:text-3xl")}>{card.label}{card.kind === "customer" && industryLabel ? <span className="text-ink-3 font-medium"> in {industryLabel.toLowerCase()}?</span> : null}</h2>
@@ -37,7 +37,7 @@ export function CardBody({ card, compact }: { card: CardView; compact?: boolean 
           {meta.adjacent?.length > 0 && <Row k="Adjacent" v={meta.adjacent.join(" · ")} />}
           {meta.seeded && (
             <div className="rounded-lg bg-paper/70 border border-line p-2 text-xs text-ink-2">
-              Seeded by {meta.seeded_by}. Mapped to {meta.mapped?.industry_id ? `${String(meta.mapped.industry_id).replace("ind:", "")}${meta.mapped.subsector_id ? " › " + String(meta.mapped.subsector_id).split("/").pop() : ""}` : "no industry"} ({meta.mapped?.fit}){meta.axis_tags?.length ? ` · ${meta.axis_tags.join(", ")}` : ""}.{meta.mapped?.fit_note ? ` ${meta.mapped.fit_note}` : ""}
+              Seeded by {meta.seeded_by}. Mapped to {meta.mapped?.industry_id ? `${String(meta.mapped.industry_id).replace("ind:", "").replace(/-/g, " ")}${meta.mapped.subsector_id ? " › " + String(meta.mapped.subsector_id).split("/").pop()!.replace(/-/g, " ") : ""}` : "no industry"} ({meta.mapped?.fit}){meta.axis_tags?.length ? ` · ${meta.axis_tags.join(", ")}` : ""}.{meta.mapped?.fit_note ? ` ${meta.mapped.fit_note}` : ""}
             </div>
           )}
         </div>

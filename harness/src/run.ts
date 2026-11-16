@@ -180,12 +180,16 @@ async function ideaJobs(runId: string) {
       idea.body,
       "",
       "# How they got here",
-      `Industry: ${p.industry?.label} — ${p.industry?.description}`,
-      `  Founder swipes: ${notesText(p.industry?.notes)}`,
-      `Sub-sector: ${p.subsector?.label} — ${p.subsector?.description}`,
-      `  Founder swipes: ${notesText(p.subsector?.notes)}`,
-      `Customer type: ${p.customer?.label} — ${p.customer?.description}`,
-      `  Founder swipes: ${notesText(p.customer?.notes)}`,
+      ...(p.seeded_from
+        ? [
+            `A founder brought this in directly rather than swiping to it. Their original text${p.seeded_from.title ? ` ("${p.seeded_from.title}")` : ""}:`,
+            p.seeded_from.text ?? "(none)",
+            `Mapped to the taxonomy with fit: ${p.seeded_from.fit ?? "unknown"}${p.seeded_from.fit_note ? ` (${p.seeded_from.fit_note})` : ""}.`,
+          ]
+        : []),
+      ...(p.industry ? [`Industry: ${p.industry.label} — ${p.industry.description}`, `  Founder swipes: ${notesText(p.industry.notes)}`] : ["Industry: not mapped to one."]),
+      ...(p.subsector ? [`Sub-sector: ${p.subsector.label} — ${p.subsector.description}`, `  Founder swipes: ${notesText(p.subsector.notes)}`] : ["Sub-sector: not mapped to one."]),
+      ...(p.customer ? [`Customer type: ${p.customer.label}${p.customer.description ? ` — ${p.customer.description}` : ""}`, `  Founder swipes: ${notesText(p.customer.notes)}`] : ["Customer type: not specified."]),
       `Opportunity card: ${idea.opportunity?.label}`,
       `  Who: ${idea.opportunity?.meta?.who}`,
       `  Today: ${idea.opportunity?.meta?.today}`,

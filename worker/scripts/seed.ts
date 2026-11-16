@@ -30,7 +30,7 @@ for (const f of files) {
   );
   // Sub-sectors that were removed from the JSON are hidden, not deleted: swipes on them stay harmless and history intact.
   const keep = ind.subsectors.map((sub) => q(`sub:${ind.id}/${sub.id}`)).join(", ");
-  lines.push(`UPDATE nodes SET hidden = 1 WHERE kind = 'subsector' AND industry_id = ${q(indId)} AND id NOT LIKE 'sub:%/custom-%' AND id NOT IN (${keep});`);
+  lines.push(`UPDATE nodes SET hidden = 1 WHERE kind = 'subsector' AND industry_id = ${q(indId)} AND id NOT LIKE 'sub:%/custom-%' AND id NOT IN (${keep}) AND NOT EXISTS (SELECT 1 FROM nodes p WHERE p.parent_id = nodes.id AND p.kind = 'path');`);
   let s = 0;
   for (const sub of ind.subsectors) {
     const id = `sub:${ind.id}/${sub.id}`;

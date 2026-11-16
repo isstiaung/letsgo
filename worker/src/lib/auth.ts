@@ -34,7 +34,8 @@ async function ensureUsers(env: Env) {
       await db.insert(schema.users).values({ id: uid(), email, name: nameFor(env, email) }).onConflictDoNothing();
     }
   }
-  return db.select().from(schema.users);
+  const allowed = new Set(allowedEmails(env));
+  return (await db.select().from(schema.users)).filter((u) => allowed.has(u.email.toLowerCase()));
 }
 
 async function principalFromRequest(c: Context<{ Bindings: Env; Variables: any }>): Promise<Principal | null> {
