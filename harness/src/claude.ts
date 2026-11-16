@@ -22,6 +22,10 @@ export interface ClaudeResult {
  * context leaks in. Returns the structured output when a schema was given.
  */
 export async function runClaude(opts: { prompt: string; system: string; schema?: object; label: string; tools?: boolean }): Promise<ClaudeResult> {
+  if (cfg.provider === "api") {
+    const { runAnthropicApi } = await import("./anthropic-api");
+    return runAnthropicApi(opts);
+  }
   const cwd = resolve(cfg.outDir, "sandbox");
   mkdirSync(cwd, { recursive: true });
   const args = [

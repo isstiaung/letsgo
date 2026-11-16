@@ -1,7 +1,9 @@
+# Copy to wrangler.toml and fill in your values. wrangler.toml is git-ignored.
 name = "letsgo"
 main = "src/index.ts"
 compatibility_date = "2025-06-01"
 compatibility_flags = ["nodejs_compat"]
+# Your own domain. Remove this line to use the free workers.dev URL instead.
 routes = [{ pattern = "letsgo.example.com", custom_domain = true }]
 
 [assets]
@@ -13,7 +15,7 @@ run_worker_first = true
 [[d1_databases]]
 binding = "DB"
 database_name = "letsgo-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"  # printed by `wrangler d1 create letsgo-db`
 migrations_dir = "migrations"
 
 [[r2_buckets]]
@@ -24,8 +26,10 @@ bucket_name = "letsgo-artifacts"
 crons = ["*/15 * * * *"]
 
 [vars]
-ALLOWED_EMAILS = "founder@example.com,cofounder@example.com"
-FOUNDER_NAMES = "founder@example.com:Asha,cofounder@example.com:Rohan"
+# The two founders. Only these emails can use the app.
+ALLOWED_EMAILS = "you@example.com,cofounder@example.com"
+# Display names, as email:Name pairs.
+FOUNDER_NAMES = "you@example.com:You,cofounder@example.com:Cofounder"
 # Cloudflare Access values are secrets, set with `wrangler secret put` (see docs/SETUP.md):
 #   ACCESS_TEAM_DOMAIN        e.g. "myteam.cloudflareaccess.com"
 #   ACCESS_AUD                the Access application's Audience tag

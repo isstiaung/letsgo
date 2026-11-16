@@ -40,4 +40,4 @@ A save failure puts the card back on top with a message. Swipe again. If it keep
 
 ## Something else
 
-Everything in the app is in the repo at `github.com/isstiaung/letsgo`. Design decisions are in `docs/DESIGN.md`, infrastructure in `docs/SETUP.md`. Screenshots of every screen are in `docs/screenshots/`.
+Everything in the app is in the repo at this repository. Design decisions are in `docs/DESIGN.md`, infrastructure in `docs/SETUP.md`. Screenshots of every screen are in `docs/screenshots/`.

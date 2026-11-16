@@ -9,9 +9,10 @@
     "typecheck": "tsc --noEmit",
     "backup": "bash backup.sh",
     "install:launchd": "bash launchd/install.sh",
-    "uninstall:launchd": "for l in app.letsgo.harness app.letsgo.backup; do launchctl bootout gui/$(id -u)/$l 2>/dev/null; rm -f ~/Library/LaunchAgents/$l.plist; done; echo removed"
+    "uninstall:launchd": "p=${LETSGO_LAUNCHD_PREFIX:-app.letsgo}; for l in $p.harness $p.backup; do launchctl bootout gui/$(id -u)/$l 2>/dev/null; rm -f ~/Library/LaunchAgents/$l.plist; done; echo removed"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.9.0",
     "@letsgo/shared": "*",
     "dotenv": "^16.4.7",
     "zod": "^3.23.8"

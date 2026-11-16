@@ -8,3 +8,4 @@ harness/out
 .DS_Store
 .seed
 harness/backups
+worker/wrangler.toml

@@ -27,8 +27,14 @@ root.get("/api/*", (c) => c.json({ error: "not found" }, 404));
 // Public share page for link previews: /share and /share/* carry the OG tags and image. Access has a Bypass
 // application for this path; the Worker serves only these static files without a founder check.
 // Serve the directory form directly so a crawler never has to follow a redirect.
-root.get("/share", (c) => c.env.ASSETS.fetch(new Request(new URL("/share/", c.req.url), c.req.raw)));
-root.get("/share/", (c) => c.env.ASSETS.fetch(c.req.raw));
+// The share page needs absolute URLs for link previews; fill in this deployment's origin.
+const sharePage = async (c: { env: Env; req: { url: string; raw: Request } }) => {
+  const res = await c.env.ASSETS.fetch(new Request(new URL("/share/", c.req.url), c.req.raw));
+  const html = (await res.text()).replaceAll("__ORIGIN__", new URL(c.req.url).origin);
+  return new Response(html, { status: res.status, headers: { "content-type": "text/html; charset=utf-8" } });
+};
+root.get("/share", (c) => sharePage(c));
+root.get("/share/", (c) => sharePage(c));
 root.get("/share/*", (c) => c.env.ASSETS.fetch(c.req.raw));
 // The SPA itself is only served to an authenticated founder, so nothing is public before Access is configured.
 root.get("*", assetAuth, (c) => c.env.ASSETS.fetch(c.req.raw));

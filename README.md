@@ -4,10 +4,10 @@ A two-founder tool for narrowing from "what are we interested in" to "which idea
 
 - Swipe Tinder-style on industries, then on sub-sectors and customer types inside every industry you both liked, then on generated opportunity cards inside every path you both liked.
 - Write ideas only against opportunity cards you both said yes to.
-- An hourly job on a laptop analyses queued ideas with `claude -p`, writes a fixed-format report with a stable scorecard, and posts it back.
+- An hourly job on a laptop analyses queued ideas with Claude, either through `claude -p` (your Claude Code login) or the Anthropic API with your own key (`LETSGO_PROVIDER=api` and `ANTHROPIC_API_KEY` in `harness/.env`). It writes a fixed-format report with a stable scorecard, and posts it back.
 - Both founders score each idea blind on discretionary and excitement. A shortlist ranks everything.
 
-Live at `letsgo.example.com`, behind Cloudflare Access.
+Runs on your own Cloudflare account (free plan), behind Cloudflare Access. Setup: `docs/SETUP.md`.
 
 ## Screenshots
 
@@ -71,3 +71,7 @@ on the laptop.
 
 Verified end to end locally on 2026-09-12: industries → sub-sector/customer decks → generate button →
 harness deck job (42 opportunity cards for 4 paths) → mutual card match → idea → analyse → report.
+
+## License
+
+Code: MIT (`LICENSE`). Industry taxonomy in `shared/taxonomy/`: CC BY 4.0 (`shared/taxonomy/LICENSE.md`). Contributions: `CONTRIBUTING.md`.

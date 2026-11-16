@@ -1,13 +1,36 @@
 # Setup
 
-Everything runs on the Cloudflare free plan plus one laptop. Steps marked **once** are done already or need doing once by hand; the rest are day-to-day.
+Everything runs on the Cloudflare free plan plus one laptop for the harness. You need Node 22+, a Cloudflare account, and either Claude Code (logged in) or an Anthropic API key.
 
-## Cloudflare (once, done)
+## Fresh install (once)
 
-- D1 database `letsgo-db`, migrations in `worker/migrations`, applied with `npm -w worker run migrate:remote`.
-- R2 bucket `letsgo-artifacts` for harness transcripts and evidence.
-- Worker `letsgo` on `letsgo.example.com` (custom domain route in `worker/wrangler.toml`).
-- Taxonomy seeded with `npm run seed:remote`. Re-run after editing anything in `shared/taxonomy/`; it is idempotent.
+```
+git clone <this repo> letsgo && cd letsgo
+npm install
+cp worker/wrangler.example.toml worker/wrangler.toml   # wrangler.toml is git-ignored
+cp harness/.env.example harness/.env
+npx wrangler login
+npx wrangler d1 create letsgo-db        # paste the printed database_id into worker/wrangler.toml
+npx wrangler r2 bucket create letsgo-artifacts
+```
+
+Then edit `worker/wrangler.toml`:
+
+- `ALLOWED_EMAILS`: the two founders' emails. Nobody else can use the app.
+- `FOUNDER_NAMES`: display names, as `email:Name` pairs.
+- `routes`: your domain on Cloudflare, or delete the line to use the free `*.workers.dev` URL.
+
+Create the tables, load the taxonomy, deploy:
+
+```
+npm -w worker run migrate:remote
+npm run seed:remote      # re-run after editing anything in shared/taxonomy/; it is idempotent
+npm run deploy
+```
+
+The Worker refuses every request until Cloudflare Access is set up (next section), so nothing is exposed in between.
+
+To try it on your laptop first, without Cloudflare: copy the wrangler file as above (no database id needed locally), run `npm run seed:local` once, then `npm run dev` and open the printed URL. Local mode skips Access and lets you switch between the two founders.
 
 ## Cloudflare Access (once, by hand in the dashboard)
 
@@ -19,7 +42,7 @@ The Worker refuses every request until Access is configured, because it verifies
    - Application domain: `letsgo.example.com`
    - Session duration: 1 month is fine.
 3. Policies:
-   - Policy 1, name `founders`, action **Allow**, include rule **Emails**: `founder@example.com`, `cofounder@example.com`.
+   - Policy 1, name `founders`, action **Allow**, include rule **Emails**: your two emails (the same ones as `ALLOWED_EMAILS` in `worker/wrangler.toml`).
    - Policy 2, name `harness`, action **Service Auth**, include rule **Service Token**: the token from step 4.
 4. Zero Trust → Access → Service auth → Service Tokens → Create. Name it `letsgo-harness`. Copy the **Client ID** and **Client Secret** now; the secret is shown once.
 5. Back on the application, Overview tab, copy the **Application Audience (AUD) tag**.
@@ -84,6 +107,13 @@ Transcripts in `harness/out/logs/` and in R2 under `runs/<run id>/` contain the 
 founder profiles, swipe notes, idea text, and every page fetched. No secrets are in them, and the
 subprocess only receives PATH, HOME and locale variables, never the Access token. They are readable
 only by the two founders via the app's `/api/artifacts/` route.
+
+### Claude Code login or your own API key
+
+The harness talks to Claude one of two ways, set in `harness/.env`:
+
+- **cli** (default when no API key is set): runs `claude -p` with this machine's Claude Code login, so it uses a Claude subscription. Details below.
+- **api**: set `ANTHROPIC_API_KEY` (and optionally `LETSGO_PROVIDER=api`). The harness calls the Anthropic API directly with web search and web fetch, defaulting to `claude-opus-5-5` at `CLAUDE_EFFORT=high`. API usage is billed per token to your Anthropic account, separately from any Claude subscription. `CLAUDE_MAX_BUDGET_USD` only applies to cli mode; in api mode each call is bounded by 20 searches, 20 fetches and the output limit, so set a monthly spend limit in the Anthropic Console as the hard cap.
 
 The harness needs `claude` on the PATH of the logged-in user (the installer captures the current PATH) and an active Claude subscription. It runs `claude -p` with `--tools WebSearch,WebFetch`, no MCP servers, no settings from this repo, in a scratch cwd, so nothing from your other projects leaks into the analysis.
 

@@ -12,7 +12,10 @@ export const cfg = {
   accessId: env("CF_ACCESS_CLIENT_ID"),
   accessSecret: env("CF_ACCESS_CLIENT_SECRET"),
   devSecret: env("DEV_HARNESS_SECRET"),
-  model: env("CLAUDE_MODEL", "claude-fable-5-1") as string,
+  /** "cli" runs `claude -p` (uses a Claude subscription on this machine); "api" calls the Anthropic API with ANTHROPIC_API_KEY (bring your own key). */
+  provider: (env("LETSGO_PROVIDER") ?? (process.env.ANTHROPIC_API_KEY ? "api" : "cli")) as "cli" | "api",
+  model: env("CLAUDE_MODEL", (env("LETSGO_PROVIDER") ?? (process.env.ANTHROPIC_API_KEY ? "api" : "cli")) === "api" ? "claude-opus-5-5" : "claude-fable-5-1") as string,
+  effort: env("CLAUDE_EFFORT", "high") as "low" | "medium" | "high" | "xhigh" | "max",
   claudeBin: env("CLAUDE_BIN", "claude") as string,
   maxIdeas: Number(env("MAX_IDEAS", "5")),
   maxDeckJobs: Number(env("MAX_DECK_JOBS", "3")),
