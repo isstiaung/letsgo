@@ -76,7 +76,7 @@ export function DeckDone({ deckId }: { deckId: string }) {
   );
 
   return (
-    <div className="surface absolute inset-0 flex flex-col items-center justify-center text-center p-6 sm:p-8">
+    <div className="surface absolute inset-0 z-30 flex flex-col items-center justify-center text-center p-6 sm:p-8">
       <div className="h-12 w-12 rounded-full bg-yes/15 text-yes flex items-center justify-center mb-4"><Check size={24} aria-hidden="true" /></div>
       <h2 className="display text-2xl font-semibold">Deck finished</h2>
       {status && <p className="text-sm text-ink-2 mt-2 max-w-xs">{status}</p>}

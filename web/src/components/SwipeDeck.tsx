@@ -74,7 +74,8 @@ function Row({ k, v }: { k: string; v: string }) {
 
 const SWIPE_X = 110, SWIPE_Y = 120;
 
-const exitFor = (d: SwipeDirection | null) => (d === "yes" ? { x: 600, rotate: 15, opacity: 0 } : d === "no" ? { x: -600, rotate: -15, opacity: 0 } : d === "super" ? { y: -700, opacity: 0 } : { opacity: 0 });
+const exitFor = (d: SwipeDirection | null) => ({ pointerEvents: "none" as const, ...exitTarget(d) });
+const exitTarget = (d: SwipeDirection | null) => (d === "yes" ? { x: 600, rotate: 15, opacity: 0 } : d === "no" ? { x: -600, rotate: -15, opacity: 0 } : d === "super" ? { y: -700, opacity: 0 } : { opacity: 0 });
 
 function TopCard({ card, onSwipe }: { card: CardView; onSwipe: (d: SwipeDirection) => void }) {
   const reduce = useReducedMotion();
@@ -93,7 +94,7 @@ function TopCard({ card, onSwipe }: { card: CardView; onSwipe: (d: SwipeDirectio
   return (
     <motion.div
       key={card.id}
-      className="swipe-card absolute inset-0 p-5 md:p-7 cursor-grab active:cursor-grabbing touch-none select-none"
+      className="swipe-card absolute inset-0 z-10 p-5 md:p-7 cursor-grab active:cursor-grabbing touch-none select-none"
       style={{ x, y, rotate }}
       drag
       dragElastic={0.9}
@@ -160,7 +161,7 @@ export function SwipeDeck({ cards, total, onSwipe, onUndo, canUndo, done: doneVi
             <CardBody card={c} />
           </div>
         ))}
-        <AnimatePresence mode="popLayout" custom={exitDir}>{top && <div className="absolute inset-0 z-10"><TopCard key={top.id} card={top} onSwipe={fire} /></div>}</AnimatePresence>
+        <AnimatePresence mode="popLayout" custom={exitDir}>{top && <TopCard key={top.id} card={top} onSwipe={fire} />}</AnimatePresence>
         {!top && doneView}
         {!top && !doneView && (
           <div className="surface absolute inset-0 flex flex-col items-center justify-center text-center p-8">
