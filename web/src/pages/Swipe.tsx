@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
 import type { CardView, SwipeDirection } from "@letsgo/shared";
 import { SwipeDeck } from "@/components/SwipeDeck";
+import { DeckDone } from "@/components/DeckDone";
 import { useDeckCards, useSwipe } from "@/lib/hooks";
 import { api } from "@/lib/api";
 import { AnimatePresence, motion } from "framer-motion";
@@ -62,7 +63,7 @@ export function Swipe() {
       {q.isLoading && <div className="swipe-card h-[62dvh] min-h-[420px] animate-pulse" />}
       {q.isError && <p className="text-sm text-no">{(q.error as Error).message}</p>}
       {q.isError && (q.error as any)?.status === 403 && <p className="text-sm text-ink-3 mt-1">This deck unlocks when you both say yes to its parent.</p>}
-      {q.data && <SwipeDeck cards={cards} total={q.data.total} onSwipe={onSwipe} onUndo={undo} canUndo={history.length > 0 && !inFlight.has(history[history.length - 1]?.id ?? "")} />}
+      {q.data && <SwipeDeck cards={cards} total={q.data.total} onSwipe={onSwipe} onUndo={undo} canUndo={history.length > 0 && !inFlight.has(history[history.length - 1]?.id ?? "")} done={<DeckDone deckId={deckId} />} />}
       <AnimatePresence>
         {toast && (
           <motion.div initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }} className="fixed bottom-24 md:bottom-8 inset-x-0 flex justify-center z-40 pointer-events-none">

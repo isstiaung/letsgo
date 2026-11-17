@@ -34,7 +34,13 @@ Super yes counts as a yes for matching. Use it to signal strength; the analysis 
 
 **Undo.** The curved arrow puts the last card back on top and deletes that swipe. Press it repeatedly to step back through every card you swiped in this visit. Once you leave the deck the history is gone. To change an older swipe, see below.
 
-**Progress.** "12 of 56" and "44 left" at the top. The deck is finished when every card has an answer; there is no "skip" or "later". A finished deck shows "Deck finished" and "Matches show up as soon as your cofounder finishes too."
+**Progress.** "12 of 56" and "44 left" at the top. The deck is finished when every card has an answer; there is no "skip" or "later". A finished deck shows "Deck finished", how far your cofounder has got in the same deck, how many mutual yeses it has, and one main next step:
+
+- a sub-sector deck you've both finished: **Generate opportunity decks**;
+- an opportunity deck with mutual yeses: **Write an idea on a match**;
+- otherwise: **Next: <deck> · N left**, the next unfinished deck (same industry first, then the same level, then the next level down).
+
+When nothing is left anywhere, it points you to Matches. "All sub-sectors" (or industries, or opportunities) goes back to that level on the Swipe tab.
 
 ## Blind swiping
 

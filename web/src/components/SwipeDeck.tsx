@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform, type PanInfo } from "framer-motion";
 import { Check, X, Star, MessageSquarePlus, Undo2 } from "lucide-react";
 import type { CardView, SwipeDirection } from "@letsgo/shared";
@@ -112,12 +112,14 @@ function TopCard({ card, onSwipe }: { card: CardView; onSwipe: (d: SwipeDirectio
   );
 }
 
-export function SwipeDeck({ cards, total, onSwipe, onUndo, canUndo }: {
+export function SwipeDeck({ cards, total, onSwipe, onUndo, canUndo, done: doneView }: {
   cards: CardView[];
   total: number;
   onSwipe: (card: CardView, d: SwipeDirection, note: string | null) => Promise<void> | void;
   onUndo?: () => void;
   canUndo?: boolean;
+  /** Shown in place of the card once the deck is empty. */
+  done?: ReactNode;
 }) {
   const [exitDir, setExitDir] = useState<SwipeDirection | null>(null);
   const [note, setNote] = useState("");
@@ -158,7 +160,8 @@ export function SwipeDeck({ cards, total, onSwipe, onUndo, canUndo }: {
           </div>
         ))}
         <AnimatePresence mode="popLayout" custom={exitDir}>{top && <div className="absolute inset-0 z-10"><TopCard key={top.id} card={top} onSwipe={fire} /></div>}</AnimatePresence>
-        {!top && (
+        {!top && doneView}
+        {!top && !doneView && (
           <div className="surface absolute inset-0 flex flex-col items-center justify-center text-center p-8">
             <div className="display text-2xl font-semibold">Deck finished</div>
             <p className="text-sm text-ink-2 mt-2">Matches show up as soon as your cofounder finishes too.</p>
