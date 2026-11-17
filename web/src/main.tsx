@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, useParams } from "react-router-dom";
 import "./index.css";
 import { Layout } from "./components/Layout";
 import { Overview } from "./pages/Overview";
@@ -17,12 +17,18 @@ import { Help } from "./pages/Help";
 import { Activity } from "./pages/Activity";
 
 const qc = new QueryClient({ defaultOptions: { queries: { staleTime: 10_000, retry: 1 } } });
+/** One Swipe instance per deck, so moving from one deck to the next starts from clean state. */
+function SwipeRoute() {
+  const deckId = useParams()["*"] || "l1";
+  return <Swipe key={deckId} deckId={deckId} />;
+}
+
 const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
       { path: "/", element: <Overview /> },
-      { path: "/swipe/:deckId", element: <Swipe /> },
+      { path: "/swipe/*", element: <SwipeRoute /> }, // deck ids contain "/"; a full page load can arrive with %2F decoded
       { path: "/matches", element: <Matches /> },
       { path: "/opportunities", element: <Opportunities /> },
       { path: "/activity", element: <Activity /> },

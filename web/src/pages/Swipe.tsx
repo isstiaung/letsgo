@@ -1,4 +1,4 @@
-import { useParams, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
@@ -9,8 +9,7 @@ import { useDeckCards, useSwipe } from "@/lib/hooks";
 import { api } from "@/lib/api";
 import { AnimatePresence, motion } from "framer-motion";
 
-export function Swipe() {
-  const { deckId = "l1" } = useParams();
+export function Swipe({ deckId }: { deckId: string }) {
   const q = useDeckCards(deckId);
   const swipe = useSwipe();
   const qc = useQueryClient();
