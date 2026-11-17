@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Lightbulb, Loader2 } from "lucide-react";
-import { ANY_BUYER, CUSTOMER_TYPE_LABEL, CUSTOMER_TYPES } from "@letsgo/shared";
+import { ANY_BUYER, CUSTOMER_TYPE_LABEL, CUSTOMER_TYPES, MARKETS } from "@letsgo/shared";
 import { Page } from "@/components/Layout";
 import { DotsLegend } from "@/components/Legend";
 import { FounderDots } from "@/components/FounderDots";
@@ -22,12 +22,19 @@ export function Opportunities() {
   const [industry, setIndustry] = useState<string>("all");
   const [customer, setCustomer] = useState<string>("all");
   const [onlyMatched, setOnlyMatched] = useState(false);
+  const [market, setMarket] = useState<string>("all");
   const industries: any[] = q.data?.industries ?? [];
   const visible = useMemo(() =>
     industries
       .filter((i) => industry === "all" || i.id === industry)
-      .map((i) => ({ ...i, paths: i.paths.filter((p: any) => customer === "all" || p.customer_type === customer).map((p: any) => ({ ...p, cards: onlyMatched ? p.cards.filter((c: any) => c.matched) : p.cards })) })),
-  [industries, industry, customer, onlyMatched]);
+      .map((i) => ({ ...i, paths: i.paths.filter((p: any) => customer === "all" || p.customer_type === customer).map((p: any) => ({ ...p, cards: p.cards.filter((c: any) => (!onlyMatched || c.matched) && (market === "all" || (c.meta?.market ?? "untagged") === market)) })) })),
+  [industries, industry, customer, onlyMatched, market]);
+  // Markets present on the cards, in the fixed order, with counts; older cards may not have one yet.
+  const marketCounts = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const i of industries) for (const p of i.paths) for (const c of p.cards) { const k = c.meta?.market ?? "untagged"; m.set(k, (m.get(k) ?? 0) + 1); }
+    return [...MARKETS.map((x) => ({ id: x.id as string, label: x.label as string })), { id: "untagged", label: "Not tagged yet" }].filter((x) => m.has(x.id)).map((x) => ({ ...x, n: m.get(x.id)! }));
+  }, [industries]);
   const totals = industries.reduce((a, i) => { for (const p of i.paths) { a.cards += p.total; a.matched += p.matched; } return a; }, { cards: 0, matched: 0 });
 
   return (
@@ -52,6 +59,12 @@ export function Opportunities() {
             <button className="chip" data-on={industry === "all"} aria-pressed={industry === "all"} onClick={() => setIndustry("all")}>All industries</button>
             {industries.map((i) => <button key={i.id} className="chip" data-on={industry === i.id} aria-pressed={industry === i.id} onClick={() => setIndustry(i.id)}>{i.label}</button>)}
           </div>
+          {marketCounts.length > 1 && (
+            <div className="flex flex-wrap gap-2 mb-2" role="group" aria-label="Filter by market">
+              <button className="chip" data-on={market === "all"} aria-pressed={market === "all"} onClick={() => setMarket("all")}>All markets</button>
+              {marketCounts.map((m) => <button key={m.id} className="chip" data-on={market === m.id} aria-pressed={market === m.id} onClick={() => setMarket(m.id)}>{m.label} · {m.n}</button>)}
+            </div>
+          )}
           <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label="Filter by customer type and match">
             <button className="chip" data-on={customer === "all"} aria-pressed={customer === "all"} onClick={() => setCustomer("all")}>All customer types</button>
             {[...CUSTOMER_TYPES, { id: ANY_BUYER, label: CUSTOMER_TYPE_LABEL[ANY_BUYER] }].filter((ct) => industries.some((i) => i.paths.some((p: any) => p.customer_type === ct.id))).map((ct) => (

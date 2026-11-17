@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CLAUDE_SCORE_DIMENSIONS, CUSTOMER_TYPES, SWIPE_DIRECTIONS } from "./constants";
+import { CLAUDE_SCORE_DIMENSIONS, CUSTOMER_TYPES, MARKET_IDS, SWIPE_DIRECTIONS } from "./constants";
 
 /* ---------- taxonomy (seed content) ---------- */
 export const TaxonomySubsector = z.object({
@@ -81,13 +81,18 @@ export const GeneratedCard = z.object({
   changed: z.string().min(1),
   adjacent: z.array(z.string()).default([]),
   tags: z.array(z.string()).default([]),
+  market: z.enum(MARKET_IDS).optional(),
 });
 export const GeneratedPath = z.object({
   subsector_id: z.string(),
   customer_type: z.enum(["any", ...CUSTOMER_TYPES.map((c) => c.id as string)] as [string, ...string[]]),
   cards: z.array(GeneratedCard).min(1),
 });
-export const DeckOutput = z.object({ paths: z.array(GeneratedPath).min(1) });
+export const DeckOutput = z.object({
+  paths: z.array(GeneratedPath).min(1),
+  /** Extend jobs only: the market of each existing card, so older untagged cards can be filtered too. */
+  retag: z.array(z.object({ id: z.string(), market: z.enum(MARKET_IDS) })).optional().default([]),
+});
 export type DeckOutput = z.infer<typeof DeckOutput>;
 
 /* ---------- harness: report output ---------- */

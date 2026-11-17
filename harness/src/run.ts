@@ -74,7 +74,7 @@ async function deckJobs(runId: string) {
     seen++;
     const job = jobs[0];
     const ind = job.industry;
-    log(`deck job ${job.id} · ${ind.label} · ${job.pairs.length} path(s)`);
+    log(`deck job ${job.id} · ${ind.label} · ${job.pairs.length} path(s)${job.extend ? " · extend with more markets" : ""}`);
     const user = [
       `# Industry: ${ind.label}`,
       ind.description,
@@ -85,7 +85,9 @@ async function deckJobs(runId: string) {
       "# Founders",
       ...job.founders.map(profileText),
       "",
-      "# Matched paths (produce 8–12 cards for EACH; use these exact ids)",
+      job.extend
+        ? "# EXTEND MODE. These paths already have cards (listed under each path). Produce 4–6 NEW cards for EACH path, following the extend rules in your instructions, and return a market for every existing card in `retag`. Use these exact ids."
+        : "# Matched paths (produce 8–12 cards for EACH; use these exact ids)",
       ...job.pairs.map((p: any) => [
         `## subsector_id: ${p.subsector_id} · customer_type: ${p.customer_type}`,
         `Sub-sector: ${p.subsector.label} — ${p.subsector.description}`,
@@ -94,10 +96,14 @@ async function deckJobs(runId: string) {
         `  Founder swipes: ${notesText(p.subsector.notes)}`,
         `Customer type: ${p.customer_label} — ${p.customer.description}`,
         `  Founder swipes: ${notesText(p.customer.notes)}`,
+        ...(job.extend
+          ? ["Existing cards on this path (do not repeat these problems):", ...(p.existing ?? []).map((c: any) => `  - [${c.id}] ${c.title} — ${c.who}${c.market ? ` (market: ${c.market})` : ""}`)]
+          : []),
       ].join("\n")),
     ].join("\n");
     if (cfg.dry) { log(user.slice(0, 1500)); if (seen >= 1) break; continue; }
-    const schema = deckSchemaFor([...new Set<string>(job.pairs.map((p: any) => String(p.subsector_id)))], [...new Set<string>(job.pairs.map((p: any) => String(p.customer_type)))]);
+    const retagIds: string[] = job.extend ? job.pairs.flatMap((p: any) => (p.existing ?? []).filter((c: any) => !c.market).map((c: any) => String(c.id))) : [];
+    const schema = deckSchemaFor([...new Set<string>(job.pairs.map((p: any) => String(p.subsector_id)))], [...new Set<string>(job.pairs.map((p: any) => String(p.customer_type)))], { extend: !!job.extend, retagIds });
     try {
       let output: DeckOutput | null = null, lastErr = "";
       for (let attempt = 1; attempt <= 2 && !output; attempt++) {

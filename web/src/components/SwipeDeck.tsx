@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform, type PanInfo } from "framer-motion";
 import { Check, X, Star, MessageSquarePlus, Undo2 } from "lucide-react";
 import type { CardView, SwipeDirection } from "@letsgo/shared";
-import { CUSTOMER_TYPE_LABEL, CUSTOMER_TYPES } from "@letsgo/shared";
+import { CUSTOMER_TYPE_LABEL, CUSTOMER_TYPES, MARKET_LABEL } from "@letsgo/shared";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -18,6 +18,7 @@ export function CardBody({ card, compact }: { card: CardView; compact?: boolean 
       <div className="flex items-center gap-2 mb-3">
         <span className={cn("h-2 w-2 rounded-full", levelTone)} />
         <span className="text-xs text-ink-2">{kindLabel}</span>
+        {card.kind === "opportunity" && meta.market && MARKET_LABEL[meta.market] && <span className="text-[11px] rounded-full border border-line px-2 py-0.5 text-ink-2 shrink-0">{MARKET_LABEL[meta.market]}</span>}
         {card.path.length > 0 && <span className="text-xs text-ink-3 truncate">· {card.path.map((p) => p.kind === "path" ? CUSTOMER_TYPE_LABEL[String((card.meta as any).customer_type)] ?? p.label : p.label).filter(Boolean).join(" › ")}</span>}
       </div>
       {card.kind === "customer" && <p className="text-sm text-ink-2 mb-1">Would you sell to…</p>}

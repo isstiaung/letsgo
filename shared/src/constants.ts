@@ -57,3 +57,19 @@ export const MAX_IDEAS_PER_RUN = 5;
 /** Must exceed one item's worst case: 2 attempts × CLAUDE_TIMEOUT_MIN (25). Items are claimed one at a time. */
 export const LOCK_STALE_MINUTES = 60;
 export const L3_CARDS_PER_PATH = { min: 8, max: 12 };
+/** Cards per path when an existing deck is extended with more markets. */
+export const L3_EXTEND_CARDS_PER_PATH = { min: 4, max: 6 };
+
+/** The market an opportunity card is about: where its first paying customers are. Ids match the profile's "Markets we'd build for". */
+export const MARKETS = [
+  { id: "india", label: "India" },
+  { id: "us", label: "US" },
+  { id: "uk_eu", label: "UK / EU" },
+  { id: "sea", label: "Southeast Asia" },
+  { id: "mena", label: "Middle East" },
+  { id: "latam", label: "Latin America" },
+  { id: "africa", label: "Africa" },
+  { id: "global", label: "Global" },
+] as const;
+export const MARKET_IDS = MARKETS.map((m) => m.id) as unknown as [string, ...string[]];
+export const MARKET_LABEL: Record<string, string> = Object.fromEntries(MARKETS.map((m) => [m.id, m.label]));
