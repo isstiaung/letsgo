@@ -55,3 +55,11 @@ If a new sub-sector or customer type matches after decks were generated, the but
 1. Is the button visible? If not, read the line under the industry; it says why.
 2. Pressed it, nothing after an hour? Ask the laptop owner whether the harness ran: **Harness** page, "Last run". See [Running the harness](./running-the-harness.md).
 3. Job shows "failed" on the Harness page? The button reappears; press it again. The error text is next to the job.
+
+## Markets, and the bar a card has to clear
+
+Every opportunity card names its market (India, US, UK / EU, Southeast Asia, Middle East, Latin America, Africa or Global), shown as a small label on the card. Opportunities has a market filter.
+
+Since 17 Nov 2026 every deck is written to a higher bar: each card must be real (many buyers already spend money on it), large (a route to $100M+ revenue or a new category), concrete (a buyer you could call) and startable (two engineers, a first paid product in 12–18 months). About a third of each deck is India-first where that holds up. The earlier, smaller cards were retired then; any card either of you had said yes or super to, or written an idea on, was kept.
+
+To rewrite decks again, the operator queues `generate_deck` jobs with `"redo": true` (or `"extend": true` to add 4–6 cards to existing decks) and runs the harness. With an Anthropic API sign-in, `LETSGO_PROVIDER=api DECK_CONCURRENCY=4 npm run harness` runs four decks at once.
