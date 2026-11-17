@@ -4,7 +4,7 @@ import { IdeaInput, IdeaScoreInput, IdeaUpdate, ProfileInput, SwipeInput, Custom
 import { markRead, notify, othersThan } from "../lib/notify";
 import type { Env } from "../env";
 import { makeDb, schema, j, uid, nowIso } from "../db";
-import { DeckLocked, deckCards, gateFor, listDecks, loadStructure, loadSwipes, matchTree, matched, nodeDetail, opportunityCounts, opportunityIndex, pendingJobIndustries } from "../lib/funnel";
+import { DeckLocked, deckCards, gateFor, isUnlocked, listDecks, loadStructure, loadSwipes, matchTree, matched, nodeDetail, opportunityCounts, opportunityIndex, pendingJobIndustries } from "../lib/funnel";
 
 type Vars = { user: { id: string; email: string; name: string }; other: { id: string; email: string; name: string } | null };
 export const app = new Hono<{ Bindings: Env; Variables: Vars }>();
@@ -53,6 +53,7 @@ app.post("/swipes", async (c) => {
   const me = c.get("user");
   const node = await db.select({ id: schema.nodes.id, kind: schema.nodes.kind, hidden: schema.nodes.hidden }).from(schema.nodes).where(eq(schema.nodes.id, body.data.node_id)).get();
   if (!node || node.hidden || node.kind === "path") return c.json({ error: "not a swipeable card" }, 404);
+  if (!(await isUnlocked(db, node.id, me, c.get("other")))) return c.json({ error: "this card isn't unlocked yet" }, 403);
   const other0 = c.get("other");
   const wasMatch = matched(await loadSwipes(db, [me.id, other0?.id].filter(Boolean) as string[]), body.data.node_id, me.id, other0?.id);
   await db
@@ -79,7 +80,9 @@ app.delete("/swipes/:nodeId", async (c) => {
 app.get("/matches", async (c) => c.json(await matchTree(makeDb(c.env.DB), c.get("user"), c.get("other"))));
 app.get("/opportunities", async (c) => c.json(await opportunityIndex(makeDb(c.env.DB), c.get("user"), c.get("other"))));
 app.get("/nodes/:id", async (c) => {
-  const d = await nodeDetail(makeDb(c.env.DB), c.req.param("id"), c.get("user"), c.get("other"));
+  const db = makeDb(c.env.DB);
+  if (!(await isUnlocked(db, c.req.param("id"), c.get("user"), c.get("other")))) return c.json({ error: "not found" }, 404);
+  const d = await nodeDetail(db, c.req.param("id"), c.get("user"), c.get("other"));
   return d ? c.json(d) : c.json({ error: "not found" }, 404);
 });
 
@@ -89,6 +92,7 @@ app.post("/industries/:id/generate", async (c) => {
   const me = c.get("user"), other = c.get("other");
   const industryId = c.req.param("id");
   const [structure, sw, pending, oppCounts] = await Promise.all([loadStructure(db), loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[]), pendingJobIndustries(db), opportunityCounts(db)]);
+  if (!matched(sw, industryId, me.id, other?.id)) return c.json({ error: "this industry isn't a match" }, 409);
   const g = gateFor(industryId, structure, sw, me, other, pending, oppCounts);
   if (!g.both_finished) return c.json({ error: "both founders must finish this industry's deck first" }, 409);
   if (g.pending_job) return c.json({ error: "a job is already pending for this industry" }, 409);
