@@ -180,7 +180,7 @@ harness.post("/jobs/:id/complete", async (c) => {
     for (let i = 0; i < updates.length; i += 40) await db.batch(updates.slice(i, i + 40) as [any, ...any[]]);
     retagged = updates.length;
   }
-  // Redo: retire the older cards on the paths just rewritten. Keep any card both founders said yes to or that has
+  // Redo: retire the older cards on the paths just rewritten. Keep any card either founder said yes to or that has
   // an idea on it. Hidden, not deleted, so swipe history stays intact.
   let retired = 0;
   if (payload.redo) {
@@ -190,8 +190,9 @@ harness.post("/jobs/:id/complete", async (c) => {
     const old = await db.select({ id: schema.nodes.id }).from(schema.nodes)
       .where(and(eq(schema.nodes.kind, "opportunity"), eq(schema.nodes.hidden, 0), inArray(schema.nodes.parent_id, pathIds), sql`(${schema.nodes.job_id} IS NULL OR ${schema.nodes.job_id} != ${job.id})`));
     const withIdeas = new Set((old.length ? await db.select({ node_id: schema.ideas.node_id }).from(schema.ideas) : []).map((r) => r.node_id));
-    const both = (id: string) => fs.length === 2 && fs.every((f) => ["yes", "super"].includes(String(sw.get(id)?.get(f.id)?.direction)));
-    const toHide = old.map((o) => o.id).filter((id) => !withIdeas.has(id) && !both(id));
+    // Keep anything either founder said yes or super to: a liked card is signal even if the other hasn't swiped it.
+    const liked = (id: string) => fs.some((f) => ["yes", "super"].includes(String(sw.get(id)?.get(f.id)?.direction)));
+    const toHide = old.map((o) => o.id).filter((id) => !withIdeas.has(id) && !liked(id));
     const hides = [];
     for (let i = 0; i < toHide.length; i += 90) hides.push(db.update(schema.nodes).set({ hidden: 1 }).where(inArray(schema.nodes.id, toHide.slice(i, i + 90))));
     if (hides.length) await db.batch(hides as [any, ...any[]]);
@@ -199,7 +200,7 @@ harness.post("/jobs/:id/complete", async (c) => {
   }
   const indRow = await db.select({ label: schema.nodes.label }).from(schema.nodes).where(eq(schema.nodes.id, payload.industry_id)).get();
   await notify(db, await allUserIds(db), payload.redo
-    ? { kind: "deck_ready", title: `Bigger opportunity decks for ${indRow?.label ?? "an industry"}`, body: `${inserted} new cards written to a higher bar. ${retired} older cards retired; the ones you both liked or wrote ideas on stay.`, link: "/opportunities" }
+    ? { kind: "deck_ready", title: `Bigger opportunity decks for ${indRow?.label ?? "an industry"}`, body: `${inserted} new cards written to a higher bar. ${retired} older cards retired; any either of you said yes to, or wrote an idea on, stay.`, link: "/opportunities" }
     : payload.extend
     ? { kind: "deck_ready", title: `${inserted} new India and global cards in ${indRow?.label ?? "an industry"}`, body: "Added to decks you already have. Swipe them.", link: "/opportunities" }
     : { kind: "deck_ready", title: `Opportunity decks are ready for ${indRow?.label ?? "an industry"}`, body: `${inserted} cards across ${body.data.output.paths.length - skipped} paths. Swipe them.`, link: "/opportunities" });
