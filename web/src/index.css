@@ -89,3 +89,23 @@ h1, h2, h3, .display { font-family: var(--font-display); letter-spacing: -0.01em
 
 /* Thumb-safe inline links and small controls */
 .tap { display: inline-flex; align-items: center; min-height: 40px; padding: 0 0.25rem; margin: -0.25rem 0; }
+
+/* Tailwind 4 gives buttons the default arrow; links get the hand. One rule so everything clickable looks clickable. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  summary,
+  select:not(:disabled),
+  label[for],
+  label:has(input:not(:disabled)),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="range"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
