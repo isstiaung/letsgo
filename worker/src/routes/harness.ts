@@ -49,10 +49,10 @@ harness.post("/jobs/claim", async (c) => {
   const out = [];
   for (const job of candidates) {
     if (!peek) await db.update(schema.jobs).set({ status: "running", locked_at: nowIso() }).where(eq(schema.jobs.id, job.id));
-    const payload = j<{ industry_id: string; extend?: boolean; pairs: { subsector_id: string; customer_type: string }[] }>(job.payload, { industry_id: "", pairs: [] });
+    const payload = j<{ industry_id: string; extend?: boolean; redo?: boolean; pairs: { subsector_id: string; customer_type: string }[] }>(job.payload, { industry_id: "", pairs: [] });
     const ind = await db.select().from(schema.nodes).where(eq(schema.nodes.id, payload.industry_id)).get();
     // Extend jobs add cards to decks that exist; the model needs the existing cards to avoid repeating them.
-    const existing = payload.extend
+    const existing = payload.extend || payload.redo
       ? await db.select({ id: schema.nodes.id, parent_id: schema.nodes.parent_id, label: schema.nodes.label, description: schema.nodes.description, meta: schema.nodes.meta }).from(schema.nodes)
           .where(and(eq(schema.nodes.kind, "opportunity"), eq(schema.nodes.industry_id, payload.industry_id), eq(schema.nodes.hidden, 0)))
       : [];
@@ -76,13 +76,14 @@ harness.post("/jobs/claim", async (c) => {
           customer_label: CUSTOMER_TYPE_LABEL[p.customer_type] ?? p.customer_type,
           subsector: { ...nodeLite(s), notes: notes(p.subsector_id) },
           customer: cu ? { ...nodeLite(cu), notes: notes(cu.id) } : { id: null, kind: "customer", label: "Any buyer", description: "The founders agreed on this sub-sector but on no customer type in this industry. Spread the cards across buyer types and name the buyer in each card's tags.", meta: {}, notes: [] },
-          ...(payload.extend
+          ...(payload.extend || payload.redo
             ? { existing: existing.filter((e) => e.parent_id === extPathId(payload.industry_id, p.subsector_id, p.customer_type)).map((e) => ({ id: e.id, title: e.label, who: e.description, market: j<any>(e.meta, {}).market ?? null })) }
             : {}),
         };
       }),
       founders: fs.map((f) => ({ name: f.name, profile: f.profile })),
       extend: !!payload.extend,
+      redo: !!payload.redo,
     });
   }
   return c.json(out);
@@ -95,7 +96,7 @@ harness.post("/jobs/:id/complete", async (c) => {
   const job = await db.select().from(schema.jobs).where(eq(schema.jobs.id, c.req.param("id"))).get();
   if (!job) return c.json({ error: "not found" }, 404);
   if (job.status !== "running") return c.json({ error: `job is ${job.status}, not running` }, 409);
-  const payload = j<{ industry_id: string; extend?: boolean; pairs: { subsector_id: string; customer_type: string }[] }>(job.payload, { industry_id: "", pairs: [] });
+  const payload = j<{ industry_id: string; extend?: boolean; redo?: boolean; pairs: { subsector_id: string; customer_type: string }[] }>(job.payload, { industry_id: "", pairs: [] });
   const allowed = new Set(payload.pairs.map((p) => `${p.subsector_id}|${p.customer_type}`));
   // The job is still running, so anything it already wrote is from an earlier attempt that failed partway
   // (writes go in chunks). Clear it so this attempt lands whole instead of being skipped as "already generated".
@@ -111,7 +112,8 @@ harness.post("/jobs/:id/complete", async (c) => {
   const subs = subIds.length ? await db.select().from(schema.nodes).where(inArray(schema.nodes.id, subIds)) : [];
   const pathIdFor = (subsectorId: string, ct: string) => `path:${industrySlug(payload.industry_id)}/${subsectorId.replace(/^sub:[^/]+\//, "")}/${ct}`;
   // Every allowed pair already has cards: a duplicate or replayed job. Nothing to write, but it is not a failure.
-  if (!payload.extend && payload.pairs.every((p) => hasCards.has(pathIdFor(p.subsector_id, p.customer_type)))) {
+  const adds = !!payload.extend || !!payload.redo; // writes into decks that already exist
+  if (!adds && payload.pairs.every((p) => hasCards.has(pathIdFor(p.subsector_id, p.customer_type)))) {
     await db.update(schema.jobs).set({ status: "done", finished_at: nowIso(), result: JSON.stringify({ inserted: 0, skipped: payload.pairs.length, model: body.data.model, note: "already generated" }) }).where(eq(schema.jobs.id, job.id));
     return c.json({ ok: true, inserted: 0, skipped: payload.pairs.length });
   }
@@ -120,8 +122,8 @@ harness.post("/jobs/:id/complete", async (c) => {
   for (const p of body.data.output.paths) {
     if (!allowed.has(`${p.subsector_id}|${p.customer_type}`)) { skipped++; continue; }
     const pathId = pathIdFor(p.subsector_id, p.customer_type);
-    if (hasCards.has(pathId) && !payload.extend) { skipped++; continue; } // a duplicate job for the same industry: keep the first deck
-    if (payload.extend && !hasCards.has(pathId)) { skipped++; continue; } // extend only adds to decks that exist
+    if (hasCards.has(pathId) && !adds) { skipped++; continue; } // a duplicate job for the same industry: keep the first deck
+    if (adds && !hasCards.has(pathId)) { skipped++; continue; } // extend and redo only work on decks that exist
     const sub = subs.find((x) => x.id === p.subsector_id);
     writes.push(db
       .insert(schema.nodes)
@@ -139,7 +141,7 @@ harness.post("/jobs/:id/complete", async (c) => {
       })
       .onConflictDoNothing());
     // New cards go after the existing ones, so a deck you've finished reopens with just the new cards.
-    let i = payload.extend ? Number(existingCounts.find((r) => r.parent_id === pathId)?.n ?? 0) + 100 : 0;
+    let i = adds ? Number(existingCounts.find((r) => r.parent_id === pathId)?.n ?? 0) + 100 : 0;
     for (const card of p.cards) {
       writes.push(db.insert(schema.nodes).values({
         id: `opp:${uid()}`,
@@ -149,7 +151,7 @@ harness.post("/jobs/:id/complete", async (c) => {
         industry_id: payload.industry_id,
         label: card.title,
         description: card.who,
-        meta: JSON.stringify({ who: card.who, today: card.today, changed: card.changed, adjacent: card.adjacent, tags: card.tags, customer_type: p.customer_type, market: card.market ?? null, ...(payload.extend ? { added_for_markets: true } : {}) }),
+        meta: JSON.stringify({ who: card.who, today: card.today, changed: card.changed, adjacent: card.adjacent, tags: card.tags, customer_type: p.customer_type, market: card.market ?? null, ...(payload.extend ? { added_for_markets: true } : {}), ...(payload.redo ? { redo: true } : {}) }),
         sort: i++,
         generated: 1,
         job_id: job.id,
@@ -178,11 +180,30 @@ harness.post("/jobs/:id/complete", async (c) => {
     for (let i = 0; i < updates.length; i += 40) await db.batch(updates.slice(i, i + 40) as [any, ...any[]]);
     retagged = updates.length;
   }
+  // Redo: retire the older cards on the paths just rewritten. Keep any card both founders said yes to or that has
+  // an idea on it. Hidden, not deleted, so swipe history stays intact.
+  let retired = 0;
+  if (payload.redo) {
+    const pathIds = [...new Set(body.data.output.paths.map((p) => pathIdFor(p.subsector_id, p.customer_type)))];
+    const fs = await founders(db);
+    const sw = await loadSwipes(db, fs.map((f) => f.id));
+    const old = await db.select({ id: schema.nodes.id }).from(schema.nodes)
+      .where(and(eq(schema.nodes.kind, "opportunity"), eq(schema.nodes.hidden, 0), inArray(schema.nodes.parent_id, pathIds), sql`(${schema.nodes.job_id} IS NULL OR ${schema.nodes.job_id} != ${job.id})`));
+    const withIdeas = new Set((old.length ? await db.select({ node_id: schema.ideas.node_id }).from(schema.ideas) : []).map((r) => r.node_id));
+    const both = (id: string) => fs.length === 2 && fs.every((f) => ["yes", "super"].includes(String(sw.get(id)?.get(f.id)?.direction)));
+    const toHide = old.map((o) => o.id).filter((id) => !withIdeas.has(id) && !both(id));
+    const hides = [];
+    for (let i = 0; i < toHide.length; i += 90) hides.push(db.update(schema.nodes).set({ hidden: 1 }).where(inArray(schema.nodes.id, toHide.slice(i, i + 90))));
+    if (hides.length) await db.batch(hides as [any, ...any[]]);
+    retired = toHide.length;
+  }
   const indRow = await db.select({ label: schema.nodes.label }).from(schema.nodes).where(eq(schema.nodes.id, payload.industry_id)).get();
-  await notify(db, await allUserIds(db), payload.extend
+  await notify(db, await allUserIds(db), payload.redo
+    ? { kind: "deck_ready", title: `Bigger opportunity decks for ${indRow?.label ?? "an industry"}`, body: `${inserted} new cards written to a higher bar. ${retired} older cards retired; the ones you both liked or wrote ideas on stay.`, link: "/opportunities" }
+    : payload.extend
     ? { kind: "deck_ready", title: `${inserted} new India and global cards in ${indRow?.label ?? "an industry"}`, body: "Added to decks you already have. Swipe them.", link: "/opportunities" }
     : { kind: "deck_ready", title: `Opportunity decks are ready for ${indRow?.label ?? "an industry"}`, body: `${inserted} cards across ${body.data.output.paths.length - skipped} paths. Swipe them.`, link: "/opportunities" });
-  return c.json({ ok: true, inserted, skipped, retagged });
+  return c.json({ ok: true, inserted, skipped, retagged, retired });
 });
 
 harness.post("/jobs/:id/fail", async (c) => {

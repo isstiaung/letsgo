@@ -74,7 +74,7 @@ async function deckJobs(runId: string) {
     seen++;
     const job = jobs[0];
     const ind = job.industry;
-    log(`deck job ${job.id} · ${ind.label} · ${job.pairs.length} path(s)${job.extend ? " · extend with more markets" : ""}`);
+    log(`deck job ${job.id} · ${ind.label} · ${job.pairs.length} path(s)${job.redo ? " · redo to the new bar" : job.extend ? " · extend with more markets" : ""}`);
     const user = [
       `# Industry: ${ind.label}`,
       ind.description,
@@ -85,7 +85,9 @@ async function deckJobs(runId: string) {
       "# Founders",
       ...job.founders.map(profileText),
       "",
-      job.extend
+      job.redo
+        ? "# REDO MODE. Each path below lists the cards being replaced. Write 8–12 new opportunity spaces for EACH path to the bar and redo rules in your instructions. Use these exact ids."
+        : job.extend
         ? "# EXTEND MODE. These paths already have cards (listed under each path). Produce 4–6 NEW cards for EACH path, following the extend rules in your instructions, and return a market for every existing card in `retag`. Use these exact ids."
         : "# Matched paths (produce 8–12 cards for EACH; use these exact ids)",
       ...job.pairs.map((p: any) => [
@@ -96,7 +98,9 @@ async function deckJobs(runId: string) {
         `  Founder swipes: ${notesText(p.subsector.notes)}`,
         `Customer type: ${p.customer_label} — ${p.customer.description}`,
         `  Founder swipes: ${notesText(p.customer.notes)}`,
-        ...(job.extend
+        ...(job.redo
+          ? ["Cards being replaced on this path (too small; do not reuse their framing):", ...(p.existing ?? []).map((c: any) => `  - ${c.title} — ${c.who}`)]
+          : job.extend
           ? ["Existing cards on this path (do not repeat these problems):", ...(p.existing ?? []).map((c: any) => `  - [${c.id}] ${c.title} — ${c.who}${c.market ? ` (market: ${c.market})` : ""}`)]
           : []),
       ].join("\n")),
