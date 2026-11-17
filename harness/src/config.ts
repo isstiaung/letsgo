@@ -21,7 +21,7 @@ export const cfg = {
   maxDeckJobs: Number(env("MAX_DECK_JOBS", "3")),
   /** Deck jobs run side by side. Useful in api mode; keep 1 for cli mode so one subscription isn't hit four times at once. */
   deckConcurrency: Number(env("DECK_CONCURRENCY", env("LETSGO_PROVIDER", "cli") === "api" ? "4" : "1")),
-  timeoutMs: Number(env("CLAUDE_TIMEOUT_MIN", "25")) * 60_000,
+  timeoutMs: Number(env("CLAUDE_TIMEOUT_MIN", "45")) * 60_000,
   maxBudgetUsd: Number(env("CLAUDE_MAX_BUDGET_USD", "8")),
   outDir: resolve(ROOT, "out"),
   promptsDir: resolve(ROOT, "prompts"),
