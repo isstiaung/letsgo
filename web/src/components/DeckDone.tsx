@@ -66,11 +66,12 @@ export function DeckDone({ deckId }: { deckId: string }) {
   }
   const nextLink = next && (
     <Button asChild size="lg" variant={primary ? "secondary" : "default"} className={primary ? "w-full" : "btn-gloss w-full"}>
-      <Link to={`/swipe/${encodeURIComponent(next.id)}`} className="min-w-0">
+      {/* A full page load on purpose: it can't be swallowed by in-app routing state, and it picks up the latest app version. */}
+      <a href={`/swipe/${encodeURIComponent(next.id)}`} className="min-w-0">
         <span className="truncate">Next: {next.title}</span>
         <span className="shrink-0 opacity-70 tabular-nums">· {left(next)}</span>
         <ArrowRight size={18} className="shrink-0" aria-hidden="true" />
-      </Link>
+      </a>
     </Button>
   );
 
