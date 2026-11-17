@@ -20,6 +20,18 @@ function stripSchema(node: unknown): unknown {
 
 let client: Anthropic | null = null;
 
+/** $ per million tokens (input, output) for an estimate in the run log; web searches are $10 per 1,000. */
+const PRICE: Record<string, [number, number]> = { "claude-fable-5-2": [8, 40], "claude-fable-5-1": [10, 50], "claude-opus-5-5": [4, 20], "claude-sonnet-5-5": [2, 10], "claude-haiku-5-5": [0.1, 0.5] };
+function estimateUsd(model: string, msgs: Anthropic.Beta.BetaMessage[]) {
+  const [pin, pout] = PRICE[model] ?? [0, 0];
+  let usd = 0;
+  for (const m of msgs) {
+    const u = m.usage as unknown as { input_tokens?: number; output_tokens?: number; cache_read_input_tokens?: number; cache_creation_input_tokens?: number; server_tool_use?: { web_search_requests?: number } };
+    usd += ((u.input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0) * 1.25 + (u.cache_read_input_tokens ?? 0) * 0.1) * pin / 1e6 + (u.output_tokens ?? 0) * pout / 1e6 + (u.server_tool_use?.web_search_requests ?? 0) * 0.01;
+  }
+  return usd;
+}
+
 /**
  * Bring-your-own-key mode: the same job as `claude -p`, through the Messages API.
  * Web search and fetch are server tools; structured output constrains the final answer.
@@ -68,5 +80,5 @@ export async function runAnthropicApi(opts: { prompt: string; system: string; sc
   if (final.stop_reason === "refusal") throw new ClaudeError(`declined by the model (${(final as { stop_details?: { category?: string } }).stop_details?.category ?? "no category"})`);
   if (final.stop_reason === "max_tokens") throw new ClaudeError("response hit max_tokens before finishing");
   const text = final.content.filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === "text").map((b) => b.text).join("");
-  return { raw, text, structured: opts.schema ? extractJson(text) : null, duration_ms: Date.now() - started };
+  return { raw, text, structured: opts.schema ? extractJson(text) : null, duration_ms: Date.now() - started, cost_usd: estimateUsd(cfg.model, transcript as Anthropic.Beta.BetaMessage[]) };
 }

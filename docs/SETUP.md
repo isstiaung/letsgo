@@ -112,8 +112,8 @@ only by the two founders via the app's `/api/artifacts/` route.
 
 The harness talks to Claude one of two ways, set in `harness/.env`:
 
-- **cli** (default when no API key is set): runs `claude -p` with this machine's Claude Code login, so it uses a Claude subscription. Details below.
-- **api**: set `ANTHROPIC_API_KEY` (and optionally `LETSGO_PROVIDER=api`). The harness calls the Anthropic API directly with web search and web fetch, defaulting to `claude-opus-5-5` at `CLAUDE_EFFORT=high`. API usage is billed per token to your Anthropic account, separately from any Claude subscription. `CLAUDE_MAX_BUDGET_USD` only applies to cli mode; in api mode each call is bounded by 20 searches, 20 fetches and the output limit, so set a monthly spend limit in the Anthropic Console as the hard cap.
+- **cli** (the default): runs `claude -p` with this machine's Claude Code login, so it uses a Claude subscription. Details below.
+- **api**: set `ANTHROPIC_API_KEY` and `LETSGO_PROVIDER=api` (a key alone does not switch modes). Deck jobs run four at a time in this mode (`DECK_CONCURRENCY`). The harness calls the Anthropic API directly with web search and web fetch, defaulting to `claude-opus-5-5` at `CLAUDE_EFFORT=high`. API usage is billed per token to your Anthropic account, separately from any Claude subscription. `CLAUDE_MAX_BUDGET_USD` only applies to cli mode; in api mode each call is bounded by 20 searches, 20 fetches and the output limit, so set a monthly spend limit in the Anthropic Console as the hard cap.
 
 The harness needs `claude` on the PATH of the logged-in user (the installer captures the current PATH) and an active Claude subscription. It runs `claude -p` with `--tools WebSearch,WebFetch`, no MCP servers, no settings from this repo, in a scratch cwd, so nothing from your other projects leaks into the analysis.
 

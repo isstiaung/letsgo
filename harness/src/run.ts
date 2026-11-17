@@ -67,9 +67,13 @@ const notesText = (n: { founder: string; direction: string | null; note: string 
 
 async function deckJobs(runId: string) {
   let done = 0, failed = 0, seen = 0;
-  // Claim one at a time so the lock is taken right before the work starts, not minutes earlier.
+  // Claim one at a time so the lock is taken right before the work starts, not minutes earlier. With
+  // DECK_CONCURRENCY > 1, several lanes run jobs side by side; claims are serialised so two lanes never take the same job.
+  let claimLock: Promise<unknown> = Promise.resolve();
+  const claimOne = () => { const p = claimLock.then(() => call<any[]>("/jobs/claim", { max: 1, peek: cfg.dry })); claimLock = p.catch(() => {}); return p; };
+  const lane = async () => {
   while (seen < cfg.maxDeckJobs) {
-    const jobs = await call<any[]>("/jobs/claim", { max: 1, peek: cfg.dry });
+    const jobs = await claimOne();
     if (!jobs.length) break;
     seen++;
     const job = jobs[0];
@@ -134,6 +138,8 @@ async function deckJobs(runId: string) {
       await call(`/jobs/${job.id}/fail`, { error: (e as Error).message }).catch(() => {});
     }
   }
+  };
+  await Promise.all(Array.from({ length: cfg.dry ? 1 : Math.max(1, cfg.deckConcurrency) }, lane));
   return { done, failed };
 }
 

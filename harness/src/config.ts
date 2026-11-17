@@ -13,12 +13,14 @@ export const cfg = {
   accessSecret: env("CF_ACCESS_CLIENT_SECRET"),
   devSecret: env("DEV_HARNESS_SECRET"),
   /** "cli" runs `claude -p` (uses a Claude subscription on this machine); "api" calls the Anthropic API with ANTHROPIC_API_KEY (bring your own key). */
-  provider: (env("LETSGO_PROVIDER") ?? (process.env.ANTHROPIC_API_KEY ? "api" : "cli")) as "cli" | "api",
-  model: env("CLAUDE_MODEL", (env("LETSGO_PROVIDER") ?? (process.env.ANTHROPIC_API_KEY ? "api" : "cli")) === "api" ? "claude-opus-5-5" : "claude-fable-5-1") as string,
+  provider: env("LETSGO_PROVIDER", "cli") as "cli" | "api",
+  model: env("CLAUDE_MODEL", env("LETSGO_PROVIDER", "cli") === "api" ? "claude-opus-5-5" : "claude-fable-5-1") as string,
   effort: env("CLAUDE_EFFORT", "high") as "low" | "medium" | "high" | "xhigh" | "max",
   claudeBin: env("CLAUDE_BIN", "claude") as string,
   maxIdeas: Number(env("MAX_IDEAS", "5")),
   maxDeckJobs: Number(env("MAX_DECK_JOBS", "3")),
+  /** Deck jobs run side by side. Useful in api mode; keep 1 for cli mode so one subscription isn't hit four times at once. */
+  deckConcurrency: Number(env("DECK_CONCURRENCY", env("LETSGO_PROVIDER", "cli") === "api" ? "4" : "1")),
   timeoutMs: Number(env("CLAUDE_TIMEOUT_MIN", "25")) * 60_000,
   maxBudgetUsd: Number(env("CLAUDE_MAX_BUDGET_USD", "8")),
   outDir: resolve(ROOT, "out"),
