@@ -28,9 +28,16 @@ export function rowToNode(r: typeof schema.nodes.$inferSelect): NodeRow {
   };
 }
 
-export async function loadSwipes(db: Db, userIds: string[]): Promise<SwipeMap> {
-  if (!userIds.length) return new Map();
-  const rows = await db.select().from(schema.swipes).where(inArray(schema.swipes.user_id, userIds));
+/** Every swipe by these users, or only those on `nodeIds` when given (cheap: single-card routes must stay under the CPU limit). */
+export async function loadSwipes(db: Db, userIds: string[], nodeIds?: string[]): Promise<SwipeMap> {
+  if (!userIds.length || (nodeIds && !nodeIds.length)) return new Map();
+  let rows: (typeof schema.swipes.$inferSelect)[];
+  if (nodeIds) {
+    // D1 allows 100 bound parameters per query, so filter in chunks.
+    const ids = [...new Set(nodeIds)];
+    rows = [];
+    for (let i = 0; i < ids.length; i += 90) rows.push(...(await db.select().from(schema.swipes).where(and(inArray(schema.swipes.user_id, userIds), inArray(schema.swipes.node_id, ids.slice(i, i + 90))))));
+  } else rows = await db.select().from(schema.swipes).where(inArray(schema.swipes.user_id, userIds));
   const m: SwipeMap = new Map();
   for (const r of rows) {
     if (!m.has(r.node_id)) m.set(r.node_id, new Map());
@@ -178,12 +185,14 @@ export async function isUnlocked(db: Db, nodeId: string, me: U, other: U | null)
   const n = await db.select().from(schema.nodes).where(eq(schema.nodes.id, nodeId)).get();
   if (!n || n.hidden) return false;
   if (n.kind === "industry") return true;
-  const sw = await loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[]);
+  if (n.kind === "opportunity" && n.parent_id === SEEDED_PATH_ID) return true;
+  const path = n.kind === "opportunity" && n.parent_id ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, n.parent_id)).get() : undefined;
+  // Only the swipes this decision needs: the industry, and for opportunity cards the sub-sector and customer type.
+  const need = [n.industry_id, path?.parent_id, path ? custNodeId(path.industry_id, j<any>(path.meta, {}).customer_type) : null].filter(Boolean) as string[];
+  const sw = await loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[], need);
   const indOk = !!n.industry_id && matched(sw, n.industry_id, me.id, other?.id);
   if (n.kind === "subsector" || n.kind === "customer") return indOk;
   if (n.kind !== "opportunity") return false;
-  if (n.parent_id === SEEDED_PATH_ID) return true;
-  const path = n.parent_id ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, n.parent_id)).get() : undefined;
   if (!path?.parent_id || !indOk) return false;
   return matched(sw, path.parent_id, me.id, other?.id) && custMatched(sw, path.industry_id, j<any>(path.meta, {}).customer_type, me.id, other?.id);
 }
@@ -192,7 +201,10 @@ export async function isUnlocked(db: Db, nodeId: string, me: U, other: U | null)
 export async function deckCards(db: Db, deckId: string, me: U, other: U | null): Promise<{ cards: CardView[]; total: number; title: string }> {
   const structure = await loadStructure(db);
   const byId = new Map(structure.map((n) => [n.id, n]));
-  const both = await loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[]);
+  const pair = [me.id, other?.id].filter(Boolean) as string[];
+  // Swipes are loaded only for the cards in this deck and the parents that unlock it, never the whole history:
+  // the free plan's CPU limit is 10 ms per request.
+  let gate: SwipeMap = new Map();
   let pool: NodeRow[] = [];
   let title = "";
   if (deckId === "l1") {
@@ -200,7 +212,8 @@ export async function deckCards(db: Db, deckId: string, me: U, other: U | null):
     title = "Industries";
   } else if (deckId.startsWith("l2:")) {
     const ind = deckId.slice(3);
-    if (!matched(both, ind, me.id, other?.id)) throw new DeckLocked("both founders must say yes to this industry first");
+    gate = await loadSwipes(db, pair, [ind]);
+    if (!matched(gate, ind, me.id, other?.id)) throw new DeckLocked("both founders must say yes to this industry first");
     pool = structure.filter((n) => n.industry_id === ind && (n.kind === "subsector" || n.kind === "customer"));
     title = byId.get(ind)?.label ?? ind;
   } else if (deckId.startsWith("l3:")) {
@@ -208,8 +221,11 @@ export async function deckCards(db: Db, deckId: string, me: U, other: U | null):
     const pathNode = byId.get(pathId);
     const subNode = pathNode ? byId.get(pathNode.parent_id ?? "") : undefined;
     const seeded = pathId === SEEDED_PATH_ID;
-    if (!seeded && (!pathNode || !subNode || !matched(both, subNode.id, me.id, other?.id) || !custMatched(both, pathNode.industry_id, pathNode.meta.customer_type, me.id, other?.id))) {
-      throw new DeckLocked("this deck is not unlocked yet");
+    if (!seeded) {
+      gate = await loadSwipes(db, pair, [subNode?.id, pathNode ? custNodeId(pathNode.industry_id, pathNode.meta.customer_type) : null].filter(Boolean) as string[]);
+      if (!pathNode || !subNode || !matched(gate, subNode.id, me.id, other?.id) || !custMatched(gate, pathNode.industry_id, pathNode.meta.customer_type, me.id, other?.id)) {
+        throw new DeckLocked("this deck is not unlocked yet");
+      }
     }
     const rows = await db
       .select()
@@ -221,7 +237,8 @@ export async function deckCards(db: Db, deckId: string, me: U, other: U | null):
     const path = byId.get(pathId);
     title = pathId === SEEDED_PATH_ID ? "Seeded ideas" : path ? `${byId.get(path.parent_id!)?.label ?? ""} × ${CUSTOMER_TYPE_LABEL[String(path.meta.customer_type)] ?? ""}` : "Opportunities";
   }
-  const cards = pool.filter((n) => !both.get(n.id)?.has(me.id)).map((n) => ({ ...n, path: breadcrumbs(n, byId) }));
+  const mine = await loadSwipes(db, [me.id], pool.map((n) => n.id));
+  const cards = pool.filter((n) => !mine.get(n.id)?.has(me.id)).map((n) => ({ ...n, path: breadcrumbs(n, byId) }));
   return { cards, total: pool.length, title };
 }
 
@@ -361,7 +378,7 @@ export async function nodeDetail(db: Db, nodeId: string, me: U, other: U | null)
   const row = await db.select().from(schema.nodes).where(eq(schema.nodes.id, nodeId)).get();
   if (!row) return null;
   const node = rowToNode(row);
-  const [structure, sw] = await Promise.all([loadStructure(db), loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[])]);
+  const [structure, sw] = await Promise.all([loadStructure(db), loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[], [node.id])]);
   const byId = new Map(structure.map((n) => [n.id, n]));
   const path: { id: string; kind: string; label: string }[] = [];
   let cur = node.parent_id ? byId.get(node.parent_id) : undefined;

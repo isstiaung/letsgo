@@ -55,14 +55,15 @@ app.post("/swipes", async (c) => {
   if (!node || node.hidden || node.kind === "path") return c.json({ error: "not a swipeable card" }, 404);
   if (!(await isUnlocked(db, node.id, me, c.get("other")))) return c.json({ error: "this card isn't unlocked yet" }, 403);
   const other0 = c.get("other");
-  const wasMatch = matched(await loadSwipes(db, [me.id, other0?.id].filter(Boolean) as string[]), body.data.node_id, me.id, other0?.id);
+  const pair = [me.id, other0?.id].filter(Boolean) as string[];
+  const wasMatch = matched(await loadSwipes(db, pair, [body.data.node_id]), body.data.node_id, me.id, other0?.id);
   await db
     .insert(schema.swipes)
     .values({ user_id: me.id, node_id: body.data.node_id, direction: body.data.direction, note: body.data.note ?? null, updated_at: nowIso() })
     .onConflictDoUpdate({ target: [schema.swipes.user_id, schema.swipes.node_id], set: { direction: body.data.direction, note: body.data.note ?? null, updated_at: nowIso() } });
   // Report whether this swipe completed a mutual match (for the "it's a match" moment).
   const other = c.get("other");
-  const sw = await loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[]);
+  const sw = await loadSwipes(db, pair, [body.data.node_id]);
   const isMatch = matched(sw, body.data.node_id, me.id, other?.id);
   if (isMatch && !wasMatch && other) {
     const n = await db.select({ label: schema.nodes.label, kind: schema.nodes.kind }).from(schema.nodes).where(eq(schema.nodes.id, body.data.node_id)).get();
