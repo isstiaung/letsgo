@@ -28,6 +28,8 @@ npm run seed:remote      # re-run after editing anything in shared/taxonomy/; it
 npm run deploy
 ```
 
+**Free plan or Workers Paid.** The free plan limits each request to 10 ms of CPU. Several pages load the whole taxonomy and both founders' swipes, and after a few thousand swipes they can exceed that and fail with error 1102 ("Worker exceeded resource limits"). Workers Paid ($5/month) removes the problem; uncomment `[limits]` in `wrangler.toml` after upgrading. The reference deployment runs on Workers Paid.
+
 The Worker refuses every request until Cloudflare Access is set up (next section), so nothing is exposed in between.
 
 To try it on your laptop first, without Cloudflare: copy the wrangler file as above (no database id needed locally), run `npm run seed:local` once, then `npm run dev` and open the printed URL. Local mode skips Access and lets you switch between the two founders.

@@ -34,3 +34,8 @@ FOUNDER_NAMES = "you@example.com:You,cofounder@example.com:Cofounder"
 #   ACCESS_TEAM_DOMAIN        e.g. "myteam.cloudflareaccess.com"
 #   ACCESS_AUD                the Access application's Audience tag
 #   HARNESS_SERVICE_TOKEN_ID  Client ID of the Access service token the harness uses
+
+# Optional, Workers Paid plan only ($5/month): raise the per-request CPU limit. The free plan allows
+# 10 ms, which pages that load the whole taxonomy can exceed once you have swiped a lot (error 1102).
+# [limits]
+# cpu_ms = 30000
