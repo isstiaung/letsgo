@@ -37,3 +37,7 @@ The taxonomy (`shared/taxonomy/*.json`) is CC BY 4.0, separate from the MIT code
 
 Open an issue with what you did, what you expected and what happened. Leave out anything private
 from your own instance.
+
+## Licence
+
+By contributing, you agree your work is released under the [MIT licence](LICENSE), like the rest of the project. Changes to the taxonomy in `shared/taxonomy/` are released under [CC BY 4.0](shared/taxonomy/LICENSE.md), like the rest of it.
