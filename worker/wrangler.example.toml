@@ -3,8 +3,12 @@ name = "letsgo"
 main = "src/index.ts"
 compatibility_date = "2025-06-01"
 compatibility_flags = ["nodejs_compat"]
-# Your own domain. Remove this line to use the free workers.dev URL instead.
+# Your own domain.
 routes = [{ pattern = "letsgo.example.com", custom_domain = true }]
+# Serve only on your domain, so Cloudflare Access fronts every request. To use the free
+# workers.dev URL instead, remove `routes` above and set workers_dev = true.
+workers_dev = false
+preview_urls = false
 
 [assets]
 directory = "../web/dist"

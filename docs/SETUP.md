@@ -18,7 +18,7 @@ Then edit `worker/wrangler.toml`:
 
 - `ALLOWED_EMAILS`: the two founders' emails. Nobody else can use the app.
 - `FOUNDER_NAMES`: display names, as `email:Name` pairs.
-- `routes`: your domain on Cloudflare, or delete the line to use the free `*.workers.dev` URL.
+- `routes`: your domain on Cloudflare. To use the free `*.workers.dev` URL instead, delete the line and set `workers_dev = true`.
 
 Create the tables, load the taxonomy, deploy:
 
