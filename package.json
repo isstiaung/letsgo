@@ -12,7 +12,7 @@
     "typecheck": "npm -w shared run typecheck && npm -w worker run typecheck && npm -w web run typecheck && npm -w harness run typecheck"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2",
+    "concurrently": "^9.2.5",
     "typescript": "^5.6.3"
   }
 }
