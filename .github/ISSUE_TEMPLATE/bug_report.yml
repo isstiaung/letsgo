@@ -1,0 +1,32 @@
+name: Bug report
+description: Something in letsgo doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Leave out anything private from your own instance (emails, domains, keys, your swipes or reports).
+  - type: textarea
+    id: did
+    attributes:
+      label: What you did
+      description: The steps, starting from which page.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: Error messages, screenshots, or the Worker or harness log lines.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Phone or desktop, browser, and whether the harness runs with claude -p or the API.
