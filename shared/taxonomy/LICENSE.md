@@ -7,7 +7,7 @@ examples and tailwinds) is licensed under the
 
 You can copy, adapt and use it for anything, including commercially, as long as you credit it:
 
-> Industry taxonomy from letsgo (https://github.com/<owner>/letsgo), CC BY 4.0.
+> Industry taxonomy from letsgo (https://github.com/isstiaung/letsgo), CC BY 4.0.
 
 The taxonomy is a starting map, not a complete one. Corrections and additions are welcome; see
 `CONTRIBUTING.md`.
