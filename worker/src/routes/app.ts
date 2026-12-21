@@ -1,10 +1,10 @@
-import { Hono } from "hono";
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { Hono, type Context, type Next } from "hono";
+import { and, desc, eq, inArray, ne, sql } from "drizzle-orm";
 import { IdeaInput, IdeaScoreInput, IdeaUpdate, ProfileInput, SwipeInput, CustomCardInput, SeedInput, CLAUDE_SCORE_DIMENSIONS, CUSTOMER_TYPES } from "@letsgo/shared";
-import { markRead, notify, othersThan } from "../lib/notify";
+import { markRead, notify, othersThan, whoAnswered } from "../lib/notify";
 import type { Env } from "../env";
 import { makeDb, schema, j, uid, nowIso } from "../db";
-import { DeckLocked, deckCards, gateFor, isUnlocked, listDecks, loadStructure, loadSwipes, matchTree, matched, nodeDetail, opportunityCounts, opportunityIndex, pendingJobIndustries } from "../lib/funnel";
+import { DeckLocked, deckCards, gateFor, ideaVisible, isUnlocked, standing, listDecks, loadStructure, loadSwipes, matchTree, matched, nodeDetail, opportunityCounts, opportunityIndex, pendingJobIndustries } from "../lib/funnel";
 
 type Vars = { user: { id: string; email: string; name: string }; other: { id: string; email: string; name: string } | null };
 export const app = new Hono<{ Bindings: Env; Variables: Vars }>();
@@ -56,7 +56,8 @@ app.post("/swipes", async (c) => {
   if (!(await isUnlocked(db, node.id, me, c.get("other")))) return c.json({ error: "this card isn't unlocked yet" }, 403);
   const other0 = c.get("other");
   const pair = [me.id, other0?.id].filter(Boolean) as string[];
-  const wasMatch = matched(await loadSwipes(db, pair, [body.data.node_id]), body.data.node_id, me.id, other0?.id);
+  const before = await loadSwipes(db, pair, [body.data.node_id]);
+  const wasMatch = matched(before, body.data.node_id, me.id, other0?.id);
   // Leaving `note` out keeps the note already on this card; null clears it.
   await db
     .insert(schema.swipes)
@@ -70,6 +71,12 @@ app.post("/swipes", async (c) => {
     const n = await db.select({ label: schema.nodes.label, kind: schema.nodes.kind }).from(schema.nodes).where(eq(schema.nodes.id, body.data.node_id)).get();
     const link = n?.kind === "opportunity" ? "/opportunities" : "/matches";
     await notify(db, [other.id], { kind: "match", title: `You both said yes to ${n?.label ?? "a card"}`, body: n?.kind === "industry" ? "Its sub-sector deck is open." : n?.kind === "opportunity" ? "Either of you can write an idea on it." : "", link });
+  }
+  // Ideas already written here were hidden until now; say so once, on the first answer.
+  if (!before.get(body.data.node_id)?.has(me.id)) {
+    const waiting = await db.select().from(schema.ideas).where(and(eq(schema.ideas.node_id, body.data.node_id), ne(schema.ideas.author_id, me.id)));
+    const told = waiting.length ? await db.select({ link: schema.notifications.link }).from(schema.notifications).where(and(eq(schema.notifications.user_id, me.id), eq(schema.notifications.kind, "idea_new"))) : [];
+    for (const i of waiting.filter((w) => !told.some((t) => t.link === `/ideas/${w.id}`))) await notify(db, [me.id], { kind: "idea_new", title: `${other?.name ?? "Your cofounder"} wrote an idea on a card you just answered: ${i.title}`, link: `/ideas/${i.id}` });
   }
   return c.json({ ok: true, matched: isMatch });
 });
@@ -119,7 +126,7 @@ function blind<T extends { user_id: string; discretionary: number | null; excite
 }
 const theirsScored = (scores: { user_id: string; discretionary: number | null }[], meId: string) => scores.some((s) => s.user_id !== meId && s.discretionary != null);
 
-async function ideaView(db: ReturnType<typeof makeDb>, id: string, meId: string) {
+async function ideaView(db: ReturnType<typeof makeDb>, id: string, meId: string, otherId?: string) {
   const idea = await db.select().from(schema.ideas).where(eq(schema.ideas.id, id)).get();
   if (!idea) return null;
   const [node, reps, scores, author] = await Promise.all([
@@ -128,6 +135,7 @@ async function ideaView(db: ReturnType<typeof makeDb>, id: string, meId: string)
     db.select().from(schema.ideaScores).where(eq(schema.ideaScores.idea_id, id)),
     db.select({ name: schema.users.name }).from(schema.users).where(eq(schema.users.id, idea.author_id)).get(),
   ]);
+  const sw = await loadSwipes(db, [meId, otherId].filter(Boolean) as string[], [idea.node_id]);
   // breadcrumbs
   const path: { id: string; kind: string; label: string }[] = [];
   let cur = node;
@@ -140,6 +148,7 @@ async function ideaView(db: ReturnType<typeof makeDb>, id: string, meId: string)
   return {
     ...idea,
     author_name: author?.name ?? "",
+    standing: standing(sw, idea.node_id, meId, otherId),
     node: node ? { id: node.id, label: node.label, description: node.description, meta: j(node.meta, {}), kind: node.kind } : null,
     path,
     reports: reps.map((r) => ({ ...r, scores: j(r.scores, {}), sources: j(r.sources, []) })),
@@ -148,12 +157,26 @@ async function ideaView(db: ReturnType<typeof makeDb>, id: string, meId: string)
   };
 }
 
+/** An idea the caller may not see yet looks the same as one that doesn't exist. Covers every route on a single idea. */
+const seesIdea = async (c: Context<{ Bindings: Env; Variables: Vars }>, next: Next) => {
+  const db = makeDb(c.env.DB);
+  const me = c.get("user");
+  const idea = await db.select({ node_id: schema.ideas.node_id, author_id: schema.ideas.author_id }).from(schema.ideas).where(eq(schema.ideas.id, c.req.param("id")!)).get();
+  if (!idea || !ideaVisible(await loadSwipes(db, [me.id], [idea.node_id]), idea, me.id)) return c.json({ error: "not found" }, 404);
+  await next();
+};
+app.use("/ideas/:id", seesIdea);
+app.use("/ideas/:id/*", seesIdea);
+
 app.get("/ideas", async (c) => {
   const db = makeDb(c.env.DB);
+  const me = c.get("user"), other = c.get("other");
   const nodeId = c.req.query("node_id");
-  const rows = nodeId
+  const all = nodeId
     ? await db.select().from(schema.ideas).where(eq(schema.ideas.node_id, nodeId)).orderBy(desc(schema.ideas.updated_at))
     : await db.select().from(schema.ideas).orderBy(desc(schema.ideas.updated_at));
+  const sw = await loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[], all.map((r) => r.node_id));
+  const rows = all.filter((r) => ideaVisible(sw, r, me.id));
   const nodeIds = [...new Set(rows.map((r) => r.node_id))];
   const [nodes, users, reps] = await Promise.all([
     nodeIds.length ? db.select().from(schema.nodes).where(inArray(schema.nodes.id, nodeIds)) : [],
@@ -173,6 +196,7 @@ app.get("/ideas", async (c) => {
       const sc = rep ? j<Record<string, { score: number }>>(rep.scores, {}) : {};
       return {
         ...r,
+        standing: standing(sw, r.node_id, me.id, other?.id),
         author_name: umap.get(r.author_id) ?? "",
         node_label: nmap.get(r.node_id)?.label ?? "",
         industry_id: nmap.get(r.node_id)?.industry_id ?? null,
@@ -189,15 +213,16 @@ app.post("/ideas", async (c) => {
   const me = c.get("user"), other = c.get("other");
   const node = await db.select().from(schema.nodes).where(eq(schema.nodes.id, body.data.node_id)).get();
   if (!node || node.kind !== "opportunity") return c.json({ error: "ideas attach to opportunity cards only" }, 400);
-  const sw = await loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[]);
-  if (!matched(sw, node.id, me.id, other?.id)) return c.json({ error: "both founders must say yes to this card first" }, 409);
+  const st = standing(await loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[], [node.id]), node.id, me.id, other?.id);
+  if (st === null) return c.json({ error: "say yes to this card first" }, 409);
+  if (st === "declined") return c.json({ error: `${other?.name ?? "your cofounder"} said no to this card` }, 409);
   const id = uid();
   await db.insert(schema.ideas).values({ id, node_id: node.id, title: body.data.title, body: body.data.body, author_id: me.id, status: "draft" });
-  await notify(db, await othersThan(db, me.id), { kind: "idea_new", title: `${me.name} wrote an idea: ${body.data.title}`, body: `On ${node.label}.`, link: `/ideas/${id}` });
-  return c.json(await ideaView(db, id, me.id));
+  await notify(db, await whoAnswered(db, node.id, me.id), { kind: "idea_new", title: `${me.name} wrote an idea: ${body.data.title}`, body: `On ${node.label}.`, link: `/ideas/${id}` });
+  return c.json(await ideaView(db, id, me.id, other?.id));
 });
 app.get("/ideas/:id", async (c) => {
-  const v = await ideaView(makeDb(c.env.DB), c.req.param("id"), c.get("user").id);
+  const v = await ideaView(makeDb(c.env.DB), c.req.param("id"), c.get("user").id, c.get("other")?.id);
   return v ? c.json(v) : c.json({ error: "not found" }, 404);
 });
 app.patch("/ideas/:id", async (c) => {
@@ -207,7 +232,7 @@ app.patch("/ideas/:id", async (c) => {
   const exists = await db.select({ id: schema.ideas.id }).from(schema.ideas).where(eq(schema.ideas.id, c.req.param("id"))).get();
   if (!exists) return c.json({ error: "not found" }, 404);
   await db.update(schema.ideas).set({ ...body.data, updated_at: nowIso() }).where(eq(schema.ideas.id, c.req.param("id")));
-  return c.json(await ideaView(db, c.req.param("id"), c.get("user").id));
+  return c.json(await ideaView(db, c.req.param("id"), c.get("user").id, c.get("other")?.id));
 });
 app.post("/ideas/:id/analyse", async (c) => {
   const db = makeDb(c.env.DB);
@@ -216,25 +241,23 @@ app.post("/ideas/:id/analyse", async (c) => {
   if (idea.status === "analysing" || idea.status === "queued") return c.json({ error: "already queued" }, 409);
   if (!idea.body.trim()) return c.json({ error: "write the idea before analysing" }, 400);
   await db.update(schema.ideas).set({ status: "queued", error: null, locked_at: null, updated_at: nowIso() }).where(eq(schema.ideas.id, idea.id));
-  return c.json(await ideaView(db, idea.id, c.get("user").id));
+  return c.json(await ideaView(db, idea.id, c.get("user").id, c.get("other")?.id));
 });
 app.put("/ideas/:id/score", async (c) => {
   const body = IdeaScoreInput.safeParse(await c.req.json());
   if (!body.success) return c.json({ error: body.error.flatten() }, 400);
   const db = makeDb(c.env.DB);
   const me = c.get("user");
-  const exists = await db.select({ id: schema.ideas.id }).from(schema.ideas).where(eq(schema.ideas.id, c.req.param("id"))).get();
-  if (!exists) return c.json({ error: "not found" }, 404);
   const set = { discretionary: body.data.discretionary, excitement: body.data.excitement, comment: body.data.comment ?? null, updated_at: nowIso() };
   await db
     .insert(schema.ideaScores)
     .values({ idea_id: c.req.param("id"), user_id: me.id, ...set })
     .onConflictDoUpdate({ target: [schema.ideaScores.idea_id, schema.ideaScores.user_id], set });
   if (body.data.discretionary != null) {
-    const idea = await db.select({ title: schema.ideas.title }).from(schema.ideas).where(eq(schema.ideas.id, c.req.param("id"))).get();
-    await notify(db, await othersThan(db, me.id), { kind: "scored", title: `${me.name} scored ${idea?.title ?? "an idea"}`, body: "Their numbers show once you've given a discretionary score.", link: `/ideas/${c.req.param("id")}` });
+    const idea = await db.select().from(schema.ideas).where(eq(schema.ideas.id, c.req.param("id"))).get();
+    if (idea) await notify(db, (await whoAnswered(db, idea.node_id, me.id, idea.author_id)), { kind: "scored", title: `${me.name} scored ${idea?.title ?? "an idea"}`, body: "Their numbers show once you've given a discretionary score.", link: `/ideas/${c.req.param("id")}` });
   }
-  return c.json(await ideaView(db, c.req.param("id"), me.id));
+  return c.json(await ideaView(db, c.req.param("id"), me.id, c.get("other")?.id));
 });
 app.delete("/ideas/:id", async (c) => {
   const db = makeDb(c.env.DB);
@@ -251,7 +274,10 @@ app.delete("/ideas/:id", async (c) => {
 /** Every analysed idea with latest report scores and both humans' scores. */
 app.get("/shortlist", async (c) => {
   const db = makeDb(c.env.DB);
-  const ideas = await db.select().from(schema.ideas).where(inArray(schema.ideas.status, ["analysed", "queued", "analysing", "failed"]));
+  const me = c.get("user"), other = c.get("other");
+  const every = await db.select().from(schema.ideas).where(inArray(schema.ideas.status, ["analysed", "queued", "analysing", "failed"]));
+  const sw = await loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[], every.map((i) => i.node_id));
+  const ideas = every.filter((i) => ideaVisible(sw, i, me.id));
   const ids = ideas.map((i) => i.id);
   if (!ids.length) return c.json([]);
   const [reps, scores, nodes] = await Promise.all([
@@ -262,7 +288,6 @@ app.get("/shortlist", async (c) => {
   const latest = new Map<string, (typeof reps)[number]>();
   for (const r of reps) if (!latest.has(r.idea_id)) latest.set(r.idea_id, r);
   const nmap = new Map(nodes.map((n) => [n.id, n]));
-  const me = c.get("user");
   return c.json(
     ideas.map((i) => {
       const r = latest.get(i.id);
@@ -273,6 +298,7 @@ app.get("/shortlist", async (c) => {
         id: i.id,
         title: i.title,
         status: i.status,
+        standing: standing(sw, i.node_id, me.id, other?.id),
         node_label: nmap.get(i.node_id)?.label ?? "",
         industry_id: nmap.get(i.node_id)?.industry_id ?? null,
         version: r?.version ?? 0,
@@ -371,10 +397,11 @@ app.get("/health", async (c) => {
     db.select().from(schema.ideas).where(eq(schema.ideas.status, "failed")),
     db.select().from(schema.jobs).orderBy(desc(schema.jobs.created_at)).limit(20),
   ]);
+  const seen = await loadSwipes(db, [c.get("user").id], failed.map((f) => f.node_id));
   return c.json({
     runs: runsRows.map((r) => ({ ...r, summary: j(r.summary, null) })),
     queue: { queued: Number(queued?.n ?? 0), analysing: Number(analysing?.n ?? 0) },
-    failed: failed.map((f) => ({ id: f.id, title: f.title, error: f.error })),
+    failed: failed.filter((f) => ideaVisible(seen, f, c.get("user").id)).map((f) => ({ id: f.id, title: f.title, error: f.error })),
     jobs: jobsRows.map((jb) => ({ ...jb, payload: j(jb.payload, {}) })),
   });
 });

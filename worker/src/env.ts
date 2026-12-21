@@ -2,6 +2,11 @@ export interface Env {
   DB: D1Database;
   ARTIFACTS: R2Bucket;
   ASSETS: Fetcher;
+  /** Optional weekly reminder email; see lib/nudge.ts. */
+  EMAIL?: SendEmail;
+  NUDGE_FROM?: string;
+  NUDGE_TO?: string;
+  APP_URL?: string;
   ALLOWED_EMAILS: string;
   FOUNDER_NAMES?: string;
   ACCESS_TEAM_DOMAIN?: string;

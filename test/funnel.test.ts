@@ -1,15 +1,12 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { card, finishDeck, IND, report, startServer, type Server } from "./server";
+import { card, CUST, finishDeck, IND, L3, report, startServer, SUB, type Server } from "./server";
 
 let s: Server;
 before(async () => { s = await startServer(); }, { timeout: 180_000 });
 after(async () => { await s?.stop(); });
 
-const SUB = "sub:physical-security/ai-video-analytics-remote-guarding";
-const CUST = "cust:physical-security/b2b-smb";
-const L3 = "l3:path:physical-security/ai-video-analytics-remote-guarding/b2b-smb";
 const LONG_NOTE = "A long note that must be cut off with dots, not push the page wider. ".repeat(6).trim();
 let cardId = "", ideaId = "";
 
@@ -61,7 +58,7 @@ test("deck generation: finish the deck, press the button, the harness writes the
   assert.equal(done.body.inserted, 2, JSON.stringify(done.body));
 });
 
-test("ideas need a matched card, then go through analysis and blind scoring", async () => {
+test("ideas need your own yes, then go through analysis and blind scoring", async () => {
   const cards = (await s.asha.get(`/deck-cards?id=${encodeURIComponent(L3)}`)).body.cards;
   cardId = cards[0].id;
   assert.equal((await s.asha.post("/ideas", { node_id: cardId, title: "Too early", body: "x" })).status, 409);

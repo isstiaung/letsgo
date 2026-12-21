@@ -1,5 +1,5 @@
 import { and, eq, inArray, sql } from "drizzle-orm";
-import { POSITIVE_SWIPES, CUSTOMER_TYPE_LABEL, SEEDED_PATH_ID, ANY_BUYER, type SwipeDirection, type DeckSummary, type CardView, type MatchNode, type NodeRow } from "@letsgo/shared";
+import { POSITIVE_SWIPES, CUSTOMER_TYPE_LABEL, SEEDED_PATH_ID, QUICK_DECK_ID, QUICK_DECK_SIZE, ANY_BUYER, type SwipeDirection, type DeckSummary, type CardView, type MatchNode, type NodeRow } from "@letsgo/shared";
 import { schema, j, type Db } from "../db";
 
 type U = { id: string; email: string; name: string };
@@ -49,6 +49,19 @@ export async function loadSwipes(db: Db, userIds: string[], nodeIds?: string[]):
 export const pos = (d?: SwipeDirection | null) => !!d && POSITIVE_SWIPES.includes(d);
 export const matched = (sw: SwipeMap, nodeId: string, a: string, b?: string) =>
   !!b && pos(sw.get(nodeId)?.get(a)?.direction) && pos(sw.get(nodeId)?.get(b)?.direction);
+
+/**
+ * Solo mode: a founder may write ideas on an opportunity card they said yes to, unless the other has said no.
+ * "waiting" = the other hasn't answered yet; "declined" = they said no; null = my own answer isn't a yes.
+ */
+export type Standing = "match" | "waiting" | "declined" | null;
+export function standing(sw: SwipeMap, nodeId: string, me: string, other?: string): Standing {
+  if (!pos(sw.get(nodeId)?.get(me)?.direction)) return null;
+  const theirs = other ? sw.get(nodeId)?.get(other)?.direction : undefined;
+  return !theirs ? "waiting" : pos(theirs) ? "match" : "declined";
+}
+/** Blind: an idea gives away its author's yes, so others see it only once they have answered its card. */
+export const ideaVisible = (sw: SwipeMap, idea: { node_id: string; author_id: string }, me: string) => idea.author_id === me || !!sw.get(idea.node_id)?.has(me);
 
 /** All nodes except opportunities (those are loaded per deck). */
 export async function loadStructure(db: Db) {
@@ -199,6 +212,7 @@ export async function isUnlocked(db: Db, nodeId: string, me: U, other: U | null)
 
 /** Cards for one deck. Throws DeckLocked if the deck has not been unlocked by a mutual match, so nobody can swipe ahead. */
 export async function deckCards(db: Db, deckId: string, me: U, other: U | null): Promise<{ cards: CardView[]; total: number; title: string }> {
+  if (deckId === QUICK_DECK_ID) return quickDeck(db, me, other);
   const structure = await loadStructure(db);
   const byId = new Map(structure.map((n) => [n.id, n]));
   const pair = [me.id, other?.id].filter(Boolean) as string[];
@@ -240,6 +254,35 @@ export async function deckCards(db: Db, deckId: string, me: U, other: U | null):
   const mine = await loadSwipes(db, [me.id], pool.map((n) => n.id));
   const cards = pool.filter((n) => !mine.get(n.id)?.has(me.id)).map((n) => ({ ...n, path: breadcrumbs(n, byId) }));
   return { cards, total: pool.length, title };
+}
+
+/**
+ * The next few unanswered cards from every open opportunity deck. Cards the other founder has already answered
+ * come first, because my answer settles those at once. Yes and no answers are treated alike and the order never
+ * says which cards those are, so it gives nothing away. Within each group it takes one card per deck in turn.
+ */
+async function quickDeck(db: Db, me: U, other: U | null) {
+  const [structure, sw, opp] = await Promise.all([
+    loadStructure(db),
+    loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[]),
+    db.select().from(schema.nodes).where(and(eq(schema.nodes.kind, "opportunity"), eq(schema.nodes.hidden, 0))).orderBy(schema.nodes.sort, schema.nodes.id),
+  ]);
+  const byId = new Map(structure.map((n) => [n.id, n]));
+  const open = new Set(structure.filter((p) => p.kind === "path" && (p.id === SEEDED_PATH_ID
+    || (!!p.parent_id && byId.has(p.parent_id) && matched(sw, p.parent_id, me.id, other?.id) && custMatched(sw, p.industry_id, p.meta.customer_type, me.id, other?.id)))).map((p) => p.id));
+  const seen = new Map<string, number>();
+  const ranked = opp
+    .filter((r) => open.has(r.parent_id ?? "") && !sw.get(r.id)?.has(me.id))
+    .map((r) => {
+      const answered = !!other && !!sw.get(r.id)?.has(other.id);
+      const k = `${answered}|${r.parent_id}`;
+      const turn = seen.get(k) ?? 0;
+      seen.set(k, turn + 1);
+      return { r, group: answered ? 0 : 1, turn };
+    })
+    .sort((a, b) => a.group - b.group || a.turn - b.turn);
+  const cards = ranked.slice(0, QUICK_DECK_SIZE).map(({ r }) => { const n = rowToNode(r); byId.set(n.id, n); return { ...n, path: breadcrumbs(n, byId) }; });
+  return { cards, total: cards.length, title: `Quick ${QUICK_DECK_SIZE}` };
 }
 
 export async function matchTree(db: Db, me: U, other: U | null): Promise<{ tree: MatchNode[]; seeded: MatchNode[]; disagreements: MatchNode[] }> {
@@ -325,7 +368,7 @@ export async function opportunityIndex(db: Db, me: U, other: U | null) {
   const seededCards = (cardsByPath.get(SEEDED_PATH_ID) ?? []).map((c) => {
     const mine = swipeOf(c.id, me.id);
     const theirs = mine ? swipeOf(c.id, other?.id) : undefined;
-    return { ...c, mine: mine?.direction ?? null, theirs: theirs?.direction ?? null, mine_note: mine?.note ?? null, theirs_note: theirs?.note ?? null, matched: matched(sw, c.id, me.id, other?.id), idea_count: ideaCounts.get(c.id) ?? 0 };
+    return { ...c, mine: mine?.direction ?? null, theirs: theirs?.direction ?? null, mine_note: mine?.note ?? null, theirs_note: theirs?.note ?? null, matched: matched(sw, c.id, me.id, other?.id), standing: standing(sw, c.id, me.id, other?.id), idea_count: mine ? (ideaCounts.get(c.id) ?? 0) : 0 };
   });
   const seededGroup = seededCards.length
     ? [{ id: "seeded", label: "Seeded ideas", pending_job: false, seeded: true, paths: [{ id: SEEDED_PATH_ID, deck_id: `l3:${SEEDED_PATH_ID}`, subsector_id: null, subsector_label: "Brought in by either of you", customer_type: "", customer_label: "mapped by the harness", unlocked: true, total: seededCards.length, mine_done: seededCards.filter((c) => c.mine).length, theirs_done: other ? seededCards.filter((c) => sw.get(c.id)?.has(other.id)).length : 0, matched: seededCards.filter((c) => c.matched).length, cards: seededCards }] }]
@@ -349,7 +392,7 @@ export async function opportunityIndex(db: Db, me: U, other: U | null) {
               mine_note: mine?.note ?? null,
               theirs_note: theirs?.note ?? null,
               matched: matched(sw, c.id, me.id, other?.id),
-              idea_count: ideaCounts.get(c.id) ?? 0,
+              standing: standing(sw, c.id, me.id, other?.id), idea_count: mine ? (ideaCounts.get(c.id) ?? 0) : 0,
             };
           });
           return {
@@ -386,12 +429,13 @@ export async function nodeDetail(db: Db, nodeId: string, me: U, other: U | null)
     path.unshift({ id: cur.id, kind: cur.kind, label: cur.kind === "path" ? (CUSTOMER_TYPE_LABEL[String(cur.meta.customer_type)] ?? cur.label) : cur.label });
     cur = cur.parent_id ? byId.get(cur.parent_id) : undefined;
   }
-  const ideas = node.kind === "opportunity"
+  const mine = sw.get(node.id)?.get(me.id) ?? null;
+  const ideas = node.kind === "opportunity" && mine
     ? await db.select({ id: schema.ideas.id, title: schema.ideas.title, status: schema.ideas.status, author_id: schema.ideas.author_id }).from(schema.ideas).where(eq(schema.ideas.node_id, nodeId))
     : [];
-  const mine = sw.get(node.id)?.get(me.id) ?? null;
   return {
     ...node,
+    standing: standing(sw, node.id, me.id, other?.id),
     path,
     mine,
     // Blind: hidden until I have swiped this card.

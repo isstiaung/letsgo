@@ -30,6 +30,9 @@ export type IdeaStatus = (typeof IDEA_STATUSES)[number];
 export const JOB_KINDS = ["generate_deck", "seed_card"] as const;
 /** The container every founder-seeded card hangs off. Always unlocked. */
 export const SEEDED_PATH_ID = "path:seeded";
+/** A short round of opportunity cards drawn from every open deck. A view, not a stored deck. */
+export const QUICK_DECK_ID = "l3:quick";
+export const QUICK_DECK_SIZE = 15;
 export const AXIS_TAGS = ["rollup-holdco", "outcome-based-pricing", "embedded-bundle", "income-share-financing", "materials-science", "horizontal-ai-capability", "consumer-hardware-invention", "marketplace-play", "services-first", "moonshot"] as const;
 export type JobKind = (typeof JOB_KINDS)[number];
 export const JOB_STATUSES = ["queued", "running", "done", "failed"] as const;

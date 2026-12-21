@@ -23,5 +23,14 @@ bucket_name = "letsgo-artifacts"
 [vars]
 ALLOWED_EMAILS = "asha@example.com,rohan@example.com"
 FOUNDER_NAMES = "asha@example.com:Asha,rohan@example.com:Rohan"
+NUDGE_FROM = "letsgo@example.com"
+NUDGE_TO = "rohan@example.com"
+APP_URL = "https://letsgo.example.com"
 DEV_USER_EMAIL = "asha@example.com"
 DEV_HARNESS_SECRET = "test-only"
+
+[[send_email]]
+name = "EMAIL"
+
+[triggers]
+crons = ["*/15 * * * *"]

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { ArrowRight, Check, Loader2, Sparkles } from "lucide-react";
-import type { DeckSummary } from "@letsgo/shared";
+import { QUICK_DECK_ID, QUICK_DECK_SIZE, type DeckSummary } from "@letsgo/shared";
 import { Button } from "@/components/ui/button";
 import { useDecks, useInvalidate, useMe } from "@/lib/hooks";
 import { api } from "@/lib/api";
@@ -36,6 +36,23 @@ export function DeckDone({ deckId }: { deckId: string }) {
     mutationFn: (id: string) => api(`/industries/${encodeURIComponent(id)}/generate`, { method: "POST" }),
     onSuccess: () => inv("decks", "health", "opportunities"),
   });
+
+  if (deckId === QUICK_DECK_ID) {
+    const more = all.filter((d) => d.level === 3).reduce((a, d) => a + left(d), 0);
+    return (
+      <div className="surface absolute inset-0 z-30 flex flex-col items-center justify-center text-center p-6 sm:p-8">
+        <div className="h-12 w-12 rounded-full bg-yes/15 text-yes flex items-center justify-center mb-4"><Check size={24} aria-hidden="true" /></div>
+        <h2 className="display text-2xl font-semibold">Round finished</h2>
+        <p className="text-sm text-ink-2 mt-2 max-w-xs">{decks.isFetching ? "Counting what's left…" : more > 0 ? `${more} opportunity cards left for another day.` : "You've answered every opportunity card."}</p>
+        <div className="w-full max-w-xs mt-6 space-y-2">
+          <Button asChild size="lg" className="btn-gloss w-full"><Link to="/opportunities">Write an idea on one you liked <ArrowRight size={18} aria-hidden="true" /></Link></Button>
+          {/* A full page load on purpose: it starts a fresh round. */}
+          {!decks.isFetching && more > 0 && <Button asChild size="lg" variant="secondary" className="w-full"><a href={`/swipe/${encodeURIComponent(QUICK_DECK_ID)}`}>Another {Math.min(more, QUICK_DECK_SIZE)}</a></Button>}
+          <div className="flex justify-center pt-2 text-sm"><Link to="/?level=3" className="text-ink-2 underline underline-offset-4 tap">All opportunities</Link></div>
+        </div>
+      </div>
+    );
+  }
 
   const theirsDone = !!cur && cur.theirs_done >= cur.total;
   const status = !cur

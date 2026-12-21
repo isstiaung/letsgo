@@ -16,6 +16,10 @@ order: 3
 
 The **Swipe** tab has a three-way switch at the top: **Industries**, **Sub-sectors**, **Opportunities**. Each shows how many cards you have left at that level, and Sub-sectors also shows how many industries are ready for "Generate decks". The page opens on the top-most level where you still have cards. Below the switch, the dark **Keep swiping** card jumps to the first unfinished deck at that level, and the list shows only that level's decks, with a blue bar for your progress and an amber bar for your cofounder's. Opportunity decks are grouped by industry. Opening a deck that isn't unlocked yet shows the reason ("both founders must say yes to this industry first" or "this deck is not unlocked yet") and "This deck unlocks when you both say yes to its parent."
 
+## Quick 15
+
+When more than 15 opportunity cards are left, the dark card at the top of **Opportunities** on the Swipe tab becomes **Quick 15**: a round of 15 cards from all your open decks. Cards your cofounder has already answered come first, because your answer settles those straight away. The round never says which cards those are or what they chose. Answers count in the normal decks, and **Another 15** starts a new round.
+
 ## Swiping a card
 
 Each card has the name, a description, examples, and "Why now". Opportunity cards show **Who**, **Today**, **What changed**, and **Adjacent**. Long text scrolls inside the card; the fade at the bottom means there is more.

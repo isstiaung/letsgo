@@ -21,21 +21,21 @@ export function Opportunities() {
   const detail = useCardDetail();
   const [industry, setIndustry] = useState<string>("all");
   const [customer, setCustomer] = useState<string>("all");
-  const [onlyMatched, setOnlyMatched] = useState(false);
+  const [show, setShow] = useState<"all" | "matched" | "mine">("all");
   const [market, setMarket] = useState<string>("all");
   const industries: any[] = q.data?.industries ?? [];
   const visible = useMemo(() =>
     industries
       .filter((i) => industry === "all" || i.id === industry)
-      .map((i) => ({ ...i, paths: i.paths.filter((p: any) => customer === "all" || p.customer_type === customer).map((p: any) => ({ ...p, cards: p.cards.filter((c: any) => (!onlyMatched || c.matched) && (market === "all" || (c.meta?.market ?? "untagged") === market)) })) })),
-  [industries, industry, customer, onlyMatched, market]);
+      .map((i) => ({ ...i, paths: i.paths.filter((p: any) => customer === "all" || p.customer_type === customer).map((p: any) => ({ ...p, cards: p.cards.filter((c: any) => (show === "all" || (show === "matched" ? c.matched : c.standing === "match" || c.standing === "waiting")) && (market === "all" || (c.meta?.market ?? "untagged") === market)) })) })),
+  [industries, industry, customer, show, market]);
   // Markets present on the cards, in the fixed order, with counts; older cards may not have one yet.
   const marketCounts = useMemo(() => {
     const m = new Map<string, number>();
     for (const i of industries) for (const p of i.paths) for (const c of p.cards) { const k = c.meta?.market ?? "untagged"; m.set(k, (m.get(k) ?? 0) + 1); }
     return [...MARKETS.map((x) => ({ id: x.id as string, label: x.label as string })), { id: "untagged", label: "Not tagged yet" }].filter((x) => m.has(x.id)).map((x) => ({ ...x, n: m.get(x.id)! }));
   }, [industries]);
-  const totals = industries.reduce((a, i) => { for (const p of i.paths) { a.cards += p.total; a.matched += p.matched; } return a; }, { cards: 0, matched: 0 });
+  const totals = industries.reduce((a, i) => { for (const p of i.paths) { a.cards += p.total; a.matched += p.matched; a.mine += p.cards.filter((c: any) => c.standing === "match" || c.standing === "waiting").length; } return a; }, { cards: 0, matched: 0, mine: 0 });
 
   return (
     <Page title="Opportunities" subtitle="Concrete problems, generated for every path you both liked, plus ideas either of you seeded directly. Swipe them from the Swipe tab; browse them here." wide actions={<SeedIdeaDialog />}>
@@ -71,7 +71,8 @@ export function Opportunities() {
               <button key={ct.id} className="chip" data-on={customer === ct.id} aria-pressed={customer === ct.id} onClick={() => setCustomer(ct.id)}>{ct.label}</button>
             ))}
             <span className="w-px h-6 bg-line mx-1 hidden sm:block" />
-            <button className="chip" data-on={onlyMatched} aria-pressed={onlyMatched} onClick={() => setOnlyMatched((v) => !v)}>Matched only · {totals.matched} of {totals.cards}</button>
+            <button className="chip" data-on={show === "mine"} aria-pressed={show === "mine"} onClick={() => setShow((v) => (v === "mine" ? "all" : "mine"))}>Ready for my ideas · {totals.mine}</button>
+            <button className="chip" data-on={show === "matched"} aria-pressed={show === "matched"} onClick={() => setShow((v) => (v === "matched" ? "all" : "matched"))}>Matched only · {totals.matched} of {totals.cards}</button>
           </div>
           <div className="space-y-4">
             {visible.map((i) => (

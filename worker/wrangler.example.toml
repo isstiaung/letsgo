@@ -39,6 +39,14 @@ FOUNDER_NAMES = "you@example.com:You,cofounder@example.com:Cofounder"
 #   ACCESS_AUD                the Access application's Audience tag
 #   HARNESS_SERVICE_TOKEN_ID  Client ID of the Access service token the harness uses
 
+# Optional: a weekly email saying how many cards and reports are waiting. Off until you uncomment this, add the
+# three values under [vars] and enable sending for your domain (docs/SETUP.md). NUDGE_TO lists who gets it.
+#   NUDGE_FROM = "letsgo@mail.example.com"
+#   NUDGE_TO = "you@example.com,cofounder@example.com"
+#   APP_URL = "https://letsgo.example.com"
+# [[send_email]]
+# name = "EMAIL"
+
 # Optional, Workers Paid plan only ($5/month): raise the per-request CPU limit. The free plan allows
 # 10 ms, which pages that load the whole taxonomy can exceed once you have swiped a lot (error 1102).
 # [limits]

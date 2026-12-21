@@ -37,7 +37,7 @@ Two dots appear next to almost everything. Blue is you. Amber is your cofounder.
 - hollow faded dot: said no
 - empty outline: not swiped yet
 
-When both dots are filled, it's a match and the next level opens for that branch.
+When both dots are filled, it's a match and the next level opens for that branch. On opportunity cards you can write an idea as soon as you say yes yourself.
 
 ## Who can do what
 
