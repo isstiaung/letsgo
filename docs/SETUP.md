@@ -110,6 +110,16 @@ founder profiles, swipe notes, idea text, and every page fetched. No secrets are
 subprocess only receives PATH, HOME and locale variables, never the Access token. They are readable
 only by the two founders via the app's `/api/artifacts/` route.
 
+### Optional: weekly reminder email
+
+Off by default. Once a week, on Monday from 04:00 UTC, it emails each listed founder how many cards and reports are waiting.
+
+1. Turn on sending for a domain or subdomain on your Cloudflare account: `npx wrangler email sending enable mail.example.com`.
+2. In `worker/wrangler.toml`, uncomment the `[[send_email]]` block and set `NUDGE_FROM`, `NUDGE_TO` and `APP_URL`.
+3. Deploy. To stop it for one founder, take them off `NUDGE_TO` and deploy.
+
+On the Workers Free plan, Cloudflare only sends to verified destination addresses.
+
 ### Claude Code login or your own API key
 
 The harness talks to Claude one of two ways, set in `harness/.env`:

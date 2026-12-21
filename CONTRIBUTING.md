@@ -18,7 +18,8 @@ test matching on your own. `npm run harness` processes queued jobs against your 
 
 ## Before you open a pull request
 
-- `npm run typecheck` and `npm run build` pass (CI runs both).
+- `npm run typecheck` and `npm test` pass (CI runs both). The tests build the app, start it on a throwaway local database
+  and play both founders. First time: `npx playwright install --only-shell chromium`.
 - User-facing changes update the matching runbook in `docs/runbooks/` and, for design decisions,
   `docs/DESIGN.md`.
 - No personal data: emails, domains, database ids and API keys belong in `worker/wrangler.toml` and

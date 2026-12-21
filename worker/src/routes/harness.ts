@@ -3,8 +3,8 @@ import { and, desc, eq, inArray, lt, sql } from "drizzle-orm";
 import { DeckComplete, FailInput, ReportSubmit, SeedComplete, MAX_IDEAS_PER_RUN, LOCK_STALE_MINUTES, CUSTOMER_TYPE_LABEL, SEEDED_PATH_ID, AXIS_TAGS, ANY_BUYER } from "@letsgo/shared";
 import type { Env } from "../env";
 import { makeDb, schema, j, uid, nowIso } from "../db";
-import { custNodeId, industrySlug, loadSwipes } from "../lib/funnel";
-import { allUserIds, notify } from "../lib/notify";
+import { custNodeId, ideaVisible, industrySlug, loadSwipes } from "../lib/funnel";
+import { allUserIds, notify, whoAnswered } from "../lib/notify";
 
 export const harness = new Hono<{ Bindings: Env }>();
 
@@ -310,8 +310,9 @@ harness.post("/ideas/claim", async (c) => {
       siblings.push({ title: s.title, body: s.body, latest_report: rep?.markdown ?? null });
     }
     const cousinCards = path && !seeded ? await db.select({ id: schema.nodes.id }).from(schema.nodes).where(and(eq(schema.nodes.parent_id, path.id), sql`${schema.nodes.id} != ${idea.node_id}`)) : [];
+    // The report is read by this idea's author, so leave out ideas they may not see yet.
     const cousins = cousinCards.length
-      ? await db.select({ title: schema.ideas.title, node_id: schema.ideas.node_id }).from(schema.ideas).where(inArray(schema.ideas.node_id, cousinCards.map((x) => x.id)))
+      ? (await db.select({ title: schema.ideas.title, node_id: schema.ideas.node_id, author_id: schema.ideas.author_id }).from(schema.ideas).where(inArray(schema.ideas.node_id, cousinCards.map((x) => x.id)))).filter((x) => ideaVisible(sw, x, idea.author_id))
       : [];
     const prev = await db.select().from(schema.reports).where(eq(schema.reports.idea_id, idea.id)).orderBy(desc(schema.reports.version)).get();
     const author = fs.find((f) => f.id === idea.author_id);
@@ -364,7 +365,7 @@ harness.post("/ideas/:id/report", async (c) => {
     artifact_key: body.data.artifact_key ?? null,
   });
   await db.update(schema.ideas).set({ status: "analysed", locked_at: null, error: null, updated_at: nowIso() }).where(eq(schema.ideas.id, id));
-  await notify(db, await allUserIds(db), { kind: "report_ready", title: `Report ready: ${idea.title}`, body: body.data.verdict ?? `Version ${version}. Read it and score it.`, link: `/ideas/${id}` });
+  await notify(db, await whoAnswered(db, idea.node_id, undefined, idea.author_id), { kind: "report_ready", title: `Report ready: ${idea.title}`, body: body.data.verdict ?? `Version ${version}. Read it and score it.`, link: `/ideas/${id}` });
   return c.json({ ok: true, version });
 });
 
@@ -377,8 +378,8 @@ harness.post("/ideas/:id/fail", async (c) => {
   // Only an idea still being analysed by this run can be failed; a re-analyse request in the meantime wins.
   if (idea.status !== "analysing") return c.json({ ok: true, ignored: `idea is ${idea.status}` });
   await db.update(schema.ideas).set({ status: "failed", locked_at: null, error: body.data.error.slice(0, 4000), updated_at: nowIso() }).where(and(eq(schema.ideas.id, c.req.param("id")), eq(schema.ideas.status, "analysing")));
-  const failedIdea = await db.select({ title: schema.ideas.title }).from(schema.ideas).where(eq(schema.ideas.id, c.req.param("id"))).get();
-  await notify(db, await allUserIds(db), { kind: "report_failed", title: `Analysis failed: ${failedIdea?.title ?? "an idea"}`, body: "Open it and press Re-analyse. The error is on the idea page.", link: `/ideas/${c.req.param("id")}` });
+  const failedIdea = await db.select().from(schema.ideas).where(eq(schema.ideas.id, c.req.param("id"))).get();
+  if (failedIdea) await notify(db, await whoAnswered(db, failedIdea.node_id, undefined, failedIdea.author_id), { kind: "report_failed", title: `Analysis failed: ${failedIdea.title}`, body: "Open it and press Re-analyse. The error is on the idea page.", link: `/ideas/${c.req.param("id")}` });
   return c.json({ ok: true });
 });
 

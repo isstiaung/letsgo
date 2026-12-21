@@ -3,7 +3,7 @@
 A two-founder tool for narrowing from "what are we interested in" to "which idea do we validate next".
 
 - Swipe Tinder-style on industries, then on sub-sectors and customer types inside every industry you both liked, then on generated opportunity cards inside every path you both liked.
-- Write ideas only against opportunity cards you both said yes to.
+- Write ideas on opportunity cards you said yes to, without waiting for your cofounder. They see an idea only once they have answered its card.
 - An hourly job on a laptop analyses queued ideas with Claude, either through `claude -p` (your Claude Code login) or the Anthropic API with your own key (`LETSGO_PROVIDER=api` and `ANTHROPIC_API_KEY` in `harness/.env`). It writes a fixed-format report with a stable scorecard, and posts it back.
 - Both founders score each idea blind on discretionary and excitement. A shortlist ranks everything.
 

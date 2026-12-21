@@ -30,7 +30,7 @@ A save failure puts the card back on top with a message. Swipe again. If it keep
 
 1. **Harness** page → "Last run". If it's older than an hour, the laptop hasn't run the job: asleep with the lid closed for a long time, or launchd isn't installed. Laptop owner: see [Running the harness](./running-the-harness.md).
 2. Is the idea **failed**? The error is on the idea page. **Re-analyse**.
-3. Is it still **analysing** after an hour? It resets to queued automatically once the lock is 60 minutes old, checked every 15 minutes.
+3. Is it still **analysing** after two hours? It resets to queued automatically once the lock is 100 minutes old, checked every 15 minutes.
 
 ## The report looks wrong or thin
 

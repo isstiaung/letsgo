@@ -1,6 +1,7 @@
 /**
  * Loads shared/taxonomy/*.json into D1 as L1 industries, L2 sub-sectors and customer types.
  * Usage: tsx scripts/seed.ts --local | --remote
+ * --config <file> and --persist-to <dir> are passed on to wrangler (used by the tests).
  * Idempotent: INSERT OR REPLACE by id, so hand edits to the JSON can be re-seeded.
  */
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -50,4 +51,5 @@ mkdirSync(resolve(__dirname, "../.seed"), { recursive: true });
 const out = resolve(__dirname, "../.seed/taxonomy.sql");
 writeFileSync(out, lines.join("\n") + "\n");
 console.log(`${files.length} industries, ${lines.length} rows → ${out}`);
-execSync(`npx wrangler d1 execute letsgo-db ${mode} --file ${out} -y`, { stdio: "inherit", cwd: resolve(__dirname, "..") });
+const passOn = ["--config", "--persist-to"].flatMap((f) => { const i = process.argv.indexOf(f); return i > 0 ? [f, JSON.stringify(process.argv[i + 1])] : []; }).join(" ");
+execSync(`npx wrangler d1 execute letsgo-db ${mode} --file ${out} -y ${passOn}`, { stdio: "inherit", cwd: resolve(__dirname, "..") });

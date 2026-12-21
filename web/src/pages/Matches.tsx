@@ -84,7 +84,7 @@ function IndustryBlock({ n }: { n: MatchNode }) {
         <FounderDots mine={n.mine} theirs={n.theirs} className="ml-auto" />
       </button>
       {open && (
-        <div className="mt-3 md:grid md:grid-cols-[1fr_220px] md:gap-6">
+        <div className="mt-3 md:grid md:grid-cols-[minmax(0,1fr)_220px] md:gap-6">
           <div className="space-y-2">
             {subs.length === 0 && <p className="text-xs text-ink-3">No sub-sectors matched yet.</p>}
             {subs.map((s) => <SubsectorRow key={s.id} s={s} />)}

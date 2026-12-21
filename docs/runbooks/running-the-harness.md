@@ -39,18 +39,18 @@ npm -w harness run install:launchd  # hourly, runs once immediately, runs on wak
 - **Queued / Analysing**: ideas waiting and in progress.
 - **Last run**: finish time of the most recent run, or "running".
 - **Failed ideas**: with the error text. Founders can press **Re-analyse** on the idea.
-- **Deck jobs**: each job's status and path count.
+- **Jobs**: each deck job's status and path count, and each seeded idea by title.
 - **Runs**: each run's summary (decks done/failed, ideas done/failed, seconds, and "rate limited" if it stopped early). The page shows the last 10 runs and 20 jobs and refreshes every 30 seconds.
 
 ## Recovery
 
 | Symptom | What to do |
 |---|---|
-| An idea stuck in **analysing** for over an hour | The laptop died mid-run. The Worker's cron (every 15 minutes) resets it to queued once the lock is 60 minutes old, so between 60 and 75 minutes; nothing to do. |
+| An idea stuck in **analysing** for over two hours | The laptop died mid-run. The Worker's cron (every 15 minutes) resets it to queued once the lock is 100 minutes old, so between 100 and 115 minutes; nothing to do. |
 | A deck job stuck in **running** | Same rule. It becomes queued again after 60 to 75 minutes and the next run retakes it. |
 | A run logs "run <pid> is in progress, exiting" | A previous run is still going. `pgrep -f "tsx src/run.ts"` shows it. A crashed run never blocks the next one; only delete `harness/out/run.lock` if the PID in it belongs to an unrelated process. |
 | Reports never arrive but the dry run works | Check `harness/out/launchd.log`. Most often `claude` isn't on the PATH captured at install time; re-run the installer after fixing PATH. |
-| "worker rejected report" or "… → 409" in the log | The idea's lock expired (over 60 minutes) and it was reset to queued before the report arrived, or it was deleted. The report was discarded. If it is queued, the next run redoes it; nothing else to do. |
+| "worker rejected report" or "… → 409" in the log | The idea's lock expired (over 100 minutes) and it was reset to queued before the report arrived, or it was deleted. The report was discarded. If it is queued, the next run redoes it; nothing else to do. |
 
 ## What the transcripts contain
 

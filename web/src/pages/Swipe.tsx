@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
-import type { CardView, SwipeDirection } from "@letsgo/shared";
+import { QUICK_DECK_ID, type CardView, type SwipeDirection } from "@letsgo/shared";
 import { SwipeDeck } from "@/components/SwipeDeck";
 import { DeckDone } from "@/components/DeckDone";
 import { useDeckCards, useSwipe } from "@/lib/hooks";
@@ -17,8 +17,11 @@ export function Swipe({ deckId }: { deckId: string }) {
   const [history, setHistory] = useState<CardView[]>([]);
   const [toast, setToast] = useState<string | null>(null);
   const [inFlight, setInFlight] = useState<Set<string>>(new Set());
+  // A quick round is fixed when it opens: refetching after a swipe would keep topping it up and it would never end.
+  const quick = deckId === QUICK_DECK_ID;
+  const roundSize = useRef<number | null>(null);
   // Seed from the server, but never resurrect a card that is mid-flight or already swiped in this session.
-  useEffect(() => { if (q.data) setCards(q.data.cards.filter((c) => !inFlight.has(c.id) && !history.some((h) => h.id === c.id))); }, [q.data]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!q.data || (quick && roundSize.current !== null)) return; roundSize.current = q.data.total; setCards(q.data.cards.filter((c) => !inFlight.has(c.id) && !history.some((h) => h.id === c.id))); }, [q.data]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 2200); return () => clearTimeout(t); }, [toast]);
 
   const onSwipe = async (card: CardView, d: SwipeDirection, note: string | null) => {
@@ -62,7 +65,7 @@ export function Swipe({ deckId }: { deckId: string }) {
       {q.isLoading && <div className="swipe-card h-[62dvh] min-h-[420px] animate-pulse" />}
       {q.isError && <p className="text-sm text-no">{(q.error as Error).message}</p>}
       {q.isError && (q.error as any)?.status === 403 && <p className="text-sm text-ink-3 mt-1">This deck unlocks when you both say yes to its parent.</p>}
-      {q.data && <SwipeDeck cards={cards} total={q.data.total} onSwipe={onSwipe} onUndo={undo} canUndo={history.length > 0 && !inFlight.has(history[history.length - 1]?.id ?? "")} done={<DeckDone deckId={deckId} />} />}
+      {q.data && <SwipeDeck cards={cards} total={quick ? (roundSize.current ?? q.data.total) : q.data.total} onSwipe={onSwipe} onUndo={undo} canUndo={history.length > 0 && !inFlight.has(history[history.length - 1]?.id ?? "")} done={<DeckDone deckId={deckId} />} />}
       <AnimatePresence>
         {toast && (
           <motion.div initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }} className="fixed bottom-24 md:bottom-8 inset-x-0 flex justify-center z-40 pointer-events-none">

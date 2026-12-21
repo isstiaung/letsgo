@@ -13,6 +13,7 @@ import { api } from "@/lib/api";
 import { cn, fmtDate } from "@/lib/utils";
 
 export const statusTone: Record<string, "neutral" | "yes" | "no" | "warn" | "me"> = { draft: "neutral", queued: "warn", analysing: "me", analysed: "yes", failed: "no" };
+export const standingLabel = (s: string | null | undefined, name = "your cofounder") => (s === "waiting" ? `Waiting for ${name} to answer the card` : s === "declined" ? `${name} said no to the card` : null);
 export const statusHelp: Record<string, string> = {
   draft: "Written, not yet sent for analysis.",
   queued: "Waiting for the next hourly harness run.",
@@ -33,7 +34,7 @@ export function Ideas() {
   const count = (f: string) => (q.data ?? []).filter((i) => f === "all" || i.status === f || (f === "queued" && i.status === "analysing")).length;
 
   return (
-    <Page title="Ideas" subtitle={node ? "Ideas on this opportunity card." : "Written on opportunity cards you both liked. Each analysed idea shows its report's scores here."}>
+    <Page title="Ideas" subtitle={node ? "Ideas on this opportunity card." : "Written on opportunity cards you said yes to. Each analysed idea shows its report's scores here."}>
       <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label="Filter by status">
         {FILTERS.map((f) => <button key={f} className="chip" data-on={filter === f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === "all" ? "All" : f === "queued" ? "In queue" : f.charAt(0).toUpperCase() + f.slice(1)} · {count(f)}</button>)}
       </div>
@@ -41,7 +42,7 @@ export function Ideas() {
       {!q.isLoading && (q.data?.length ?? 0) === 0 && (
         <div className="surface p-5 text-sm">
           <p className="font-medium">No ideas yet.</p>
-          <p className="text-ink-2 mt-1">Ideas are written on an opportunity card you've both said yes to. Find one on the <Link to="/opportunities" className="text-me underline">Opportunities</Link> tab or in <Link to="/matches" className="text-me underline">Matches</Link>, open it, and press "Idea".</p>
+          <p className="text-ink-2 mt-1">Ideas are written on an opportunity card you've said yes to; your cofounder doesn't have to answer first. Find one on the <Link to="/opportunities" className="text-me underline">Opportunities</Link> tab or in <Link to="/matches" className="text-me underline">Matches</Link>, open it, and press "Idea".</p>
         </div>
       )}
       {!q.isLoading && (q.data?.length ?? 0) > 0 && rows.length === 0 && <p className="text-sm text-ink-3">Nothing with this status.</p>}
@@ -58,6 +59,7 @@ export function Ideas() {
                   <Badge tone={statusTone[i.status]} className="shrink-0 mt-0.5" title={statusHelp[i.status]}>{i.status}</Badge>
                 </div>
                 <div className="text-xs text-ink-3 mt-1 pl-4 truncate">{i.industry_label} › {i.node_label}</div>
+                {standingLabel(i.standing, me.data?.other?.name) && <div className="text-xs text-ink-2 mt-1 pl-4">{standingLabel(i.standing, me.data?.other?.name)}</div>}
                 {r?.verdict && <p className="text-sm text-ink-2 mt-2 pl-4 leading-snug">{r.verdict}</p>}
                 {r && (
                   <div className="mt-2 pl-4 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-ink-2" aria-label="Report scores">

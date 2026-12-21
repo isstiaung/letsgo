@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { DotsLegend } from "@/components/Legend";
 import { AddCardDialog } from "@/components/AddCardDialog";
 import { SeedIdeaDialog } from "@/components/SeedIdeaDialog";
-import type { DeckSummary } from "@letsgo/shared";
+import { QUICK_DECK_ID, QUICK_DECK_SIZE, type DeckSummary } from "@letsgo/shared";
 import { cn } from "@/lib/utils";
 
 type Level = 1 | 2 | 3;
@@ -38,6 +38,8 @@ export function Overview() {
   const pick = (lv: Level) => setParams((p) => { p.set("level", String(lv)); return p; }, { replace: true });
   const atLevel = all.filter((d) => d.level === level);
   const next = atLevel.find((d) => d.mine_done < d.total);
+  // A big pile of opportunity cards opens as a short round instead of one long deck after another.
+  const quick = level === 3 && left(3) > QUICK_DECK_SIZE;
   const byStatus = (s: string) => (ideas.data ?? []).filter((i) => i.status === s).length;
   // Opportunity decks grouped by industry, unfinished first.
   const l3Groups = level === 3
@@ -78,7 +80,14 @@ export function Overview() {
         })}
       </div>
 
-      {next && (
+      {quick && (
+        <Link to={`/swipe/${encodeURIComponent(QUICK_DECK_ID)}`} className="block rounded-2xl bg-ink text-paper p-5 mb-6 btn-gloss">
+          <div className="text-xs opacity-70">A few minutes</div>
+          <div className="display text-2xl font-semibold mt-1">Quick {QUICK_DECK_SIZE}</div>
+          <div className="text-sm opacity-80 mt-1">{QUICK_DECK_SIZE} cards from across your {left(3)}, starting with any {me.data?.other?.name ?? "your cofounder"} has already answered.</div>
+        </Link>
+      )}
+      {next && !quick && (
         <Link to={`/swipe/${encodeURIComponent(next.id)}`} className="block rounded-2xl bg-ink text-paper p-5 mb-6 btn-gloss">
           <div className="text-xs opacity-70">Keep swiping</div>
           <div className="display text-2xl font-semibold mt-1">{next.title}</div>

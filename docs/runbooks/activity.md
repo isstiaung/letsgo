@@ -14,9 +14,9 @@ One item per event, addressed to the founder who needs to catch up:
 |---|---|
 | Your swipe completes a mutual match | the other founder |
 | Opportunity decks generated for an industry, or the job failed | both |
-| A report is ready, or the analysis failed | both |
-| An idea written | the other founder |
-| A discretionary score saved | the other founder |
+| A report is ready, or the analysis failed | the author, and the other founder if they have answered the card |
+| An idea written | the other founder, once they have answered the card |
+| A discretionary score saved | the other founder, if they can see the idea |
 | An industry or sub-sector card added | the other founder |
 
 ## Reading it
@@ -25,7 +25,8 @@ The bell at the top right (phone) or **Activity** in the sidebar (desktop) shows
 
 ## What does not exist
 
-- No push notifications, emails, or messages. Check the bell.
+- No push notifications or messages. Check the bell.
+- No email, unless the operator has turned on the weekly reminder: one email on Monday with how many cards and reports are waiting. It never says what your cofounder answered.
 - No history beyond the last 100 items.
 - No per-item dismiss; **Mark everything read** at the bottom is the only control.
 

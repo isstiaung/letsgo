@@ -14,10 +14,13 @@
     "seed:local": "npm -w worker run seed:local",
     "seed:remote": "npm -w worker run seed:remote",
     "harness": "npm -w harness run once",
-    "typecheck": "npm -w shared run typecheck && npm -w worker run typecheck && npm -w web run typecheck && npm -w harness run typecheck"
+    "typecheck": "npm -w shared run typecheck && npm -w worker run typecheck && npm -w web run typecheck && npm -w harness run typecheck && tsc -p test",
+    "test": "npm run build && tsx test/prepare.ts && tsx --test test/*.test.ts"
   },
   "devDependencies": {
     "concurrently": "^10.1.0",
+    "playwright": "^1.66.1",
+    "tsx": "^4.23.16",
     "typescript": "^5.6.3"
   }
 }

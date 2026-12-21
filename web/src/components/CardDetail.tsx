@@ -53,9 +53,9 @@ export function CardDetail({ nodeId, onClose, returnFocusTo }: { nodeId: string 
                   <div className="mt-4 pt-4 border-t border-line">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-sm font-medium">Ideas on this card</span>
-                      {d.matched && <NewIdeaDialog nodeId={d.id} nodeLabel={d.label} />}
+                      {(d.standing === "match" || d.standing === "waiting") && <NewIdeaDialog nodeId={d.id} nodeLabel={d.label} />}
                     </div>
-                    {d.ideas.length === 0 && <p className="text-xs text-ink-3">{d.matched ? "None yet. Either of you can write one." : "Ideas unlock when you both say yes."}</p>}
+                    {d.ideas.length === 0 && <p className="text-xs text-ink-3">{d.standing === "match" ? "None yet. Either of you can write one." : d.standing === "waiting" ? `None yet. You can write one now; ${me.data?.other?.name ?? "your cofounder"} sees it once they answer this card.` : d.standing === "declined" ? `${me.data?.other?.name ?? "Your cofounder"} said no, so new ideas are closed here.` : "Say yes to this card to write an idea on it."}</p>}
                     <ul className="space-y-1">
                       {d.ideas.map((i: any) => (
                         <li key={i.id}><Link to={`/ideas/${i.id}`} className="flex items-center gap-2 text-sm text-me hover:underline" onClick={onClose}>{i.title}<Badge tone={statusTone[i.status]}>{i.status}</Badge></Link></li>

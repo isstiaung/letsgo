@@ -11,7 +11,7 @@ import { Input, Textarea } from "@/components/ui/input";
 import { useIdea, useInvalidate, useMe } from "@/lib/hooks";
 import { api } from "@/lib/api";
 import { cn, fmtDate } from "@/lib/utils";
-import { statusHelp, statusTone } from "./Ideas";
+import { standingLabel, statusHelp, statusTone } from "./Ideas";
 import { useCardDetail } from "@/components/CardDetail";
 
 export function Idea() {
@@ -50,7 +50,7 @@ export function Idea() {
         {editing ? <Input value={title} onChange={(e) => setTitle(e.target.value)} className="text-xl font-semibold display" /> : <h1 className="display text-2xl md:text-3xl font-semibold leading-tight flex-1">{idea.title}</h1>}
         <Badge tone={statusTone[idea.status]} className="mt-2 shrink-0" title={statusHelp[idea.status]}>{idea.status}</Badge>
       </div>
-      <p className="text-xs text-ink-3 -mt-2 mb-4 flex items-center gap-1.5"><span className={cn("h-2 w-2 rounded-full", idea.author_id === me.data?.me.id ? "bg-me" : "bg-them")} aria-hidden="true" />Written by {idea.author_name} · {statusHelp[idea.status]}</p>
+      <p className="text-xs text-ink-3 -mt-2 mb-4 flex items-center gap-1.5"><span className={cn("h-2 w-2 rounded-full", idea.author_id === me.data?.me.id ? "bg-me" : "bg-them")} aria-hidden="true" />Written by {idea.author_name} · {statusHelp[idea.status]}{standingLabel(idea.standing, me.data?.other?.name) && ` ${standingLabel(idea.standing, me.data?.other?.name)}.`}</p>
 
       <section className="surface p-4 mb-4">
         {editing ? (
