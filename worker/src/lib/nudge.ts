@@ -1,7 +1,7 @@
 import { and, eq, gt } from "drizzle-orm";
 import type { Env } from "../env";
 import { makeDb, schema, uid, nowIso } from "../db";
-import { listDecks, loadSwipes } from "./funnel";
+import { listDecks, loadSwipes, waitingIdeas } from "./funnel";
 
 const DAY = 86_400_000;
 const sqlTime = (ms: number) => new Date(ms).toISOString().replace("T", " ").slice(0, 19);
@@ -31,7 +31,8 @@ export async function weeklyNudge(env: Env, now: number) {
     const toScore = ideas.filter((i) => (i.author_id === me.id || sw.get(i.node_id)?.has(me.id)) && !scores.some((s) => s.idea_id === i.id && s.discretionary != null)).length;
     if (!left && !toScore) continue;
     const parts = [left && `${left} card${left === 1 ? "" : "s"} to swipe`, toScore && `${toScore} report${toScore === 1 ? "" : "s"} to score`].filter(Boolean).join(" and ");
-    const text = [`Hi ${me.name},`, "", `You have ${parts} in letsgo.`, left > 15 ? "A Quick 15 takes a few minutes." : "", env.APP_URL ? `\n${env.APP_URL}` : "", "", "This is a weekly reminder. To stop it, ask whoever runs your letsgo to take your address off NUDGE_TO."].filter((l, i, a) => l || a[i - 1]).join("\n");
+    const waiting = await waitingIdeas(db, me, other, decks);
+    const text = [`Hi ${me.name},`, "", `You have ${parts} in letsgo.`, waiting ? `${waiting} idea${waiting === 1 ? " is" : "s are"} waiting on cards you haven't answered.` : "", left > 15 ? "A Quick 15 takes a few minutes." : "", env.APP_URL ? `\n${env.APP_URL}` : "", "", "This is a weekly reminder. To stop it, ask whoever runs your letsgo to take your address off NUDGE_TO."].filter((l, i, a) => l || a[i - 1]).join("\n");
     // Recorded before sending, so a crash can cost one reminder but never sends two; undone if the send fails.
     const id = uid();
     await db.insert(schema.notifications).values({ id, user_id: me.id, kind: "nudge", title: `Weekly reminder emailed: ${parts}`, body: "", link: "/", created_at: sqlTime(now), read_at: nowIso() });

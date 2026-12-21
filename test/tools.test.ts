@@ -99,6 +99,9 @@ test("only watched ideas refresh, once their report is a month old", async () =>
 test("face-off ranks ideas, blind to the other founder's picks until you've judged the pair", async () => {
   const [x, y, z] = ideas as [string, string, string];
   assert.equal((await s.rohan.get("/faceoff")).body.total, 0, "Rohan can't see these ideas yet");
+  assert.equal((await s.rohan.get("/waiting-ideas")).body.count, 3);
+  for (const c of (await s.rohan.get("/deck-cards?id=l3:quick")).body.cards.filter((c: any) => c.id !== cards[0].id && !c.meta.seeded).slice(1)) await s.rohan.swipe(c.id, "no");
+  assert.equal((await s.rohan.get("/waiting-ideas")).body.count, 0, "too few cards left to hint without pointing at one");
   await s.rohan.swipe(cards[0].id, "yes");
   for (const [a, b] of [[x, y], [x, z]]) await s.rohan.post("/faceoff", { a, b, winner: b });
   let f = (await s.asha.get("/faceoff")).body;

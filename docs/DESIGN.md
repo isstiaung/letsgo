@@ -396,6 +396,8 @@ slower one: a finished pile of yeses on one side produced no ideas until the oth
 - **Still blind.** An idea reveals its author's yes. `ideaVisible()` hides it, its report, scores, counts
   and notifications until you have answered the card yourself; until then its URL is a 404. The harness
   also leaves hidden ideas out of the other founder's reports.
+- **Waiting ideas are counted, not named** (`waitingIdeas()`): the other founder sees how many ideas sit on cards
+  they haven't answered. Hidden below five unanswered cards, when the count would nearly point at the card.
 - **A later no** doesn't delete anything. New ideas on the card are refused, existing ones are labelled.
 - **Quick 15** is a view over the open decks, not a stored deck. It puts cards the other founder has
   answered first. It uses only *that* they answered, never *what*, and doesn't mark which cards those are.

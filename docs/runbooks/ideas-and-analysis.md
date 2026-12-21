@@ -16,7 +16,7 @@ An opportunity card you said yes to. You don't have to wait for your cofounder:
 | not answered yet | You can write and analyse ideas alone. The idea says "Waiting for … to answer the card". |
 | no | No new ideas on that card ("… said no to this card"). Ideas already there, and their reports, stay. |
 
-**Working alone stays private.** An idea shows that you said yes, so your cofounder can't see it, its report or any Activity item about it until they have answered that card. Then they get an Activity item with a link. **Ready for my ideas** on Opportunities lists every card you can write on.
+**Working alone stays private.** An idea shows that you said yes, so your cofounder can't see it, its report or any Activity item about it until they have answered that card. Until then their Swipe tab says only how many ideas are waiting ("2 ideas are waiting on cards you haven't answered"), never which cards, and says nothing when fewer than five opportunity cards are left. Once they answer, they get an Activity item with a link. **Ready for my ideas** on Opportunities lists every card you can write on.
 
 ## Ideas you already have: seeding
 

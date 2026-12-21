@@ -18,6 +18,7 @@ export const useSeeds = () => useQuery({ queryKey: ["seeds"], queryFn: () => api
 export const useDumps = () => useQuery({ queryKey: ["dumps"], queryFn: () => api<any[]>("/dumps") });
 export const useTaste = () => useQuery({ queryKey: ["taste"], queryFn: () => api<any>("/taste") });
 export const useFaceoff = () => useQuery({ queryKey: ["faceoff"], queryFn: () => api<any>("/faceoff") });
+export const useWaitingIdeas = () => useQuery({ queryKey: ["decks", "waiting-ideas"], queryFn: () => api<{ count: number }>("/waiting-ideas") });
 export const useHealth = () => useQuery({ queryKey: ["health"], queryFn: () => api<any>("/health"), refetchInterval: 30_000 });
 
 export function useSwipe() {

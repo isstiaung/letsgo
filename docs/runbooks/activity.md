@@ -28,7 +28,7 @@ The bell at the top right (phone) or **Activity** in the sidebar (desktop) shows
 ## What does not exist
 
 - No push notifications or messages. Check the bell.
-- No email, unless the operator has turned on the weekly reminder: one email on Monday with how many cards and reports are waiting. It never says what your cofounder answered.
+- No email, unless the operator has turned on the weekly reminder: one email on Monday with how many cards, reports and ideas are waiting. It never says what your cofounder answered.
 - No history beyond the last 100 items.
 - No per-item dismiss; **Mark everything read** at the bottom is the only control.
 

@@ -5,7 +5,7 @@ import { markRead, notify, othersThan, whoAnswered } from "../lib/notify";
 import { registerTools } from "./tools";
 import type { Env } from "../env";
 import { makeDb, schema, j, uid, nowIso } from "../db";
-import { DeckLocked, deckCards, gateFor, ideaVisible, isUnlocked, standing, listDecks, loadStructure, loadSwipes, matchTree, matched, nodeDetail, opportunityCounts, opportunityIndex, pendingJobIndustries } from "../lib/funnel";
+import { DeckLocked, deckCards, gateFor, ideaVisible, isUnlocked, standing, listDecks, loadStructure, loadSwipes, matchTree, matched, nodeDetail, opportunityCounts, opportunityIndex, pendingJobIndustries, waitingIdeas } from "../lib/funnel";
 
 export type Vars = { user: { id: string; email: string; name: string }; other: { id: string; email: string; name: string } | null };
 export const app = new Hono<{ Bindings: Env; Variables: Vars }>();
@@ -38,6 +38,11 @@ app.put("/profile", async (c) => {
 });
 
 app.get("/decks", async (c) => c.json(await listDecks(makeDb(c.env.DB), c.get("user"), c.get("other"))));
+app.get("/waiting-ideas", async (c) => {
+  const db = makeDb(c.env.DB);
+  const me = c.get("user"), other = c.get("other");
+  return c.json({ count: await waitingIdeas(db, me, other, await listDecks(db, me, other)) });
+});
 app.get("/deck-cards", async (c) => {
   try {
     return c.json(await deckCards(makeDb(c.env.DB), c.req.query("id") ?? "l1", c.get("user"), c.get("other")));
