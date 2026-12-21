@@ -1,10 +1,10 @@
 import { readFileSync, mkdirSync, writeFileSync, readdirSync, unlinkSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { DeckOutput, ReportSubmit, SeedCardOutput } from "@letsgo/shared";
+import { DeckOutput, ReportSubmit, SeedCardOutput, TASK_OUTPUTS } from "@letsgo/shared";
 import { cfg } from "./config";
 import { call, putArtifact } from "./client";
 import { ClaudeError, runClaude } from "./claude";
-import { deckSchemaFor, reportSchema, seedCardSchema } from "./schemas";
+import { deckSchemaFor, reportSchema, seedCardSchema, taskSchema } from "./schemas";
 import { formatSignals, signalsFor } from "./sources";
 
 const log = (...a: unknown[]) => console.log(new Date().toISOString().slice(11, 19), ...a);
@@ -17,7 +17,7 @@ const SIBLING_REPORT_CAP = 4000;
  * so the next run replays them instead of paying for the generation again. A 4xx means the Worker
  * rejected the content; that is returned to the caller to mark the item failed.
  */
-async function postResult(kind: "deck" | "report", id: string, path: string, body: unknown): Promise<{ ok: true; res: any } | { ok: false; rejected: string }> {
+async function postResult(kind: "deck" | "report" | "task", id: string, path: string, body: unknown): Promise<{ ok: true; res: any } | { ok: false; rejected: string }> {
   let lastErr = "";
   for (let i = 0; i < 3; i++) {
     try {
@@ -178,6 +178,68 @@ async function seedJobs(runId: string) {
   return { done, failed };
 }
 
+const cardLine = (c: any) => `  - ${c.title} — ${c.who}`;
+function taskBrief(t: any): string {
+  const founders = ["# Founders", ...t.founders.map(profileText), ""];
+  if (t.kind === "dump") {
+    return [
+      ...founders,
+      ...t.earlier.flatMap((e: any, i: number) => [`# Earlier dump ${i + 1}`, e.text, `Your summary then: ${e.summary}`, `You asked: ${e.questions.join(" / ") || "nothing"}`, ""]),
+      `# ${t.earlier.length ? "Follow-up" : "Mind dump"} from ${t.by}`, t.text, "",
+      "# Customer types (id | label)", t.customer_types, "", `# Axis tags: ${t.axis_tags.join(", ")}`, "",
+      "# Taxonomy index (industry id | label, then its sub-sector ids)", t.taxonomy_index,
+    ].join("\n");
+  }
+  if (t.kind === "more_like") {
+    const m = t.card.meta;
+    return [
+      "# MORE LIKE THIS MODE", `Path: ${t.path_label}`, "", `# The card: ${t.card.label}`,
+      `Who: ${m.who}`, `Today: ${m.today}`, `Changed: ${m.changed}`, `Adjacent: ${(m.adjacent ?? []).join("; ")}`, `Tags: ${(m.tags ?? []).join(", ")}`, `Market: ${m.market ?? "not set"}`,
+      `Their note on it: ${t.note ?? "none"}`, "", ...founders, "# Existing cards on this path (do not repeat)", ...t.existing.map(cardLine),
+    ].join("\n");
+  }
+  const kinds = [["industry", "Industries"], ["subsector", "Sub-sectors"], ["customer", "Customer types"], ["opportunity", "Opportunity cards"]];
+  return [
+    `# Founder: ${t.by}`, profileText(t.founders.find((f: any) => f.name === t.by) ?? { name: t.by, profile: {} }), "",
+    ...kinds.flatMap(([k, title]) => {
+      const rows = t.swipes.filter((s: any) => s.kind === k);
+      return rows.length ? [`# ${title}`, ...rows.map((s: any) => `- ${s.direction}: ${s.label}${s.in ? ` (${s.in})` : ""}${s.note ? ` — "${s.note}"` : ""}`), ""] : [];
+    }),
+  ].join("\n");
+}
+
+/**
+ * Mind dumps, "more like this" and taste summaries. Each belongs to one founder, so unlike decks and reports
+ * their transcripts stay on this machine and are not uploaded, and the log never prints their content.
+ */
+async function privateTasks() {
+  let done = 0, failed = 0, seen = 0;
+  while (seen < 10) {
+    const [task] = await call<any[]>("/tasks/claim", { peek: cfg.dry });
+    if (!task) break;
+    seen++;
+    log(`${task.kind} ${task.id}`);
+    if (cfg.dry) break;
+    try {
+      const kind = task.kind as keyof typeof TASK_OUTPUTS;
+      const system = kind === "dump" ? prompt("dump") : kind === "taste" ? prompt("taste") : `${prompt("deck")}\n${prompt("more-like")}`;
+      const r = await runClaude({ prompt: taskBrief(task), system, schema: taskSchema(kind), label: `${kind}-${task.id.slice(0, 8)}`, tools: kind !== "taste" });
+      const parsed = TASK_OUTPUTS[kind].safeParse(r.structured);
+      if (!parsed.success) throw new Error(`invalid ${kind} output: ${JSON.stringify(parsed.error.flatten().fieldErrors).slice(0, 400)}`);
+      const posted = await postResult("task", task.id, `/tasks/${task.id}/complete`, { output: parsed.data, model: cfg.model });
+      if (!posted.ok) throw new Error(`worker rejected ${kind}: ${posted.rejected}`);
+      log(`  ✓ ${posted.res.cards ?? 0} cards · ${((r.duration_ms ?? 0) / 1000).toFixed(0)}s · $${r.cost_usd?.toFixed(2) ?? "?"}`);
+      done++;
+    } catch (e) {
+      if (e instanceof ClaudeError && e.rateLimited) throw new RateLimited(e.message);
+      failed++;
+      log(`  ✗ ${(e as Error).message.slice(0, 300)}`);
+      await call(`/tasks/${task.id}/fail`, { error: (e as Error).message }).catch(() => {});
+    }
+  }
+  return { done, failed };
+}
+
 async function ideaJobs(runId: string) {
   let done = 0, failed = 0, seen = 0;
   while (seen < cfg.maxIdeas) {
@@ -187,7 +249,7 @@ async function ideaJobs(runId: string) {
     const idea = ideas[0];
     log(`idea ${idea.id} · ${idea.title}`);
     const p = idea.path;
-    const signals = await signalsFor([idea.title, idea.opportunity?.label, p.subsector?.label].filter(Boolean));
+    const signals = !cfg.signals ? [] : await signalsFor([idea.title, idea.opportunity?.label, p.subsector?.label].filter(Boolean));
     const cap = (t: string | null) => (t && t.length > SIBLING_REPORT_CAP ? t.slice(0, SIBLING_REPORT_CAP) + "\n…(truncated)" : t);
     const user = [
       `# Idea: ${idea.title}`,
@@ -195,6 +257,10 @@ async function ideaJobs(runId: string) {
       "",
       idea.body,
       "",
+      ...(idea.focus ? ["# They want you to look into", idea.focus, ""] : []),
+      ...(idea.steps?.length
+        ? ["# Validation steps so far", ...idea.steps.map((s: any) => `- [${s.count >= s.target ? "done" : `${s.count} of ${s.target}`}] ${s.kind}: ${s.text}${s.learned ? `\n  What they learned: ${s.learned}` : ""}`), ""]
+        : []),
       "# How they got here",
       ...(p.seeded_from
         ? [
@@ -224,7 +290,7 @@ async function ideaJobs(runId: string) {
       "# Pre-fetched signals (verify before relying on them)",
       formatSignals(signals),
       "",
-      idea.previous_report ? `# Previous version of this report (v${idea.previous_report.version}) — update it, note what changed\n${idea.previous_report.markdown}` : "",
+      idea.previous_report ? `# Previous version of this report (v${idea.previous_report.version}, ${idea.previous_report.date}; today is ${new Date().toISOString().slice(0, 10)}) — update it, note what changed\n${idea.previous_report.markdown}` : "",
     ].join("\n");
     if (cfg.dry) { log(user.slice(0, 2000)); break; }
     try {
@@ -232,7 +298,7 @@ async function ideaJobs(runId: string) {
       for (let attempt = 1; attempt <= 2 && !submit; attempt++) {
         const r = await runClaude({ prompt: attempt === 1 ? user : `${user}\n\nYour previous output was invalid: ${lastErr}. Output valid JSON matching the schema.`, system: prompt("report"), schema: reportSchema, label: `report-${idea.id.slice(0, 8)}` });
         const s: any = r.structured ?? {};
-        const parsed = ReportSubmit.safeParse({ markdown: s.markdown, scores: s.scores, sources: s.sources ?? [], verdict: s.verdict ?? null, model: cfg.model, run_id: runId });
+        const parsed = ReportSubmit.safeParse({ markdown: s.markdown, scores: s.scores, sources: s.sources ?? [], verdict: s.verdict ?? null, next_steps: s.next_steps ?? [], changed: s.changed ?? null, model: cfg.model, run_id: runId });
         if (parsed.success) {
           submit = parsed.data;
           const key = `runs/${runId}/report-${idea.id}.json`;
@@ -274,6 +340,7 @@ async function main() {
     if (!cfg.dry) { await replayPending(); runId = (await call<{ id: string }>("/runs")).id; }
     summary.decks = await deckJobs(runId);
     summary.seeds = await seedJobs(runId);
+    summary.tasks = await privateTasks();
     summary.ideas = await ideaJobs(runId);
   } catch (e) {
     summary.error = (e as Error).message;

@@ -6,6 +6,9 @@ import { fmtDate } from "@/lib/utils";
 
 function jobLabel(j: any) {
   if (j.kind === "seed_card") return `Seeded idea · ${j.payload.title ?? "untitled"}`;
+  if (j.kind === "dump") return "Your mind dump";
+  if (j.kind === "taste") return "Your taste summary";
+  if (j.kind === "more_like") return `More like · ${j.payload.title ?? ""}`;
   const n = (j.payload.pairs ?? []).length;
   return `${String(j.payload.industry_id ?? "").replace("ind:", "")} · ${n} path${n === 1 ? "" : "s"}`;
 }

@@ -12,6 +12,7 @@ import { useIdea, useInvalidate, useMe } from "@/lib/hooks";
 import { api } from "@/lib/api";
 import { cn, fmtDate } from "@/lib/utils";
 import { standingLabel, statusHelp, statusTone } from "./Ideas";
+import { Validation } from "@/components/Validation";
 import { useCardDetail } from "@/components/CardDetail";
 
 export function Idea() {
@@ -28,7 +29,10 @@ export function Idea() {
   useEffect(() => { if (q.data && !editing) { setTitle(q.data.title); setBody(q.data.body); } }, [q.data, editing]);
 
   const save = useMutation({ mutationFn: () => api(`/ideas/${id}`, { method: "PATCH", json: { title, body } }), onSuccess: () => { setEditing(false); inv("idea", "ideas"); } });
-  const analyse = useMutation({ mutationFn: () => api(`/ideas/${id}/analyse`, { method: "POST" }), onSuccess: () => inv("idea", "ideas", "health", "shortlist") });
+  const [asking, setAsking] = useState(false);
+  const [focus, setFocus] = useState("");
+  const watch = useMutation({ mutationFn: (on: boolean) => api(`/ideas/${id}/watch`, { method: "PUT", json: { watch: on } }), onSuccess: () => inv("idea") });
+  const analyse = useMutation({ mutationFn: () => api(`/ideas/${id}/analyse`, { method: "POST", json: { focus: focus.trim() || null } }), onSuccess: () => { setAsking(false); setFocus(""); inv("idea", "ideas", "health", "shortlist"); } });
   const del = useMutation({ mutationFn: () => api(`/ideas/${id}`, { method: "DELETE" }), onSuccess: () => { inv("ideas", "matches", "shortlist", "opportunities", "node"); nav("/ideas"); } });
 
   if (q.isLoading) return <div className="p-6 text-sm text-ink-3">Loading…</div>;
@@ -71,10 +75,21 @@ export function Idea() {
                   {idea.status === "draft" ? <><Play size={14} /> Analyse</> : <><RefreshCw size={14} /> Re-analyse</>}
                 </Button>
               )}
+              {canAnalyse && idea.status !== "draft" && !asking && <Button size="sm" variant="secondary" onClick={() => setAsking(true)}>Ask it to look into…</Button>}
               {(idea.status === "queued" || idea.status === "analysing") && <span className="text-xs text-ink-2 flex items-center gap-1"><Loader2 size={12} className="animate-spin" /> {idea.status === "queued" ? "Queued for the next hourly run." : "Being analysed now."}</span>}
               {idea.status === "failed" && <span className="text-xs text-no">{idea.error}</span>}
               {isAuthor && <Button variant="ghost" size="sm" className="ml-auto text-no" aria-label="Delete idea" onClick={() => { if (confirm("Delete this idea and its reports?")) del.mutate(); }}><Trash2 size={14} aria-hidden="true" /></Button>}
             </div>
+            {asking && canAnalyse && (
+              <div className="mt-3 space-y-2">
+                <Textarea aria-label="What should it look into?" autoFocus value={focus} onChange={(e) => setFocus(e.target.value)} maxLength={1000} className="min-h-[72px]" placeholder="One question, answered at the top of a fresh report. For example: has anyone tried this in Indonesia, and why did they stop?" />
+                <div className="flex justify-end gap-2"><Button variant="ghost" size="sm" onClick={() => { setAsking(false); setFocus(""); }}>Cancel</Button><Button size="sm" className="btn-gloss" onClick={() => analyse.mutate()} disabled={!focus.trim() || analyse.isPending}>Research this</Button></div>
+              </div>
+            )}
+            {reports.length > 0 && (
+              <label className="flex items-start gap-3 mt-3 text-sm"><input type="checkbox" className="mt-0.5 h-4 w-4 accent-[var(--color-me)]" checked={!!idea.watch} disabled={watch.isPending} onChange={(e) => watch.mutate(e.target.checked)} /><span>Refresh every month<span className="block text-xs text-ink-3">Looks for new competitors, funding and rule changes, and updates the report. Each refresh is a full analysis.</span></span></label>
+            )}
+            {idea.focus && <p className="text-xs text-ink-2 mt-3">Looking into: {idea.focus}</p>}
             {analyse.isError && <p className="text-sm text-no mt-2">{(analyse.error as Error).message}</p>}
           </>
         )}
@@ -82,6 +97,8 @@ export function Idea() {
 
       {reports.length > 0 && current && (
         <>
+          {current.changed && <section className="surface p-4 mb-4 border-l-4 border-l-me"><h2 className="text-sm font-medium">What changed since v{current.version - 1}</h2><p className="text-sm text-ink-2 mt-1">{current.changed}</p></section>}
+          <Validation idea={idea} />
           <Scorecard idea={idea} report={current} />
           <section className="surface p-4 md:p-6 mb-4">
             {current.verdict && <p className="display text-lg font-medium leading-snug mb-3">{current.verdict}</p>}

@@ -17,6 +17,10 @@ order: 7
 
 Plus an optional comment.
 
+## Face-off
+
+**Face-off**, on the Shortlist once two ideas are analysed, shows two ideas at a time: which would you build if you could only build one? Tap **This one**, press ← or →, or choose **Too close to call**. The ranking below builds up as you go. Your cofounder's pick on a pair counts, and shows, only once you've judged that pair too. It doesn't change the Shortlist's scores.
+
 ## Entering scores
 
 1. Open an analysed idea. Scroll to the Scorecard.

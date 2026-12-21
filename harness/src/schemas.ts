@@ -1,4 +1,5 @@
-import { CLAUDE_SCORE_DIMENSIONS, L3_CARDS_PER_PATH, L3_EXTEND_CARDS_PER_PATH, MARKET_IDS } from "@letsgo/shared";
+import { z } from "zod";
+import { TASK_OUTPUTS, CLAUDE_SCORE_DIMENSIONS, L3_CARDS_PER_PATH, L3_EXTEND_CARDS_PER_PATH, MARKET_IDS } from "@letsgo/shared";
 
 /**
  * Build the deck schema with the exact ids the job allows, so the model cannot echo a malformed subsector id.
@@ -55,10 +56,16 @@ const score = { type: "object", additionalProperties: false, required: ["score",
 export const reportSchema = {
   type: "object",
   additionalProperties: false,
-  required: ["markdown", "scores", "sources", "verdict"],
+  required: ["markdown", "scores", "sources", "verdict", "next_steps", "changed"],
   properties: {
     markdown: { type: "string", description: "The full report in markdown with the 11 numbered sections." },
     verdict: { type: "string", description: "One sentence, under 200 characters: the analyst's bottom line on whether to validate this idea next." },
+    next_steps: {
+      type: "array",
+      description: "3 to 5 steps from section 10, most useful first, as a checklist.",
+      items: { type: "object", additionalProperties: false, required: ["kind", "text", "target"], properties: { kind: { type: "string", enum: ["talk", "test", "research"] }, text: { type: "string" }, target: { type: "integer", description: "How many times: the number of conversations for talk, otherwise 1." } } },
+    },
+    changed: { type: ["string", "null"], description: "Only when a previous version was supplied: what is materially different now, in 1 to 3 sentences. Otherwise null." },
     scores: {
       type: "object",
       additionalProperties: false,
@@ -83,4 +90,10 @@ export const seedCardSchema = {
     fit: { type: "string", enum: ["exact", "stretch", "none"] }, fit_note: { type: "string" },
     axis_tags: { type: "array", items: { type: "string" } },
   },
+};
+
+/** Private tasks share one definition with the Worker, which checks the same shape again on arrival. */
+export const taskSchema = (kind: keyof typeof TASK_OUTPUTS) => {
+  const { $schema: _drop, ...schema } = z.toJSONSchema(TASK_OUTPUTS[kind]);
+  return schema;
 };

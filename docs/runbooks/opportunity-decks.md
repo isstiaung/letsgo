@@ -45,10 +45,14 @@ Each matched path becomes its own deck of 8 to 12 cards, titled "Sub-sector × C
 
 If a new sub-sector or customer type matches after decks were generated, the button reappears for that industry and the next job only covers the new pairs. If a pair stops matching, its deck is hidden from the lists, and the Opportunities tab labels it "no longer unlocked, a swipe above changed".
 
+## More like this
+
+Open any opportunity card you said yes to and press **More like this**. The next run works out what it has going for it, using your note if you left one, and adds four to six new cards to the same deck. Both of you get the cards. Nothing tells your cofounder that you asked or which card they came from.
+
 ## What does not exist
 
 - No regeneration of an existing deck. A path gets its cards once. To get a different set you'd need the laptop owner to delete the path's cards and press the button again.
-- No manual card creation. Every opportunity card comes from a job.
+- No typing a card in directly. Every opportunity card comes from a job. **Seed an idea** and [Mind dump](./mind-dump.md) turn your own words into cards.
 
 ## It didn't work
 

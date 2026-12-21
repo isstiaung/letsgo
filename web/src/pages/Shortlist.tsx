@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { CLAUDE_SCORE_DIMENSIONS } from "@letsgo/shared";
 import { Page } from "@/components/Layout";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useShortlist } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
@@ -31,7 +32,7 @@ export function Shortlist() {
     ...CLAUDE_SCORE_DIMENSIONS.map((d) => ({ id: d.id as SortKey, label: d.label })),
   ];
   return (
-    <Page title="Shortlist" subtitle="Every analysed idea, ranked. Blend is Claude's average and both discretionary scores, equally weighted." wide>
+    <Page title="Shortlist" subtitle="Every analysed idea, ranked. Blend is Claude's average and both discretionary scores, equally weighted." wide actions={rows.length > 1 ? <Button asChild size="sm" variant="secondary"><Link to="/faceoff">Face-off</Link></Button> : undefined}>
       <div className="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3">{opts.map((o) => <button key={o.id} className="chip whitespace-nowrap" data-on={sort === o.id} aria-pressed={sort === o.id} onClick={() => setSort(o.id)}>{o.label}</button>)}</div>
       {rows.length === 0 && <p className="text-sm text-ink-3">Nothing analysed yet.</p>}
       <div className="space-y-2">

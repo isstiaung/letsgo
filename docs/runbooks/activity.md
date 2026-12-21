@@ -15,6 +15,8 @@ One item per event, addressed to the founder who needs to catch up:
 | Your swipe completes a mutual match | the other founder |
 | Opportunity decks generated for an industry, or the job failed | both |
 | A report is ready, or the analysis failed | the author, and the other founder if they have answered the card |
+| Your mind dump, taste summary or More like this is ready, or failed | you |
+| Cards from a mind dump | the other founder |
 | An idea written | the other founder, once they have answered the card |
 | A discretionary score saved | the other founder, if they can see the idea |
 | An industry or sub-sector card added | the other founder |

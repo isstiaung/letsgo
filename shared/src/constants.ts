@@ -27,7 +27,16 @@ export type NodeKind = (typeof NODE_KINDS)[number];
 export const IDEA_STATUSES = ["draft", "queued", "analysing", "analysed", "failed"] as const;
 export type IdeaStatus = (typeof IDEA_STATUSES)[number];
 
-export const JOB_KINDS = ["generate_deck", "seed_card"] as const;
+export const JOB_KINDS = ["generate_deck", "seed_card", "dump", "more_like", "taste"] as const;
+/** Jobs only the founder who asked may see: each one gives away their answers or private notes. */
+export const PRIVATE_JOB_KINDS = ["dump", "more_like", "taste"] as const;
+/** A watched idea is analysed again once its latest report is this old. */
+export const REFRESH_DAYS = 30;
+export const STEP_KINDS = [
+  { id: "talk", label: "Talk to people" },
+  { id: "test", label: "Run a test" },
+  { id: "research", label: "Find out" },
+] as const;
 /** The container every founder-seeded card hangs off. Always unlocked. */
 export const SEEDED_PATH_ID = "path:seeded";
 /** A short round of opportunity cards drawn from every open deck. A view, not a stored deck. */

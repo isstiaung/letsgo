@@ -55,6 +55,7 @@ async function startOnce() {
     get: (p: string) => request("GET", p, headers),
     post: (p: string, b: unknown = {}) => request("POST", p, headers, b),
     put: (p: string, b: unknown) => request("PUT", p, headers, b),
+    patch: (p: string, b: unknown) => request("PATCH", p, headers, b),
     del: (p: string) => request("DELETE", p, headers),
   });
   const founder = (email: string) => {
@@ -69,7 +70,21 @@ async function startOnce() {
   }
   /** Fires the cron handler as if it were `at`. */
   const cron = async (at: string) => (await fetch(`${url}/cdn-cgi/handler/scheduled?cron=*/15+*+*+*+*&time=${Date.parse(at)}`)).status;
-  return { url, stop, cron, log: () => log, asha: founder("asha@example.com"), rohan: founder("rohan@example.com"), harness: client({ authorization: "Bearer test-only" }) };
+  /** One real harness run against this server. `claude` is the stand-in below unless a test run asks for the real one. */
+  const runHarness = async (extra: Record<string, string> = {}) => {
+    const out = join(state, "harness-out");
+    const child = spawn("npx", ["tsx", "src/run.ts"], {
+      cwd: join(ROOT, "harness"),
+      // Empty Access values win over harness/.env, so production credentials are never sent here.
+      env: { ...env, LETSGO_URL: url, LETSGO_OUT_DIR: out, CF_ACCESS_CLIENT_ID: "", CF_ACCESS_CLIENT_SECRET: "", ANTHROPIC_API_KEY: "", DEV_HARNESS_SECRET: "test-only", LETSGO_PROVIDER: "cli", LETSGO_SIGNALS: "off", CLAUDE_BIN: join(ROOT, "test/fake-claude.mjs"), ...extra },
+    });
+    let text = "";
+    child.stdout.on("data", (d) => (text += d));
+    child.stderr.on("data", (d) => (text += d));
+    await new Promise((r) => child.once("exit", r));
+    return text;
+  };
+  return { url, stop, cron, runHarness, log: () => log, asha: founder("asha@example.com"), rohan: founder("rohan@example.com"), harness: client({ authorization: "Bearer test-only" }) };
 }
 export type Server = Awaited<ReturnType<typeof startServer>>;
 export type Founder = Server["asha"];

@@ -1,5 +1,6 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
+import { Brain } from "lucide-react";
 import { Page } from "@/components/Layout";
 import { DeckCard } from "@/components/DeckCard";
 import { useDecks, useIdeas, useInvalidate, useMe } from "@/lib/hooks";
@@ -62,6 +63,11 @@ export function Overview() {
           <Button asChild size="sm"><Link to="/profile">Profile</Link></Button>
         </div>
       )}
+
+      <Link to="/dump" className="surface p-4 mb-5 flex items-center gap-3 hover:border-ink-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me">
+        <Brain size={20} className="text-me shrink-0" aria-hidden="true" />
+        <span className="text-sm min-w-0"><span className="font-medium">Something on your mind?</span><span className="block text-ink-2">Dump it here, messy. It comes back as cards.</span></span>
+      </Link>
 
       <div role="tablist" aria-label="What you're swiping" className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-card border border-line mb-5">
         {LEVELS.map(({ level: lv, label }) => {

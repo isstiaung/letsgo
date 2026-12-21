@@ -71,6 +71,8 @@ export const ideas = sqliteTable("ideas", {
   status: text("status").notNull().default("draft"),
   locked_at: text("locked_at"),
   error: text("error"),
+  watch: integer("watch").notNull().default(0),
+  focus: text("focus"),
   created_at: text("created_at").notNull().default(now),
   updated_at: text("updated_at").notNull().default(now),
 });
@@ -98,6 +100,7 @@ export const reports = sqliteTable(
     scores: text("scores").notNull().default("{}"),
     sources: text("sources").notNull().default("[]"),
     verdict: text("verdict"),
+    changed: text("changed"),
     model: text("model").notNull(),
     run_id: text("run_id"),
     artifact_key: text("artifact_key"),
@@ -126,4 +129,31 @@ export const notifications = sqliteTable(
     read_at: text("read_at"),
   },
   (t) => ({ user: index("notifications_user").on(t.user_id, t.read_at, t.created_at) }),
+);
+
+export const validationSteps = sqliteTable("validation_steps", {
+  id: text("id").primaryKey(),
+  idea_id: text("idea_id").notNull(),
+  kind: text("kind").notNull(),
+  text: text("text").notNull(),
+  source: text("source").notNull().default("founder"),
+  target: integer("target").notNull().default(1),
+  count: integer("count").notNull().default(0),
+  learned: text("learned").notNull().default(""),
+  sort: integer("sort").notNull().default(0),
+  updated_by: text("updated_by"),
+  created_at: text("created_at").notNull().default(now),
+  updated_at: text("updated_at").notNull().default(now),
+});
+
+export const faceoffs = sqliteTable(
+  "faceoffs",
+  {
+    user_id: text("user_id").notNull(),
+    idea_a: text("idea_a").notNull(),
+    idea_b: text("idea_b").notNull(),
+    winner_id: text("winner_id"),
+    created_at: text("created_at").notNull().default(now),
+  },
+  (t) => ({ pk: primaryKey({ columns: [t.user_id, t.idea_a, t.idea_b] }) }),
 );

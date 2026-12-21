@@ -23,7 +23,10 @@ export const cfg = {
   deckConcurrency: Number(env("DECK_CONCURRENCY", env("LETSGO_PROVIDER", "cli") === "api" ? "4" : "1")),
   timeoutMs: Number(env("CLAUDE_TIMEOUT_MIN", "45")) * 60_000,
   maxBudgetUsd: Number(env("CLAUDE_MAX_BUDGET_USD", "8")),
-  outDir: resolve(ROOT, "out"),
+  /** Logs, the run lock and parked results. Tests point it elsewhere so they never touch real ones. */
+  outDir: resolve(env("LETSGO_OUT_DIR", resolve(ROOT, "out")) as string),
   promptsDir: resolve(ROOT, "prompts"),
+  /** "off" skips the pre-fetched Hacker News results. Tests use it so they never depend on the network. */
+  signals: env("LETSGO_SIGNALS", "on") !== "off",
   dry: process.argv.includes("--dry"),
 };

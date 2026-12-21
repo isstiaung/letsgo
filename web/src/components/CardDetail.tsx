@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, X as XIcon, Star } from "lucide-react";
+import { Check, X as XIcon, Star, WandSparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSwipe } from "@/lib/hooks";
 import type { SwipeDirection } from "@letsgo/shared";
 import { Link } from "react-router-dom";
+import { useMutation } from "@tanstack/react-query";
+import { api } from "@/lib/api";
 import * as D from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import { useMe, useNode } from "@/lib/hooks";
@@ -48,6 +50,7 @@ export function CardDetail({ nodeId, onClose, returnFocusTo }: { nodeId: string 
                     {me.data?.other && <SwipeLine name={me.data.other.name} color="bg-them" s={d.theirs} hidden={!d.mine} />}
                   </ul>
                   {d.kind !== "path" && <ChangeAnswer nodeId={d.id} current={d.mine} />}
+                  {d.kind === "opportunity" && d.standing && <MoreLikeThis key={d.id} nodeId={d.id} other={me.data?.other?.name ?? "your cofounder"} />}
                 </div>
                 {d.kind === "opportunity" && (
                   <div className="mt-4 pt-4 border-t border-line">
@@ -69,6 +72,22 @@ export function CardDetail({ nodeId, onClose, returnFocusTo }: { nodeId: string 
         </D.Content>
       </D.Portal>
     </D.Root>
+  );
+}
+
+/** Ask the harness for a few cards that share whatever made this one appealing. */
+function MoreLikeThis({ nodeId, other }: { nodeId: string; other: string }) {
+  const m = useMutation({ mutationFn: () => api(`/nodes/${encodeURIComponent(nodeId)}/more`, { method: "POST" }) });
+  return (
+    <div className="mt-3">
+      {m.isSuccess ? <p className="text-sm text-ink-2" role="status">Queued. Four to six new cards join this deck on the next hourly run.</p> : (
+        <>
+          <Button variant="secondary" size="sm" onClick={() => m.mutate()} disabled={m.isPending}><WandSparkles size={14} aria-hidden="true" /> More like this</Button>
+          <p className="text-[11px] text-ink-3 mt-1">New cards go into both your decks. {other} isn't told you asked.</p>
+        </>
+      )}
+      {m.isError && <p className="text-xs text-no mt-1" role="alert">{(m.error as Error).message}</p>}
+    </div>
   );
 }
 

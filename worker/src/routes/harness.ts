@@ -1,8 +1,8 @@
 import { Hono } from "hono";
 import { and, desc, eq, inArray, lt, sql } from "drizzle-orm";
-import { DeckComplete, FailInput, ReportSubmit, SeedComplete, MAX_IDEAS_PER_RUN, LOCK_STALE_MINUTES, CUSTOMER_TYPE_LABEL, SEEDED_PATH_ID, AXIS_TAGS, ANY_BUYER } from "@letsgo/shared";
+import { DeckComplete, FailInput, ReportSubmit, SeedComplete, MAX_IDEAS_PER_RUN, PRIVATE_JOB_KINDS, TASK_OUTPUTS, TaskComplete, DumpOutput, MoreLikeOutput, LOCK_STALE_MINUTES, CUSTOMER_TYPE_LABEL, SEEDED_PATH_ID, AXIS_TAGS, ANY_BUYER } from "@letsgo/shared";
 import type { Env } from "../env";
-import { makeDb, schema, j, uid, nowIso } from "../db";
+import { makeDb, schema, j, uid, nowIso, type Db } from "../db";
 import { custNodeId, ideaVisible, industrySlug, loadSwipes } from "../lib/funnel";
 import { allUserIds, notify, whoAnswered } from "../lib/notify";
 
@@ -223,6 +223,29 @@ harness.post("/jobs/:id/fail", async (c) => {
 });
 
 /* ---------- seed cards ---------- */
+/** Compact taxonomy index so the model can place an idea: every industry with its sub-sector ids and labels. */
+async function taxonomyIndex(db: Db) {
+  const rows = await db.select({ id: schema.nodes.id, kind: schema.nodes.kind, label: schema.nodes.label, industry_id: schema.nodes.industry_id }).from(schema.nodes).where(and(inArray(schema.nodes.kind, ["industry", "subsector"]), eq(schema.nodes.hidden, 0)));
+  return rows.filter((r) => r.kind === "industry").map((i) => `${i.id} | ${i.label}\n` + rows.filter((r) => r.kind === "subsector" && r.industry_id === i.id).map((s) => `  ${s.id} | ${s.label}`).join("\n")).join("\n");
+}
+const customerTypeIndex = Object.entries(CUSTOMER_TYPE_LABEL).map(([k, v]) => `${k} | ${v}`).join("\n");
+
+/** Put one card in the always-open Seeded deck. Changes `card` in place if it names an industry or sub-sector that doesn't exist. */
+async function writeSeededCard(db: Db, card: any, from: { job_id: string; by?: string; by_id?: string | null; source_title: string | null; source_text: string }) {
+  // The model picks ids from the taxonomy; drop any that don't exist rather than store a dangling reference.
+  const exists = async (id: string | null | undefined) => !!id && !!(await db.select({ id: schema.nodes.id }).from(schema.nodes).where(eq(schema.nodes.id, id)).get());
+  if (!(await exists(card.industry_id))) card.industry_id = null;
+  if (!(await exists(card.subsector_id)) || !String(card.subsector_id).startsWith(`sub:${String(card.industry_id ?? "").slice(4)}/`)) card.subsector_id = null;
+  await db.insert(schema.nodes).values({ id: SEEDED_PATH_ID, level: 2, kind: "path", parent_id: null, industry_id: null, label: "Seeded ideas", description: "Ideas either founder brought in directly.", meta: JSON.stringify({ seeded: true }), sort: 0 }).onConflictDoNothing();
+  const id = `opp:${uid()}`;
+  await db.insert(schema.nodes).values({
+    id, level: 3, kind: "opportunity", parent_id: SEEDED_PATH_ID, industry_id: card.industry_id, label: card.title, description: card.who,
+    meta: JSON.stringify({ who: card.who, today: card.today, changed: card.changed, adjacent: card.adjacent, tags: [...card.tags, "seeded"], ...(card.market ? { market: card.market } : {}), seeded: true, seeded_by: from.by, seeded_by_id: from.by_id, source_title: from.source_title, source_text: from.source_text, mapped: { industry_id: card.industry_id, subsector_id: card.subsector_id, customer_type: card.customer_type, fit: card.fit, fit_note: card.fit_note }, axis_tags: card.axis_tags }),
+    generated: 1, job_id: from.job_id, created_by: from.by_id ?? null,
+  });
+  return id;
+}
+
 harness.post("/seeds/claim", async (c) => {
   const db = makeDb(c.env.DB);
   const body = await c.req.json().catch(() => ({}));
@@ -236,11 +259,8 @@ harness.post("/seeds/claim", async (c) => {
     .get();
   if (!job) return c.json([]);
   if (!peek) await db.update(schema.jobs).set({ status: "running", locked_at: nowIso() }).where(eq(schema.jobs.id, job.id));
-  // Compact taxonomy index so the model can map the idea: every industry with its sub-sector ids and labels.
-  const rows = await db.select({ id: schema.nodes.id, kind: schema.nodes.kind, label: schema.nodes.label, industry_id: schema.nodes.industry_id }).from(schema.nodes).where(and(inArray(schema.nodes.kind, ["industry", "subsector"]), eq(schema.nodes.hidden, 0)));
-  const index = rows.filter((r) => r.kind === "industry").map((i) => `${i.id} | ${i.label}\n` + rows.filter((r) => r.kind === "subsector" && r.industry_id === i.id).map((s) => `  ${s.id} | ${s.label}`).join("\n")).join("\n");
   const fs = await founders(db);
-  return c.json([{ id: job.id, ...j<any>(job.payload, {}), taxonomy_index: index, customer_types: Object.entries(CUSTOMER_TYPE_LABEL).map(([k, v]) => `${k} | ${v}`).join("\n"), axis_tags: AXIS_TAGS, founders: fs.map((f) => ({ name: f.name, profile: f.profile })) }]);
+  return c.json([{ id: job.id, ...j<any>(job.payload, {}), taxonomy_index: await taxonomyIndex(db), customer_types: customerTypeIndex, axis_tags: AXIS_TAGS, founders: fs.map((f) => ({ name: f.name, profile: f.profile })) }]);
 });
 harness.post("/seeds/:id/complete", async (c) => {
   const body = SeedComplete.safeParse(await c.req.json());
@@ -251,17 +271,7 @@ harness.post("/seeds/:id/complete", async (c) => {
   if (job.status !== "running") return c.json({ error: `job is ${job.status}, not running` }, 409);
   const payload = j<any>(job.payload, {});
   const card = { ...body.data.card };
-  // The model picks ids from the taxonomy; drop any that don't exist rather than store a dangling reference.
-  const exists = async (id: string | null | undefined) => !!id && !!(await db.select({ id: schema.nodes.id }).from(schema.nodes).where(eq(schema.nodes.id, id)).get());
-  if (!(await exists(card.industry_id))) card.industry_id = null as any;
-  if (!(await exists(card.subsector_id)) || !String(card.subsector_id).startsWith(`sub:${String(card.industry_id ?? "").slice(4)}/`)) card.subsector_id = null as any;
-  await db.insert(schema.nodes).values({ id: SEEDED_PATH_ID, level: 2, kind: "path", parent_id: null, industry_id: null, label: "Seeded ideas", description: "Ideas either founder brought in directly.", meta: JSON.stringify({ seeded: true }), sort: 0 }).onConflictDoNothing();
-  const nodeId = `opp:${uid()}`;
-  await db.insert(schema.nodes).values({
-    id: nodeId, level: 3, kind: "opportunity", parent_id: SEEDED_PATH_ID, industry_id: card.industry_id, label: card.title, description: card.who,
-    meta: JSON.stringify({ who: card.who, today: card.today, changed: card.changed, adjacent: card.adjacent, tags: [...card.tags, "seeded"], seeded: true, seeded_by: payload.by, seeded_by_id: payload.by_id, source_title: payload.title, source_text: payload.text, mapped: { industry_id: card.industry_id, subsector_id: card.subsector_id, customer_type: card.customer_type, fit: card.fit, fit_note: card.fit_note }, axis_tags: card.axis_tags }),
-    generated: 1, job_id: job.id, created_by: payload.by_id ?? null,
-  });
+  const nodeId = await writeSeededCard(db, card, { job_id: job.id, by: payload.by, by_id: payload.by_id, source_title: payload.title, source_text: payload.text });
   await db.update(schema.jobs).set({ status: "done", finished_at: nowIso(), result: JSON.stringify({ node_id: nodeId, model: body.data.model, artifact_key: body.data.artifact_key ?? null }) }).where(eq(schema.jobs.id, job.id));
   await notify(db, await allUserIds(db), { kind: "deck_ready", title: `Seeded idea is ready to swipe: ${card.title}`, body: card.fit === "none" ? "Not industry-shaped; tagged instead." : `Mapped to ${card.industry_id ?? "no industry"} (${card.fit}).`, link: "/opportunities" });
   return c.json({ ok: true, node_id: nodeId });
@@ -271,6 +281,99 @@ harness.post("/seeds/:id/fail", async (c) => {
   if (!body.success) return c.json({ error: body.error.flatten() }, 400);
   const db = makeDb(c.env.DB);
   await db.update(schema.jobs).set({ status: "failed", error: body.data.error.slice(0, 4000), finished_at: nowIso() }).where(and(eq(schema.jobs.id, c.req.param("id")), eq(schema.jobs.status, "running")));
+  return c.json({ ok: true });
+});
+
+/* ---------- private tasks: mind dump, more like this, taste summary ---------- */
+harness.post("/tasks/claim", async (c) => {
+  const db = makeDb(c.env.DB);
+  const body = await c.req.json().catch(() => ({}));
+  const job = await db.select().from(schema.jobs)
+    .where(and(inArray(schema.jobs.kind, [...PRIVATE_JOB_KINDS]), sql`(${schema.jobs.status} = 'queued' OR (${schema.jobs.status} = 'running' AND ${schema.jobs.locked_at} < ${staleCutoff()}))`))
+    .orderBy(schema.jobs.created_at).limit(1).get();
+  if (!job) return c.json([]);
+  if (!body.peek) await db.update(schema.jobs).set({ status: "running", locked_at: nowIso() }).where(eq(schema.jobs.id, job.id));
+  const fs = await founders(db);
+  const me = fs.find((f) => f.id === job.created_by);
+  const payload = j<any>(job.payload, {});
+  const base = { id: job.id, kind: job.kind, by: me?.name ?? "", founders: fs.map((f) => ({ name: f.name, profile: f.profile })) };
+  if (job.kind === "dump") {
+    // Walk back through the dumps this one follows up on, oldest first.
+    const earlier: { text: string; summary: string; questions: string[] }[] = [];
+    for (let id = payload.parent_id; id && earlier.length < 5; ) {
+      const p = await db.select().from(schema.jobs).where(and(eq(schema.jobs.id, id), eq(schema.jobs.created_by, job.created_by ?? ""))).get();
+      const r = j<any>(p?.result, {}), pp = j<any>(p?.payload, {});
+      if (p) earlier.unshift({ text: pp.text ?? "", summary: r.summary ?? "", questions: r.questions ?? [] });
+      id = pp.parent_id;
+    }
+    return c.json([{ ...base, text: payload.text, earlier, taxonomy_index: await taxonomyIndex(db), customer_types: customerTypeIndex, axis_tags: AXIS_TAGS }]);
+  }
+  const sw = await loadSwipes(db, [job.created_by ?? ""]);
+  const answer = (id: string) => sw.get(id)?.get(job.created_by ?? "");
+  if (job.kind === "more_like") {
+    const card = await db.select().from(schema.nodes).where(eq(schema.nodes.id, payload.node_id)).get();
+    const path = card?.parent_id ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, card.parent_id)).get() : undefined;
+    const existing = card?.parent_id ? await db.select({ title: schema.nodes.label, who: schema.nodes.description }).from(schema.nodes).where(eq(schema.nodes.parent_id, card.parent_id)) : [];
+    return c.json([{ ...base, card: nodeLite(card), note: answer(payload.node_id)?.note ?? null, path_label: path?.label ?? "", existing }]);
+  }
+  const nodes = await db.select().from(schema.nodes);
+  const label = new Map(nodes.map((n) => [n.id, n.label]));
+  const swipes = nodes.flatMap((n) => { const a = answer(n.id); return a ? [{ kind: n.kind, label: n.label, in: n.kind === "industry" ? null : (label.get(n.industry_id ?? "") ?? null), direction: a.direction, note: a.note }] : []; });
+  return c.json([{ ...base, swipes }]);
+});
+harness.post("/tasks/:id/complete", async (c) => {
+  const body = TaskComplete.safeParse(await c.req.json());
+  if (!body.success) return c.json({ error: body.error.flatten() }, 400);
+  const db = makeDb(c.env.DB);
+  const job = await db.select().from(schema.jobs).where(eq(schema.jobs.id, c.req.param("id"))).get();
+  if (!job || !(job.kind in TASK_OUTPUTS)) return c.json({ error: "not found" }, 404);
+  if (job.status !== "running") return c.json({ error: `job is ${job.status}, not running` }, 409);
+  const parsed = TASK_OUTPUTS[job.kind as keyof typeof TASK_OUTPUTS].safeParse(body.data.output);
+  if (!parsed.success) return c.json({ error: parsed.error.flatten() }, 400);
+  const by = (await founders(db)).find((f) => f.id === job.created_by);
+  const me = job.created_by ?? "";
+  // Anything this job already wrote is from an attempt that failed partway.
+  await db.delete(schema.nodes).where(and(eq(schema.nodes.job_id, job.id), eq(schema.nodes.kind, "opportunity")));
+  let result: Record<string, unknown>;
+  if (job.kind === "dump") {
+    const out = parsed.data as import("zod").infer<typeof DumpOutput>;
+    const cards = [];
+    for (const { idea, ...card } of out.cards.slice(0, 8)) {
+      const node_id = await writeSeededCard(db, card, { job_id: job.id, by: by?.name, by_id: me, source_title: null, source_text: "From a mind dump. The original is private to its author." });
+      cards.push({ node_id, title: card.title, who: card.who, idea });
+    }
+    result = { summary: out.summary, threads: out.threads, needed: out.needed, questions: out.questions, cards };
+    await notify(db, [me], { kind: "deck_ready", title: "Your mind dump is ready", body: `${cards.length} card${cards.length === 1 ? "" : "s"}, ${out.questions.length} question${out.questions.length === 1 ? "" : "s"} for you.`, link: "/dump" });
+    if (cards.length) await notify(db, (await allUserIds(db)).filter((id) => id !== me), { kind: "deck_ready", title: `${cards.length} new card${cards.length === 1 ? "" : "s"} in Seeded ideas`, body: `From ${by?.name ?? "your cofounder"}. Swipe them.`, link: `/swipe/${encodeURIComponent(`l3:${SEEDED_PATH_ID}`)}` });
+  } else if (job.kind === "more_like") {
+    const out = parsed.data as import("zod").infer<typeof MoreLikeOutput>;
+    const src = await db.select().from(schema.nodes).where(eq(schema.nodes.id, j<any>(job.payload, {}).node_id)).get();
+    if (!src?.parent_id) return c.json({ error: "the card is gone" }, 422);
+    const m = j<any>(src.meta, {});
+    const last = await db.select({ v: sql<number>`coalesce(max(${schema.nodes.sort}), 0)` }).from(schema.nodes).where(eq(schema.nodes.parent_id, src.parent_id)).get();
+    const writes = out.cards.slice(0, 6).map((card, i) => db.insert(schema.nodes).values({
+      id: `opp:${uid()}`, level: 3, kind: "opportunity", parent_id: src.parent_id, industry_id: src.industry_id, label: card.title, description: card.who,
+      // Nothing here may say which card these came from, or who asked: that would give away a yes.
+      meta: JSON.stringify({ ...card, title: undefined, ...(m.customer_type ? { customer_type: m.customer_type } : {}), ...(m.seeded ? { seeded: true, mapped: m.mapped } : {}) }),
+      sort: Number(last?.v ?? 0) + 1 + i, generated: 1, job_id: job.id,
+    }));
+    if (!writes.length) return c.json({ error: "no cards" }, 422);
+    await db.batch(writes as [any, ...any[]]);
+    result = { inserted: writes.length };
+    await notify(db, [me], { kind: "deck_ready", title: `${writes.length} more like: ${src.label}`, body: "Added to the same deck.", link: `/swipe/${encodeURIComponent(`l3:${src.parent_id}`)}` });
+  } else {
+    result = { ...(parsed.data as object), shared: false };
+    await notify(db, [me], { kind: "deck_ready", title: "Your taste summary is ready", body: "Only you can see it unless you share it.", link: "/taste" });
+  }
+  await db.update(schema.jobs).set({ status: "done", finished_at: nowIso(), result: JSON.stringify({ ...result, model: body.data.model }) }).where(eq(schema.jobs.id, job.id));
+  return c.json({ ok: true, cards: Array.isArray(result.cards) ? result.cards.length : (result.inserted ?? 0) });
+});
+harness.post("/tasks/:id/fail", async (c) => {
+  const body = FailInput.safeParse(await c.req.json());
+  if (!body.success) return c.json({ error: body.error.flatten() }, 400);
+  const db = makeDb(c.env.DB);
+  const r = await db.update(schema.jobs).set({ status: "failed", error: body.data.error.slice(0, 4000), finished_at: nowIso() }).where(and(eq(schema.jobs.id, c.req.param("id")), eq(schema.jobs.status, "running"))).returning({ by: schema.jobs.created_by, kind: schema.jobs.kind });
+  if (r[0]?.by) await notify(db, [r[0].by], { kind: "deck_failed", title: r[0].kind === "dump" ? "Your mind dump couldn't be processed" : r[0].kind === "taste" ? "Your taste summary failed" : "More like this failed", body: "Nothing was lost. Try it again.", link: r[0].kind === "dump" ? "/dump" : r[0].kind === "taste" ? "/taste" : "/health" });
   return c.json({ ok: true });
 });
 
@@ -317,8 +420,11 @@ harness.post("/ideas/claim", async (c) => {
     const prev = await db.select().from(schema.reports).where(eq(schema.reports.idea_id, idea.id)).orderBy(desc(schema.reports.version)).get();
     const author = fs.find((f) => f.id === idea.author_id);
 
+    const steps = await db.select().from(schema.validationSteps).where(eq(schema.validationSteps.idea_id, idea.id)).orderBy(schema.validationSteps.sort);
     out.push({
       id: idea.id,
+      focus: idea.focus,
+      steps: steps.map((s) => ({ kind: s.kind, text: s.text, count: s.count, target: s.target, learned: s.learned })),
       title: idea.title,
       body: idea.body,
       author: author?.name ?? "",
@@ -336,7 +442,7 @@ harness.post("/ideas/claim", async (c) => {
       founders: fs.map((f) => ({ name: f.name, profile: f.profile })),
       siblings,
       cousins: cousins.map((x) => x.title),
-      previous_report: prev ? { version: prev.version, markdown: prev.markdown } : null,
+      previous_report: prev ? { version: prev.version, date: prev.created_at.slice(0, 10), markdown: prev.markdown } : null,
     });
   }
   return c.json(out);
@@ -360,12 +466,21 @@ harness.post("/ideas/:id/report", async (c) => {
     scores: JSON.stringify(body.data.scores),
     sources: JSON.stringify(body.data.sources),
     verdict: body.data.verdict ?? null,
+    changed: version > 1 ? (body.data.changed ?? null) : null,
     model: body.data.model,
     run_id: body.data.run_id ?? null,
     artifact_key: body.data.artifact_key ?? null,
   });
-  await db.update(schema.ideas).set({ status: "analysed", locked_at: null, error: null, updated_at: nowIso() }).where(eq(schema.ideas.id, id));
-  await notify(db, await whoAnswered(db, idea.node_id, undefined, idea.author_id), { kind: "report_ready", title: `Report ready: ${idea.title}`, body: body.data.verdict ?? `Version ${version}. Read it and score it.`, link: `/ideas/${id}` });
+  await db.update(schema.ideas).set({ status: "analysed", focus: null, locked_at: null, error: null, updated_at: nowIso() }).where(eq(schema.ideas.id, id));
+  // The report's next steps become the checklist. Steps from an older report go only if nobody has touched them.
+  const steps = schema.validationSteps;
+  if (body.data.next_steps.length) {
+    await db.delete(steps).where(and(eq(steps.idea_id, id), eq(steps.source, "report"), eq(steps.count, 0), eq(steps.learned, "")));
+    const kept = new Set((await db.select({ text: steps.text }).from(steps).where(eq(steps.idea_id, id))).map((x) => x.text));
+    const fresh = body.data.next_steps.slice(0, 6).filter((x) => !kept.has(x.text));
+    if (fresh.length) await db.insert(steps).values(fresh.map((x, i) => ({ id: uid(), idea_id: id, kind: x.kind, text: x.text.slice(0, 500), target: Math.max(1, Math.min(x.target, 50)), source: "report", sort: i })));
+  }
+  await notify(db, await whoAnswered(db, idea.node_id, undefined, idea.author_id), { kind: "report_ready", title: `Report ${version > 1 ? "updated" : "ready"}: ${idea.title}`, body: (version > 1 ? body.data.changed : null) ?? body.data.verdict ?? `Version ${version}. Read it and score it.`, link: `/ideas/${id}` });
   return c.json({ ok: true, version });
 });
 

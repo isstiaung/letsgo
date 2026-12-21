@@ -60,6 +60,18 @@ Every report has the same eleven sections in the same order: the idea restated, 
 - Editing the text does not re-analyse automatically. Press **Re-analyse** after editing if you want the report to reflect it. Editing while an idea is queued or analysing is allowed but the in-flight report uses the text as it was when the run picked it up.
 - The new version is told about the old one and asked to update it, noting what changed at the top of section 1.
 
+## Asking a question, and monthly refresh
+
+- **Ask it to look into…** on an analysed idea takes one question and writes a fresh report that answers it first.
+- **Refresh every month** queues the idea again once its latest report is 30 days old. It looks for new competitors, funding, launches and rule changes. Each refresh is a full analysis and uses as much of the Claude plan as the first. If a refresh fails, press **Re-analyse**.
+- From version 2 on, **What changed since …** sits above the report.
+
+## Validation
+
+Each report's next steps become a checklist on the idea page. Tick a step, or count conversations with **+** and **−**. Under **What we learned**, write what people said: the next analysis treats it as first-hand evidence. **Add a step** adds your own. Both of you can edit every step once you can see the idea.
+
+A new report replaces suggested steps nobody has touched. Steps you added, counted or wrote on stay.
+
 ## Sibling ideas
 
 Ideas on the same card are siblings. A report is given the siblings' latest reports (first part of each) and must say how this idea differs and whether they should merge. Ideas on other cards in the same path are mentioned by title only.

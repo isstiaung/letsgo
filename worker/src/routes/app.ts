@@ -1,12 +1,13 @@
 import { Hono, type Context, type Next } from "hono";
-import { and, desc, eq, inArray, ne, sql } from "drizzle-orm";
-import { IdeaInput, IdeaScoreInput, IdeaUpdate, ProfileInput, SwipeInput, CustomCardInput, SeedInput, CLAUDE_SCORE_DIMENSIONS, CUSTOMER_TYPES } from "@letsgo/shared";
+import { and, desc, eq, inArray, ne, notInArray, or, sql } from "drizzle-orm";
+import { AnalyseInput, PRIVATE_JOB_KINDS, IdeaInput, IdeaScoreInput, IdeaUpdate, ProfileInput, SwipeInput, CustomCardInput, SeedInput, CLAUDE_SCORE_DIMENSIONS, CUSTOMER_TYPES } from "@letsgo/shared";
 import { markRead, notify, othersThan, whoAnswered } from "../lib/notify";
+import { registerTools } from "./tools";
 import type { Env } from "../env";
 import { makeDb, schema, j, uid, nowIso } from "../db";
 import { DeckLocked, deckCards, gateFor, ideaVisible, isUnlocked, standing, listDecks, loadStructure, loadSwipes, matchTree, matched, nodeDetail, opportunityCounts, opportunityIndex, pendingJobIndustries } from "../lib/funnel";
 
-type Vars = { user: { id: string; email: string; name: string }; other: { id: string; email: string; name: string } | null };
+export type Vars = { user: { id: string; email: string; name: string }; other: { id: string; email: string; name: string } | null };
 export const app = new Hono<{ Bindings: Env; Variables: Vars }>();
 
 app.get("/me", async (c) => {
@@ -136,6 +137,7 @@ async function ideaView(db: ReturnType<typeof makeDb>, id: string, meId: string,
     db.select({ name: schema.users.name }).from(schema.users).where(eq(schema.users.id, idea.author_id)).get(),
   ]);
   const sw = await loadSwipes(db, [meId, otherId].filter(Boolean) as string[], [idea.node_id]);
+  const steps = await db.select().from(schema.validationSteps).where(eq(schema.validationSteps.idea_id, id)).orderBy(schema.validationSteps.sort, schema.validationSteps.created_at);
   // breadcrumbs
   const path: { id: string; kind: string; label: string }[] = [];
   let cur = node;
@@ -154,6 +156,7 @@ async function ideaView(db: ReturnType<typeof makeDb>, id: string, meId: string,
     reports: reps.map((r) => ({ ...r, scores: j(r.scores, {}), sources: j(r.sources, []) })),
     scores: blind(scores, meId),
     theirs_scored: theirsScored(scores, meId),
+    steps,
   };
 }
 
@@ -240,7 +243,9 @@ app.post("/ideas/:id/analyse", async (c) => {
   if (!idea) return c.json({ error: "not found" }, 404);
   if (idea.status === "analysing" || idea.status === "queued") return c.json({ error: "already queued" }, 409);
   if (!idea.body.trim()) return c.json({ error: "write the idea before analysing" }, 400);
-  await db.update(schema.ideas).set({ status: "queued", error: null, locked_at: null, updated_at: nowIso() }).where(eq(schema.ideas.id, idea.id));
+  const body = AnalyseInput.safeParse(await c.req.json().catch(() => ({})));
+  if (!body.success) return c.json({ error: body.error.flatten() }, 400);
+  await db.update(schema.ideas).set({ status: "queued", focus: body.data.focus || null, error: null, locked_at: null, updated_at: nowIso() }).where(eq(schema.ideas.id, idea.id));
   return c.json(await ideaView(db, idea.id, c.get("user").id, c.get("other")?.id));
 });
 app.put("/ideas/:id/score", async (c) => {
@@ -265,6 +270,8 @@ app.delete("/ideas/:id", async (c) => {
   const idea = await db.select().from(schema.ideas).where(eq(schema.ideas.id, id)).get();
   if (!idea) return c.json({ error: "not found" }, 404);
   if (idea.author_id !== c.get("user").id) return c.json({ error: "only the author can delete" }, 403);
+  await db.delete(schema.validationSteps).where(eq(schema.validationSteps.idea_id, id));
+  await db.delete(schema.faceoffs).where(or(eq(schema.faceoffs.idea_a, id), eq(schema.faceoffs.idea_b, id)));
   await db.delete(schema.reports).where(eq(schema.reports.idea_id, id));
   await db.delete(schema.ideaScores).where(eq(schema.ideaScores.idea_id, id));
   await db.delete(schema.ideas).where(eq(schema.ideas.id, id));
@@ -395,13 +402,15 @@ app.get("/health", async (c) => {
     db.select({ n: sql<number>`count(*)` }).from(schema.ideas).where(eq(schema.ideas.status, "queued")).get(),
     db.select({ n: sql<number>`count(*)` }).from(schema.ideas).where(eq(schema.ideas.status, "analysing")).get(),
     db.select().from(schema.ideas).where(eq(schema.ideas.status, "failed")),
-    db.select().from(schema.jobs).orderBy(desc(schema.jobs.created_at)).limit(20),
+    db.select().from(schema.jobs).where(or(notInArray(schema.jobs.kind, [...PRIVATE_JOB_KINDS]), eq(schema.jobs.created_by, c.get("user").id))).orderBy(desc(schema.jobs.created_at)).limit(20),
   ]);
   const seen = await loadSwipes(db, [c.get("user").id], failed.map((f) => f.node_id));
   return c.json({
     runs: runsRows.map((r) => ({ ...r, summary: j(r.summary, null) })),
     queue: { queued: Number(queued?.n ?? 0), analysing: Number(analysing?.n ?? 0) },
     failed: failed.filter((f) => ideaVisible(seen, f, c.get("user").id)).map((f) => ({ id: f.id, title: f.title, error: f.error })),
-    jobs: jobsRows.map((jb) => ({ ...jb, payload: j(jb.payload, {}) })),
+    jobs: jobsRows.map(({ result: _result, ...jb }) => ({ ...jb, payload: jb.kind === "dump" ? {} : j(jb.payload, {}) })),
   });
 });
+
+registerTools(app);

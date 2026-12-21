@@ -48,6 +48,14 @@ Then produce the scorecard. Every dimension is 1–5 with a one-paragraph commen
 
 Also produce `verdict`: one sentence, under 200 characters, your bottom line on whether the founders should spend the next two weeks validating this. It is shown in lists next to the title, so make it specific ("Worth two weeks: the pain is real and the wedge is cheap to test, but confirm TPA portal access first"), not a summary.
 
+Also produce `next_steps`: 3–5 steps from section 10 as a checklist, each something two founders can do this week. `kind` is "talk" (conversations, with `target` = how many), "test" (an experiment, `target` 1) or "research" (a fact to find, `target` 1). Each `text` stands on its own, under 200 characters, and says what answer would change your mind.
+
+If the brief lists validation steps already under way, treat what the founders learned as first-hand evidence. It outranks web sources about their own customers. Say in section 7 which risks it settles, let it move the scores, and do not suggest a step they have finished.
+
+If the founders ask a question ("They want you to look into"), research it properly and answer it at the top of section 1 under a bold **You asked** line, before anything else.
+
+If a previous version is supplied, search for what is new since its date: competitors, funding, launches, shutdowns, regulation, prices. Also produce `changed`: 1–3 sentences on what is materially different. If nothing material changed, say exactly that. Without a previous version, `changed` is null.
+
 Do NOT produce a discretionary score or an excitement score. Those belong to the founders.
 
 Tone: direct, specific, no filler, no hedging beyond what the evidence requires. Numbers over adjectives. If a previous version of this report is supplied, update it rather than starting over, and note what changed at the top of section 1.
