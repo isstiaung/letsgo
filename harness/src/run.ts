@@ -215,7 +215,9 @@ function taskBrief(t: any): string {
 async function privateTasks() {
   let done = 0, failed = 0, seen = 0;
   while (seen < 10) {
-    const [task] = await call<any[]>("/tasks/claim", { peek: cfg.dry });
+    // This folder can be ahead of the deployed Worker, which then has no such route
+    // (it falls through to the founder routes: "user required"). Skip, so ideas still get their turn.
+    const [task] = await call<any[]>("/tasks/claim", { peek: cfg.dry }).catch((e) => { if (/→ (404|403: .*user required)/.test((e as Error).message)) { log("the deployed app has no private tasks yet, skipping"); return []; } throw e; });
     if (!task) break;
     seen++;
     log(`${task.kind} ${task.id}`);
