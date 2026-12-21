@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, Link, useLocation } from "react-router-dom";
-import { Layers, Heart, Lightbulb, ListOrdered, UserRound, Activity, Sparkles, CircleHelp, Bell } from "lucide-react";
+import { Layers, Heart, Lightbulb, ListOrdered, UserRound, Activity, Sparkles, CircleHelp, Bell, Brain, Fingerprint } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useMe, useUnread } from "@/lib/hooks";
 
@@ -14,6 +14,8 @@ const tabs = [
 ];
 const secondary = [
   { to: "/activity", label: "Activity", icon: Bell },
+  { to: "/dump", label: "Mind dump", icon: Brain },
+  { to: "/taste", label: "Your taste", icon: Fingerprint },
   { to: "/profile", label: "Profile", icon: UserRound },
   { to: "/help", label: "How it works", icon: CircleHelp },
   { to: "/health", label: "Harness", icon: Activity },

@@ -22,6 +22,13 @@ export const TaxonomyIndustry = z.object({
 export type TaxonomyIndustry = z.infer<typeof TaxonomyIndustry>;
 
 /* ---------- API payloads ---------- */
+export const DumpInput = z.object({ text: z.string().trim().min(20).max(20000), parent_id: z.string().optional().nullable() });
+const stepKind = z.enum(["talk", "test", "research"]);
+export const StepInput = z.object({ kind: stepKind, text: z.string().trim().min(3).max(500), target: z.number().int().min(1).max(50).default(1) });
+export const StepUpdate = z.object({ text: z.string().trim().min(3).max(500).optional(), target: z.number().int().min(1).max(50).optional(), count: z.number().int().min(0).max(50).optional(), learned: z.string().max(4000).optional() });
+export const FaceoffInput = z.object({ a: z.string(), b: z.string(), winner: z.string().nullable() });
+export const AnalyseInput = z.object({ focus: z.string().trim().max(1000).optional().nullable() });
+
 export const SwipeInput = z.object({
   node_id: z.string().min(1),
   direction: z.enum(SWIPE_DIRECTIONS),
@@ -110,6 +117,8 @@ export const ReportSubmit = z.object({
   scores: ReportScores,
   sources: z.array(ReportSource).default([]),
   verdict: z.string().max(400).optional().nullable(),
+  next_steps: z.array(z.object({ kind: stepKind, text: z.string().min(1), target: z.number().int() })).default([]),
+  changed: z.string().optional().nullable(),
   model: z.string(),
   run_id: z.string().optional().nullable(),
   artifact_key: z.string().optional().nullable(),
@@ -118,3 +127,28 @@ export type ReportSubmit = z.infer<typeof ReportSubmit>;
 
 export const DeckComplete = z.object({ output: DeckOutput, model: z.string(), artifact_key: z.string().optional().nullable() });
 export const FailInput = z.object({ error: z.string().min(1) });
+
+/* ---------- harness: private tasks ---------- */
+/* No defaults or limits here: the harness turns these into the JSON schema Claude must follow. */
+const TaskCard = z.object({ title: z.string(), who: z.string(), today: z.string(), changed: z.string(), adjacent: z.array(z.string()), tags: z.array(z.string()), market: z.enum(MARKET_IDS) });
+export const MoreLikeOutput = z.object({ cards: z.array(TaskCard) });
+export const TasteOutput = z.object({
+  headline: z.string(),
+  leans_towards: z.array(z.string()),
+  steers_away: z.array(z.string()),
+  tensions: z.array(z.string()),
+  try_next: z.array(z.string()),
+});
+export const DumpOutput = z.object({
+  summary: z.string(),
+  threads: z.array(z.object({ title: z.string(), note: z.string() })),
+  needed: z.array(z.string()),
+  questions: z.array(z.string()),
+  cards: z.array(TaskCard.extend({
+    industry_id: z.string().nullable(), subsector_id: z.string().nullable(), customer_type: z.string().nullable(),
+    fit: z.enum(["exact", "stretch", "none"]), fit_note: z.string(), axis_tags: z.array(z.string()),
+    idea: z.object({ title: z.string(), body: z.string() }).nullable(),
+  })),
+});
+export const TASK_OUTPUTS = { dump: DumpOutput, more_like: MoreLikeOutput, taste: TasteOutput } as const;
+export const TaskComplete = z.object({ output: z.unknown(), model: z.string() });

@@ -285,6 +285,22 @@ async function quickDeck(db: Db, me: U, other: U | null) {
   return { cards, total: cards.length, title: `Quick ${QUICK_DECK_SIZE}` };
 }
 
+/** With fewer unanswered cards than this, saying that ideas are waiting would nearly point at the card. */
+const MIN_CARDS_TO_HINT = 5;
+/** How many of the other founder's ideas sit on cards I can reach but haven't answered. A count only: never which cards. */
+export async function waitingIdeas(db: Db, me: U, other: U | null, decks: DeckSummary[]): Promise<number> {
+  if (!other) return 0;
+  const left = decks.filter((d) => d.level === 3).reduce((a, d) => a + Math.max(0, d.total - d.mine_done), 0);
+  if (left < MIN_CARDS_TO_HINT) return 0;
+  const ideas = await db.select({ node_id: schema.ideas.node_id }).from(schema.ideas).where(eq(schema.ideas.author_id, other.id));
+  const sw = await loadSwipes(db, [me.id], ideas.map((i) => i.node_id));
+  let n = 0;
+  for (const node_id of new Set(ideas.map((i) => i.node_id))) {
+    if (!sw.get(node_id)?.has(me.id) && (await isUnlocked(db, node_id, me, other))) n += ideas.filter((i) => i.node_id === node_id).length;
+  }
+  return n;
+}
+
 export async function matchTree(db: Db, me: U, other: U | null): Promise<{ tree: MatchNode[]; seeded: MatchNode[]; disagreements: MatchNode[] }> {
   const [structure, sw] = await Promise.all([loadStructure(db), loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[])]);
   const ideaCounts = new Map<string, number>();

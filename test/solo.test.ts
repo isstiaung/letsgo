@@ -1,8 +1,7 @@
 /** Working ahead of the other founder: solo ideas, the Quick 15 round and the weekly reminder. */
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { openDeck, report, startServer, type Server } from "./server";
+import { openBrowser, openDeck, report, startServer, type Server } from "./server";
 
 let s: Server;
 let cards: { id: string; label: string }[] = [];
@@ -44,6 +43,20 @@ test("one founder can write and analyse an idea alone, and nothing gives it away
   for (const r of [await s.rohan.get(`/ideas/${ideaId}`), await s.rohan.post(`/ideas/${ideaId}/analyse`), await s.rohan.put(`/ideas/${ideaId}/score`, { discretionary: 1, excitement: 1 })]) assert.equal(r.status, 404);
 });
 
+test("the other founder is told how many ideas are waiting, not where", async () => {
+  assert.deepEqual((await s.rohan.get("/waiting-ideas")).body, { count: 1 });
+  assert.deepEqual((await s.asha.get("/waiting-ideas")).body, { count: 0 }, "not your own ideas");
+  const browser = await openBrowser();
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, extraHTTPHeaders: { "x-dev-user": "rohan@example.com" } });
+    await page.goto(s.url);
+    await page.getByText("1 idea is waiting on cards you haven't answered.").waitFor();
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/hint.png` });
+    await page.getByText("1 idea is waiting").click();
+    await page.getByText("0 of 15").waitFor();
+  } finally { await browser.close(); }
+});
+
 test("another founder's report never quotes an idea its author can't see", async () => {
   await s.rohan.swipe(cards[2].id, "yes");
   const own = (await s.rohan.post("/ideas", { node_id: cards[2].id, title: "Rohan's idea", body: "Build that." })).body.id;
@@ -55,6 +68,7 @@ test("another founder's report never quotes an idea its author can't see", async
 
 test("answering the card reveals the idea, once", async () => {
   await s.rohan.swipe(cards[0].id, "yes");
+  assert.equal((await s.rohan.get("/waiting-ideas")).body.count, 0);
   assert.equal((await s.rohan.get(`/ideas/${ideaId}`)).body.standing, "match");
   await s.rohan.del(`/swipes/${encodeURIComponent(cards[0].id)}`);
   await s.rohan.swipe(cards[0].id, "no");
@@ -79,7 +93,7 @@ test("the weekly reminder goes out on Monday, once, only to listed founders", as
 });
 
 test("a Quick 15 round in the browser is 15 cards, then ends", { timeout: 60_000 }, async () => {
-  const browser = await chromium.launch();
+  const browser = await openBrowser();
   try {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await page.goto(`${s.url}/?level=3`);

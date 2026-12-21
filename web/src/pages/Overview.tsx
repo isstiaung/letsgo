@@ -1,8 +1,9 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
+import { Brain, Lightbulb } from "lucide-react";
 import { Page } from "@/components/Layout";
 import { DeckCard } from "@/components/DeckCard";
-import { useDecks, useIdeas, useInvalidate, useMe } from "@/lib/hooks";
+import { useDecks, useIdeas, useInvalidate, useMe, useWaitingIdeas } from "@/lib/hooks";
 import { api } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -22,6 +23,7 @@ const LEVELS: { level: Level; label: string; hint: string }[] = [
 export function Overview() {
   const me = useMe();
   const decks = useDecks();
+  const waiting = useWaitingIdeas().data?.count ?? 0;
   const ideas = useIdeas();
   const inv = useInvalidate();
   const gen = useMutation({ mutationFn: (id: string) => api(`/industries/${encodeURIComponent(id)}/generate`, { method: "POST" }), onSuccess: () => inv("decks", "health", "opportunities") });
@@ -62,6 +64,17 @@ export function Overview() {
           <Button asChild size="sm"><Link to="/profile">Profile</Link></Button>
         </div>
       )}
+
+      {waiting > 0 && (
+        <Link to={`/swipe/${encodeURIComponent(QUICK_DECK_ID)}`} className="surface p-4 mb-3 flex items-center gap-3 hover:border-ink-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me">
+          <Lightbulb size={20} className="text-them shrink-0" aria-hidden="true" />
+          <span className="text-sm min-w-0"><span className="font-medium">{waiting} idea{waiting === 1 ? " is" : "s are"} waiting on cards you haven't answered.</span><span className="block text-ink-2">Swipe a Quick {QUICK_DECK_SIZE}. {waiting === 1 ? "It opens" : "Each one opens"} once you answer its card.</span></span>
+        </Link>
+      )}
+      <Link to="/dump" className="surface p-4 mb-5 flex items-center gap-3 hover:border-ink-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me">
+        <Brain size={20} className="text-me shrink-0" aria-hidden="true" />
+        <span className="text-sm min-w-0"><span className="font-medium">Something on your mind?</span><span className="block text-ink-2">Dump it here, messy. It comes back as cards.</span></span>
+      </Link>
 
       <div role="tablist" aria-label="What you're swiping" className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-card border border-line mb-5">
         {LEVELS.map(({ level: lv, label }) => {

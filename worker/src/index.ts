@@ -4,6 +4,7 @@ import type { Env } from "./env";
 import { assetAuth, authMiddleware, requireHarness, requireUser } from "./lib/auth";
 import { app as appRoutes } from "./routes/app";
 import { harness as harnessRoutes } from "./routes/harness";
+import { refreshWatched } from "./lib/refresh";
 import { weeklyNudge } from "./lib/nudge";
 import { makeDb, schema } from "./db";
 import { LOCK_STALE_MINUTES } from "@letsgo/shared";
@@ -48,6 +49,7 @@ export default {
     const cutoff = new Date(Date.now() - LOCK_STALE_MINUTES * 60_000).toISOString().replace("T", " ").slice(0, 19);
     await db.run(sql`UPDATE ideas SET status='queued', locked_at=NULL WHERE status='analysing' AND locked_at < ${cutoff}`);
     await db.run(sql`UPDATE jobs SET status='queued', locked_at=NULL WHERE status='running' AND locked_at < ${cutoff}`);
+    await refreshWatched(db, ctrl.scheduledTime);
     await weeklyNudge(env, ctrl.scheduledTime);
   },
 } satisfies ExportedHandler<Env>;

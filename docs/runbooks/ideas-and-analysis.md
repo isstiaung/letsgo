@@ -16,7 +16,7 @@ An opportunity card you said yes to. You don't have to wait for your cofounder:
 | not answered yet | You can write and analyse ideas alone. The idea says "Waiting for … to answer the card". |
 | no | No new ideas on that card ("… said no to this card"). Ideas already there, and their reports, stay. |
 
-**Working alone stays private.** An idea shows that you said yes, so your cofounder can't see it, its report or any Activity item about it until they have answered that card. Then they get an Activity item with a link. **Ready for my ideas** on Opportunities lists every card you can write on.
+**Working alone stays private.** An idea shows that you said yes, so your cofounder can't see it, its report or any Activity item about it until they have answered that card. Until then their Swipe tab says only how many ideas are waiting ("2 ideas are waiting on cards you haven't answered"), never which cards, and says nothing when fewer than five opportunity cards are left. Once they answer, they get an Activity item with a link. **Ready for my ideas** on Opportunities lists every card you can write on.
 
 ## Ideas you already have: seeding
 
@@ -59,6 +59,18 @@ Every report has the same eleven sections in the same order: the idea restated, 
 - **Re-analyse** on an analysed or failed idea queues a new version. The previous report is kept; a version picker appears when there are two or more.
 - Editing the text does not re-analyse automatically. Press **Re-analyse** after editing if you want the report to reflect it. Editing while an idea is queued or analysing is allowed but the in-flight report uses the text as it was when the run picked it up.
 - The new version is told about the old one and asked to update it, noting what changed at the top of section 1.
+
+## Asking a question, and monthly refresh
+
+- **Ask it to look into…** on an analysed idea takes one question and writes a fresh report that answers it first.
+- **Refresh every month** queues the idea again once its latest report is 30 days old. It looks for new competitors, funding, launches and rule changes. Each refresh is a full analysis and uses as much of the Claude plan as the first. If a refresh fails, press **Re-analyse**.
+- From version 2 on, **What changed since …** sits above the report.
+
+## Validation
+
+Each report's next steps become a checklist on the idea page. Tick a step, or count conversations with **+** and **−**. Under **What we learned**, write what people said: the next analysis treats it as first-hand evidence. **Add a step** adds your own. Both of you can edit every step once you can see the idea.
+
+A new report replaces suggested steps nobody has touched. Steps you added, counted or wrote on stay.
 
 ## Sibling ideas
 

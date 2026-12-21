@@ -14,6 +14,8 @@ Task guides for the two people using letsgo. One flow per file, in the order a n
 | 8 | [activity.md](activity.md) | founder |
 | 9 | [running-the-harness.md](running-the-harness.md) | laptop-owner |
 | 10 | [troubleshooting.md](troubleshooting.md) | founder, laptop-owner |
+| 11 | [mind-dump.md](mind-dump.md) | founder |
+| 12 | [taste.md](taste.md) | founder |
 
 ## Frontmatter contract
 

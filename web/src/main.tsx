@@ -14,6 +14,9 @@ import { Profile } from "./pages/Profile";
 import { Health } from "./pages/Health";
 import { Opportunities } from "./pages/Opportunities";
 import { Help } from "./pages/Help";
+import { Dump } from "./pages/Dump";
+import { Taste } from "./pages/Taste";
+import { Faceoff } from "./pages/Faceoff";
 import { Activity } from "./pages/Activity";
 
 const qc = new QueryClient({ defaultOptions: { queries: { staleTime: 10_000, retry: 1 } } });
@@ -28,6 +31,9 @@ const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { path: "/", element: <Overview /> },
+      { path: "/dump", element: <Dump /> },
+      { path: "/taste", element: <Taste /> },
+      { path: "/faceoff", element: <Faceoff /> },
       { path: "/swipe/*", element: <SwipeRoute /> }, // deck ids contain "/"; a full page load can arrive with %2F decoded
       { path: "/matches", element: <Matches /> },
       { path: "/opportunities", element: <Opportunities /> },

@@ -39,7 +39,7 @@ npm -w harness run install:launchd  # hourly, runs once immediately, runs on wak
 - **Queued / Analysing**: ideas waiting and in progress.
 - **Last run**: finish time of the most recent run, or "running".
 - **Failed ideas**: with the error text. Founders can press **Re-analyse** on the idea.
-- **Jobs**: each deck job's status and path count, and each seeded idea by title.
+- **Jobs**: each deck job's status and path count, and each seeded idea by title. Your own mind dumps, taste summaries and More like this requests are listed for you only.
 - **Runs**: each run's summary (decks done/failed, ideas done/failed, seconds, and "rate limited" if it stopped early). The page shows the last 10 runs and 20 jobs and refreshes every 30 seconds.
 
 ## Recovery

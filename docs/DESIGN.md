@@ -136,11 +136,13 @@ users        id, email, name
 profiles     user_id, answers(json)                      -- Level 0 founder profile
 nodes        id, level, kind, parent_id, industry_id, label, description, meta(json), sort, generated, job_id, hidden
 swipes       user_id, node_id, direction(yes|no|super), note   -- PK (user_id, node_id)
-jobs         id, kind(generate_deck), payload(json), status, locked_at, error, result(json)
+jobs         id, kind(generate_deck|seed_card|dump|more_like|taste), payload(json), status, locked_at, error, result(json)
 ideas        id, node_id, title, body, author_id, status, locked_at, error
 idea_scores  idea_id, user_id, discretionary, excitement, comment   -- the two human dimensions
 reports      id, idea_id, version, markdown, scores(json), sources(json), model, run_id, artifact_key
 runs         id, started_at, finished_at, summary(json)
+validation_steps  id, idea_id, kind, text, source, target, count, learned
+faceoffs     user_id, idea_a, idea_b, winner_id
 ```
 
 Node ids are stable, human-readable keys derived from the taxonomy:
@@ -354,6 +356,7 @@ Still by hand: Cloudflare Access app + secrets, harness `.env`, launchd install 
 
 ## 9. Ideas for later
 
+- **Talk it over.** A weekly agenda of the strongest disagreements, both notes side by side.
 - **Portfolio job.** Once there are ten or more reports, a weekly harness job that reads every report
   together and writes one comparison: which ideas overlap or are the same idea in different words,
   which score well on the same dimensions, and which two are the cheapest to validate first. Output
@@ -393,8 +396,25 @@ slower one: a finished pile of yeses on one side produced no ideas until the oth
 - **Still blind.** An idea reveals its author's yes. `ideaVisible()` hides it, its report, scores, counts
   and notifications until you have answered the card yourself; until then its URL is a 404. The harness
   also leaves hidden ideas out of the other founder's reports.
+- **Waiting ideas are counted, not named** (`waitingIdeas()`): the other founder sees how many ideas sit on cards
+  they haven't answered. Hidden below five unanswered cards, when the count would nearly point at the card.
 - **A later no** doesn't delete anything. New ideas on the card are refused, existing ones are labelled.
 - **Quick 15** is a view over the open decks, not a stored deck. It puts cards the other founder has
   answered first. It uses only *that* they answered, never *what*, and doesn't mark which cards those are.
 - **Weekly reminder** (`nudge.ts`) is opt-in per deployment, sends counts only, and uses its own
   notification row as the record that it was sent.
+
+## 12. Founder tools
+
+Decided December 2026.
+
+- **Mind dump, More like this, Your taste** are jobs of kind `dump`, `more_like` and `taste`
+  (`PRIVATE_JOB_KINDS`). Each would reveal one founder's answers or private notes, so the API shows them only
+  to whoever asked. The harness doesn't upload their transcripts to R2 or print their content in its log.
+  They use `/harness/tasks/*`; the Worker and harness share one output schema per kind (`TASK_OUTPUTS`).
+- **Cards from More like this** carry no link back to the source card and no name.
+- **Validation steps** belong to the idea, not the report, so progress survives new versions. What founders
+  learn goes into the next brief as first-hand evidence.
+- **Refresh** reuses the idea queue: the Worker cron re-queues watched ideas after `REFRESH_DAYS`. It is off
+  per idea by default because each one costs a full analysis.
+- **Face-off** stores one row per founder per pair and computes the ranking on read. Blind per pair.

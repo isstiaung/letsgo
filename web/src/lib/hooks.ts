@@ -15,6 +15,10 @@ export const useNode = (id: string | null) => useQuery({ queryKey: ["node", id],
 export const useNotifications = () => useQuery({ queryKey: ["notifications"], queryFn: () => api<{ items: any[]; unread: number }>("/notifications") });
 export const useUnread = () => useQuery({ queryKey: ["unread"], queryFn: () => api<{ unread: number }>("/notifications/unread"), refetchInterval: 60_000 });
 export const useSeeds = () => useQuery({ queryKey: ["seeds"], queryFn: () => api<any[]>("/seeds") });
+export const useDumps = () => useQuery({ queryKey: ["dumps"], queryFn: () => api<any[]>("/dumps") });
+export const useTaste = () => useQuery({ queryKey: ["taste"], queryFn: () => api<any>("/taste") });
+export const useFaceoff = () => useQuery({ queryKey: ["faceoff"], queryFn: () => api<any>("/faceoff") });
+export const useWaitingIdeas = () => useQuery({ queryKey: ["decks", "waiting-ideas"], queryFn: () => api<{ count: number }>("/waiting-ideas") });
 export const useHealth = () => useQuery({ queryKey: ["health"], queryFn: () => api<any>("/health"), refetchInterval: 30_000 });
 
 export function useSwipe() {
