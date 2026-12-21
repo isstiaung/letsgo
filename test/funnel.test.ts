@@ -1,7 +1,6 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { card, CUST, finishDeck, IND, L3, report, startServer, SUB, type Server } from "./server";
+import { openBrowser, card, CUST, finishDeck, IND, L3, report, startServer, SUB, type Server } from "./server";
 
 let s: Server;
 before(async () => { s = await startServer(); }, { timeout: 180_000 });
@@ -83,7 +82,7 @@ test("a seeded idea shows by name on the Harness page", async () => {
 
 test("every page loads without errors and fits the screen, on a phone and a laptop", { timeout: 120_000 }, async () => {
   const pages = ["/", "/swipe/l1", `/swipe/${encodeURIComponent(L3)}`, "/matches", "/opportunities", "/activity", "/help", "/ideas", `/ideas/${ideaId}`, "/shortlist", "/profile", "/health"];
-  const browser = await chromium.launch();
+  const browser = await openBrowser();
   try {
     await Promise.all([[390, 844], [1280, 800]].map(async ([width, height]) => {
       const page = await browser.newPage({ viewport: { width, height } });

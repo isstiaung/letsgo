@@ -1,8 +1,7 @@
 /** Working ahead of the other founder: solo ideas, the Quick 15 round and the weekly reminder. */
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { openDeck, report, startServer, type Server } from "./server";
+import { openBrowser, openDeck, report, startServer, type Server } from "./server";
 
 let s: Server;
 let cards: { id: string; label: string }[] = [];
@@ -79,7 +78,7 @@ test("the weekly reminder goes out on Monday, once, only to listed founders", as
 });
 
 test("a Quick 15 round in the browser is 15 cards, then ends", { timeout: 60_000 }, async () => {
-  const browser = await chromium.launch();
+  const browser = await openBrowser();
   try {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await page.goto(`${s.url}/?level=3`);

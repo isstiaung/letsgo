@@ -1,8 +1,7 @@
 /** Mind dump, more like this, taste, validation, face-off and refresh, through the real harness with a stand-in for Claude. */
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { openDeck, startServer, type Server } from "./server";
+import { openBrowser, openDeck, startServer, type Server } from "./server";
 
 let s: Server;
 let cards: { id: string; label: string }[] = [];
@@ -119,7 +118,7 @@ test("face-off ranks ideas, blind to the other founder's picks until you've judg
 
 test("the new screens work on a phone and a laptop", { timeout: 60_000 }, async () => {
   await s.rohan.post("/faceoff", { a: ideas[0], b: ideas[1], winner: null });
-  const browser = await chromium.launch();
+  const browser = await openBrowser();
   try {
     await Promise.all([[390, 844], [1280, 800]].map(async ([width, height]) => {
       const page = await browser.newPage({ viewport: { width: width!, height: height! } });

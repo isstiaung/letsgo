@@ -5,6 +5,7 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
 
 const ROOT = resolve(fileURLToPath(import.meta.url), "../..");
 const CONFIG = join(ROOT, "test/wrangler.toml");
@@ -20,6 +21,9 @@ export function prepareDatabase() {
   execFileSync("npx", ["wrangler", "d1", "migrations", "apply", "letsgo-db", "--local", ...at], { cwd: ROOT, env, stdio: "pipe" });
   execFileSync("npx", ["tsx", "worker/scripts/seed.ts", "--local", ...at], { cwd: ROOT, env, stdio: "pipe" });
 }
+
+/** Playwright's own Chromium, or an installed browser such as `chrome` when TEST_BROWSER names one. */
+export const openBrowser = () => chromium.launch({ channel: process.env.TEST_BROWSER || undefined });
 
 export type Res = { status: number; body: any };
 export async function startServer() {

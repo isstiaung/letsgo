@@ -8,6 +8,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,5 +17,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npx playwright install --with-deps --only-shell chromium
+      # The runner image ships with Chrome, so there is no browser to download.
       - run: npm test
+        env:
+          TEST_BROWSER: chrome
