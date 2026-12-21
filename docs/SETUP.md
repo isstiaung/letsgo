@@ -63,7 +63,8 @@ Login method: Access's default is a one-time PIN by email, which needs no identi
 
 ## Share page (once, by hand)
 
-`/share` must be reachable without login so WhatsApp and friends can build a preview. Add a second
+`/share` must be reachable without login so WhatsApp and friends can build a preview, and so phones can fetch
+the home-screen icons and `manifest.json` when someone installs the app. Add a second
 Access application: Zero Trust → Access controls → Applications → Add → Self-hosted, name
 `letsgo-share`, domain `letsgo.example.com`, path `share`, one policy with action **Bypass** and
 rule **Everyone**. Access picks the most specific path, so this covers `/share` and `/share/*`

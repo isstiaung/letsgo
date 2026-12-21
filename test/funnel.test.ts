@@ -80,6 +80,22 @@ test("a seeded idea shows by name on the Harness page", async () => {
   assert.ok(jobs.some((j: any) => j.kind === "seed_card" && j.payload.title === "Split the dinner bill"));
 });
 
+test("the app can be installed on a phone: every icon it names exists, on the path that skips login", async () => {
+  const html = await (await fetch(s.url)).text();
+  const links = [...html.matchAll(/<link rel="(manifest|apple-touch-icon)" href="([^"]+)"/g)].map((m) => m[2]!);
+  assert.equal(links.length, 2);
+  const manifest: any = await (await fetch(new URL(links.find((l) => l.endsWith(".json"))!, s.url))).json();
+  assert.deepEqual([manifest.start_url, manifest.scope, manifest.display], ["/", "/", "standalone"]);
+  const icons = [links.find((l) => l.endsWith(".png"))!, ...manifest.icons.map((i: any) => i.src)];
+  for (const path of [...links, ...icons]) assert.ok(path.startsWith("/share/"), path);
+  for (const path of icons) {
+    const png = Buffer.from(await (await fetch(new URL(path, s.url))).arrayBuffer());
+    assert.equal(png.subarray(1, 4).toString(), "PNG", `${path} is not an image`);
+    const size = manifest.icons.find((i: any) => i.src === path)?.sizes ?? "180x180";
+    assert.equal(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`, size, path);
+  }
+});
+
 test("every page loads without errors and fits the screen, on a phone and a laptop", { timeout: 120_000 }, async () => {
   const pages = ["/", "/swipe/l1", `/swipe/${encodeURIComponent(L3)}`, "/matches", "/opportunities", "/activity", "/help", "/ideas", `/ideas/${ideaId}`, "/shortlist", "/profile", "/health"];
   const browser = await openBrowser();
