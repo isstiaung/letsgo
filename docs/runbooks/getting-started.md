@@ -8,9 +8,16 @@ order: 1
 
 ## Signing in
 
-1. Open `https://letsgo.example.com` on your phone. Add it to your home screen; it behaves like an app.
+1. Open `https://letsgo.example.com` on your phone.
 2. The Cloudflare Access page asks for an email. Enter the address that was allowed for you. Only two addresses work.
 3. Enter the six-digit code from the email. You stay signed in for a month.
+
+To install it, sign in first, then:
+
+- **iPhone:** in Safari, tap Share, then **Add to Home Screen**.
+- **Android:** in Chrome, tap ⋮, then **Add to Home screen**.
+
+It opens full screen, like an app. You may have to sign in once more the first time you open it from the icon. It needs an internet connection and doesn't send push notifications.
 
 There is no password and no account to create. If Access refuses the address after the code, it is not one of the two allowed ones.
 
