@@ -57,10 +57,11 @@ app.post("/swipes", async (c) => {
   const other0 = c.get("other");
   const pair = [me.id, other0?.id].filter(Boolean) as string[];
   const wasMatch = matched(await loadSwipes(db, pair, [body.data.node_id]), body.data.node_id, me.id, other0?.id);
+  // Leaving `note` out keeps the note already on this card; null clears it.
   await db
     .insert(schema.swipes)
     .values({ user_id: me.id, node_id: body.data.node_id, direction: body.data.direction, note: body.data.note ?? null, updated_at: nowIso() })
-    .onConflictDoUpdate({ target: [schema.swipes.user_id, schema.swipes.node_id], set: { direction: body.data.direction, note: body.data.note ?? null, updated_at: nowIso() } });
+    .onConflictDoUpdate({ target: [schema.swipes.user_id, schema.swipes.node_id], set: { direction: body.data.direction, ...(body.data.note !== undefined ? { note: body.data.note } : {}), updated_at: nowIso() } });
   // Report whether this swipe completed a mutual match (for the "it's a match" moment).
   const other = c.get("other");
   const sw = await loadSwipes(db, pair, [body.data.node_id]);

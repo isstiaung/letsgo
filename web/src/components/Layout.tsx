@@ -125,12 +125,13 @@ function AccountMenu() {
 export function Page({ title, subtitle, actions, children, wide }: { title: string; subtitle?: React.ReactNode; actions?: React.ReactNode; children: React.ReactNode; wide?: boolean }) {
   return (
     <div className={cn("px-4 py-5 md:px-8 md:py-8 mx-auto", wide ? "max-w-6xl" : "max-w-2xl")}>
-      <header className="flex items-start justify-between gap-4 mb-5">
-        <div className="min-w-0">
-          <h1 className="display text-xl sm:text-2xl md:text-3xl font-semibold leading-tight break-words">{title}</h1>
-          {subtitle && <p className="text-sm text-ink-2 mt-1">{subtitle}</p>}
+      <header className="mb-5">
+        <div className="flex items-start justify-between gap-4">
+        <h1 className="min-w-0 display text-xl sm:text-2xl md:text-3xl font-semibold leading-tight break-words">{title}</h1>
+          <div className="flex items-center gap-2 shrink-0">{actions}<BellLink /><AccountMenu /></div>
         </div>
-        <div className="flex items-center gap-2 shrink-0">{actions}<BellLink /><AccountMenu /></div>
+        {/* Under the row, not beside the buttons: on a phone they would squeeze it into a narrow column. */}
+        {subtitle && <p className="text-sm text-ink-2 mt-1 max-w-3xl">{subtitle}</p>}
       </header>
       {children}
     </div>

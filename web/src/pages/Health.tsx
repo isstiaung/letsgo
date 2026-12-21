@@ -4,6 +4,12 @@ import { Badge } from "@/components/ui/badge";
 import { useHealth } from "@/lib/hooks";
 import { fmtDate } from "@/lib/utils";
 
+function jobLabel(j: any) {
+  if (j.kind === "seed_card") return `Seeded idea · ${j.payload.title ?? "untitled"}`;
+  const n = (j.payload.pairs ?? []).length;
+  return `${String(j.payload.industry_id ?? "").replace("ind:", "")} · ${n} path${n === 1 ? "" : "s"}`;
+}
+
 export function Health() {
   const q = useHealth();
   const h = q.data;
@@ -24,9 +30,9 @@ export function Health() {
             </section>
           )}
           <section className="surface p-4">
-            <h2 className="display text-base font-semibold mb-2">Deck jobs</h2>
+            <h2 className="display text-base font-semibold mb-2">Jobs</h2>
             {h.jobs.length === 0 && <p className="text-sm text-ink-3">None yet.</p>}
-            <ul className="space-y-1.5 text-sm">{h.jobs.map((j: any) => <li key={j.id} className="flex items-center gap-2"><Badge tone={j.status === "done" ? "yes" : j.status === "failed" ? "no" : "warn"}>{j.status}</Badge><span className="truncate">{String(j.payload.industry_id ?? "").replace("ind:", "")} · {(j.payload.pairs ?? []).length} paths</span><span className="ml-auto text-xs text-ink-3 whitespace-nowrap">{fmtDate(j.created_at)}</span>{j.error && <span className="text-xs text-no">{j.error}</span>}</li>)}</ul>
+            <ul className="space-y-1.5 text-sm">{h.jobs.map((j: any) => <li key={j.id} className="flex items-center gap-2"><Badge tone={j.status === "done" ? "yes" : j.status === "failed" ? "no" : "warn"}>{j.status}</Badge><span className="truncate">{jobLabel(j)}</span><span className="ml-auto text-xs text-ink-3 whitespace-nowrap">{fmtDate(j.created_at)}</span>{j.error && <span className="text-xs text-no">{j.error}</span>}</li>)}</ul>
           </section>
           <section className="surface p-4">
             <h2 className="display text-base font-semibold mb-2">Runs</h2>

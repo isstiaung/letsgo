@@ -157,9 +157,9 @@ Node ids are stable, human-readable keys derived from the taxonomy:
   A *path* is matched when its sub-sector and its customer type are both matched.
 - **Reports are append-only versions.** Editing an idea or pressing "re-analyse" queues a new version.
 - **Idea status** is a small state machine: `draft → queued → analysing → analysed | failed`.
-  `analysing` carries a `locked_at`; the harness and a Worker cron reclaim anything locked > 60 min.
+  `analysing` carries a `locked_at`; the harness and a Worker cron reclaim anything locked > 100 min.
   The harness claims one item at a time, right before working on it, so the lock is never older
-  than one item's worst case (two attempts × 25 min).
+  than one item's worst case (two attempts × 45 min).
 - **Deck jobs** follow `queued → running → done | failed` with the same lock rule. A deck is written
   in one D1 batch; a failed job deletes anything it wrote, so the generate button always comes back.
 - **Reports and deck completions are conditional** on the item still being `analysing` / `running`,
@@ -209,7 +209,7 @@ laptop harness ──► same Worker, /api/harness/* with a bearer secret
 Hourly loop:
 
 1. Replay anything parked in `harness/out/pending/` from a run whose result never reached the Worker.
-2. Claim one queued deck job or idea at a time (stale locks > 60 min count as queued), up to 3 decks
+2. Claim one queued deck job or idea at a time (stale locks > 100 min count as queued), up to 3 decks
    and 5 ideas per run. Claiming marks it `running` / `analysing` and sets `locked_at`.
 3. Build the context bundle:
    - idea title + body
