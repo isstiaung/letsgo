@@ -119,6 +119,23 @@ test("face-off ranks ideas, blind to the other founder's picks until you've judg
   assert.equal((await s.asha.get("/faceoff")).body.total, 1);
 });
 
+test("more like this on a card from a mind dump leaves no blank name on the new cards", { timeout: 60_000 }, async () => {
+  const dumpCard = (await s.asha.get("/dumps")).body.find((d: any) => d.result?.cards?.length).result.cards[0].node_id;
+  await s.asha.swipe(dumpCard, "yes");
+  assert.equal((await s.asha.post(`/nodes/${encodeURIComponent(dumpCard)}/more`)).status, 200);
+  await s.runHarness();
+  const deck = (await s.rohan.get("/deck-cards?id=l3:path:seeded")).body.cards;
+  const cousin = deck.find((c: any) => c.meta.seeded && !c.meta.seeded_by);
+  assert.ok(cousin, "the new card sits in the seeded deck without a name on it");
+  const browser = await openBrowser();
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.goto(`${s.url}/swipe/${encodeURIComponent("l3:path:seeded")}`);
+    await page.getByText("Mapped to").first().waitFor();
+    assert.ok(!/Seeded by\s*\./.test(await page.locator("body").innerText()));
+  } finally { await browser.close(); }
+});
+
 test("the new screens work on a phone and a laptop", { timeout: 60_000 }, async () => {
   await s.rohan.post("/faceoff", { a: ideas[0], b: ideas[1], winner: null });
   const browser = await openBrowser();

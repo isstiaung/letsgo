@@ -47,7 +47,7 @@ If a new sub-sector or customer type matches after decks were generated, the but
 
 ## More like this
 
-Open any opportunity card you said yes to and press **More like this**. The next run works out what it has going for it, using your note if you left one, and adds four to six new cards to the same deck. Both of you get the cards. Nothing tells your cofounder that you asked or which card they came from.
+Open any opportunity card you said yes to and press **More like this**. The next run works out what it has going for it, using your note if you left one, and adds four to six new cards to the same deck. Both of you get the cards. They aren't marked with who asked or which card they came from. Your cofounder can still see that new cards appeared, and the new cards resemble the one you liked.
 
 ## What does not exist
 
