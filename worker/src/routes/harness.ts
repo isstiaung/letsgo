@@ -332,8 +332,10 @@ harness.post("/tasks/:id/complete", async (c) => {
   if (!parsed.success) return c.json({ error: parsed.error.flatten() }, 400);
   const by = (await founders(db)).find((f) => f.id === job.created_by);
   const me = job.created_by ?? "";
-  // Anything this job already wrote is from an attempt that failed partway.
-  await db.delete(schema.nodes).where(and(eq(schema.nodes.job_id, job.id), eq(schema.nodes.kind, "opportunity")));
+  // Anything this job already wrote is from an attempt that failed partway. A card somebody has already answered
+  // or written an idea on stays: a swiped card is never deleted.
+  await db.delete(schema.nodes).where(and(eq(schema.nodes.job_id, job.id), eq(schema.nodes.kind, "opportunity"),
+    sql`${schema.nodes.id} NOT IN (SELECT node_id FROM swipes)`, sql`${schema.nodes.id} NOT IN (SELECT node_id FROM ideas)`));
   let result: Record<string, unknown>;
   if (job.kind === "dump") {
     const out = parsed.data as import("zod").infer<typeof DumpOutput>;
