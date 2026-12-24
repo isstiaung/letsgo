@@ -1,0 +1,604 @@
+{
+ "_note": "Sample data for the README screenshots. Everything here is made up and written by hand: two invented founders (Asha and Rohan), their answers and notes, the opportunity cards, the reports and every result. No paid call made any of it, and nothing in it is a researched fact.",
+ "industries": {
+  "both": [
+   "ai-infra-tooling",
+   "climate-sustainability",
+   "elder-care-aging",
+   "healthcare-delivery",
+   "robotics-automation"
+  ],
+  "asha": [
+   "devtools-infra",
+   "fintech-payments",
+   "gaming",
+   "hardware-iot",
+   "music-audio",
+   "sports-fitness"
+  ],
+  "rohan": [
+   "education-edtech",
+   "energy-utilities",
+   "family-parenting-childcare",
+   "insurance",
+   "pets",
+   "wealth-capital-markets"
+  ]
+ },
+ "deck": [
+  {
+   "title": "Monitoring centre can't staff overnight seats as alert queues explode",
+   "who": "Owners of remote video monitoring centres that watch commercial sites overnight for many clients.",
+   "today": "Operators clear thousands of false alerts a night by hand, and response times slip when the queue grows.",
+   "changed": "Vision models can now describe what a camera sees, so most nuisance alerts can be closed before a person looks.",
+   "adjacent": [
+    "False-alarm filters sold per camera",
+    "Offshore overflow teams"
+   ],
+   "tags": [
+    "mid-market",
+    "ai-native",
+    "services-heavy"
+   ],
+   "market": "us"
+  },
+  {
+   "title": "Tier-2 Indian jeweller can't afford a night guard",
+   "who": "Owners of jewellery shops, pharmacies and mobile stores in smaller Indian cities.",
+   "today": "They rely on a shutter, a basic alarm and a neighbour's phone call. A guard costs more than the shop can spare.",
+   "changed": "Cheap cameras and mobile data make remote night watching affordable for a single shop.",
+   "adjacent": [
+    "Local guard agencies",
+    "Do-it-yourself camera kits"
+   ],
+   "tags": [
+    "smb",
+    "services-heavy",
+    "ai-native"
+   ],
+   "market": "india"
+  },
+  {
+   "title": "Warehouses hand truckloads to drivers they cannot verify",
+   "who": "Security and operations heads at warehouse and freight operators with many sites.",
+   "today": "A guard checks a paper slip and a licence at the gate. Thieves posing as carriers collect whole loads.",
+   "changed": "Cameras can now match a driver's face and number plate against the booking in seconds.",
+   "adjacent": [
+    "Gate-pass software",
+    "Driver identity checks done by phone"
+   ],
+   "tags": [
+    "wedge",
+    "logistics-operator",
+    "ai-native"
+   ],
+   "market": "us"
+  },
+  {
+   "title": "Indian housing societies cannot cut guards without losing security",
+   "who": "Managing committees of large gated housing societies in Indian cities.",
+   "today": "They pay for guards at every gate around the clock, and the bill rises every year.",
+   "changed": "Remote watching with a few guards on site now costs less than a full guard roster.",
+   "adjacent": [
+    "Visitor-management apps",
+    "Guard agencies"
+   ],
+   "tags": [
+    "full-stack",
+    "housing-society",
+    "tech-enabled-services"
+   ],
+   "market": "india"
+  },
+  {
+   "title": "Video security vendors cannot afford a language model per camera",
+   "who": "Product heads at companies that sell camera software and alarm monitoring.",
+   "today": "They run simple motion detection, because a large model on every camera costs too much.",
+   "changed": "Smaller models can now run on the camera or a local box and call a large model only when needed.",
+   "adjacent": [
+    "Cloud AI services billed per image",
+    "Chips built into newer cameras"
+   ],
+   "tags": [
+    "infrastructure",
+    "software-vendor",
+    "ai-native"
+   ],
+   "market": "global"
+  },
+  {
+   "title": "Sellers and couriers cannot prove what was in the parcel",
+   "who": "Small online sellers in India and the warehouses that pack for them.",
+   "today": "They film the packing table on a phone and search hours of video by hand when a buyer says the box was empty. Many just refund.",
+   "changed": "Phone cameras can now read the order number and tag each clip on their own.",
+   "adjacent": [
+    "Warehouse camera systems for large brands",
+    "Generic phone video apps"
+   ],
+   "tags": [
+    "category-creation",
+    "e-commerce-seller",
+    "ai-native"
+   ],
+   "market": "india"
+  },
+  {
+   "title": "Solar farm owners cannot stop cable theft at unmanned sites",
+   "who": "Asset managers at solar and battery sites in the UK and Europe, most of them unstaffed.",
+   "today": "They find out about a theft when output drops, then pay for repairs and lost power.",
+   "changed": "Copper prices are high, and cameras that process video on site can now raise an alarm while the theft is under way.",
+   "adjacent": [
+    "Perimeter fence sensors",
+    "Mobile patrol contracts"
+   ],
+   "tags": [
+    "full-stack",
+    "energy-asset-owner",
+    "hardware"
+   ],
+   "market": "uk_eu"
+  },
+  {
+   "title": "Mid-size companies cannot staff a round-the-clock security operations room",
+   "who": "Heads of security at companies with dozens of sites, such as regional banks and hospital groups.",
+   "today": "Each site has its own cameras and alarms, and nobody watches them all at night.",
+   "changed": "One remote team with AI triage can now watch many sites for the cost of a few guards.",
+   "adjacent": [
+    "Large outsourced control rooms",
+    "Alarm monitoring contracts"
+   ],
+   "tags": [
+    "full-stack",
+    "mid-market-enterprise",
+    "tech-enabled-services"
+   ],
+   "market": "global"
+  },
+  {
+   "title": "Retailers cannot stop shelf sweeps without locking out shoppers",
+   "who": "Loss-prevention heads at grocery, pharmacy and beauty chains.",
+   "today": "They lock products behind glass, which stops thieves and sales alike.",
+   "changed": "Shelf cameras can now tell a sweep from a normal purchase and alert staff in time.",
+   "adjacent": [
+    "Locked display cases",
+    "Exit-gate alarms"
+   ],
+   "tags": [
+    "wedge",
+    "retailer",
+    "hardware"
+   ],
+   "market": "us"
+  },
+  {
+   "title": "No remote guarding company will carry the customer's theft loss",
+   "who": "Owners of equipment yards, car lots and vacant buildings who pay for remote guarding.",
+   "today": "They pay a monthly fee and still carry the whole loss when a theft gets through.",
+   "changed": "Enough incident data now exists to price a guarantee alongside the monitoring.",
+   "adjacent": [
+    "Commercial property insurers",
+    "Remote guarding firms that charge per camera"
+   ],
+   "tags": [
+    "full-stack",
+    "commercial-property-owner",
+    "fintech"
+   ],
+   "market": "us"
+  },
+  {
+   "title": "Indian plants cannot trust their own gate and weighbridge",
+   "who": "Plant heads and finance heads at steel, cement and sugar plants where every load passes a weighbridge.",
+   "today": "Weights are typed in by hand, and losses from tampering show up months later in the accounts.",
+   "changed": "Cameras can now read number plates and check each load against its weight record on the spot.",
+   "adjacent": [
+    "Weighbridge software",
+    "Internal audit teams"
+   ],
+   "tags": [
+    "wedge",
+    "manufacturer",
+    "ai-native"
+   ],
+   "market": "india"
+  }
+ ],
+ "swipes": {
+  "rohan": {
+   "Sellers and couriers": [
+    "yes",
+    "My cousin sells sarees online. Half her disputes are 'the box was empty'."
+   ],
+   "Tier-2 Indian jeweller": [
+    "yes",
+    "My uncle's shop was broken into twice. He still has no night cover."
+   ],
+   "Solar farm owners": [
+    "yes"
+   ],
+   "Warehouses hand truckloads": [
+    "yes"
+   ]
+  },
+  "asha": {
+   "Tier-2 Indian jeweller": [
+    "no",
+    "Guards are cheap in small towns. Hard to beat on price."
+   ],
+   "Indian housing societies": [
+    "yes",
+    "Every society I know argues about the guards' salary."
+   ],
+   "Warehouses hand truckloads": [
+    "yes"
+   ],
+   "Solar farm owners": [
+    "yes"
+   ]
+  },
+  "asha_last": [
+   "Sellers and couriers",
+   "yes",
+   "We lost a parcel dispute last month."
+  ]
+ },
+ "ideas": [
+  {
+   "card": "Sellers and couriers",
+   "title": "Packing-video proof for online sellers",
+   "body": "A phone app on the packing table. It films each parcel being packed and sealed, stamps the order number on the video, and when a buyer says the box was empty, it sends the clip straight into the marketplace's dispute form. Sellers pay a small fee per order.",
+   "verdict": "Sellers already film their packing by hand to fight false claims. Software only, quick to ship; start with fifty sellers on one marketplace.",
+   "scores": {
+    "market": {
+     "score": 4,
+     "comment": "Every small online seller who ships through a marketplace loses some orders to false claims."
+    },
+    "competition": {
+     "score": 4,
+     "comment": "Sellers use their own phones and a folder of videos today; nothing owns the workflow."
+    },
+    "market_maturity": {
+     "score": 4,
+     "comment": "No mature product named for this buyer."
+    },
+    "feasibility": {
+     "score": 4,
+     "comment": "A phone app, a barcode scan and a link per order. Two people can ship it in three months."
+    },
+    "timing": {
+     "score": 5,
+     "comment": "Marketplaces now ask sellers for packing proof before they rule on a dispute."
+    },
+    "founder_fit": {
+     "score": 4,
+     "comment": "Your note: you lost a parcel dispute last month. Software, built from India for India."
+    },
+    "risk_level": {
+     "score": 3,
+     "comment": "Dominant risk: platform dependence on each marketplace's dispute process."
+    }
+   },
+   "markdown": "## 1. The idea in one paragraph\nA phone app on the packing table that films each parcel being packed and sealed, tags the clip with its order number, and files it with the marketplace when a buyer claims the box was empty.\n\n## 2. Customer and pain\nSmall online sellers and their packers. Today they prop up a phone, film everything, and dig through hours of video when a dispute arrives. Many give up and refund.\n\n## 3. Market\nLarge in India and growing with every new marketplace seller. The buyer is the seller, who already feels the loss order by order.\n\n## 4. Competitors and adjacent players\nWarehouse camera systems for large brands; generic phone video apps. Nothing built around the order number and the dispute form.\n\n## 5. Business model and unit economics\nA small fee per order filmed, free below a monthly volume.\n\n## 6. Go-to-market wedge\nSeller WhatsApp groups and marketplace seller forums, where empty-box claims are a constant complaint.\n\n## 7. Risks and kill criteria\nMarketplaces could build it themselves. Kill it if fifty sellers won't use it for a month.\n\n## 8. Founder fit\nYour swipe note: you lost a parcel dispute last month. Rohan's: his cousin sells online and fights these claims. Pure software, which fits both profiles.\n\n## 9. Relation to sibling ideas\nShares the order-tagged video idea with the warehouse check-in idea, but a different buyer.\n\n## 10. Next validation step\nFifty sellers on one marketplace, filming for a month, and a count of disputes won.\n\n## 11. Sources\nThe opportunity card's own notes.",
+   "next_steps": [
+    {
+     "kind": "talk",
+     "text": "Talk to ten sellers who pack their own orders about their last empty-box dispute",
+     "target": 10
+    },
+    {
+     "kind": "test",
+     "text": "Film fifty real orders for one seller and file the next dispute with the clip",
+     "target": 1
+    },
+    {
+     "kind": "research",
+     "text": "Find out which marketplaces accept video as evidence in a dispute",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "card": "Warehouses hand truckloads",
+   "title": "Driver check-in by face and plate at the warehouse gate",
+   "body": "A tablet at the gate that checks the driver's face and the truck's plate against the booking before a load is handed over.",
+   "verdict": "Real losses and a clear buyer, but long enterprise sales.",
+   "scores": {
+    "market": {
+     "score": 4,
+     "comment": "Many distribution sites, each with a gate."
+    },
+    "competition": {
+     "score": 3,
+     "comment": "Gate guards and paper logs, some yard-management software."
+    },
+    "market_maturity": {
+     "score": 3,
+     "comment": "A few yard-management players."
+    },
+    "feasibility": {
+     "score": 3,
+     "comment": "Software plus a tablet at each gate."
+    },
+    "timing": {
+     "score": 4,
+     "comment": "Cargo theft by fake carriers is rising."
+    },
+    "founder_fit": {
+     "score": 3,
+     "comment": "US buyer; you both build from India."
+    },
+    "risk_level": {
+     "score": 3,
+     "comment": "Dominant risk: slow enterprise sales."
+    }
+   },
+   "markdown": "## 1. The idea in one paragraph\nA tablet at the warehouse gate that checks the driver and the truck against the booking before handing over a load.\n\n## 10. Next validation step\nTen calls with warehouse security heads.",
+   "next_steps": [
+    {
+     "kind": "talk",
+     "text": "Talk to five gate supervisors about how they check drivers today",
+     "target": 5
+    },
+    {
+     "kind": "research",
+     "text": "Find out who pays when a load goes to the wrong driver",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "card": "Solar farm owners",
+   "title": "Cable-theft alarms for unmanned solar farms",
+   "body": "Sensors on the cable runs of remote solar farms that call the site owner the moment a cable is cut.",
+   "verdict": "Real losses, but long sales cycles to large owners.",
+   "scores": {
+    "market": {
+     "score": 3,
+     "comment": "Growing number of unmanned sites."
+    },
+    "competition": {
+     "score": 3,
+     "comment": "Guards and perimeter cameras."
+    },
+    "market_maturity": {
+     "score": 3,
+     "comment": "A few perimeter-security players."
+    },
+    "feasibility": {
+     "score": 3,
+     "comment": "Hardware, but simple."
+    },
+    "timing": {
+     "score": 3,
+     "comment": "Rising copper prices."
+    },
+    "founder_fit": {
+     "score": 2,
+     "comment": "No energy background in either profile."
+    },
+    "risk_level": {
+     "score": 3,
+     "comment": "Dominant risk: slow enterprise sales."
+    }
+   },
+   "markdown": "## 1. The idea in one paragraph\nSensors on cable runs that call the owner when a cable is cut.\n\n## 10. Next validation step\nFive calls with solar asset managers.",
+   "next_steps": [
+    {
+     "kind": "talk",
+     "text": "Talk to five solar site managers about their last cable theft",
+     "target": 5
+    },
+    {
+     "kind": "research",
+     "text": "Find out how long a site stays down after a theft",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "human_scores": {
+  "Sellers and couriers": {
+   "asha": [
+    5,
+    5
+   ],
+   "rohan": [
+    4,
+    5
+   ]
+  },
+  "Warehouses hand truckloads": {
+   "asha": [
+    3,
+    3
+   ],
+   "rohan": [
+    4,
+    3
+   ]
+  },
+  "Solar farm owners": {
+   "asha": [
+    2,
+    3
+   ],
+   "rohan": [
+    3,
+    2
+   ]
+  }
+ },
+ "validation": {
+  "count": 4,
+  "learned": "Three of the four already film on a phone and can't find the clip when it counts. One pays a helper just to search videos."
+ },
+ "follow_up": {
+  "focus": "Would marketplaces accept the video as proof?",
+  "answer": "**You asked**\nWould marketplaces accept the video as proof? The seller guides we read list video as valid evidence in a dispute, so a seller can use the clip without any deal with the marketplace.\n\n",
+  "changed": "Looked into whether marketplaces accept packing videos. Their seller guides list video as valid evidence, so no partnership is needed to start. Scores are unchanged."
+ },
+ "dump": {
+  "text": "Was at my cousin's packing unit again. Returns are hurting her more than empty-box claims now. Buyers send back a different saree and the courier just scans the label. Also every seller group I'm in has people asking how to prove a parcel's weight. Could the packing video weigh the parcel too? Not sure anyone pays for checking returns. Separate thing: society gate apps. Feels crowded, probably skip.",
+  "output": {
+   "summary": "Two of these thoughts are one problem: sellers lose money whenever nobody can show what a parcel held, on the way out and on the way back. The gate-app thought is a different business, and you already doubt it.",
+   "threads": [
+    {
+     "title": "Returns come back swapped",
+     "note": "A buyer returns a different item and the courier only scans the label. It's the empty-box problem from the other direction."
+    },
+    {
+     "title": "Disputes over parcel weight",
+     "note": "Sellers ask each other how to prove weight. A scale next to the camera would settle it. Unclear how much money is at stake per seller."
+    },
+    {
+     "title": "Society gate apps",
+     "note": "Crowded, and you said skip. Left out."
+    }
+   ],
+   "needed": [
+    "Ask five sellers what share of returns come back wrong, and what each one costs.",
+    "Find out whether couriers accept a weight reading taken by the seller.",
+    "Decide whether checking returns is its own product or a second feature of the packing video."
+   ],
+   "questions": [
+    "Does your cousin open returns herself, or does a warehouse do it?",
+    "Who loses the money on a swapped return today: the seller, the marketplace or the courier?"
+   ],
+   "cards": [
+    {
+     "title": "Sellers cannot prove a return came back swapped",
+     "who": "Small online clothing and electronics sellers in India who open their own returns.",
+     "today": "They take the loss, or argue with the marketplace with nothing to show.",
+     "changed": "Phone cameras can now match a returned item against its listing photos.",
+     "adjacent": [
+      "Returns handled by large warehouses",
+      "Marketplace return policies"
+     ],
+     "tags": [
+      "wedge",
+      "e-commerce-seller",
+      "ai-native"
+     ],
+     "market": "india",
+     "industry_id": "ind:physical-security",
+     "subsector_id": "sub:physical-security/ai-video-analytics-remote-guarding",
+     "customer_type": "b2b-smb",
+     "fit": "stretch",
+     "fit_note": "Closer to e-commerce operations than to security, but it uses the same camera on the same table.",
+     "axis_tags": [],
+     "idea": {
+      "title": "Unboxing video for returns",
+      "body": "The same phone on the packing table films each return being opened, reads the order number and compares the item with the listing photos. If it's the wrong item, the clip goes straight into the dispute."
+     }
+    }
+   ]
+  }
+ },
+ "taste": {
+  "headline": "You go for plain, physical problems where a business loses money it can count, and you pass on anything you'd have to win on price.",
+  "leans_towards": [
+   "A loss you can point to. Your yes on the parcels card came with \"We lost a parcel dispute last month\", and you also said yes to warehouses and solar farms, where a theft has a price.",
+   "Buyers you already know. Housing societies got a yes because \"Every society I know argues about the guards' salary\".",
+   "Technical industries. AI infrastructure, developer tools and hardware all got a yes."
+  ],
+  "steers_away": [
+   "Competing on price. The jeweller card got a no: \"Guards are cheap in small towns. Hard to beat on price.\"",
+   "Selling to large chains and corporate security teams. The shelf-sweep and operations-room cards were both a no."
+  ],
+  "tensions": [
+   "You said yes to Gaming and Music & audio, but every opportunity you liked prevents a loss for a business. Those two may be interests, not places you'd build."
+  ],
+  "try_next": [
+   "Write an idea on the housing societies card while the reason is fresh.",
+   "Tell Rohan why the parcels card matters to you. Your note is the strongest reason on any card."
+  ]
+ },
+ "more_like": {
+  "cards": [
+   {
+    "title": "Restaurants cannot prove a delivery order left complete",
+    "who": "Cloud kitchens and restaurants in Indian cities that sell through delivery apps.",
+    "today": "They refund missing-item claims, because they cannot show what went into the bag.",
+    "changed": "A phone camera above the packing counter can now read the order slip and count the items.",
+    "adjacent": [
+     "Delivery app refund policies",
+     "Tamper-proof bag seals"
+    ],
+    "tags": [
+     "wedge",
+     "restaurant",
+     "ai-native"
+    ],
+    "market": "india"
+   },
+   {
+    "title": "Movers cannot prove the furniture was already scratched",
+    "who": "Small packers-and-movers firms that handle household moves.",
+    "today": "Paper checklists, and an argument at the door on delivery day.",
+    "changed": "Phone video can now be tagged item by item as the crew packs each room.",
+    "adjacent": [
+     "Transit insurance",
+     "Paper inventory forms"
+    ],
+    "tags": [
+     "wedge",
+     "services-smb",
+     "ai-native"
+    ],
+    "market": "india"
+   },
+   {
+    "title": "Rental shops cannot prove what condition the gear came back in",
+    "who": "Shops that rent cameras, tools and bikes by the day.",
+    "today": "Photos in a chat thread that nobody can find when a customer disputes the damage fee.",
+    "changed": "Cameras can now compare an item before and after a rental and mark what changed.",
+    "adjacent": [
+     "Rental booking software",
+     "Damage deposits"
+    ],
+    "tags": [
+     "wedge",
+     "rental-smb",
+     "ai-native"
+    ],
+    "market": "global"
+   },
+   {
+    "title": "Repair shops cannot prove the phone was already damaged",
+    "who": "Independent phone and laptop repair shops.",
+    "today": "A handwritten note on the job sheet, which customers dispute.",
+    "changed": "A short video at the counter can now record the device's condition and attach it to the job.",
+    "adjacent": [
+     "Job-sheet software",
+     "Counter CCTV"
+    ],
+    "tags": [
+     "wedge",
+     "repair-smb",
+     "ai-native"
+    ],
+    "market": "india"
+   },
+   {
+    "title": "Small exporters cannot prove what was loaded into the container",
+    "who": "Small exporters who load their own containers.",
+    "today": "A few photos taken at the dock, and a long dispute when the buyer counts fewer cartons.",
+    "changed": "Cameras can now count cartons as they are loaded and keep a record with the seal number.",
+    "adjacent": [
+     "Inspection agencies",
+     "Cargo insurance surveys"
+    ],
+    "tags": [
+     "wedge",
+     "exporter",
+     "ai-native"
+    ],
+    "market": "india"
+   }
+  ],
+  "solo_idea": {
+   "title": "Bag-check camera for cloud kitchens",
+   "body": "A camera over the packing counter reads each order slip, counts what goes into the bag and keeps the clip for the delivery app's refund desk."
+  }
+ }
+}

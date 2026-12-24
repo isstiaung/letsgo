@@ -29,13 +29,17 @@ Runs on your own Cloudflare account (free plan), behind Cloudflare Access. Setup
 |---|---|---|
 | ![Shortlist](docs/screenshots/shortlist.png) | ![Activity](docs/screenshots/activity.png) | ![Add a card](docs/screenshots/add-card.png) |
 
+| Mind dump | Validation steps | Face-off |
+|---|---|---|
+| ![Mind dump](docs/screenshots/dump.png) | ![Validation](docs/screenshots/validation.png) | ![Face-off](docs/screenshots/faceoff.png) |
+
 | Founder profile | How it works | Dark mode |
 |---|---|---|
 | ![Profile](docs/screenshots/profile.png) | ![Help](docs/screenshots/help.png) | ![Dark](docs/screenshots/swipe-dark.png) |
 
-Desktop: [matches](docs/screenshots/desktop-matches.png), [opportunities](docs/screenshots/desktop-opportunities.png), [idea with report](docs/screenshots/desktop-idea.png).
+Also: [your taste](docs/screenshots/taste.png). Desktop: [matches](docs/screenshots/desktop-matches.png), [opportunities](docs/screenshots/desktop-opportunities.png), [idea with report](docs/screenshots/desktop-idea.png).
 
-The report shown is a real run against a test idea on the local database.
+Everything shown is sample data: two made-up founders with hand-written cards, reports and results. `npm run shots` rebuilds every screenshot from `shots/sample.json`.
 
 ## Docs
 
