@@ -1,4 +1,4 @@
-import { and, eq, inArray, sql } from "drizzle-orm";
+import { and, eq, inArray, ne, sql } from "drizzle-orm";
 import { POSITIVE_SWIPES, CUSTOMER_TYPE_LABEL, SEEDED_PATH_ID, QUICK_DECK_ID, QUICK_DECK_SIZE, ANY_BUYER, type SwipeDirection, type DeckSummary, type CardView, type MatchNode, type NodeRow } from "@letsgo/shared";
 import { schema, j, type Db } from "../db";
 
@@ -62,6 +62,18 @@ export function standing(sw: SwipeMap, nodeId: string, me: string, other?: strin
 }
 /** Blind: an idea gives away its author's yes, so others see it only once they have answered its card. */
 export const ideaVisible = (sw: SwipeMap, idea: { node_id: string; author_id: string }, me: string) => idea.author_id === me || !!sw.get(idea.node_id)?.has(me);
+
+/**
+ * Cards made by "More like this" that this founder may not see yet. Such cards resemble the card they came from,
+ * so they would give away the asker's yes: the other founder gets them only after answering that source card.
+ * Every list of opportunity cards and every single-card check goes through this. A hidden source releases its cards.
+ */
+export async function heldFrom(db: Db, userId: string): Promise<Set<string>> {
+  const h = schema.heldCards;
+  const rows = await db.select({ id: h.node_id }).from(h).innerJoin(schema.nodes, eq(schema.nodes.id, h.source_id))
+    .where(and(ne(h.asked_by, userId), eq(schema.nodes.hidden, 0), sql`NOT EXISTS (SELECT 1 FROM swipes s WHERE s.node_id = ${h.source_id} AND s.user_id = ${userId})`));
+  return new Set(rows.map((r) => r.id));
+}
 
 /** All nodes except opportunities (those are loaded per deck). */
 export async function loadStructure(db: Db) {
@@ -150,8 +162,10 @@ export async function listDecks(db: Db, me: U, other: U | null): Promise<DeckSum
     .select({ id: schema.nodes.id, parent_id: schema.nodes.parent_id })
     .from(schema.nodes)
     .where(and(eq(schema.nodes.kind, "opportunity"), eq(schema.nodes.hidden, 0)));
+  const held = await heldFrom(db, me.id);
   const oppByPath = new Map<string, string[]>();
   for (const r of oppRows) {
+    if (held.has(r.id)) continue;
     if (!oppByPath.has(r.parent_id!)) oppByPath.set(r.parent_id!, []);
     oppByPath.get(r.parent_id!)!.push(r.id);
   }
@@ -198,6 +212,7 @@ export async function isUnlocked(db: Db, nodeId: string, me: U, other: U | null)
   const n = await db.select().from(schema.nodes).where(eq(schema.nodes.id, nodeId)).get();
   if (!n || n.hidden) return false;
   if (n.kind === "industry") return true;
+  if (n.kind === "opportunity" && (await heldFrom(db, me.id)).has(n.id)) return false;
   if (n.kind === "opportunity" && n.parent_id === SEEDED_PATH_ID) return true;
   const path = n.kind === "opportunity" && n.parent_id ? await db.select().from(schema.nodes).where(eq(schema.nodes.id, n.parent_id)).get() : undefined;
   // Only the swipes this decision needs: the industry, and for opportunity cards the sub-sector and customer type.
@@ -246,7 +261,8 @@ export async function deckCards(db: Db, deckId: string, me: U, other: U | null):
       .from(schema.nodes)
       .where(and(eq(schema.nodes.parent_id, pathId), eq(schema.nodes.kind, "opportunity"), eq(schema.nodes.hidden, 0)))
       .orderBy(schema.nodes.sort);
-    pool = rows.map(rowToNode);
+    const held = await heldFrom(db, me.id);
+    pool = rows.filter((r) => !held.has(r.id)).map(rowToNode);
     for (const p of pool) byId.set(p.id, p);
     const path = byId.get(pathId);
     title = pathId === SEEDED_PATH_ID ? "Seeded ideas" : path ? `${byId.get(path.parent_id!)?.label ?? ""} × ${CUSTOMER_TYPE_LABEL[String(path.meta.customer_type)] ?? ""}` : "Opportunities";
@@ -262,17 +278,18 @@ export async function deckCards(db: Db, deckId: string, me: U, other: U | null):
  * says which cards those are, so it gives nothing away. Within each group it takes one card per deck in turn.
  */
 async function quickDeck(db: Db, me: U, other: U | null) {
-  const [structure, sw, opp] = await Promise.all([
+  const [structure, sw, opp, held] = await Promise.all([
     loadStructure(db),
     loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[]),
     db.select().from(schema.nodes).where(and(eq(schema.nodes.kind, "opportunity"), eq(schema.nodes.hidden, 0))).orderBy(schema.nodes.sort, schema.nodes.id),
+    heldFrom(db, me.id),
   ]);
   const byId = new Map(structure.map((n) => [n.id, n]));
   const open = new Set(structure.filter((p) => p.kind === "path" && (p.id === SEEDED_PATH_ID
     || (!!p.parent_id && byId.has(p.parent_id) && matched(sw, p.parent_id, me.id, other?.id) && custMatched(sw, p.industry_id, p.meta.customer_type, me.id, other?.id)))).map((p) => p.id));
   const seen = new Map<string, number>();
   const ranked = opp
-    .filter((r) => open.has(r.parent_id ?? "") && !sw.get(r.id)?.has(me.id))
+    .filter((r) => open.has(r.parent_id ?? "") && !held.has(r.id) && !sw.get(r.id)?.has(me.id))
     .map((r) => {
       const answered = !!other && !!sw.get(r.id)?.has(other.id);
       const k = `${answered}|${r.parent_id}`;
@@ -312,7 +329,8 @@ export async function matchTree(db: Db, me: U, other: U | null): Promise<{ tree:
     .from(schema.nodes)
     .where(and(eq(schema.nodes.kind, "opportunity"), eq(schema.nodes.hidden, 0)))
     .orderBy(schema.nodes.sort);
-  const all = [...structure, ...opp.map(rowToNode)];
+  const held = await heldFrom(db, me.id);
+  const all = [...structure, ...opp.filter((r) => !held.has(r.id)).map(rowToNode)];
 
   const toMatch = (n: NodeRow): MatchNode => ({
     ...n,
@@ -365,18 +383,20 @@ export async function matchTree(db: Db, me: U, other: U | null): Promise<{ tree:
 
 /** Level 3 home: every generated opportunity card, grouped industry → path, with both founders' swipes. */
 export async function opportunityIndex(db: Db, me: U, other: U | null) {
-  const [structure, sw, pending, opp, ic] = await Promise.all([
+  const [structure, sw, pending, opp, ic, held] = await Promise.all([
     loadStructure(db),
     loadSwipes(db, [me.id, other?.id].filter(Boolean) as string[]),
     pendingJobIndustries(db),
     db.select().from(schema.nodes).where(and(eq(schema.nodes.kind, "opportunity"), eq(schema.nodes.hidden, 0))).orderBy(schema.nodes.sort),
     db.select({ node_id: schema.ideas.node_id, n: sql<number>`count(*)` }).from(schema.ideas).groupBy(schema.ideas.node_id),
+    heldFrom(db, me.id),
   ]);
   const byId = new Map(structure.map((n) => [n.id, n]));
   const ideaCounts = new Map(ic.map((r) => [r.node_id, Number(r.n)]));
   const swipeOf = (nodeId: string, uid?: string) => (uid ? sw.get(nodeId)?.get(uid) : undefined);
   const cardsByPath = new Map<string, NodeRow[]>();
   for (const r of opp) {
+    if (held.has(r.id)) continue;
     const n = rowToNode(r);
     if (!cardsByPath.has(n.parent_id!)) cardsByPath.set(n.parent_id!, []);
     cardsByPath.get(n.parent_id!)!.push(n);

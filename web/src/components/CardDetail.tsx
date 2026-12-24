@@ -83,7 +83,7 @@ function MoreLikeThis({ nodeId, other }: { nodeId: string; other: string }) {
       {m.isSuccess ? <p className="text-sm text-ink-2" role="status">Queued. Four to six new cards join this deck on the next hourly run.</p> : (
         <>
           <Button variant="secondary" size="sm" onClick={() => m.mutate()} disabled={m.isPending}><WandSparkles size={14} aria-hidden="true" /> More like this</Button>
-          <p className="text-[11px] text-ink-3 mt-1">New cards go into both your decks. {other} isn't told you asked.</p>
+          <p className="text-[11px] text-ink-3 mt-1">You get the new cards on the next run. {other} gets them after answering this card, so they can't tell you liked it.</p>
         </>
       )}
       {m.isError && <p className="text-xs text-no mt-1" role="alert">{(m.error as Error).message}</p>}

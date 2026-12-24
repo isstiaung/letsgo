@@ -412,7 +412,9 @@ Decided December 2026.
   (`PRIVATE_JOB_KINDS`). Each would reveal one founder's answers or private notes, so the API shows them only
   to whoever asked. The harness doesn't upload their transcripts to R2 or print their content in its log.
   They use `/harness/tasks/*`; the Worker and harness share one output schema per kind (`TASK_OUTPUTS`).
-- **Cards from More like this** carry no link back to the source card and no name.
+- **Cards from More like this** carry no link back to the source card and no name, and are held back from the
+  founder who didn't ask until that founder answers the source card (`held_cards`, `heldFrom()`): cards that
+  resemble it would give away the asker's yes. The link lives in its own table so it is never sent with a card.
 - **Validation steps** belong to the idea, not the report, so progress survives new versions. What founders
   learn goes into the next brief as first-hand evidence.
 - **Refresh** reuses the idea queue: the Worker cron re-queues watched ideas after `REFRESH_DAYS`. It is off
