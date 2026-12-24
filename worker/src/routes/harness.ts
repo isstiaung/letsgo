@@ -336,6 +336,7 @@ harness.post("/tasks/:id/complete", async (c) => {
   // or written an idea on stays: a swiped card is never deleted.
   await db.delete(schema.nodes).where(and(eq(schema.nodes.job_id, job.id), eq(schema.nodes.kind, "opportunity"),
     sql`${schema.nodes.id} NOT IN (SELECT node_id FROM swipes)`, sql`${schema.nodes.id} NOT IN (SELECT node_id FROM ideas)`));
+  await db.run(sql`DELETE FROM held_cards WHERE node_id NOT IN (SELECT id FROM nodes)`);
   let result: Record<string, unknown>;
   if (job.kind === "dump") {
     const out = parsed.data as import("zod").infer<typeof DumpOutput>;
@@ -353,14 +354,18 @@ harness.post("/tasks/:id/complete", async (c) => {
     if (!src?.parent_id) return c.json({ error: "the card is gone" }, 422);
     const m = j<any>(src.meta, {});
     const last = await db.select({ v: sql<number>`coalesce(max(${schema.nodes.sort}), 0)` }).from(schema.nodes).where(eq(schema.nodes.parent_id, src.parent_id)).get();
-    const writes = out.cards.slice(0, 6).map((card, i) => db.insert(schema.nodes).values({
-      id: `opp:${uid()}`, level: 3, kind: "opportunity", parent_id: src.parent_id, industry_id: src.industry_id, label: card.title, description: card.who,
-      // Nothing here may say which card these came from, or who asked: that would give away a yes.
+    const ids = out.cards.slice(0, 6).map(() => `opp:${uid()}`);
+    const writes: any[] = out.cards.slice(0, 6).map((card, i) => db.insert(schema.nodes).values({
+      id: ids[i]!, level: 3, kind: "opportunity", parent_id: src.parent_id, industry_id: src.industry_id, label: card.title, description: card.who,
+      // Nothing on the card itself may say which card it came from, or who asked: that would give away a yes.
       meta: JSON.stringify({ ...card, title: undefined, ...(m.customer_type ? { customer_type: m.customer_type } : {}), ...(m.seeded ? { seeded: true, mapped: m.mapped } : {}) }),
       sort: Number(last?.v ?? 0) + 1 + i, generated: 1, job_id: job.id,
     }));
     if (!writes.length) return c.json({ error: "no cards" }, 422);
+    // Held back from the other founder until they answer the source card (see heldFrom).
+    writes.push(db.insert(schema.heldCards).values(ids.map((node_id) => ({ node_id, source_id: src.id, asked_by: me }))));
     await db.batch(writes as [any, ...any[]]);
+    writes.pop();
     result = { inserted: writes.length };
     await notify(db, [me], { kind: "deck_ready", title: `${writes.length} more like: ${src.label}`, body: "Added to the same deck.", link: `/swipe/${encodeURIComponent(`l3:${src.parent_id}`)}` });
   } else {

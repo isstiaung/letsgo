@@ -42,10 +42,19 @@ test("more like this adds cards to the deck without saying who asked or why", as
   assert.equal((await s.asha.post(path)).status, 200);
   assert.equal((await s.asha.post(path)).status, 409, "once at a time");
   await s.runHarness();
-  const deck = (await s.rohan.get("/deck-cards?id=l3:path:physical-security/ai-video-analytics-remote-guarding/b2b-smb")).body;
+  const L3 = "l3:path:physical-security/ai-video-analytics-remote-guarding/b2b-smb";
+  const deck = (await s.asha.get(`/deck-cards?id=${L3}`)).body;
   assert.equal(deck.total, 5);
+  const fresh = deck.cards.at(-1);
+  assert.ok(!JSON.stringify(fresh).includes(cards[0].label));
   assert.ok(!/more_like|More like|more like/.test(await all(s.rohan, EVERYWHERE)));
-  assert.ok(!JSON.stringify(deck.cards.at(-1)).includes(cards[0].label));
+  // Rohan hasn't answered the source card, so the new cards (which resemble it) don't exist for him yet.
+  assert.equal((await s.rohan.get(`/deck-cards?id=${L3}`)).body.total, 3);
+  assert.ok(!(await all(s.rohan, [...EVERYWHERE, `/deck-cards?id=${L3}`, "/deck-cards?id=l3:quick"])).includes(fresh.label));
+  const summary = (await s.rohan.get("/decks")).body.find((d: any) => d.id === L3);
+  assert.deepEqual([summary.total, summary.theirs_done], [3, 1]);
+  assert.equal((await s.rohan.get(`/nodes/${encodeURIComponent(fresh.id)}`)).status, 404);
+  assert.equal((await s.rohan.swipe(fresh.id, "yes")).status, 403);
 });
 
 test("a taste summary is private until shared", async () => {
@@ -103,6 +112,7 @@ test("face-off ranks ideas, blind to the other founder's picks until you've judg
   for (const c of (await s.rohan.get("/deck-cards?id=l3:quick")).body.cards.filter((c: any) => c.id !== cards[0].id && !c.meta.seeded).slice(1)) await s.rohan.swipe(c.id, "no");
   assert.equal((await s.rohan.get("/waiting-ideas")).body.count, 0, "too few cards left to hint without pointing at one");
   await s.rohan.swipe(cards[0].id, "yes");
+  assert.equal((await s.rohan.get("/deck-cards?id=l3:path:physical-security/ai-video-analytics-remote-guarding/b2b-smb")).body.total, 5, "answering the source card releases the cards made from it");
   for (const [a, b] of [[x, y], [x, z]]) await s.rohan.post("/faceoff", { a, b, winner: b });
   let f = (await s.asha.get("/faceoff")).body;
   assert.deepEqual([f.total, f.done, f.agree, f.ranking.length], [3, 0, null, 0]);
@@ -124,7 +134,7 @@ test("more like this on a card from a mind dump leaves no blank name on the new 
   await s.asha.swipe(dumpCard, "yes");
   assert.equal((await s.asha.post(`/nodes/${encodeURIComponent(dumpCard)}/more`)).status, 200);
   await s.runHarness();
-  const deck = (await s.rohan.get("/deck-cards?id=l3:path:seeded")).body.cards;
+  const deck = (await s.asha.get("/deck-cards?id=l3:path:seeded")).body.cards;
   const cousin = deck.find((c: any) => c.meta.seeded && !c.meta.seeded_by);
   assert.ok(cousin, "the new card sits in the seeded deck without a name on it");
   const browser = await openBrowser();

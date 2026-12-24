@@ -146,6 +146,14 @@ export const validationSteps = sqliteTable("validation_steps", {
   updated_at: text("updated_at").notNull().default(now),
 });
 
+/** See migration 0005: a "More like this" card is held back from the founder who didn't ask until they answer its source card. */
+export const heldCards = sqliteTable("held_cards", {
+  node_id: text("node_id").primaryKey(),
+  source_id: text("source_id").notNull(),
+  asked_by: text("asked_by").notNull(),
+  created_at: text("created_at").notNull().default(now),
+});
+
 export const faceoffs = sqliteTable(
   "faceoffs",
   {
