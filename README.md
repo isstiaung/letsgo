@@ -11,6 +11,12 @@ A two-founder tool for narrowing from "what are we interested in" to "which idea
 
 Runs on your own Cloudflare account (free plan), behind Cloudflare Access. Setup: `docs/SETUP.md`.
 
+## Video
+
+A 66-second walk through the funnel: swiping an industry blind, a match, an opportunity card with a note, where the two founders split, writing an idea, the hourly run, the report and scorecard, and the shortlist. The two founders and their answers are made up. No sound.
+
+https://github.com/user-attachments/assets/47284051-9d3f-460c-9557-62fc28323f2a
+
 ## Screenshots
 
 | Swipe (home) | Swipe an industry | Swipe an opportunity card |
@@ -39,7 +45,7 @@ Runs on your own Cloudflare account (free plan), behind Cloudflare Access. Setup
 
 Also: [your taste](docs/screenshots/taste.png). Desktop: [matches](docs/screenshots/desktop-matches.png), [opportunities](docs/screenshots/desktop-opportunities.png), [idea with report](docs/screenshots/desktop-idea.png).
 
-Everything shown is sample data: two made-up founders with hand-written cards, reports and results. `npm run shots` rebuilds every screenshot from `shots/sample.json`.
+Everything in these screenshots is sample data: two made-up founders with hand-written cards, reports and results. `npm run shots` rebuilds every screenshot from `shots/sample.json`.
 
 ## Docs
 
